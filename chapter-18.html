@@ -1,0 +1,714 @@
+<!doctype html>
+<html lang="en-GB" data-report="https://github.com/iskoni/prompts-in-production/issues/new">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chapter 18: Critic, Verifier, Repair, and Self-Review Loops | Production Prompt Engineering for Professional Developers</title>
+<meta name="description" content="One of the simplest ways to improve an LLM workflow is to stop treating the first answer as final. Human teams rarely ship important work without drafting,">
+<meta name="author" content="Maksim Gavrilkov">
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/book.css">
+<script src="assets/theme.js"></script>
+<script src="assets/book.js" defer></script>
+</head>
+<body data-page="chapter-18" class="on-chapter">
+<a class="skip" href="#main">Skip to the text</a>
+<header class="bar">
+<button class="menu" aria-expanded="false" aria-controls="contents">Contents</button>
+<a class="home" href="index.html">Production Prompt Engineering</a>
+<button class="find" aria-haspopup="dialog">Search <kbd>/</kbd></button>
+<button class="theme" aria-label="Change colour theme">Theme</button>
+<div class="progress" aria-hidden="true"></div>
+</header>
+<div class="layout">
+<nav id="contents" aria-label="Contents">
+<a href="index.html">Contents</a>
+<a href="about.html">About this book</a>
+<details><summary><span class="num">I</span> LLM Foundations for Developers</summary><ol>
+<li><a href="part-1.html" data-page="part-1"><span class="num"></span> Introduction</a></li>
+<li><a href="chapter-01.html" data-page="chapter-01"><span class="num">1</span> Transformer Mechanics That Matter for Prompt Engineering</a></li>
+<li><a href="chapter-02.html" data-page="chapter-02"><span class="num">2</span> Tokenisation, Context Windows, and Prompt Economics</a></li>
+<li><a href="chapter-03.html" data-page="chapter-03"><span class="num">3</span> Autoregressive Generation, Sampling Theory, and Decoding Control</a></li>
+<li><a href="chapter-04.html" data-page="chapter-04"><span class="num">4</span> Instruction Hierarchies, Context Construction, and Prompt Control Surfaces</a></li>
+</ol></details>
+<details><summary><span class="num">II</span> Core Prompt Design</summary><ol>
+<li><a href="part-2.html" data-page="part-2"><span class="num"></span> Introduction</a></li>
+<li><a href="chapter-05.html" data-page="chapter-05"><span class="num">5</span> The PROMPT-Contract: Writing High-Reliability Instructions</a></li>
+<li><a href="chapter-06.html" data-page="chapter-06"><span class="num">6</span> Role Conditioning, Audience Modelling, and Behavioural Framing</a></li>
+<li><a href="chapter-07.html" data-page="chapter-07"><span class="num">7</span> Few-Shot Methodology: Examples as Latent Programs</a></li>
+<li><a href="chapter-08.html" data-page="chapter-08"><span class="num">8</span> Schema Design, Output Contracts, and Structured Generation</a></li>
+<li><a href="chapter-09.html" data-page="chapter-09"><span class="num">9</span> Context Engineering as a Discipline</a></li>
+<li><a href="chapter-10.html" data-page="chapter-10"><span class="num">10</span> Prompt Reliability Engineering</a></li>
+</ol></details>
+<details><summary><span class="num">III</span> The Prompt Failure Atlas</summary><ol>
+<li><a href="part-3.html" data-page="part-3"><span class="num"></span> Introduction</a></li>
+<li><a href="chapter-11.html" data-page="chapter-11"><span class="num">11</span> Ambiguity, Scope, and Requirement Failures</a></li>
+<li><a href="chapter-12.html" data-page="chapter-12"><span class="num">12</span> Instruction Conflicts, Priority Failures, and Context Drift</a></li>
+<li><a href="chapter-13.html" data-page="chapter-13"><span class="num">13</span> Hallucination, Grounding Failures, and Evidence Discipline</a></li>
+<li><a href="chapter-14.html" data-page="chapter-14"><span class="num">14</span> Overconstraint, Underconstraint, Refusals, and Prompt Collapse</a></li>
+<li><a href="chapter-15.html" data-page="chapter-15"><span class="num">15</span> Prompt Ablation, Mutation Testing, and Comparative Debugging</a></li>
+</ol></details>
+<details open><summary><span class="num">IV</span> Advanced Prompt Architectures</summary><ol>
+<li><a href="part-4.html" data-page="part-4"><span class="num"></span> Introduction</a></li>
+<li><a href="chapter-16.html" data-page="chapter-16"><span class="num">16</span> Multi-Stage Prompting, Chaining, and Decomposition</a></li>
+<li><a href="chapter-17.html" data-page="chapter-17"><span class="num">17</span> Reasoning Prompting and Structured Deliberation</a></li>
+<li><a href="chapter-18.html" data-page="chapter-18" aria-current="page"><span class="num">18</span> Critic, Verifier, Repair, and Self-Review Loops</a></li>
+<li><a href="chapter-19.html" data-page="chapter-19"><span class="num">19</span> Planner-Executor and Router Architectures</a></li>
+<li><a href="chapter-20.html" data-page="chapter-20"><span class="num">20</span> Long-Context, Tool-Aware, and Retrieval-Aware Prompting</a></li>
+</ol></details>
+<details><summary><span class="num">V</span> API Integration and Application Engineering</summary><ol>
+<li><a href="part-5.html" data-page="part-5"><span class="num"></span> Introduction</a></li>
+<li><a href="chapter-21.html" data-page="chapter-21"><span class="num">21</span> Multi-Provider API Design and the Vendor Compliance Matrix</a></li>
+<li><a href="chapter-22.html" data-page="chapter-22"><span class="num">22</span> Structured Outputs in Practice: JSON Schema, Validation, and Repair</a></li>
+<li><a href="chapter-23.html" data-page="chapter-23"><span class="num">23</span> Streaming, State, Conversation Memory, and Context Lifecycles</a></li>
+<li><a href="chapter-24.html" data-page="chapter-24"><span class="num">24</span> Reliability Mechanics: Retries, Rate Limits, Idempotency, Caching, and Cost Control</a></li>
+<li><a href="chapter-25.html" data-page="chapter-25"><span class="num">25</span> The Evaluation-First Development Workflow</a></li>
+</ol></details>
+<details><summary><span class="num">VI</span> Common Application Patterns</summary><ol>
+<li><a href="part-6.html" data-page="part-6"><span class="num"></span> Introduction</a></li>
+<li><a href="chapter-26.html" data-page="chapter-26"><span class="num">26</span> Extraction, Classification, and Transformation Systems</a></li>
+<li><a href="chapter-27.html" data-page="chapter-27"><span class="num">27</span> Summarisation, Synthesis, and Report Generation Systems</a></li>
+<li><a href="chapter-28.html" data-page="chapter-28"><span class="num">28</span> Coding Assistants and AI Development Workflows</a></li>
+<li><a href="chapter-29.html" data-page="chapter-29"><span class="num">29</span> Copilots, Human-in-the-Loop Interfaces, and Workflow Automation</a></li>
+<li><a href="chapter-30.html" data-page="chapter-30"><span class="num">30</span> Customer Support, Internal Knowledge, and Operational Assistants</a></li>
+</ol></details>
+<details><summary><span class="num">VII</span> Retrieval-Augmented Generation</summary><ol>
+<li><a href="part-7.html" data-page="part-7"><span class="num"></span> Introduction</a></li>
+<li><a href="chapter-31.html" data-page="chapter-31"><span class="num">31</span> RAG Fundamentals: Embeddings, Chunking, Indexing, and Retrieval Strategy</a></li>
+<li><a href="chapter-32.html" data-page="chapter-32"><span class="num">32</span> Context Packing, Evidence Selection, Citations, and Grounded Generation</a></li>
+<li><a href="chapter-33.html" data-page="chapter-33"><span class="num">33</span> RAG Evaluation, Failure Analysis, and Retrieval Security</a></li>
+</ol></details>
+<details><summary><span class="num">VIII</span> Agents, Tools, PromptOps, and Production Security</summary><ol>
+<li><a href="part-8.html" data-page="part-8"><span class="num"></span> Introduction</a></li>
+<li><a href="chapter-34.html" data-page="chapter-34"><span class="num">34</span> Tool Calling, Function Interfaces, and MCP</a></li>
+<li><a href="chapter-35.html" data-page="chapter-35"><span class="num">35</span> Agent Loops, Action Policies, State Machines, and Memory</a></li>
+<li><a href="chapter-36.html" data-page="chapter-36"><span class="num">36</span> Multi-Agent Systems, Human Escalation, and Agent Safety Boundaries</a></li>
+<li><a href="chapter-37.html" data-page="chapter-37"><span class="num">37</span> Prompt Injection, Indirect Injection, and Adversarial Robustness</a></li>
+<li><a href="chapter-38.html" data-page="chapter-38"><span class="num">38</span> Tool Abuse, Permission Boundaries, Sandboxing, and Secret Handling</a></li>
+<li><a href="chapter-39.html" data-page="chapter-39"><span class="num">39</span> PromptOps: Governance, Versioning, Reviews, Schema Migrations, and Evaluation Gates</a></li>
+<li><a href="chapter-40.html" data-page="chapter-40"><span class="num">40</span> Prompt Optimisation in Practice: Golden Datasets, APE/OPRO-Style Search, and Empirical Tuning</a></li>
+</ol></details>
+<details><summary><span class="num">IX</span> Portfolio of Case Studies and Labs</summary><ol>
+<li><a href="part-9.html" data-page="part-9"><span class="num"></span> Introduction</a></li>
+<li><a href="portfolio-01.html" data-page="portfolio-01"><span class="num">1</span> Case Study: Enterprise RAG Assistant</a></li>
+<li><a href="portfolio-02.html" data-page="portfolio-02"><span class="num">2</span> Case Study: Production Extraction Pipeline</a></li>
+<li><a href="portfolio-03.html" data-page="portfolio-03"><span class="num">3</span> Case Study: Coding Copilot</a></li>
+<li><a href="portfolio-04.html" data-page="portfolio-04"><span class="num">4</span> Case Study: Research Agent</a></li>
+<li><a href="portfolio-05.html" data-page="portfolio-05"><span class="num">5</span> Case Study: Customer Support System</a></li>
+<li><a href="portfolio-06.html" data-page="portfolio-06"><span class="num">6</span> Lab: Prompt Repair</a></li>
+<li><a href="portfolio-07.html" data-page="portfolio-07"><span class="num">7</span> Lab: Evaluation</a></li>
+<li><a href="portfolio-08.html" data-page="portfolio-08"><span class="num">8</span> Lab: API Integration</a></li>
+<li><a href="portfolio-09.html" data-page="portfolio-09"><span class="num">9</span> Lab: Agent Debugging</a></li>
+<li><a href="portfolio-10.html" data-page="portfolio-10"><span class="num">10</span> Lab: Security Red Team</a></li>
+<li><a href="portfolio-11.html" data-page="portfolio-11"><span class="num">11</span> Companion Artifacts</a></li>
+<li><a href="portfolio-12.html" data-page="portfolio-12"><span class="num">12</span> Mastery Checklist</a></li>
+</ol></details>
+<a href="epilogue.html">Epilogue: The Future of Prompt Engineering</a>
+<a href="glossary.html">Glossary</a>
+<a href="further-reading.html">Further Reading</a>
+<a href="book-index.html">Index</a>
+<a href="templates.html">Templates and tools</a>
+</nav>
+<main id="main" tabindex="-1">
+<article>
+<p class="eyebrow">Chapter 18</p>
+<h1>Critic, Verifier, Repair, and Self-Review Loops</h1>
+<p>
+One of the simplest ways to improve an LLM workflow is to stop treating the first answer as final. Human teams rarely ship important work without drafting, inspecting, revising, testing, and approving it, and LLM systems benefit from the same structure. But "review your answer" is not a system.</p>
+<p>
+A useful critic needs criteria, a useful verifier needs evidence, and a useful <a class="term" href="glossary.html#repair-loop" data-term="repair-loop">repair loop</a> needs boundaries. Without them, self-review becomes a ritual that adds latency while producing a more confident version of the same mistake.</p>
+<p>
+Feedback loops in production fall into four families:</p>
+<ul>
+<li>
+<strong>critique</strong> - a separate pass that evaluates a draft against a rubric, without rewriting it</li>
+<li>
+<strong>verification</strong> - a narrow check of one concrete property: claim support, schema validity, policy compliance</li>
+<li>
+<strong>repair</strong> - a bounded correction pass that acts only on what critique or verification reported</li>
+<li>
+<strong>gating</strong> - the acceptance decision that owns release, including bounded retry and human approval</li>
+</ul>
+<p>
+The first three advise. Only the last one can stop an output from leaving the system, which is why it belongs in application code rather than in a prompt. The production concern is bounded correction, not endless reflection. The goal is controlled improvement.</p>
+<h2 id="s18-1"><span class="num">18.1</span> Generator to Critic<a class="anchor" href="#s18-1" aria-label="Link to this section">#</a></h2>
+<p>
+The basic pattern:</p>
+<figure id="fig-18-1"><div class="diagram" role="img" aria-label="Top-to-bottom flow: input to generator to draft to critic to critique."><svg data-turned="" xmlns="http://www.w3.org/2000/svg" id="dce0a293be072" class="mermaid mermaid-flowchart" viewBox="0 0 184 378" width="100%" aria-hidden="true" data-mermaid-version="13.0.0" style="min-width:138px;max-width:184px;--_ff:var(--mermaid-fontFamily,Arial, 'Liberation Sans', Helvetica, sans-serif);--_fs:var(--mermaid-fontSize,15px);--_mb:var(--mermaid-mainBkg,var(--d-node));--_nb:var(--mermaid-nodeBorder,var(--d-edge));--_nt:var(--mermaid-nodeTextColor,var(--d-text));--_sw:var(--mermaid-strokeWidth,1px);--_l:var(--mermaid-lineColor,var(--d-line));--_ah:var(--mermaid-arrowheadColor,var(--d-line))" font-family="var(--_ff)" font-size="var(--_fs)"><g class="edgePaths" fill="none" stroke="var(--_l)" stroke-width="var(--_sw)" stroke-linecap="round"><g class="edge flowchart-link edge-thickness-normal edge-pattern-solid" data-id="L_A_B_0" data-ast="e:A&gt;B"><path d="M92,50L92,81" fill="none"/><path class="marker" d="M92,88L88,80L96,80Z" fill="var(--_ah)" stroke="none"/></g><g class="edge flowchart-link edge-thickness-normal edge-pattern-solid" data-id="L_B_C_0" data-ast="e:B&gt;C"><path d="M92,130L92,161" fill="none"/><path class="marker" d="M92,168L88,160L96,160Z" fill="var(--_ah)" stroke="none"/></g><g class="edge flowchart-link edge-thickness-normal edge-pattern-solid" data-id="L_C_D_0" data-ast="e:C&gt;D"><path d="M92,210L92,241" fill="none"/><path class="marker" d="M92,248L88,240L96,240Z" fill="var(--_ah)" stroke="none"/></g><g class="edge flowchart-link edge-thickness-normal edge-pattern-solid" data-id="L_D_E_0" data-ast="e:D&gt;E"><path d="M92,290L92,321" fill="none"/><path class="marker" d="M92,328L88,320L96,320Z" fill="var(--_ah)" stroke="none"/></g></g><g class="edgeLabels"/><g class="nodes" fill="var(--_nt)"><g class="node default" data-id="A" data-ast="n:A" transform="translate(92,29)"><rect x="-84" y="-21" width="168" height="42" fill="var(--_mb)" stroke="var(--_nb)" stroke-width="var(--_sw)"/><text x="0" y="5" text-anchor="middle">Input</text></g><g class="node default" data-id="B" data-ast="n:B" transform="translate(92,109)"><rect x="-84" y="-21" width="168" height="42" fill="var(--_mb)" stroke="var(--_nb)" stroke-width="var(--_sw)"/><text x="0" y="5" text-anchor="middle">Generator</text></g><g class="node default" data-id="C" data-ast="n:C" transform="translate(92,189)"><rect x="-84" y="-21" width="168" height="42" fill="var(--_mb)" stroke="var(--_nb)" stroke-width="var(--_sw)"/><text x="0" y="5" text-anchor="middle">Draft</text></g><g class="node default" data-id="D" data-ast="n:D" transform="translate(92,269)"><rect x="-84" y="-21" width="168" height="42" fill="var(--_mb)" stroke="var(--_nb)" stroke-width="var(--_sw)"/><text x="0" y="5" text-anchor="middle">Critic</text></g><g class="node default" data-id="E" data-ast="n:E" transform="translate(92,349)"><rect x="-84" y="-21" width="168" height="42" fill="var(--_mb)" stroke="var(--_nb)" stroke-width="var(--_sw)"/><text x="0" y="5" text-anchor="middle">Critique</text></g></g></svg></div><figcaption><b>Figure 18.1</b> Generator and critic: a critique is produced, but nothing acts on it yet.</figcaption><details class="alt"><summary>Description</summary><p>Top-to-bottom flow: input to generator to draft to critic to critique.</p></details></figure>
+<p>
+The generator creates. The critic evaluates.</p>
+<p>
+This separation helps because generation and evaluation optimise for different behaviour. A generator tries to produce a plausible artifact. A critic can focus on defects:</p>
+<ul>
+<li>
+missing requirements</li>
+<li>
+unsupported claims</li>
+<li>
+ambiguity</li>
+<li>
+policy violations</li>
+<li>
+schema drift</li>
+<li>
+tone mismatch</li>
+<li>
+logical inconsistency</li>
+<li>
+incomplete edge cases</li>
+</ul>
+<p>
+Weak critic prompt:</p>
+<div class="code" data-lang=""><pre tabindex="0"><code>Review this answer.</code></pre></div>
+<p>
+Better:</p>
+<div class="code" data-lang=""><pre tabindex="0"><code>Review the draft against this rubric:
+- Does every factual claim cite supplied evidence?
+- Does the answer avoid unsupported speculation?
+- Does it answer the user's actual question?
+- Does it preserve uncertainty?
+- Does it follow the output schema?
+
+Return findings only.
+Do not rewrite the answer.</code></pre></div>
+<p>
+Critics work best when they are specific.</p>
+<h2 id="s18-2"><span class="num">18.2</span> Generator to Critic to Repair<a class="anchor" href="#s18-2" aria-label="Link to this section">#</a></h2>
+<p>
+The natural extension is repair.</p>
+<figure id="fig-18-2"><div class="diagram" role="img" aria-label="Top-to-bottom flow: input, generate draft, critique draft, repair draft, final candidate."><svg data-turned="" xmlns="http://www.w3.org/2000/svg" id="d5c046b3c36e6" class="mermaid mermaid-flowchart" viewBox="0 0 184 378" width="100%" aria-hidden="true" data-mermaid-version="13.0.0" style="min-width:138px;max-width:184px;--_ff:var(--mermaid-fontFamily,Arial, 'Liberation Sans', Helvetica, sans-serif);--_fs:var(--mermaid-fontSize,15px);--_mb:var(--mermaid-mainBkg,var(--d-node));--_nb:var(--mermaid-nodeBorder,var(--d-edge));--_nt:var(--mermaid-nodeTextColor,var(--d-text));--_sw:var(--mermaid-strokeWidth,1px);--_l:var(--mermaid-lineColor,var(--d-line));--_ah:var(--mermaid-arrowheadColor,var(--d-line))" font-family="var(--_ff)" font-size="var(--_fs)"><g class="edgePaths" fill="none" stroke="var(--_l)" stroke-width="var(--_sw)" stroke-linecap="round"><g class="edge flowchart-link edge-thickness-normal edge-pattern-solid" data-id="L_A_B_0" data-ast="e:A&gt;B"><path d="M92,50L92,81" fill="none"/><path class="marker" d="M92,88L88,80L96,80Z" fill="var(--_ah)" stroke="none"/></g><g class="edge flowchart-link edge-thickness-normal edge-pattern-solid" data-id="L_B_C_0" data-ast="e:B&gt;C"><path d="M92,130L92,161" fill="none"/><path class="marker" d="M92,168L88,160L96,160Z" fill="var(--_ah)" stroke="none"/></g><g class="edge flowchart-link edge-thickness-normal edge-pattern-solid" data-id="L_C_D_0" data-ast="e:C&gt;D"><path d="M92,210L92,241" fill="none"/><path class="marker" d="M92,248L88,240L96,240Z" fill="var(--_ah)" stroke="none"/></g><g class="edge flowchart-link edge-thickness-normal edge-pattern-solid" data-id="L_D_E_0" data-ast="e:D&gt;E"><path d="M92,290L92,321" fill="none"/><path class="marker" d="M92,328L88,320L96,320Z" fill="var(--_ah)" stroke="none"/></g></g><g class="edgeLabels"/><g class="nodes" fill="var(--_nt)"><g class="node default" data-id="A" data-ast="n:A" transform="translate(92,29)"><rect x="-84" y="-21" width="168" height="42" fill="var(--_mb)" stroke="var(--_nb)" stroke-width="var(--_sw)"/><text x="0" y="5" text-anchor="middle">Input</text></g><g class="node default" data-id="B" data-ast="n:B" transform="translate(92,109)"><rect x="-84" y="-21" width="168" height="42" fill="var(--_mb)" stroke="var(--_nb)" stroke-width="var(--_sw)"/><text x="0" y="5" text-anchor="middle">Generate Draft</text></g><g class="node default" data-id="C" data-ast="n:C" transform="translate(92,189)"><rect x="-84" y="-21" width="168" height="42" fill="var(--_mb)" stroke="var(--_nb)" stroke-width="var(--_sw)"/><text x="0" y="5" text-anchor="middle">Critique Draft</text></g><g class="node default" data-id="D" data-ast="n:D" transform="translate(92,269)"><rect x="-84" y="-21" width="168" height="42" fill="var(--_mb)" stroke="var(--_nb)" stroke-width="var(--_sw)"/><text x="0" y="5" text-anchor="middle">Repair Draft</text></g><g class="node default" data-id="E" data-ast="n:E" transform="translate(92,349)"><rect x="-84" y="-21" width="168" height="42" fill="var(--_mb)" stroke="var(--_nb)" stroke-width="var(--_sw)"/><text x="0" y="5" text-anchor="middle">Final Candidate</text></g></g></svg></div><figcaption><b>Figure 18.2</b> Adding repair, which is what turns a critique into a change.</figcaption><details class="alt"><summary>Description</summary><p>Top-to-bottom flow: input, generate draft, critique draft, repair draft, final candidate.</p></details></figure>
+<p>
+Example: incident summary.</p>
+<p>
+Generator:</p>
+<div class="code" data-lang=""><pre tabindex="0"><code>Draft an engineering leadership incident summary using supplied notes.</code></pre></div>
+<p>
+Critic:</p>
+<div class="code" data-lang=""><pre tabindex="0"><code>Find unsupported claims, missing impact details, speculative root cause,
+and tone issues. Return critique as JSON.</code></pre></div>
+<p>
+Repair:</p>
+<div class="code" data-lang=""><pre tabindex="0"><code>Revise the draft using only the critique items.
+Do not introduce new facts.
+Preserve confirmed facts and mark unknowns explicitly.</code></pre></div>
+<p>
+The repair stage must be constrained. If it freely rewrites everything, it may add new errors.</p>
+<h2 id="s18-3"><span class="num">18.3</span> Critic Rubrics<a class="anchor" href="#s18-3" aria-label="Link to this section">#</a></h2>
+<p>
+A critic without a rubric often evaluates aesthetics. A production critic should know what failure means.</p>
+<p>
+Rubric categories:</p>
+<ul>
+<li>
+correctness</li>
+<li>
+evidence support</li>
+<li>
+completeness</li>
+<li>
+schema compliance</li>
+<li>
+policy compliance</li>
+<li>
+audience fit</li>
+<li>
+concision</li>
+<li>
+actionability</li>
+<li>
+safety</li>
+<li>
+uncertainty handling</li>
+</ul>
+<p>
+Example rubric:</p>
+<div class="code" data-lang="JSON"><pre tabindex="0"><code><span class="p">{</span>
+<span class="w">  </span><span class="nt">"unsupported_claims"</span><span class="p">:</span><span class="w"> </span><span class="p">[],</span>
+<span class="w">  </span><span class="nt">"missing_required_fields"</span><span class="p">:</span><span class="w"> </span><span class="p">[],</span>
+<span class="w">  </span><span class="nt">"policy_violations"</span><span class="p">:</span><span class="w"> </span><span class="p">[],</span>
+<span class="w">  </span><span class="nt">"tone_issues"</span><span class="p">:</span><span class="w"> </span><span class="p">[],</span>
+<span class="w">  </span><span class="nt">"schema_errors"</span><span class="p">:</span><span class="w"> </span><span class="p">[],</span>
+<span class="w">  </span><span class="nt">"recommended_action"</span><span class="p">:</span><span class="w"> </span><span class="s2">"approve | revise | reject"</span>
+<span class="p">}</span></code></pre></div>
+<p>
+This makes the critic output actionable. The repair stage can consume it directly.</p>
+<h2 id="s18-4"><span class="num">18.4</span> Verifier vs Critic<a class="anchor" href="#s18-4" aria-label="Link to this section">#</a></h2>
+<p>
+Critics and verifiers are related, but not identical. A critic evaluates quality. A verifier checks a concrete assertion against evidence, schema, policy, or tool result.</p>
+<p>
+Critic:</p>
+<div class="code" data-lang=""><pre tabindex="0"><code>Is this answer clear, complete, and useful?</code></pre></div>
+<p>
+Verifier:</p>
+<div class="code" data-lang=""><pre tabindex="0"><code>Does Claim 3 follow from Source B?</code></pre></div>
+<p>
+For high-stakes systems, prefer verification when possible. Verification is narrower, more testable, and less dependent on taste.</p>
+<h2 id="s18-5"><span class="num">18.5</span> Designing Verifiers<a class="anchor" href="#s18-5" aria-label="Link to this section">#</a></h2>
+<p>
+A verifier should have a smaller job than the generator.</p>
+<p>
+The generator may synthesise, explain, route, draft, or plan. The verifier should check one defined property:</p>
+<ul>
+<li>
+claim support</li>
+<li>
+schema validity</li>
+<li>
+policy compliance</li>
+<li>
+tool-call authorisation</li>
+<li>
+citation correctness</li>
+<li>
+missing-information handling</li>
+<li>
+unsafe disclosure</li>
+</ul>
+<p>
+Weak verifier:</p>
+<div class="code" data-lang=""><pre tabindex="0"><code>Check whether the answer is good.</code></pre></div>
+<p>
+Better:</p>
+<div class="code" data-lang=""><pre tabindex="0"><code>Verify only whether each factual claim is supported by the supplied evidence.
+Do not evaluate style.
+Do not reward plausibility.
+Return supported, unsupported, or unclear for each claim.</code></pre></div>
+<p>
+Good verifier design includes:</p>
+<ul>
+<li>
+a narrow question</li>
+<li>
+access to the relevant evidence or policy</li>
+<li>
+a structured <a class="term" href="glossary.html#output-contract" data-term="output-contract">Output Contract</a></li>
+<li>
+an explicit uncertainty state</li>
+<li>
+a repair or escalation path</li>
+<li>
+calibration cases where the correct answer is "unclear"</li>
+</ul>
+<p>
+Verifier output should be easy for software to consume:</p>
+<div class="code" data-lang="JSON"><pre tabindex="0"><code><span class="p">{</span>
+<span class="w">  </span><span class="nt">"claim_id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"c3"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"evidence_checked"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="s2">"source_2"</span><span class="p">,</span><span class="w"> </span><span class="s2">"source_7"</span><span class="p">],</span>
+<span class="w">  </span><span class="nt">"reason"</span><span class="p">:</span><span class="w"> </span><span class="s2">"No supplied source states that the customer is guaranteed a refund."</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"failure_type"</span><span class="p">:</span><span class="w"> </span><span class="s2">"unsupported_claim"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"verdict"</span><span class="p">:</span><span class="w"> </span><span class="s2">"fail"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"recommended_action"</span><span class="p">:</span><span class="w"> </span><span class="s2">"remove_or_qualify_claim"</span>
+<span class="p">}</span></code></pre></div>
+<p>
+The most common verifier failure is overreach. A verifier asked to check evidence support starts rewriting tone, adding preferences, or judging business value. Keep the contract narrow. If you need multiple checks, use multiple verifier passes or a structured rubric with independent fields.</p>
+<h2 id="s18-6"><span class="num">18.6</span> Claim Verification<a class="anchor" href="#s18-6" aria-label="Link to this section">#</a></h2>
+<p>
+Claim verification decomposes an answer into factual claims and checks each claim.</p>
+<figure id="fig-18-3"><div class="diagram" role="img" aria-label="Top-to-bottom flow: a draft answer has claims extracted, the claims are matched to evidence, each is marked supported or unsupported, and the answer is repaired or rejected."><svg data-turned="" xmlns="http://www.w3.org/2000/svg" id="d4d32611b6cbe" class="mermaid mermaid-flowchart" viewBox="0 0 204 414" width="100%" aria-hidden="true" data-mermaid-version="13.0.0" style="min-width:153px;max-width:204px;--_ff:var(--mermaid-fontFamily,Arial, 'Liberation Sans', Helvetica, sans-serif);--_fs:var(--mermaid-fontSize,15px);--_mb:var(--mermaid-mainBkg,var(--d-node));--_nb:var(--mermaid-nodeBorder,var(--d-edge));--_nt:var(--mermaid-nodeTextColor,var(--d-text));--_sw:var(--mermaid-strokeWidth,1px);--_l:var(--mermaid-lineColor,var(--d-line));--_ah:var(--mermaid-arrowheadColor,var(--d-line))" font-family="var(--_ff)" font-size="var(--_fs)"><g class="edgePaths" fill="none" stroke="var(--_l)" stroke-width="var(--_sw)" stroke-linecap="round"><g class="edge flowchart-link edge-thickness-normal edge-pattern-solid" data-id="L_A_B_0" data-ast="e:A&gt;B"><path d="M101.96,50L101.96,81" fill="none"/><path class="marker" d="M101.96,88L97.96,80L105.96,80Z" fill="var(--_ah)" stroke="none"/></g><g class="edge flowchart-link edge-thickness-normal edge-pattern-solid" data-id="L_B_C_0" data-ast="e:B&gt;C"><path d="M101.96,130L101.96,161" fill="none"/><path class="marker" d="M101.96,168L97.96,160L105.96,160Z" fill="var(--_ah)" stroke="none"/></g><g class="edge flowchart-link edge-thickness-normal edge-pattern-solid" data-id="L_C_D_0" data-ast="e:C&gt;D"><path d="M101.96,228L101.96,259" fill="none"/><path class="marker" d="M101.96,266L97.96,258L105.96,258Z" fill="var(--_ah)" stroke="none"/></g><g class="edge flowchart-link edge-thickness-normal edge-pattern-solid" data-id="L_D_E_0" data-ast="e:D&gt;E"><path d="M101.96,326L101.96,357" fill="none"/><path class="marker" d="M101.96,364L97.96,356L105.96,356Z" fill="var(--_ah)" stroke="none"/></g></g><g class="edgeLabels"/><g class="nodes" fill="var(--_nt)"><g class="node default" data-id="A" data-ast="n:A" transform="translate(101.96,29)"><rect x="-84" y="-21" width="168" height="42" fill="var(--_mb)" stroke="var(--_nb)" stroke-width="var(--_sw)"/><text x="0" y="5" text-anchor="middle">Draft Answer</text></g><g class="node default" data-id="B" data-ast="n:B" transform="translate(101.96,109)"><rect x="-84" y="-21" width="168" height="42" fill="var(--_mb)" stroke="var(--_nb)" stroke-width="var(--_sw)"/><text x="0" y="5" text-anchor="middle">Extract Claims</text></g><g class="node default" data-id="C" data-ast="n:C" transform="translate(101.96,198)"><rect x="-84.4" y="-30" width="168.79" height="60" fill="var(--_mb)" stroke="var(--_nb)" stroke-width="var(--_sw)"/><text text-anchor="middle" xml:space="preserve"><tspan x="0" y="-4">Match Claims to</tspan><tspan x="0" y="14">Evidence</tspan></text></g><g class="node default" data-id="D" data-ast="n:D" transform="translate(101.96,296)"><rect x="-93.96" y="-30" width="187.91" height="60" fill="var(--_mb)" stroke="var(--_nb)" stroke-width="var(--_sw)"/><text text-anchor="middle" xml:space="preserve"><tspan x="0" y="-4">Mark Supported or</tspan><tspan x="0" y="14">Unsupported</tspan></text></g><g class="node default" data-id="E" data-ast="n:E" transform="translate(101.96,385)"><rect x="-84" y="-21" width="168" height="42" fill="var(--_mb)" stroke="var(--_nb)" stroke-width="var(--_sw)"/><text x="0" y="5" text-anchor="middle">Repair or Reject</text></g></g></svg></div><figcaption><b>Figure 18.3</b> Claim verification: the unit of checking is the claim, not the answer.</figcaption><details class="alt"><summary>Description</summary><p>Top-to-bottom flow: a draft answer has claims extracted, the claims are matched to evidence, each is marked supported or unsupported, and the answer is repaired or rejected.</p></details></figure>
+<p>
+Verifier output:</p>
+<div class="code" data-lang="JSON"><pre tabindex="0"><code><span class="p">{</span>
+<span class="w">  </span><span class="nt">"claims"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">    </span><span class="p">{</span>
+<span class="w">      </span><span class="nt">"claim"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Duplicate charges may be refunded after processor confirmation."</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">"source_id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"policy_2026_05"</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">"support_status"</span><span class="p">:</span><span class="w"> </span><span class="s2">"supported"</span>
+<span class="w">    </span><span class="p">},</span>
+<span class="w">    </span><span class="p">{</span>
+<span class="w">      </span><span class="nt">"claim"</span><span class="p">:</span><span class="w"> </span><span class="s2">"The customer is guaranteed a refund."</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">"source_id"</span><span class="p">:</span><span class="w"> </span><span class="kc">null</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">"support_status"</span><span class="p">:</span><span class="w"> </span><span class="s2">"unsupported"</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="w">  </span><span class="p">],</span>
+<span class="w">  </span><span class="nt">"overall_status"</span><span class="p">:</span><span class="w"> </span><span class="s2">"revision_required"</span>
+<span class="p">}</span></code></pre></div>
+<p>
+This is powerful for:</p>
+<ul>
+<li>
+<a class="term" href="glossary.html#retrieval-augmented-generation-rag" data-term="retrieval-augmented-generation-rag">RAG</a> QA</li>
+<li>
+legal summaries</li>
+<li>
+compliance answers</li>
+<li>
+incident reports</li>
+<li>
+research synthesis</li>
+<li>
+customer support policies</li>
+</ul>
+<p>
+Do not confuse citation presence with verification. A verifier must check whether the citation supports the claim.</p>
+<h2 id="s18-7"><span class="num">18.7</span> Schema Verification and Repair<a class="anchor" href="#s18-7" aria-label="Link to this section">#</a></h2>
+<p>
+<a class="term" href="glossary.html#structured-output" data-term="structured-output">Structured output</a> workflows need parser and schema validation outside the model.</p>
+<p>
+Architecture:</p>
+<figure id="fig-18-4"><div class="diagram" role="img" aria-label="Top-to-bottom flow: model output is parsed and schema-validated. Passing validation leads to consumption. A parse failure or a validation failure both route to a repair prompt, which is validated again."><svg data-turned="" xmlns="http://www.w3.org/2000/svg" id="d52f6be133046" class="mermaid mermaid-flowchart" viewBox="0 0 386 404" width="100%" aria-hidden="true" data-mermaid-version="13.0.0" style="min-width:290px;max-width:386px;--_ff:var(--mermaid-fontFamily,Arial, 'Liberation Sans', Helvetica, sans-serif);--_fs:var(--mermaid-fontSize,15px);--_mb:var(--mermaid-mainBkg,var(--d-node));--_nb:var(--mermaid-nodeBorder,var(--d-edge));--_nt:var(--mermaid-nodeTextColor,var(--d-text));--_sw:var(--mermaid-strokeWidth,1px);--_l:var(--mermaid-lineColor,var(--d-line));--_ah:var(--mermaid-arrowheadColor,var(--d-line));--_feb:var(--mermaid-flowchartEdgeLabelBackground,var(--_el));--_el:var(--mermaid-edgeLabelBackground,var(--d-page));--_fel:var(--mermaid-flowchartEdgeLabelColor,color(from color(from var(--_feb) srgb-linear clamp(0,((0.2126*r + 0.7152*g + 0.0722*b) - 0.175)*1e9,1) clamp(0,((0.2126*r + 0.7152*g + 0.0722*b) - 0.24067)*1e9,1) 0 / 1) srgb calc(1 + -1*r + 0.090196*g) calc(1 + -1*r + 0.129412*g) calc(1 + -1*r + 0.176471*g)))" font-family="var(--_ff)" font-size="var(--_fs)"><g class="edgePaths" fill="none" stroke="var(--_l)" stroke-width="var(--_sw)" stroke-linecap="round"><g class="edge flowchart-link edge-thickness-normal edge-pattern-solid" data-id="L_A_B_0" data-ast="e:A&gt;B"><path d="M201,50L201,81" fill="none"/><path class="marker" d="M201,88L197,80L205,80Z" fill="var(--_ah)" stroke="none"/></g><g class="edge flowchart-link edge-thickness-normal edge-pattern-solid" data-id="L_B_C_0" data-ast="e:B&gt;C"><path d="M169,130C169,142.5 124.29,142.5 124.29,155L124.29,161" fill="none"/><path class="marker" d="M124.29,168L120.29,160L128.29,160Z" fill="var(--_ah)" stroke="none"/></g><g class="edge flowchart-link edge-thickness-normal edge-pattern-solid" data-id="L_C_D_0" data-ast="e:C&gt;D"><path d="M92,210L92,267" fill="none"/><path class="marker" d="M92,274L88,266L96,266Z" fill="var(--_ah)" stroke="none"/></g><g class="edge flowchart-link edge-thickness-normal edge-pattern-solid" data-id="L_B_E_0" data-ast="e:B&gt;E"><path d="M233,130C233,149 302,149 302,168L302,267" fill="none"/><path class="marker" d="M302,274L298,266L306,266Z" fill="var(--_ah)" stroke="none"/></g><g class="edge flowchart-link edge-thickness-normal edge-pattern-solid" data-id="L_C_E_0" data-ast="e:C&gt;E"><path d="M159.05,210C159.05,217.75 272.6,217.75 272.6,225.5L272.6,267" fill="none"/><path class="marker" d="M272.6,274L268.6,266L276.6,266Z" fill="var(--_ah)" stroke="none"/></g><g class="edge flowchart-link edge-thickness-normal edge-pattern-solid" data-id="L_E_F_0" data-ast="e:E&gt;F"><path d="M294,316L294,347" fill="none"/><path class="marker" d="M294,354L290,346L298,346Z" fill="var(--_ah)" stroke="none"/></g></g><g class="edgeLabels"><g class="edgeLabel" data-id="L_C_D_0"><rect x="66.83" y="225.5" width="50.34" height="26" rx="6" fill="var(--_feb)" stroke="var(--_l)" stroke-width="1"/><text fill="var(--_fel)" x="92" y="243.5" text-anchor="middle">pass</text></g><g class="edgeLabel" data-id="L_B_E_0"><rect x="282.6" y="176" width="38.81" height="26" rx="6" fill="var(--_feb)" stroke="var(--_l)" stroke-width="1"/><text fill="var(--_fel)" x="302" y="194" text-anchor="middle">fail</text></g><g class="edgeLabel" data-id="L_C_E_0"><rect x="253.19" y="225.5" width="38.81" height="26" rx="6" fill="var(--_feb)" stroke="var(--_l)" stroke-width="1"/><text fill="var(--_fel)" x="272.6" y="243.5" text-anchor="middle">fail</text></g></g><g class="nodes" fill="var(--_nt)"><g class="node default" data-id="A" data-ast="n:A" transform="translate(201,29)"><rect x="-84" y="-21" width="168" height="42" fill="var(--_mb)" stroke="var(--_nb)" stroke-width="var(--_sw)"/><text x="0" y="5" text-anchor="middle">Model Output</text></g><g class="node default" data-id="B" data-ast="n:B" transform="translate(201,109)"><rect x="-84" y="-21" width="168" height="42" fill="var(--_mb)" stroke="var(--_nb)" stroke-width="var(--_sw)"/><text x="0" y="5" text-anchor="middle">Parse</text></g><g class="node default" data-id="C" data-ast="n:C" transform="translate(124.29,189)"><rect x="-86.76" y="-21" width="173.52" height="42" fill="var(--_mb)" stroke="var(--_nb)" stroke-width="var(--_sw)"/><text x="0" y="5" text-anchor="middle">Schema Validate</text></g><g class="node default" data-id="D" data-ast="n:D" transform="translate(92,295)"><rect x="-84" y="-21" width="168" height="42" fill="var(--_mb)" stroke="var(--_nb)" stroke-width="var(--_sw)"/><text x="0" y="5" text-anchor="middle">Consume</text></g><g class="node default" data-id="E" data-ast="n:E" transform="translate(294,295)"><rect x="-84" y="-21" width="168" height="42" fill="var(--_mb)" stroke="var(--_nb)" stroke-width="var(--_sw)"/><text x="0" y="5" text-anchor="middle">Repair Prompt</text></g><g class="node default" data-id="F" data-ast="n:F" transform="translate(294,375)"><rect x="-84" y="-21" width="168" height="42" fill="var(--_mb)" stroke="var(--_nb)" stroke-width="var(--_sw)"/><text x="0" y="5" text-anchor="middle">Validate Again</text></g></g></svg></div><figcaption><b>Figure 18.4</b> Schema repair, where both parse and validation failures share one repair path.</figcaption><details class="alt"><summary>Description</summary><p>Top-to-bottom flow: model output is parsed and schema-validated. Passing validation leads to consumption. A parse failure or a validation failure both route to a repair prompt, which is validated again.</p></details></figure>
+<p>
+The repair prompt restates the task and the schema along with the errors, and the loop is bounded to one or two attempts before it falls back. <a class="ref" href="chapter-22.html#s22-9">Section 22.9</a> owns the design, and <a class="ref" href="chapter-22.html#s22-10">Section 22.10</a> gives working code. What matters here is the division of labour: a deterministic validator finds the defect, and the model is asked only to correct it. A model asked whether its own JSON is valid is doing a parser's job badly.</p>
+<h2 id="s18-8"><span class="num">18.8</span> Policy Verification<a class="anchor" href="#s18-8" aria-label="Link to this section">#</a></h2>
+<p>
+Policy verification checks whether a proposed answer or action violates rules.</p>
+<p>
+Example:</p>
+<div class="code" data-lang="JSON"><pre tabindex="0"><code><span class="p">{</span>
+<span class="w">  </span><span class="nt">"proposed_action"</span><span class="p">:</span><span class="w"> </span><span class="s2">"issue_refund"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"policy_check"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="nt">"reason"</span><span class="p">:</span><span class="w"> </span><span class="s2">"payment processor confirmation missing"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"allowed"</span><span class="p">:</span><span class="w"> </span><span class="kc">false</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"required_next_step"</span><span class="p">:</span><span class="w"> </span><span class="s2">"request transaction id"</span>
+<span class="w">  </span><span class="p">}</span>
+<span class="p">}</span></code></pre></div>
+<p>
+Use policy verification when outputs affect:</p>
+<ul>
+<li>
+customer commitments</li>
+<li>
+account changes</li>
+<li>
+financial actions</li>
+<li>
+legal language</li>
+<li>
+security permissions</li>
+<li>
+medical or safety guidance</li>
+</ul>
+<p>
+Prompt-level policy reminders help. Server-side gates matter more.</p>
+<h2 id="s18-9"><span class="num">18.9</span> Self-Review<a class="anchor" href="#s18-9" aria-label="Link to this section">#</a></h2>
+<p>
+Self-review asks the same model call or model family to inspect its own output. It can help.</p>
+<p>
+It can also fail in predictable ways:</p>
+<ul>
+<li>
+the model misses its own unsupported assumptions</li>
+<li>
+it rationalises the draft</li>
+<li>
+it approves fluent but wrong output</li>
+<li>
+it overcorrects into refusal</li>
+<li>
+it repeats the same schema error</li>
+</ul>
+<p>
+Self-review is more useful when:</p>
+<ul>
+<li>
+the review rubric is explicit</li>
+<li>
+the review is separated from generation</li>
+<li>
+the model sees evidence and draft together</li>
+<li>
+the output is structured</li>
+<li>
+failures are validated externally</li>
+</ul>
+<p>
+Weak:</p>
+<div class="code" data-lang=""><pre tabindex="0"><code>Check your work.</code></pre></div>
+<p>
+Better:</p>
+<div class="code" data-lang=""><pre tabindex="0"><code>Review the draft only for unsupported factual claims.
+For each claim, return supported, unsupported, or unclear.
+Use only the supplied evidence.
+Do not evaluate style.</code></pre></div>
+<p>
+Narrow review beats vague reflection.</p>
+<h2 id="s18-10"><span class="num">18.10</span> Independent Review<a class="anchor" href="#s18-10" aria-label="Link to this section">#</a></h2>
+<p>
+Sometimes the critic should not share the generator's context or assumptions.</p>
+<p>
+Independent review can use:</p>
+<ul>
+<li>
+a separate prompt</li>
+<li>
+a different model</li>
+<li>
+a stricter rubric</li>
+<li>
+hidden golden answer</li>
+<li>
+deterministic validators</li>
+<li>
+human reviewer</li>
+</ul>
+<p>
+This reduces correlated error. If the same prompt, same model, and same context generate and review an answer, the review may inherit the original mistake.</p>
+<p>
+Use independent review for:</p>
+<ul>
+<li>
+high-risk decisions</li>
+<li>
+security analysis</li>
+<li>
+legal or compliance drafts</li>
+<li>
+<a class="term" href="glossary.html#model-migration" data-term="model-migration">model migration</a> checks</li>
+<li>
+benchmark evaluation</li>
+</ul>
+<h2 id="s18-11"><span class="num">18.11</span> Independence Levels<a class="anchor" href="#s18-11" aria-label="Link to this section">#</a></h2>
+<p>
+Independence is not binary.</p>
+<p>
+Use levels:</p>
+<div class="table" tabindex="0"><table>
+<thead>
+<tr>
+<th>
+Level</th>
+<th>
+Pattern</th>
+<th>
+Use case</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>
+0</td>
+<td>
+Same call self-review</td>
+<td>
+Low-risk copy or format checks</td>
+</tr>
+<tr>
+<td>
+1</td>
+<td>
+Same model, separate review prompt</td>
+<td>
+Medium-risk drafting and summaries</td>
+</tr>
+<tr>
+<td>
+2</td>
+<td>
+Different model or provider for review</td>
+<td>
+Model migration, grounded QA, policy checks</td>
+</tr>
+<tr>
+<td>
+3</td>
+<td>
+Deterministic validator plus model reviewer</td>
+<td>
+Structured outputs, permissions, citations</td>
+</tr>
+<tr>
+<td>
+4</td>
+<td>
+Human approval gate</td>
+<td>
+Legal, financial, security, medical, irreversible actions</td>
+</tr>
+</tbody>
+</table></div>
+<p>
+The higher the risk, the less you should rely on the generator's own judgement.</p>
+<p>
+Independence can come from:</p>
+<ul>
+<li>
+different prompt</li>
+<li>
+different model</li>
+<li>
+different context window</li>
+<li>
+deterministic code</li>
+<li>
+external database checks</li>
+<li>
+human reviewer</li>
+</ul>
+<p>
+Do not pretend a second pass is independent if it uses the same flawed evidence, same vague rubric, and same model behaviour. It may still help with obvious omissions, but it should not be sold as robust verification.</p>
+<h2 id="s18-12"><span class="num">18.12</span> Acceptance Gates<a class="anchor" href="#s18-12" aria-label="Link to this section">#</a></h2>
+<p>
+A feedback loop needs a final gate.</p>
+<p>
+The gate decides whether the candidate output can leave the system:</p>
+<div class="code" data-lang="YAML"><pre tabindex="0"><code><span class="nt">acceptance_gate</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">required</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">parse_status</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">passed</span>
+<span class="w">    </span><span class="nt">schema_status</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">passed</span>
+<span class="w">    </span><span class="nt">claim_verification</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">passed</span>
+<span class="w">    </span><span class="nt">policy_verification</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">passed</span>
+<span class="w">  </span><span class="nt">allowed_warnings</span><span class="p">:</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">minor_style_issue</span>
+<span class="w">  </span><span class="nt">reject_when</span><span class="p">:</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">unsupported_claim</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">missing_required_evidence</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">permission_denied</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">verifier_disagreement</span>
+<span class="w">  </span><span class="nt">fallback</span><span class="p">:</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">needs_review</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">request_more_information</span></code></pre></div>
+<p>
+This is the difference between a review loop and a production control system. The critic may advise. The verifier may check. The repair stage may improve. But the gate owns release. Acceptance gates should be implemented in application code where possible. A model can produce a recommendation, but deterministic validators should enforce parseability, schema validity, permission checks, and budget limits.</p>
+<p>
+For high-risk workflows, the gate should record a decision packet:</p>
+<div class="code" data-lang="JSON"><pre tabindex="0"><code><span class="p">{</span>
+<span class="w">  </span><span class="nt">"candidate_id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"answer_1931_v2"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"accepted"</span><span class="p">:</span><span class="w"> </span><span class="kc">false</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"blocking_reason"</span><span class="p">:</span><span class="w"> </span><span class="s2">"unsupported_claim"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"verifier"</span><span class="p">:</span><span class="w"> </span><span class="s2">"claim_support.v3"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"fallback"</span><span class="p">:</span><span class="w"> </span><span class="s2">"human_review"</span>
+<span class="p">}</span></code></pre></div>
+<p>
+Decision packets make incidents reviewable. They also prevent teams from debugging a production failure with only a final answer and a shrug.</p>
+<h2 id="s18-13"><span class="num">18.13</span> Repair Scope<a class="anchor" href="#s18-13" aria-label="Link to this section">#</a></h2>
+<p>
+Repair prompts need scope control.</p>
+<p>
+Bad:</p>
+<div class="code" data-lang=""><pre tabindex="0"><code>Fix the answer.</code></pre></div>
+<p>
+Better:</p>
+<div class="code" data-lang=""><pre tabindex="0"><code>Repair only the issues listed in the critique.
+Do not introduce new facts.
+Do not change supported claims.
+Preserve the output schema.
+If a critique item cannot be repaired from supplied evidence, mark it
+unresolved.</code></pre></div>
+<p>
+Repair can create regressions. A repaired answer should be validated again.</p>
+<p>
+For high-stakes workflows, use:</p>
+<figure id="fig-18-5"><div class="diagram" role="img" aria-label="Top-to-bottom flow: draft, critique, repair, verify repair. Passing verification approves the result; failing it escalates."><svg data-turned="" xmlns="http://www.w3.org/2000/svg" id="db0d4c5b6e4e7" class="mermaid mermaid-flowchart" viewBox="0 0 386 404" width="100%" aria-hidden="true" data-mermaid-version="13.0.0" style="min-width:290px;max-width:386px;--_ff:var(--mermaid-fontFamily,Arial, 'Liberation Sans', Helvetica, sans-serif);--_fs:var(--mermaid-fontSize,15px);--_mb:var(--mermaid-mainBkg,var(--d-node));--_nb:var(--mermaid-nodeBorder,var(--d-edge));--_nt:var(--mermaid-nodeTextColor,var(--d-text));--_sw:var(--mermaid-strokeWidth,1px);--_l:var(--mermaid-lineColor,var(--d-line));--_ah:var(--mermaid-arrowheadColor,var(--d-line));--_feb:var(--mermaid-flowchartEdgeLabelBackground,var(--_el));--_el:var(--mermaid-edgeLabelBackground,var(--d-page));--_fel:var(--mermaid-flowchartEdgeLabelColor,color(from color(from var(--_feb) srgb-linear clamp(0,((0.2126*r + 0.7152*g + 0.0722*b) - 0.175)*1e9,1) clamp(0,((0.2126*r + 0.7152*g + 0.0722*b) - 0.24067)*1e9,1) 0 / 1) srgb calc(1 + -1*r + 0.090196*g) calc(1 + -1*r + 0.129412*g) calc(1 + -1*r + 0.176471*g)))" font-family="var(--_ff)" font-size="var(--_fs)"><g class="edgePaths" fill="none" stroke="var(--_l)" stroke-width="var(--_sw)" stroke-linecap="round"><g class="edge flowchart-link edge-thickness-normal edge-pattern-solid" data-id="L_A_B_0" data-ast="e:A&gt;B"><path d="M193,50L193,81" fill="none"/><path class="marker" d="M193,88L189,80L197,80Z" fill="var(--_ah)" stroke="none"/></g><g class="edge flowchart-link edge-thickness-normal edge-pattern-solid" data-id="L_B_C_0" data-ast="e:B&gt;C"><path d="M193,130L193,161" fill="none"/><path class="marker" d="M193,168L189,160L197,160Z" fill="var(--_ah)" stroke="none"/></g><g class="edge flowchart-link edge-thickness-normal edge-pattern-solid" data-id="L_C_D_0" data-ast="e:C&gt;D"><path d="M193,210L193,241" fill="none"/><path class="marker" d="M193,248L189,240L197,240Z" fill="var(--_ah)" stroke="none"/></g><g class="edge flowchart-link edge-thickness-normal edge-pattern-solid" data-id="L_D_E_0" data-ast="e:D&gt;E"><path d="M161,290C161,297.75 92,297.75 92,305.5L92,347" fill="none"/><path class="marker" d="M92,354L88,346L96,346Z" fill="var(--_ah)" stroke="none"/></g><g class="edge flowchart-link edge-thickness-normal edge-pattern-solid" data-id="L_D_F_0" data-ast="e:D&gt;F"><path d="M225,290C225,297.75 294,297.75 294,305.5L294,347" fill="none"/><path class="marker" d="M294,354L290,346L298,346Z" fill="var(--_ah)" stroke="none"/></g></g><g class="edgeLabels"><g class="edgeLabel" data-id="L_D_E_0"><rect x="66.83" y="305.5" width="50.34" height="26" rx="6" fill="var(--_feb)" stroke="var(--_l)" stroke-width="1"/><text fill="var(--_fel)" x="92" y="323.5" text-anchor="middle">pass</text></g><g class="edgeLabel" data-id="L_D_F_0"><rect x="274.6" y="305.5" width="38.81" height="26" rx="6" fill="var(--_feb)" stroke="var(--_l)" stroke-width="1"/><text fill="var(--_fel)" x="294" y="323.5" text-anchor="middle">fail</text></g></g><g class="nodes" fill="var(--_nt)"><g class="node default" data-id="A" data-ast="n:A" transform="translate(193,29)"><rect x="-84" y="-21" width="168" height="42" fill="var(--_mb)" stroke="var(--_nb)" stroke-width="var(--_sw)"/><text x="0" y="5" text-anchor="middle">Draft</text></g><g class="node default" data-id="B" data-ast="n:B" transform="translate(193,109)"><rect x="-84" y="-21" width="168" height="42" fill="var(--_mb)" stroke="var(--_nb)" stroke-width="var(--_sw)"/><text x="0" y="5" text-anchor="middle">Critique</text></g><g class="node default" data-id="C" data-ast="n:C" transform="translate(193,189)"><rect x="-84" y="-21" width="168" height="42" fill="var(--_mb)" stroke="var(--_nb)" stroke-width="var(--_sw)"/><text x="0" y="5" text-anchor="middle">Repair</text></g><g class="node default" data-id="D" data-ast="n:D" transform="translate(193,269)"><rect x="-84" y="-21" width="168" height="42" fill="var(--_mb)" stroke="var(--_nb)" stroke-width="var(--_sw)"/><text x="0" y="5" text-anchor="middle">Verify Repair</text></g><g class="node default" data-id="E" data-ast="n:E" transform="translate(92,375)"><rect x="-84" y="-21" width="168" height="42" fill="var(--_mb)" stroke="var(--_nb)" stroke-width="var(--_sw)"/><text x="0" y="5" text-anchor="middle">Approve</text></g><g class="node default" data-id="F" data-ast="n:F" transform="translate(294,375)"><rect x="-84" y="-21" width="168" height="42" fill="var(--_mb)" stroke="var(--_nb)" stroke-width="var(--_sw)"/><text x="0" y="5" text-anchor="middle">Escalate</text></g></g></svg></div><figcaption><b>Figure 18.5</b> High-stakes repair verifies the repair itself, and escalates rather than looping.</figcaption><details class="alt"><summary>Description</summary><p>Top-to-bottom flow: draft, critique, repair, verify repair. Passing verification approves the result; failing it escalates.</p></details></figure>
+<h2 id="s18-14"><span class="num">18.14</span> Bounded Retry Design<a class="anchor" href="#s18-14" aria-label="Link to this section">#</a></h2>
+<p>
+A bounded retry or repair is useful for narrow format failures:</p>
+<ul>
+<li>
+malformed JSON</li>
+<li>
+minor schema mismatch</li>
+<li>
+missing required key</li>
+<li>
+invalid enum</li>
+<li>
+recoverable formatting failure</li>
+</ul>
+<p>
+Retries are dangerous for:</p>
+<ul>
+<li>
+missing evidence</li>
+<li>
+policy uncertainty</li>
+<li>
+unsafe requests</li>
+<li>
+authorisation failure</li>
+<li>
+ambiguous requirements</li>
+</ul>
+<p>
+<a class="ref" href="chapter-22.html#s22-6">Section 22.6</a> gives the full error taxonomy, with an owner and an action for each class, and <a class="ref" href="chapter-24.html#s24-6">Section 24.6</a> separates repair from retry. Do not retry your way through a missing database row.</p>
+<h2 id="s18-15"><span class="num">18.15</span> Loop Failure Modes<a class="anchor" href="#s18-15" aria-label="Link to this section">#</a></h2>
+<p>
+Feedback loops introduce new failures.</p>
+<p>
+<strong>Rubric mismatch.</strong> The critic evaluates a different task than the generator performed.</p>
+<p>
+<strong>Overzealous critic.</strong> The critic rejects acceptable output.</p>
+<p>
+<strong>Weak critic.</strong> The critic approves fluent errors.</p>
+<p>
+<strong>Repair drift.</strong> The repair stage changes correct content while fixing incorrect content.</p>
+<p>
+<strong>Loop inflation.</strong> The system adds critique and repair to every task, even simple ones.</p>
+<p>
+<strong>Infinite retry.</strong> The same unrepairable issue is retried until cost and latency explode.</p>
+<p>
+<strong>Correlated self-review.</strong> The reviewer repeats the generator's mistake.</p>
+<p>
+Every loop needs evaluation.</p>
+<h2 id="s18-16"><span class="num">18.16</span> When to Use Feedback Loops<a class="anchor" href="#s18-16" aria-label="Link to this section">#</a></h2>
+<p>
+Use critic/verifier/repair loops when:</p>
+<ul>
+<li>
+output is high value</li>
+<li>
+correctness matters</li>
+<li>
+evidence support matters</li>
+<li>
+structured output must parse</li>
+<li>
+human review is expensive</li>
+<li>
+failures are recoverable</li>
+<li>
+latency budget allows it</li>
+</ul>
+<p>
+Avoid them when:</p>
+<ul>
+<li>
+direct generation already passes evals</li>
+<li>
+task is low-risk</li>
+<li>
+latency is critical</li>
+<li>
+verification cannot be specified</li>
+<li>
+repair would mask deeper system problems</li>
+</ul>
+<p>
+The question is not "Can we add a review loop?" The question is "What failure does the loop catch, and is it worth the cost?"</p>
+<h2 id="s18-17"><span class="num">18.17</span> Chapter Checklist<a class="anchor" href="#s18-17" aria-label="Link to this section">#</a></h2>
+<p>
+A feedback loop is ready for production only after these checks:</p>
+<ul class="checklist" data-key="chapter-18-s18-17">
+<li>
+What specific failure does the critic or verifier catch?</li>
+<li>
+Is the review rubric explicit?</li>
+<li>
+Does the verifier check concrete evidence, schema, or policy?</li>
+<li>
+Is repair scoped?</li>
+<li>
+Are retry attempts bounded?</li>
+<li>
+Are unrepairable failures routed to fallback?</li>
+<li>
+Is repaired output validated again?</li>
+<li>
+Are generation and review independent enough for the risk level?</li>
+<li>
+Is there an explicit acceptance gate?</li>
+<li>
+Are rejected candidates logged with blocking reasons?</li>
+<li>
+Is the loop evaluated against direct generation?</li>
+<li>
+Are cost and latency acceptable?</li>
+</ul>
+<p>
+Review loops are control systems. They work when the signal is specific, the repair is bounded, and acceptance is validated.</p>
+</article>
+<nav class="turn" aria-label="Previous and next"><a rel="prev" href="chapter-17.html"><span>Previous</span>Reasoning Prompting and Structured Deliberation</a><a rel="next" href="chapter-19.html"><span>Next</span>Planner-Executor and Router Architectures</a></nav>
+
+</main>
+<aside class="here" aria-label="On this page"><p>On this page</p><ol><li><a href="#s18-1"><span class=num>18.1</span> Generator to Critic</a></li><li><a href="#s18-2"><span class=num>18.2</span> Generator to Critic to Repair</a></li><li><a href="#s18-3"><span class=num>18.3</span> Critic Rubrics</a></li><li><a href="#s18-4"><span class=num>18.4</span> Verifier vs Critic</a></li><li><a href="#s18-5"><span class=num>18.5</span> Designing Verifiers</a></li><li><a href="#s18-6"><span class=num>18.6</span> Claim Verification</a></li><li><a href="#s18-7"><span class=num>18.7</span> Schema Verification and Repair</a></li><li><a href="#s18-8"><span class=num>18.8</span> Policy Verification</a></li><li><a href="#s18-9"><span class=num>18.9</span> Self-Review</a></li><li><a href="#s18-10"><span class=num>18.10</span> Independent Review</a></li><li><a href="#s18-11"><span class=num>18.11</span> Independence Levels</a></li><li><a href="#s18-12"><span class=num>18.12</span> Acceptance Gates</a></li><li><a href="#s18-13"><span class=num>18.13</span> Repair Scope</a></li><li><a href="#s18-14"><span class=num>18.14</span> Bounded Retry Design</a></li><li><a href="#s18-15"><span class=num>18.15</span> Loop Failure Modes</a></li><li><a href="#s18-16"><span class=num>18.16</span> When to Use Feedback Loops</a></li><li><a href="#s18-17"><span class=num>18.17</span> Chapter Checklist</a></li></ol></aside>
+</div>
+</body>
+</html>

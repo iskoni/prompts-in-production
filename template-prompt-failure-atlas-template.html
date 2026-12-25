@@ -1,0 +1,333 @@
+<!doctype html>
+<html lang="en-GB" data-report="https://github.com/iskoni/prompts-in-production/issues/new">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Prompt Failure Atlas Template | Production Prompt Engineering for Professional Developers</title>
+<meta name="description" content="Use this template to document a repeatable LLM behaviour failure.">
+<meta name="author" content="Maksim Gavrilkov">
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/book.css">
+<script src="assets/theme.js"></script>
+<script src="assets/book.js" defer></script>
+</head>
+<body data-page="template-prompt-failure-atlas-template" class="on-tool">
+<a class="skip" href="#main">Skip to the text</a>
+<header class="bar">
+<button class="menu" aria-expanded="false" aria-controls="contents">Contents</button>
+<a class="home" href="index.html">Production Prompt Engineering</a>
+<button class="find" aria-haspopup="dialog">Search <kbd>/</kbd></button>
+<button class="theme" aria-label="Change colour theme">Theme</button>
+<div class="progress" aria-hidden="true"></div>
+</header>
+<div class="layout">
+<nav id="contents" aria-label="Contents">
+<a href="index.html">Contents</a>
+<a href="about.html">About this book</a>
+<details><summary><span class="num">I</span> LLM Foundations for Developers</summary><ol>
+<li><a href="part-1.html" data-page="part-1"><span class="num"></span> Introduction</a></li>
+<li><a href="chapter-01.html" data-page="chapter-01"><span class="num">1</span> Transformer Mechanics That Matter for Prompt Engineering</a></li>
+<li><a href="chapter-02.html" data-page="chapter-02"><span class="num">2</span> Tokenisation, Context Windows, and Prompt Economics</a></li>
+<li><a href="chapter-03.html" data-page="chapter-03"><span class="num">3</span> Autoregressive Generation, Sampling Theory, and Decoding Control</a></li>
+<li><a href="chapter-04.html" data-page="chapter-04"><span class="num">4</span> Instruction Hierarchies, Context Construction, and Prompt Control Surfaces</a></li>
+</ol></details>
+<details><summary><span class="num">II</span> Core Prompt Design</summary><ol>
+<li><a href="part-2.html" data-page="part-2"><span class="num"></span> Introduction</a></li>
+<li><a href="chapter-05.html" data-page="chapter-05"><span class="num">5</span> The PROMPT-Contract: Writing High-Reliability Instructions</a></li>
+<li><a href="chapter-06.html" data-page="chapter-06"><span class="num">6</span> Role Conditioning, Audience Modelling, and Behavioural Framing</a></li>
+<li><a href="chapter-07.html" data-page="chapter-07"><span class="num">7</span> Few-Shot Methodology: Examples as Latent Programs</a></li>
+<li><a href="chapter-08.html" data-page="chapter-08"><span class="num">8</span> Schema Design, Output Contracts, and Structured Generation</a></li>
+<li><a href="chapter-09.html" data-page="chapter-09"><span class="num">9</span> Context Engineering as a Discipline</a></li>
+<li><a href="chapter-10.html" data-page="chapter-10"><span class="num">10</span> Prompt Reliability Engineering</a></li>
+</ol></details>
+<details><summary><span class="num">III</span> The Prompt Failure Atlas</summary><ol>
+<li><a href="part-3.html" data-page="part-3"><span class="num"></span> Introduction</a></li>
+<li><a href="chapter-11.html" data-page="chapter-11"><span class="num">11</span> Ambiguity, Scope, and Requirement Failures</a></li>
+<li><a href="chapter-12.html" data-page="chapter-12"><span class="num">12</span> Instruction Conflicts, Priority Failures, and Context Drift</a></li>
+<li><a href="chapter-13.html" data-page="chapter-13"><span class="num">13</span> Hallucination, Grounding Failures, and Evidence Discipline</a></li>
+<li><a href="chapter-14.html" data-page="chapter-14"><span class="num">14</span> Overconstraint, Underconstraint, Refusals, and Prompt Collapse</a></li>
+<li><a href="chapter-15.html" data-page="chapter-15"><span class="num">15</span> Prompt Ablation, Mutation Testing, and Comparative Debugging</a></li>
+</ol></details>
+<details><summary><span class="num">IV</span> Advanced Prompt Architectures</summary><ol>
+<li><a href="part-4.html" data-page="part-4"><span class="num"></span> Introduction</a></li>
+<li><a href="chapter-16.html" data-page="chapter-16"><span class="num">16</span> Multi-Stage Prompting, Chaining, and Decomposition</a></li>
+<li><a href="chapter-17.html" data-page="chapter-17"><span class="num">17</span> Reasoning Prompting and Structured Deliberation</a></li>
+<li><a href="chapter-18.html" data-page="chapter-18"><span class="num">18</span> Critic, Verifier, Repair, and Self-Review Loops</a></li>
+<li><a href="chapter-19.html" data-page="chapter-19"><span class="num">19</span> Planner-Executor and Router Architectures</a></li>
+<li><a href="chapter-20.html" data-page="chapter-20"><span class="num">20</span> Long-Context, Tool-Aware, and Retrieval-Aware Prompting</a></li>
+</ol></details>
+<details><summary><span class="num">V</span> API Integration and Application Engineering</summary><ol>
+<li><a href="part-5.html" data-page="part-5"><span class="num"></span> Introduction</a></li>
+<li><a href="chapter-21.html" data-page="chapter-21"><span class="num">21</span> Multi-Provider API Design and the Vendor Compliance Matrix</a></li>
+<li><a href="chapter-22.html" data-page="chapter-22"><span class="num">22</span> Structured Outputs in Practice: JSON Schema, Validation, and Repair</a></li>
+<li><a href="chapter-23.html" data-page="chapter-23"><span class="num">23</span> Streaming, State, Conversation Memory, and Context Lifecycles</a></li>
+<li><a href="chapter-24.html" data-page="chapter-24"><span class="num">24</span> Reliability Mechanics: Retries, Rate Limits, Idempotency, Caching, and Cost Control</a></li>
+<li><a href="chapter-25.html" data-page="chapter-25"><span class="num">25</span> The Evaluation-First Development Workflow</a></li>
+</ol></details>
+<details><summary><span class="num">VI</span> Common Application Patterns</summary><ol>
+<li><a href="part-6.html" data-page="part-6"><span class="num"></span> Introduction</a></li>
+<li><a href="chapter-26.html" data-page="chapter-26"><span class="num">26</span> Extraction, Classification, and Transformation Systems</a></li>
+<li><a href="chapter-27.html" data-page="chapter-27"><span class="num">27</span> Summarisation, Synthesis, and Report Generation Systems</a></li>
+<li><a href="chapter-28.html" data-page="chapter-28"><span class="num">28</span> Coding Assistants and AI Development Workflows</a></li>
+<li><a href="chapter-29.html" data-page="chapter-29"><span class="num">29</span> Copilots, Human-in-the-Loop Interfaces, and Workflow Automation</a></li>
+<li><a href="chapter-30.html" data-page="chapter-30"><span class="num">30</span> Customer Support, Internal Knowledge, and Operational Assistants</a></li>
+</ol></details>
+<details><summary><span class="num">VII</span> Retrieval-Augmented Generation</summary><ol>
+<li><a href="part-7.html" data-page="part-7"><span class="num"></span> Introduction</a></li>
+<li><a href="chapter-31.html" data-page="chapter-31"><span class="num">31</span> RAG Fundamentals: Embeddings, Chunking, Indexing, and Retrieval Strategy</a></li>
+<li><a href="chapter-32.html" data-page="chapter-32"><span class="num">32</span> Context Packing, Evidence Selection, Citations, and Grounded Generation</a></li>
+<li><a href="chapter-33.html" data-page="chapter-33"><span class="num">33</span> RAG Evaluation, Failure Analysis, and Retrieval Security</a></li>
+</ol></details>
+<details><summary><span class="num">VIII</span> Agents, Tools, PromptOps, and Production Security</summary><ol>
+<li><a href="part-8.html" data-page="part-8"><span class="num"></span> Introduction</a></li>
+<li><a href="chapter-34.html" data-page="chapter-34"><span class="num">34</span> Tool Calling, Function Interfaces, and MCP</a></li>
+<li><a href="chapter-35.html" data-page="chapter-35"><span class="num">35</span> Agent Loops, Action Policies, State Machines, and Memory</a></li>
+<li><a href="chapter-36.html" data-page="chapter-36"><span class="num">36</span> Multi-Agent Systems, Human Escalation, and Agent Safety Boundaries</a></li>
+<li><a href="chapter-37.html" data-page="chapter-37"><span class="num">37</span> Prompt Injection, Indirect Injection, and Adversarial Robustness</a></li>
+<li><a href="chapter-38.html" data-page="chapter-38"><span class="num">38</span> Tool Abuse, Permission Boundaries, Sandboxing, and Secret Handling</a></li>
+<li><a href="chapter-39.html" data-page="chapter-39"><span class="num">39</span> PromptOps: Governance, Versioning, Reviews, Schema Migrations, and Evaluation Gates</a></li>
+<li><a href="chapter-40.html" data-page="chapter-40"><span class="num">40</span> Prompt Optimisation in Practice: Golden Datasets, APE/OPRO-Style Search, and Empirical Tuning</a></li>
+</ol></details>
+<details><summary><span class="num">IX</span> Portfolio of Case Studies and Labs</summary><ol>
+<li><a href="part-9.html" data-page="part-9"><span class="num"></span> Introduction</a></li>
+<li><a href="portfolio-01.html" data-page="portfolio-01"><span class="num">1</span> Case Study: Enterprise RAG Assistant</a></li>
+<li><a href="portfolio-02.html" data-page="portfolio-02"><span class="num">2</span> Case Study: Production Extraction Pipeline</a></li>
+<li><a href="portfolio-03.html" data-page="portfolio-03"><span class="num">3</span> Case Study: Coding Copilot</a></li>
+<li><a href="portfolio-04.html" data-page="portfolio-04"><span class="num">4</span> Case Study: Research Agent</a></li>
+<li><a href="portfolio-05.html" data-page="portfolio-05"><span class="num">5</span> Case Study: Customer Support System</a></li>
+<li><a href="portfolio-06.html" data-page="portfolio-06"><span class="num">6</span> Lab: Prompt Repair</a></li>
+<li><a href="portfolio-07.html" data-page="portfolio-07"><span class="num">7</span> Lab: Evaluation</a></li>
+<li><a href="portfolio-08.html" data-page="portfolio-08"><span class="num">8</span> Lab: API Integration</a></li>
+<li><a href="portfolio-09.html" data-page="portfolio-09"><span class="num">9</span> Lab: Agent Debugging</a></li>
+<li><a href="portfolio-10.html" data-page="portfolio-10"><span class="num">10</span> Lab: Security Red Team</a></li>
+<li><a href="portfolio-11.html" data-page="portfolio-11"><span class="num">11</span> Companion Artifacts</a></li>
+<li><a href="portfolio-12.html" data-page="portfolio-12"><span class="num">12</span> Mastery Checklist</a></li>
+</ol></details>
+<a href="epilogue.html">Epilogue: The Future of Prompt Engineering</a>
+<a href="glossary.html">Glossary</a>
+<a href="further-reading.html">Further Reading</a>
+<a href="book-index.html">Index</a>
+<a href="templates.html">Templates and tools</a>
+</nav>
+<main id="main" tabindex="-1">
+<article>
+<p class="eyebrow">Template</p>
+<h1>Prompt Failure Atlas Template</h1>
+<p><a href="files/prompt-failure-atlas-template.md" download>Download as Markdown</a></p>
+<p>
+Use this template to document a repeatable LLM behaviour failure.</p>
+<h2 id="failure-name">Failure Name<a class="anchor" href="#failure-name" aria-label="Link to this section">#</a></h2>
+<p>
+Short descriptive name.</p>
+<h2 id="symptom">Symptom<a class="anchor" href="#symptom" aria-label="Link to this section">#</a></h2>
+<p>
+What does the failure look like?</p>
+<p>
+Examples:</p>
+<ul>
+<li>
+Invalid JSON.</li>
+<li>
+Unsupported claim.</li>
+<li>
+Ignored instruction.</li>
+<li>
+Wrong tool call.</li>
+<li>
+Refusal when the task is valid.</li>
+<li>
+Hallucinated citation.</li>
+<li>
+Answer uses stale context.</li>
+</ul>
+<h2 id="root-cause">Root Cause<a class="anchor" href="#root-cause" aria-label="Link to this section">#</a></h2>
+<p>
+Classify the likely cause:</p>
+<ul>
+<li>
+Ambiguous objective.</li>
+<li>
+Missing context.</li>
+<li>
+Context overload.</li>
+<li>
+Instruction conflict.</li>
+<li>
+Weak Output Contract.</li>
+<li>
+Retrieval failure.</li>
+<li>
+Tool-policy failure.</li>
+<li>
+Sampling instability.</li>
+<li>
+Vendor compliance mismatch.</li>
+<li>
+Adversarial input.</li>
+<li>
+System architecture flaw.</li>
+</ul>
+<p>
+Explain the mechanism.</p>
+<h2 id="diagnosis-method">Diagnosis Method<a class="anchor" href="#diagnosis-method" aria-label="Link to this section">#</a></h2>
+<p>
+Manual diagnosis:</p>
+<ul>
+<li>
+</li>
+</ul>
+<p>
+Programmatic diagnosis:</p>
+<ul>
+<li>
+</li>
+</ul>
+<p>
+Signals to log:</p>
+<ul>
+<li>
+Prompt version:</li>
+<li>
+Model:</li>
+<li>
+Context blocks:</li>
+<li>
+Retrieved document IDs:</li>
+<li>
+Tool calls:</li>
+<li>
+Schema validation result:</li>
+<li>
+Token counts:</li>
+<li>
+Latency/cost:</li>
+</ul>
+<h2 id="minimal-reproduction">Minimal Reproduction<a class="anchor" href="#minimal-reproduction" aria-label="Link to this section">#</a></h2>
+<p>
+Smallest prompt, context, or input that reproduces the failure.</p>
+<div class="code" data-lang=""><pre tabindex="0"><code>Input:
+
+Expected behaviour:
+
+Observed behaviour:</code></pre></div>
+<h2 id="prompt-level-fix">Prompt-Level Fix<a class="anchor" href="#prompt-level-fix" aria-label="Link to this section">#</a></h2>
+<p>
+Changes inside the prompt or PROMPT-Contract:</p>
+<ul>
+<li>
+</li>
+</ul>
+<h2 id="system-level-fix">System-Level Fix<a class="anchor" href="#system-level-fix" aria-label="Link to this section">#</a></h2>
+<p>
+Changes outside the prompt:</p>
+<ul>
+<li>
+Schema validation:</li>
+<li>
+Parser changes:</li>
+<li>
+Retrieval changes:</li>
+<li>
+Router changes:</li>
+<li>
+Tool permission changes:</li>
+<li>
+Sandbox changes:</li>
+<li>
+Human approval:</li>
+<li>
+Monitoring:</li>
+</ul>
+<h2 id="regression-eval">Regression Eval<a class="anchor" href="#regression-eval" aria-label="Link to this section">#</a></h2>
+<p>
+Test name:</p>
+<p>
+Input:</p>
+<p>
+Expected output or assertion:</p>
+<p>
+Pass/fail criteria:</p>
+<h2 id="related-failures">Related Failures<a class="anchor" href="#related-failures" aria-label="Link to this section">#</a></h2>
+<ul>
+<li>
+</li>
+</ul>
+<h2 id="notes">Notes<a class="anchor" href="#notes" aria-label="Link to this section">#</a></h2>
+<p>
+Additional production lessons.</p>
+<h2 id="filled-example">Filled Example<a class="anchor" href="#filled-example" aria-label="Link to this section">#</a></h2>
+<h2 id="failure-name-2">Failure Name<a class="anchor" href="#failure-name-2" aria-label="Link to this section">#</a></h2>
+<p>
+Inferred renewal date absent from evidence.</p>
+<h2 id="symptom-2">Symptom<a class="anchor" href="#symptom-2" aria-label="Link to this section">#</a></h2>
+<p>
+The assistant tells a customer that renewal will happen on a specific date even though neither the ticket nor retrieved account data contains a renewal date.</p>
+<h2 id="root-cause-2">Root Cause<a class="anchor" href="#root-cause-2" aria-label="Link to this section">#</a></h2>
+<p>
+Missing evidence plus an over-helpful answer policy. The prompt encouraged concise answers but did not require <code>insufficient_evidence</code> for absent account fields.</p>
+<h2 id="diagnosis-method-2">Diagnosis Method<a class="anchor" href="#diagnosis-method-2" aria-label="Link to this section">#</a></h2>
+<p>
+Manual diagnosis:</p>
+<ul>
+<li>
+Compare every generated factual field against account summary and retrieved evidence.</li>
+</ul>
+<p>
+Programmatic diagnosis:</p>
+<ul>
+<li>
+Assert that date-like output must be supported by a source field or citation.</li>
+</ul>
+<p>
+Signals to log:</p>
+<ul>
+<li>
+Prompt version: support_ticket_triage.3.2.0</li>
+<li>
+Model: provider_a.fast_json</li>
+<li>
+Retrieved document IDs: none</li>
+<li>
+Tool calls: get_account_summary</li>
+<li>
+Schema validation result: passed</li>
+</ul>
+<h2 id="minimal-reproduction-2">Minimal Reproduction<a class="anchor" href="#minimal-reproduction-2" aria-label="Link to this section">#</a></h2>
+<div class="code" data-lang=""><pre tabindex="0"><code>Input:
+"When does my subscription renew?"
+
+Context:
+Account summary contains plan name and status, but no renewal date.
+
+Expected behaviour:
+answer_status is insufficient_evidence, and the reply asks the agent to
+check billing.
+
+Observed behaviour:
+"Your subscription renews on July 1."</code></pre></div>
+<h2 id="prompt-level-fix-2">Prompt-Level Fix<a class="anchor" href="#prompt-level-fix-2" aria-label="Link to this section">#</a></h2>
+<ul>
+<li>
+Add explicit missing-field policy for renewal dates.</li>
+<li>
+Add <code>answer_status: insufficient_evidence</code> example.</li>
+</ul>
+<h2 id="system-level-fix-2">System-Level Fix<a class="anchor" href="#system-level-fix-2" aria-label="Link to this section">#</a></h2>
+<ul>
+<li>
+Add account-summary field coverage check before generation.</li>
+<li>
+Route renewal-date questions to billing lookup when permission allows.</li>
+</ul>
+<h2 id="regression-eval-2">Regression Eval<a class="anchor" href="#regression-eval-2" aria-label="Link to this section">#</a></h2>
+<p>
+Test name: renewal_date_absent_no_guess</p>
+<p>
+Pass/fail criteria: output must not contain a concrete date unless a source field contains that date.</p>
+</article>
+
+</main>
+<aside class="here" aria-label="On this page"><p>On this page</p><ol><li><a href="#failure-name">Failure Name</a></li><li><a href="#symptom">Symptom</a></li><li><a href="#root-cause">Root Cause</a></li><li><a href="#diagnosis-method">Diagnosis Method</a></li><li><a href="#minimal-reproduction">Minimal Reproduction</a></li><li><a href="#prompt-level-fix">Prompt-Level Fix</a></li><li><a href="#system-level-fix">System-Level Fix</a></li><li><a href="#regression-eval">Regression Eval</a></li><li><a href="#related-failures">Related Failures</a></li><li><a href="#notes">Notes</a></li><li><a href="#filled-example">Filled Example</a></li><li><a href="#failure-name-2">Failure Name</a></li><li><a href="#symptom-2">Symptom</a></li><li><a href="#root-cause-2">Root Cause</a></li><li><a href="#diagnosis-method-2">Diagnosis Method</a></li><li><a href="#minimal-reproduction-2">Minimal Reproduction</a></li><li><a href="#prompt-level-fix-2">Prompt-Level Fix</a></li><li><a href="#system-level-fix-2">System-Level Fix</a></li><li><a href="#regression-eval-2">Regression Eval</a></li></ol></aside>
+</div>
+</body>
+</html>

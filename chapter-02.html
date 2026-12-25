@@ -1,0 +1,700 @@
+<!doctype html>
+<html lang="en-GB" data-report="https://github.com/iskoni/prompts-in-production/issues/new">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chapter 2: Tokenisation, Context Windows, and Prompt Economics | Production Prompt Engineering for Professional Developers</title>
+<meta name="description" content="Developers write text; models consume tokens. That difference sounds small until you operate an LLM system at scale. Then it affects almost everything: cos">
+<meta name="author" content="Maksim Gavrilkov">
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/book.css">
+<script src="assets/theme.js"></script>
+<script src="assets/book.js" defer></script>
+</head>
+<body data-page="chapter-02" class="on-chapter">
+<a class="skip" href="#main">Skip to the text</a>
+<header class="bar">
+<button class="menu" aria-expanded="false" aria-controls="contents">Contents</button>
+<a class="home" href="index.html">Production Prompt Engineering</a>
+<button class="find" aria-haspopup="dialog">Search <kbd>/</kbd></button>
+<button class="theme" aria-label="Change colour theme">Theme</button>
+<div class="progress" aria-hidden="true"></div>
+</header>
+<div class="layout">
+<nav id="contents" aria-label="Contents">
+<a href="index.html">Contents</a>
+<a href="about.html">About this book</a>
+<details open><summary><span class="num">I</span> LLM Foundations for Developers</summary><ol>
+<li><a href="part-1.html" data-page="part-1"><span class="num"></span> Introduction</a></li>
+<li><a href="chapter-01.html" data-page="chapter-01"><span class="num">1</span> Transformer Mechanics That Matter for Prompt Engineering</a></li>
+<li><a href="chapter-02.html" data-page="chapter-02" aria-current="page"><span class="num">2</span> Tokenisation, Context Windows, and Prompt Economics</a></li>
+<li><a href="chapter-03.html" data-page="chapter-03"><span class="num">3</span> Autoregressive Generation, Sampling Theory, and Decoding Control</a></li>
+<li><a href="chapter-04.html" data-page="chapter-04"><span class="num">4</span> Instruction Hierarchies, Context Construction, and Prompt Control Surfaces</a></li>
+</ol></details>
+<details><summary><span class="num">II</span> Core Prompt Design</summary><ol>
+<li><a href="part-2.html" data-page="part-2"><span class="num"></span> Introduction</a></li>
+<li><a href="chapter-05.html" data-page="chapter-05"><span class="num">5</span> The PROMPT-Contract: Writing High-Reliability Instructions</a></li>
+<li><a href="chapter-06.html" data-page="chapter-06"><span class="num">6</span> Role Conditioning, Audience Modelling, and Behavioural Framing</a></li>
+<li><a href="chapter-07.html" data-page="chapter-07"><span class="num">7</span> Few-Shot Methodology: Examples as Latent Programs</a></li>
+<li><a href="chapter-08.html" data-page="chapter-08"><span class="num">8</span> Schema Design, Output Contracts, and Structured Generation</a></li>
+<li><a href="chapter-09.html" data-page="chapter-09"><span class="num">9</span> Context Engineering as a Discipline</a></li>
+<li><a href="chapter-10.html" data-page="chapter-10"><span class="num">10</span> Prompt Reliability Engineering</a></li>
+</ol></details>
+<details><summary><span class="num">III</span> The Prompt Failure Atlas</summary><ol>
+<li><a href="part-3.html" data-page="part-3"><span class="num"></span> Introduction</a></li>
+<li><a href="chapter-11.html" data-page="chapter-11"><span class="num">11</span> Ambiguity, Scope, and Requirement Failures</a></li>
+<li><a href="chapter-12.html" data-page="chapter-12"><span class="num">12</span> Instruction Conflicts, Priority Failures, and Context Drift</a></li>
+<li><a href="chapter-13.html" data-page="chapter-13"><span class="num">13</span> Hallucination, Grounding Failures, and Evidence Discipline</a></li>
+<li><a href="chapter-14.html" data-page="chapter-14"><span class="num">14</span> Overconstraint, Underconstraint, Refusals, and Prompt Collapse</a></li>
+<li><a href="chapter-15.html" data-page="chapter-15"><span class="num">15</span> Prompt Ablation, Mutation Testing, and Comparative Debugging</a></li>
+</ol></details>
+<details><summary><span class="num">IV</span> Advanced Prompt Architectures</summary><ol>
+<li><a href="part-4.html" data-page="part-4"><span class="num"></span> Introduction</a></li>
+<li><a href="chapter-16.html" data-page="chapter-16"><span class="num">16</span> Multi-Stage Prompting, Chaining, and Decomposition</a></li>
+<li><a href="chapter-17.html" data-page="chapter-17"><span class="num">17</span> Reasoning Prompting and Structured Deliberation</a></li>
+<li><a href="chapter-18.html" data-page="chapter-18"><span class="num">18</span> Critic, Verifier, Repair, and Self-Review Loops</a></li>
+<li><a href="chapter-19.html" data-page="chapter-19"><span class="num">19</span> Planner-Executor and Router Architectures</a></li>
+<li><a href="chapter-20.html" data-page="chapter-20"><span class="num">20</span> Long-Context, Tool-Aware, and Retrieval-Aware Prompting</a></li>
+</ol></details>
+<details><summary><span class="num">V</span> API Integration and Application Engineering</summary><ol>
+<li><a href="part-5.html" data-page="part-5"><span class="num"></span> Introduction</a></li>
+<li><a href="chapter-21.html" data-page="chapter-21"><span class="num">21</span> Multi-Provider API Design and the Vendor Compliance Matrix</a></li>
+<li><a href="chapter-22.html" data-page="chapter-22"><span class="num">22</span> Structured Outputs in Practice: JSON Schema, Validation, and Repair</a></li>
+<li><a href="chapter-23.html" data-page="chapter-23"><span class="num">23</span> Streaming, State, Conversation Memory, and Context Lifecycles</a></li>
+<li><a href="chapter-24.html" data-page="chapter-24"><span class="num">24</span> Reliability Mechanics: Retries, Rate Limits, Idempotency, Caching, and Cost Control</a></li>
+<li><a href="chapter-25.html" data-page="chapter-25"><span class="num">25</span> The Evaluation-First Development Workflow</a></li>
+</ol></details>
+<details><summary><span class="num">VI</span> Common Application Patterns</summary><ol>
+<li><a href="part-6.html" data-page="part-6"><span class="num"></span> Introduction</a></li>
+<li><a href="chapter-26.html" data-page="chapter-26"><span class="num">26</span> Extraction, Classification, and Transformation Systems</a></li>
+<li><a href="chapter-27.html" data-page="chapter-27"><span class="num">27</span> Summarisation, Synthesis, and Report Generation Systems</a></li>
+<li><a href="chapter-28.html" data-page="chapter-28"><span class="num">28</span> Coding Assistants and AI Development Workflows</a></li>
+<li><a href="chapter-29.html" data-page="chapter-29"><span class="num">29</span> Copilots, Human-in-the-Loop Interfaces, and Workflow Automation</a></li>
+<li><a href="chapter-30.html" data-page="chapter-30"><span class="num">30</span> Customer Support, Internal Knowledge, and Operational Assistants</a></li>
+</ol></details>
+<details><summary><span class="num">VII</span> Retrieval-Augmented Generation</summary><ol>
+<li><a href="part-7.html" data-page="part-7"><span class="num"></span> Introduction</a></li>
+<li><a href="chapter-31.html" data-page="chapter-31"><span class="num">31</span> RAG Fundamentals: Embeddings, Chunking, Indexing, and Retrieval Strategy</a></li>
+<li><a href="chapter-32.html" data-page="chapter-32"><span class="num">32</span> Context Packing, Evidence Selection, Citations, and Grounded Generation</a></li>
+<li><a href="chapter-33.html" data-page="chapter-33"><span class="num">33</span> RAG Evaluation, Failure Analysis, and Retrieval Security</a></li>
+</ol></details>
+<details><summary><span class="num">VIII</span> Agents, Tools, PromptOps, and Production Security</summary><ol>
+<li><a href="part-8.html" data-page="part-8"><span class="num"></span> Introduction</a></li>
+<li><a href="chapter-34.html" data-page="chapter-34"><span class="num">34</span> Tool Calling, Function Interfaces, and MCP</a></li>
+<li><a href="chapter-35.html" data-page="chapter-35"><span class="num">35</span> Agent Loops, Action Policies, State Machines, and Memory</a></li>
+<li><a href="chapter-36.html" data-page="chapter-36"><span class="num">36</span> Multi-Agent Systems, Human Escalation, and Agent Safety Boundaries</a></li>
+<li><a href="chapter-37.html" data-page="chapter-37"><span class="num">37</span> Prompt Injection, Indirect Injection, and Adversarial Robustness</a></li>
+<li><a href="chapter-38.html" data-page="chapter-38"><span class="num">38</span> Tool Abuse, Permission Boundaries, Sandboxing, and Secret Handling</a></li>
+<li><a href="chapter-39.html" data-page="chapter-39"><span class="num">39</span> PromptOps: Governance, Versioning, Reviews, Schema Migrations, and Evaluation Gates</a></li>
+<li><a href="chapter-40.html" data-page="chapter-40"><span class="num">40</span> Prompt Optimisation in Practice: Golden Datasets, APE/OPRO-Style Search, and Empirical Tuning</a></li>
+</ol></details>
+<details><summary><span class="num">IX</span> Portfolio of Case Studies and Labs</summary><ol>
+<li><a href="part-9.html" data-page="part-9"><span class="num"></span> Introduction</a></li>
+<li><a href="portfolio-01.html" data-page="portfolio-01"><span class="num">1</span> Case Study: Enterprise RAG Assistant</a></li>
+<li><a href="portfolio-02.html" data-page="portfolio-02"><span class="num">2</span> Case Study: Production Extraction Pipeline</a></li>
+<li><a href="portfolio-03.html" data-page="portfolio-03"><span class="num">3</span> Case Study: Coding Copilot</a></li>
+<li><a href="portfolio-04.html" data-page="portfolio-04"><span class="num">4</span> Case Study: Research Agent</a></li>
+<li><a href="portfolio-05.html" data-page="portfolio-05"><span class="num">5</span> Case Study: Customer Support System</a></li>
+<li><a href="portfolio-06.html" data-page="portfolio-06"><span class="num">6</span> Lab: Prompt Repair</a></li>
+<li><a href="portfolio-07.html" data-page="portfolio-07"><span class="num">7</span> Lab: Evaluation</a></li>
+<li><a href="portfolio-08.html" data-page="portfolio-08"><span class="num">8</span> Lab: API Integration</a></li>
+<li><a href="portfolio-09.html" data-page="portfolio-09"><span class="num">9</span> Lab: Agent Debugging</a></li>
+<li><a href="portfolio-10.html" data-page="portfolio-10"><span class="num">10</span> Lab: Security Red Team</a></li>
+<li><a href="portfolio-11.html" data-page="portfolio-11"><span class="num">11</span> Companion Artifacts</a></li>
+<li><a href="portfolio-12.html" data-page="portfolio-12"><span class="num">12</span> Mastery Checklist</a></li>
+</ol></details>
+<a href="epilogue.html">Epilogue: The Future of Prompt Engineering</a>
+<a href="glossary.html">Glossary</a>
+<a href="further-reading.html">Further Reading</a>
+<a href="book-index.html">Index</a>
+<a href="templates.html">Templates and tools</a>
+</nav>
+<main id="main" tabindex="-1">
+<article>
+<p class="eyebrow">Chapter 2</p>
+<h1>Tokenisation, Context Windows, and Prompt Economics</h1>
+<p>
+Developers write text; models consume tokens. That difference sounds small until you operate an LLM system at scale. Then it affects almost everything: cost, latency, truncation, retrieval packing, output reliability, conversation memory, schema design, and cross-provider migration. Tokenisation is the accounting layer of inference. <a class="ref" href="chapter-01.html">Chapter 1</a> explained how transformer mechanics shape prompt behaviour. The next concern is the resource model those mechanics operate inside.</p>
+<h2 id="s2-1"><span class="num">2.1</span> Models Do Not Read Text<a class="anchor" href="#s2-1" aria-label="Link to this section">#</a></h2>
+<p>
+When you send:</p>
+<div class="code" data-lang=""><pre tabindex="0"><code>Hello world</code></pre></div>
+<p>
+the model does not receive the human concept of two words.</p>
+<p>
+The text is first transformed into token IDs. Conceptually:</p>
+<div class="code" data-lang=""><pre tabindex="0"><code>"Hello world" -&gt; [token_id, token_id, ...]</code></pre></div>
+<p>
+The exact IDs differ by tokeniser and model family. The important point is that inference begins after text becomes tokens.</p>
+<p>
+Tokens may correspond to:</p>
+<ul>
+<li>
+whole words</li>
+<li>
+parts of words</li>
+<li>
+whitespace</li>
+<li>
+punctuation</li>
+<li>
+common phrases</li>
+<li>
+code fragments</li>
+<li>
+Unicode fragments</li>
+<li>
+pieces of URLs</li>
+<li>
+pieces of emoji</li>
+</ul>
+<p>
+That means word count, character count, and token count are related but not interchangeable. The folk rule that four English characters are roughly one token is useful for rough estimates. It is dangerous as an engineering assumption. Code, JSON, German compounds, Chinese text, URLs, logs, stack traces, and markdown tables can behave very differently.</p>
+<p>
+Production rule:</p>
+<p>
+Estimate quickly, then measure.</p>
+<h2 id="s2-2"><span class="num">2.2</span> Why Tokenisation Exists<a class="anchor" href="#s2-2" aria-label="Link to this section">#</a></h2>
+<p>
+A naive tokeniser might assign one token to every word. Language refuses to make that easy.</p>
+<p>
+Consider:</p>
+<div class="code" data-lang=""><pre tabindex="0"><code>run
+running
+runner
+runs
+microservice
+Kubernetes
+AcmeInternalCustomerAccountIdentifier
+https://example.com/a/really/long/path?with=query&amp;params=true</code></pre></div>
+<p>
+Now add multilingual text, source code, identifiers, emojis, log lines, Markdown, JSON, and user-generated typos. A vocabulary containing every possible word would be enormous and brittle. Instead, modern tokenisers break text into reusable pieces. Common sequences may become compact tokens; uncommon sequences may split into many smaller pieces.</p>
+<p>
+Many model families use tokeniser designs related to <a class="term" href="glossary.html#byte-pair-encoding-bpe" data-term="byte-pair-encoding-bpe">byte pair encoding</a> or similar subword approaches. The implementation details vary, but the production lesson is stable:</p>
+<p>
+<strong>the model's unit of cost and context is not the same as the developer's unit of meaning.</strong></p>
+<h2 id="s2-3"><span class="num">2.3</span> How BPE-Style Tokenisation Works<a class="anchor" href="#s2-3" aria-label="Link to this section">#</a></h2>
+<p>
+Byte Pair Encoding, or BPE, is a family of algorithms for building a compact vocabulary from frequent text fragments.</p>
+<p>
+The simplified training process looks like this:</p>
+<ol>
+<li>
+Start with small units, often bytes or characters.</li>
+<li>
+Count adjacent pairs across a training corpus.</li>
+<li>
+Merge the most frequent pair into a new token.</li>
+<li>
+Repeat until the vocabulary reaches the target size.</li>
+</ol>
+<p>
+Conceptually:</p>
+<div class="code" data-lang=""><pre tabindex="0"><code>l o w
+l o w e r
+l o w e s t
+
+frequent pair: l + o -&gt; lo
+frequent pair: lo + w -&gt; low</code></pre></div>
+<p>
+The final tokeniser can represent common strings compactly while still breaking rare strings into smaller pieces. This is why common English words often take one token, while rare names, long identifiers, log fragments, or typos may explode into many tokens.</p>
+<p>
+Tokenisation pipeline:</p>
+<figure id="fig-2-1"><div class="diagram" role="img" aria-label="Top-to-bottom flow: input text becomes UTF-8 bytes, then pre-tokenisation rules, then BPE and subword merges, then token IDs. A second path runs from UTF-8 bytes through byte-level fallback directly to token IDs."><svg data-turned="" xmlns="http://www.w3.org/2000/svg" id="d89272fcaf912" class="mermaid mermaid-flowchart" viewBox="0 0 448 378" width="100%" aria-hidden="true" data-mermaid-version="13.0.0" style="min-width:336px;max-width:448px;--_ff:var(--mermaid-fontFamily,Arial, 'Liberation Sans', Helvetica, sans-serif);--_fs:var(--mermaid-fontSize,15px);--_mb:var(--mermaid-mainBkg,var(--d-node));--_nb:var(--mermaid-nodeBorder,var(--d-edge));--_nt:var(--mermaid-nodeTextColor,var(--d-text));--_sw:var(--mermaid-strokeWidth,1px);--_l:var(--mermaid-lineColor,var(--d-line));--_ah:var(--mermaid-arrowheadColor,var(--d-line))" font-family="var(--_ff)" font-size="var(--_fs)"><g class="edgePaths" fill="none" stroke="var(--_l)" stroke-width="var(--_sw)" stroke-linecap="round"><g class="edge flowchart-link edge-thickness-normal edge-pattern-solid" data-id="L_A_B_0" data-ast="e:A&gt;B"><path d="M229.72,50L229.72,81" fill="none"/><path class="marker" d="M229.72,88L225.72,80L233.72,80Z" fill="var(--_ah)" stroke="none"/></g><g class="edge flowchart-link edge-thickness-normal edge-pattern-solid" data-id="L_B_C_0" data-ast="e:B&gt;C"><path d="M197.72,130C197.72,142.5 113.38,142.5 113.38,155L113.38,161" fill="none"/><path class="marker" d="M113.38,168L109.38,160L117.38,160Z" fill="var(--_ah)" stroke="none"/></g><g class="edge flowchart-link edge-thickness-normal edge-pattern-solid" data-id="L_C_D_0" data-ast="e:C&gt;D"><path d="M113.38,210L113.38,241" fill="none"/><path class="marker" d="M113.38,248L109.38,240L117.38,240Z" fill="var(--_ah)" stroke="none"/></g><g class="edge flowchart-link edge-thickness-normal edge-pattern-solid" data-id="L_D_E_0" data-ast="e:D&gt;E"><path d="M113.38,290C113.38,302.5 197.72,302.5 197.72,315L197.72,321" fill="none"/><path class="marker" d="M197.72,328L193.72,320L201.72,320Z" fill="var(--_ah)" stroke="none"/></g><g class="edge flowchart-link edge-thickness-normal edge-pattern-solid" data-id="L_B_F_0" data-ast="e:B&gt;F"><path d="M261.72,130C261.72,142.5 346.06,142.5 346.06,155L346.06,161" fill="none"/><path class="marker" d="M346.06,168L342.06,160L350.06,160Z" fill="var(--_ah)" stroke="none"/></g><g class="edge flowchart-link edge-thickness-normal edge-pattern-solid" data-id="L_F_E_0" data-ast="e:F&gt;E"><path d="M346.06,210L346.06,290C346.06,302.5 261.72,302.5 261.72,315L261.72,321" fill="none"/><path class="marker" d="M261.72,328L257.72,320L265.72,320Z" fill="var(--_ah)" stroke="none"/></g></g><g class="edgeLabels"/><g class="nodes" fill="var(--_nt)"><g class="node default" data-id="A" data-ast="n:A" transform="translate(229.72,29)"><rect x="-84" y="-21" width="168" height="42" fill="var(--_mb)" stroke="var(--_nb)" stroke-width="var(--_sw)"/><text x="0" y="5" text-anchor="middle">Input text</text></g><g class="node default" data-id="B" data-ast="n:B" transform="translate(229.72,109)"><rect x="-84" y="-21" width="168" height="42" fill="var(--_mb)" stroke="var(--_nb)" stroke-width="var(--_sw)"/><text x="0" y="5" text-anchor="middle">UTF-8 bytes</text></g><g class="node default" data-id="C" data-ast="n:C" transform="translate(113.38,189)"><rect x="-105.38" y="-21" width="210.77" height="42" fill="var(--_mb)" stroke="var(--_nb)" stroke-width="var(--_sw)"/><text x="0" y="5" text-anchor="middle">Pre-tokenisation rules</text></g><g class="node default" data-id="D" data-ast="n:D" transform="translate(113.38,269)"><rect x="-103.33" y="-21" width="206.66" height="42" fill="var(--_mb)" stroke="var(--_nb)" stroke-width="var(--_sw)"/><text x="0" y="5" text-anchor="middle">BPE/subword merges</text></g><g class="node default" data-id="E" data-ast="n:E" transform="translate(229.72,349)"><rect x="-84" y="-21" width="168" height="42" fill="var(--_mb)" stroke="var(--_nb)" stroke-width="var(--_sw)"/><text x="0" y="5" text-anchor="middle">Token IDs</text></g><g class="node default" data-id="F" data-ast="n:F" transform="translate(346.06,189)"><rect x="-93.29" y="-21" width="186.58" height="42" fill="var(--_mb)" stroke="var(--_nb)" stroke-width="var(--_sw)"/><text x="0" y="5" text-anchor="middle">Byte-level fallback</text></g></g></svg></div><figcaption><b>Figure 2.1</b> Text reaches the model as bytes first; byte-level fallback is why nothing is unencodable.</figcaption><details class="alt"><summary>Description</summary><p>Top-to-bottom flow: input text becomes UTF-8 bytes, then pre-tokenisation rules, then BPE and subword merges, then token IDs. A second path runs from UTF-8 bytes through byte-level fallback directly to token IDs.</p></details></figure>
+<p>
+The exact implementation differs by model family. Some tokenisers operate directly over bytes. Some use regex-like pre-tokenisation. Some include special tokens for chat roles, images, tool calls, or structured messages. The engineering rule remains the same: do not infer token behaviour from what the text looks like to humans.</p>
+<h2 id="s2-4"><span class="num">2.4</span> Byte-Level Fallback<a class="anchor" href="#s2-4" aria-label="Link to this section">#</a></h2>
+<p>
+Production tokenisers must handle arbitrary user input. Users paste emoji, corrupted text, control characters, rare scripts, homoglyphs, source code, binary-looking strings, and copy-pasted PDF artifacts. A tokeniser cannot simply throw an out-of-vocabulary error every time it sees an unfamiliar character. <a class="term" href="glossary.html#byte-level-fallback" data-term="byte-level-fallback">Byte-level fallback</a> solves this by allowing unknown text to be represented as raw byte-level units.</p>
+<p>
+Example:</p>
+<div class="code" data-lang=""><pre tabindex="0"><code>known text -&gt; compact subword tokens
+rare symbol -&gt; UTF-8 byte tokens
+unknown sequence -&gt; byte-level fallback tokens</code></pre></div>
+<p>
+This is robust, but not free. Byte fallback can make visually short text consume many tokens. It can also make security analysis harder because two strings that look similar to humans may tokenise differently. Unicode <a class="term" href="glossary.html#homoglyph-attack" data-term="homoglyph-attack">homoglyph attacks</a>, zero-width characters, and mixed-script identifiers can create unexpected token patterns.</p>
+<p>
+For production systems, this matters in:</p>
+<ul>
+<li>
+input validation</li>
+<li>
+<a class="term" href="glossary.html#prompt-injection" data-term="prompt-injection">prompt injection</a> detection</li>
+<li>
+code assistants</li>
+<li>
+multilingual support</li>
+<li>
+document ingestion</li>
+<li>
+logging and observability</li>
+<li>
+<a class="term" href="glossary.html#token-budget" data-term="token-budget">token budget</a> estimation</li>
+</ul>
+<p>
+If a workflow accepts arbitrary external text, tokenisation anomalies are part of the threat and cost model.</p>
+<h2 id="s2-5"><span class="num">2.5</span> Tokenisation Anomalies Developers Actually Hit<a class="anchor" href="#s2-5" aria-label="Link to this section">#</a></h2>
+<p>
+Small textual differences can produce different token sequences.</p>
+<p>
+Common anomalies:</p>
+<div class="code" data-lang=""><pre tabindex="0"><code>"hello"      may tokenise differently from " hello"
+"APIKey"     may tokenise differently from "api_key"
+"refund"     may be compact
+"refudn"     may split into awkward fragments
+"user_id"    may tokenise differently from "userId"
+"DROP TABLE" may have different splits by capitalisation and spacing</code></pre></div>
+<p>
+Leading spaces are especially important in many tokenisers because common word tokens may include the preceding whitespace. This is one reason generated text can have token boundaries that do not align with human word boundaries.</p>
+<p>
+Tokenisation affects behaviour in subtle ways:</p>
+<ul>
+<li>
+Rare identifiers may consume more context than expected.</li>
+<li>
+Typos can make retrieval queries less efficient.</li>
+<li>
+Code and stack traces can be token-heavy.</li>
+<li>
+JSON with repeated punctuation can cost more than prose estimates suggest.</li>
+<li>
+Similar-looking Unicode characters may evade naive string filters.</li>
+<li>
+Provider migration can change token counts even when prompt text is unchanged.</li>
+</ul>
+<p>
+Do not overstate the effect. Tokenisation is not destiny. But when a production system behaves strangely around code identifiers, multilingual text, or adversarial strings, tokenisation is one of the first layers to inspect.</p>
+<h2 id="s2-6"><span class="num">2.6</span> Tokens Are the Currency of Inference<a class="anchor" href="#s2-6" aria-label="Link to this section">#</a></h2>
+<p>
+Tokens determine:</p>
+<ul>
+<li>
+input cost</li>
+<li>
+output cost</li>
+<li>
+latency</li>
+<li>
+maximum context size</li>
+<li>
+retrieval capacity</li>
+<li>
+memory footprint</li>
+<li>
+throughput</li>
+<li>
+truncation risk</li>
+<li>
+how much room remains for generation</li>
+</ul>
+<p>
+Tokens are not all priced alike, and a cost model with one input price and one output price will mislead you. Distinguish four classes: input read fresh, input written to a prefix cache, input read back from that cache, and output. A cache write can cost more than a fresh read, and a cache read a small fraction of one, so the same prompt has very different costs on its first and its hundredth call (<a class="ref" href="chapter-23.html#s23-13">Section 23.13</a>). Output includes reasoning the model did before answering, even when you are never shown it.</p>
+<p>
+Every LLM architecture eventually becomes a token-budgeting architecture. At prototype scale, waste is invisible. At production scale, waste is an invoice. Suppose an application handles 10 million requests per month. If each request carries 6,000 input tokens and produces 1,000 output tokens, the system processes roughly 70 billion tokens per month. Saving even a few hundred tokens per request can matter. But cost is not the only issue.</p>
+<p>
+Uncontrolled token growth also creates reliability problems. In a long prompt, important instructions are easier to bury, retrieved documents compete with each other, conversation history pollutes output style, and tool outputs can crowd out the user's current request. Token waste becomes behaviour risk.</p>
+<h2 id="s2-7"><span class="num">2.7</span> Context Windows Are Capacity, Not Understanding<a class="anchor" href="#s2-7" aria-label="Link to this section">#</a></h2>
+<p>
+A context window defines how many tokens the model can receive or retain for a generation step. It does not guarantee that the model will use every token equally well.</p>
+<p>
+Developers often hear:</p>
+<div class="code" data-lang=""><pre tabindex="0"><code>This model supports a 1M-token context window.</code></pre></div>
+<p>
+and infer:</p>
+<div class="code" data-lang=""><pre tabindex="0"><code>The model perfectly understands 1M tokens.</code></pre></div>
+<p>
+That inference is wrong.</p>
+<p>
+There are at least three separate properties:</p>
+<div class="table" tabindex="0"><table>
+<thead>
+<tr>
+<th>
+Property</th>
+<th>
+Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>
+Capacity</td>
+<td>
+How many tokens the model/API accepts.</td>
+</tr>
+<tr>
+<td>
+Retrieval fidelity</td>
+<td>
+Whether the model can locate the relevant information.</td>
+</tr>
+<tr>
+<td>
+Reasoning fidelity</td>
+<td>
+Whether the model can correctly use the relevant information once found.</td>
+</tr>
+</tbody>
+</table></div>
+<p>
+A large context window improves capacity. It does not eliminate the need for <a class="term" href="glossary.html#context-engineering" data-term="context-engineering">context engineering</a>.</p>
+<h2 id="s2-8"><span class="num">2.8</span> The Context Budget Model<a class="anchor" href="#s2-8" aria-label="Link to this section">#</a></h2>
+<p>
+A production prompt usually contains several competing token consumers:</p>
+<div class="code" data-lang=""><pre tabindex="0"><code>system instructions
+developer/application instructions
+tool definitions
+few-shot examples
+retrieved evidence
+conversation history
+user request
+output schema
+generation budget</code></pre></div>
+<p>
+Those components share one budget.</p>
+<figure id="fig-2-2"><div class="diagram" role="img" aria-label="A single node, the context window, fans out to eight competing consumers: system and policy, task contract, examples, retrieved evidence, conversation state, tool outputs, user request, and output allowance."><svg xmlns="http://www.w3.org/2000/svg" id="d430ef1a3883e" class="mermaid mermaid-flowchart" viewBox="0 0 470 590" width="100%" aria-hidden="true" data-mermaid-version="13.0.0" style="min-width:352px;max-width:470px;--_ff:var(--mermaid-fontFamily,Arial, 'Liberation Sans', Helvetica, sans-serif);--_fs:var(--mermaid-fontSize,15px);--_mb:var(--mermaid-mainBkg,var(--d-node));--_nb:var(--mermaid-nodeBorder,var(--d-edge));--_nt:var(--mermaid-nodeTextColor,var(--d-text));--_sw:var(--mermaid-strokeWidth,1px);--_l:var(--mermaid-lineColor,var(--d-line));--_ah:var(--mermaid-arrowheadColor,var(--d-line))" font-family="var(--_ff)" font-size="var(--_fs)"><g class="edgePaths" fill="none" stroke="var(--_l)" stroke-width="var(--_sw)" stroke-linecap="round"><g class="edge flowchart-link edge-thickness-normal edge-pattern-solid" data-id="L_A_B_0" data-ast="e:A&gt;B"><path d="M176.44,295C193.8,295 204.44,244.46 204.44,162C204.44,79.54 223.82,29 255.44,29L261.44,29" fill="none"/><path class="marker" d="M268.44,29L260.44,33L260.44,25Z" fill="var(--_ah)" stroke="none"/></g><g class="edge flowchart-link edge-thickness-normal edge-pattern-solid" data-id="L_A_C_0" data-ast="e:A&gt;C"><path d="M176.44,295C201.24,295 216.44,258.9 216.44,200C216.44,141.1 231.26,105 255.44,105L261.44,105" fill="none"/><path class="marker" d="M268.44,105L260.44,109L260.44,101Z" fill="var(--_ah)" stroke="none"/></g><g class="edge flowchart-link edge-thickness-normal edge-pattern-solid" data-id="L_A_D_0" data-ast="e:A&gt;D"><path d="M176.44,295C208.68,295 228.44,273.34 228.44,238C228.44,202.66 238.7,181 255.44,181L261.44,181" fill="none"/><path class="marker" d="M268.44,181L260.44,185L260.44,177Z" fill="var(--_ah)" stroke="none"/></g><g class="edge flowchart-link edge-thickness-normal edge-pattern-solid" data-id="L_A_E_0" data-ast="e:A&gt;E"><path d="M176.44,295L228.44,295C241.94,295 241.94,257 255.44,257L261.44,257" fill="none"/><path class="marker" d="M268.44,257L260.44,261L260.44,253Z" fill="var(--_ah)" stroke="none"/></g><g class="edge flowchart-link edge-thickness-normal edge-pattern-solid" data-id="L_A_F_0" data-ast="e:A&gt;F"><path d="M176.44,295L228.44,295C241.94,295 241.94,333 255.44,333L261.44,333" fill="none"/><path class="marker" d="M268.44,333L260.44,337L260.44,329Z" fill="var(--_ah)" stroke="none"/></g><g class="edge flowchart-link edge-thickness-normal edge-pattern-solid" data-id="L_A_G_0" data-ast="e:A&gt;G"><path d="M176.44,295C208.68,295 228.44,316.66 228.44,352C228.44,387.34 238.7,409 255.44,409L261.44,409" fill="none"/><path class="marker" d="M268.44,409L260.44,413L260.44,405Z" fill="var(--_ah)" stroke="none"/></g><g class="edge flowchart-link edge-thickness-normal edge-pattern-solid" data-id="L_A_H_0" data-ast="e:A&gt;H"><path d="M176.44,295C201.24,295 216.44,331.1 216.44,390C216.44,448.9 231.26,485 255.44,485L261.44,485" fill="none"/><path class="marker" d="M268.44,485L260.44,489L260.44,481Z" fill="var(--_ah)" stroke="none"/></g><g class="edge flowchart-link edge-thickness-normal edge-pattern-solid" data-id="L_A_I_0" data-ast="e:A&gt;I"><path d="M176.44,295C193.8,295 204.44,345.54 204.44,428C204.44,510.46 223.82,561 255.44,561L261.44,561" fill="none"/><path class="marker" d="M268.44,561L260.44,565L260.44,557Z" fill="var(--_ah)" stroke="none"/></g></g><g class="edgeLabels"/><g class="nodes" fill="var(--_nt)"><g class="node default" data-id="A" data-ast="n:A" transform="translate(92.22,295)"><rect x="-84.22" y="-21" width="168.44" height="42" fill="var(--_mb)" stroke="var(--_nb)" stroke-width="var(--_sw)"/><text x="0" y="5" text-anchor="middle">Context window</text></g><g class="node default" data-id="B" data-ast="n:B" transform="translate(361.36,29)"><rect x="-92.92" y="-21" width="185.85" height="42" fill="var(--_mb)" stroke="var(--_nb)" stroke-width="var(--_sw)"/><text x="0" y="5" text-anchor="middle">System and policy</text></g><g class="node default" data-id="C" data-ast="n:C" transform="translate(352.44,105)"><rect x="-84" y="-21" width="168" height="42" fill="var(--_mb)" stroke="var(--_nb)" stroke-width="var(--_sw)"/><text x="0" y="5" text-anchor="middle">Task contract</text></g><g class="node default" data-id="D" data-ast="n:D" transform="translate(352.44,181)"><rect x="-84" y="-21" width="168" height="42" fill="var(--_mb)" stroke="var(--_nb)" stroke-width="var(--_sw)"/><text x="0" y="5" text-anchor="middle">Examples</text></g><g class="node default" data-id="E" data-ast="n:E" transform="translate(364.85,257)"><rect x="-96.41" y="-21" width="192.82" height="42" fill="var(--_mb)" stroke="var(--_nb)" stroke-width="var(--_sw)"/><text x="0" y="5" text-anchor="middle">Retrieved evidence</text></g><g class="node default" data-id="F" data-ast="n:F" transform="translate(363.41,333)"><rect x="-94.97" y="-21" width="189.94" height="42" fill="var(--_mb)" stroke="var(--_nb)" stroke-width="var(--_sw)"/><text x="0" y="5" text-anchor="middle">Conversation state</text></g><g class="node default" data-id="G" data-ast="n:G" transform="translate(352.44,409)"><rect x="-84" y="-21" width="168" height="42" fill="var(--_mb)" stroke="var(--_nb)" stroke-width="var(--_sw)"/><text x="0" y="5" text-anchor="middle">Tool outputs</text></g><g class="node default" data-id="H" data-ast="n:H" transform="translate(352.44,485)"><rect x="-84" y="-21" width="168" height="42" fill="var(--_mb)" stroke="var(--_nb)" stroke-width="var(--_sw)"/><text x="0" y="5" text-anchor="middle">User request</text></g><g class="node default" data-id="I" data-ast="n:I" transform="translate(358.45,561)"><rect x="-90.01" y="-21" width="180.02" height="42" fill="var(--_mb)" stroke="var(--_nb)" stroke-width="var(--_sw)"/><text x="0" y="5" text-anchor="middle">Output allowance</text></g></g></svg></div><figcaption><b>Figure 2.2</b> Eight claimants on one budget, including the space the answer will need.</figcaption><details class="alt"><summary>Description</summary><p>A single node, the context window, fans out to eight competing consumers: system and policy, task contract, examples, retrieved evidence, conversation state, tool outputs, user request, and output allowance.</p></details></figure>
+<p>
+The prompt engineer decides what deserves space. The production engineer measures whether that allocation produces reliable behaviour.</p>
+<p>
+Useful questions:</p>
+<ul>
+<li>
+How much of the prompt is static boilerplate?</li>
+<li>
+How much is evidence?</li>
+<li>
+How much is conversation history?</li>
+<li>
+How much is schema or tool definition?</li>
+<li>
+How much room remains for output?</li>
+<li>
+Which tokens are high-signal?</li>
+<li>
+Which tokens are habit?</li>
+</ul>
+<p>
+Context is not a closet. Do not stuff everything inside because it fits.</p>
+<h2 id="s2-9"><span class="num">2.9</span> Long-Context Failure Modes<a class="anchor" href="#s2-9" aria-label="Link to this section">#</a></h2>
+<p>
+Long context creates new failure modes.</p>
+<h3 id="lost-in-the-middle">Lost in the Middle<a class="anchor" href="#lost-in-the-middle" aria-label="Link to this section">#</a></h3>
+<p>
+Information in the middle of a long context may be underused compared with information near the beginning or end.</p>
+<p>
+Example layout:</p>
+<div class="code" data-lang=""><pre tabindex="0"><code>system instructions
+50k tokens of retrieved documents
+critical rule
+50k tokens of retrieved documents
+user question</code></pre></div>
+<p>
+The critical rule fits inside the context window. It may still be weakly followed.</p>
+<p>
+Mitigations:</p>
+<ul>
+<li>
+Put global rules in stable high-priority locations.</li>
+<li>
+Repeat safety-critical constraints near the task when justified.</li>
+<li>
+Place final active instructions near the user query.</li>
+<li>
+Segment context by source and purpose.</li>
+<li>
+Avoid burying schemas behind large evidence blocks.</li>
+</ul>
+<h3 id="context-dilution">Context Dilution<a class="anchor" href="#context-dilution" aria-label="Link to this section">#</a></h3>
+<p>
+Adding more context can reduce answer quality when the added material is low-signal.</p>
+<p>
+This is common in naive <a class="term" href="glossary.html#retrieval-augmented-generation-rag" data-term="retrieval-augmented-generation-rag">RAG</a> systems:</p>
+<div class="code" data-lang=""><pre tabindex="0"><code>retrieve top 40 chunks
+paste all chunks into prompt
+ask model to answer</code></pre></div>
+<p>
+The model receives more text but not necessarily more relevant evidence. Important passages now compete with irrelevant ones, so cost and latency rise while grounding may get worse.</p>
+<p>
+Better pipeline:</p>
+<div class="code" data-lang=""><pre tabindex="0"><code>retrieve -&gt; re-rank -&gt; filter -&gt; compress -&gt; pack -&gt; answer</code></pre></div>
+<p>
+The production concern is not maximum context. The goal is maximum relevant evidence per token.</p>
+<h3 id="instruction-competition">Instruction Competition<a class="anchor" href="#instruction-competition" aria-label="Link to this section">#</a></h3>
+<p>
+Long prompts often contain conflicting behavioural signals.</p>
+<p>
+Example:</p>
+<div class="code" data-lang=""><pre tabindex="0"><code>System instruction: Be concise.
+Few-shot examples: long, essay-style answers.
+User request: Explain in exhaustive detail.
+Output schema: JSON only.</code></pre></div>
+<p>
+The model must reconcile incompatible patterns.</p>
+<p>
+The fix is not always "stronger wording". Often it is context cleanup:</p>
+<ul>
+<li>
+Remove stale examples.</li>
+<li>
+Align examples with the <a class="term" href="glossary.html#output-contract" data-term="output-contract">Output Contract</a>.</li>
+<li>
+Summarise old conversation state.</li>
+<li>
+Separate user preferences from system requirements.</li>
+<li>
+Define priority order.</li>
+</ul>
+<h2 id="s2-10"><span class="num">2.10</span> Prompt Budgeting<a class="anchor" href="#s2-10" aria-label="Link to this section">#</a></h2>
+<p>
+Prompt budgeting means assigning token limits before the prompt is built.</p>
+<p>
+Example for a 100k-token context:</p>
+<div class="table" tabindex="0"><table>
+<thead>
+<tr>
+<th>
+Component</th>
+<th style="text-align:right">
+Budget</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>
+System and safety instructions</td>
+<td style="text-align:right">
+3k</td>
+</tr>
+<tr>
+<td>
+Task contract</td>
+<td style="text-align:right">
+2k</td>
+</tr>
+<tr>
+<td>
+Output schema/tool definitions</td>
+<td style="text-align:right">
+5k</td>
+</tr>
+<tr>
+<td>
+<a class="term" href="glossary.html#few-shot-example" data-term="few-shot-example">Few-shot examples</a></td>
+<td style="text-align:right">
+8k</td>
+</tr>
+<tr>
+<td>
+Retrieved evidence</td>
+<td style="text-align:right">
+40k</td>
+</tr>
+<tr>
+<td>
+Conversation state</td>
+<td style="text-align:right">
+25k</td>
+</tr>
+<tr>
+<td>
+User request and metadata</td>
+<td style="text-align:right">
+2k</td>
+</tr>
+<tr>
+<td>
+Output allowance</td>
+<td style="text-align:right">
+15k</td>
+</tr>
+</tbody>
+</table></div>
+<p>
+The exact numbers depend on the application. The discipline matters more than the example. Without budgets, context construction tends to accrete. Every team adds "just one more" instruction, example, memory block, or retrieved field. Eventually the prompt becomes a landfill with a schema at the bottom. Budgeting forces trade-offs into the open.</p>
+<h2 id="s2-11"><span class="num">2.11</span> Compression Techniques<a class="anchor" href="#s2-11" aria-label="Link to this section">#</a></h2>
+<p>
+Compression is not merely shortening text. Good compression preserves decision-relevant information while removing tokens that do not change behaviour.</p>
+<h3 id="instruction-compression">Instruction Compression<a class="anchor" href="#instruction-compression" aria-label="Link to this section">#</a></h3>
+<p>
+Verbose:</p>
+<div class="code" data-lang=""><pre tabindex="0"><code>Please carefully review the following content and provide a concise but
+complete summary while ensuring accuracy and preserving all important details.</code></pre></div>
+<p>
+Compressed:</p>
+<div class="code" data-lang=""><pre tabindex="0"><code>Summarise accurately. Preserve key details.</code></pre></div>
+<p>
+Instruction compression should remove politeness padding, redundant phrasing, and generic filler. It should not remove constraints that affect behaviour.</p>
+<h3 id="conversation-compression">Conversation Compression<a class="anchor" href="#conversation-compression" aria-label="Link to this section">#</a></h3>
+<p>
+Long conversations should not be resent indefinitely.</p>
+<p>
+Use rolling summaries or state objects:</p>
+<div class="code" data-lang=""><pre tabindex="0"><code>Session state:
+- User prefers Python examples.
+- Current project: fraud detection pipeline.
+- Resolved: API authentication issue.
+- Open issue: streaming parser emits partial JSON.</code></pre></div>
+<p>
+The state must be maintained carefully. Bad summaries can become durable lies.</p>
+<h3 id="retrieval-compression">Retrieval Compression<a class="anchor" href="#retrieval-compression" aria-label="Link to this section">#</a></h3>
+<p>
+Raw retrieval often contains entire sections when only a clause matters.</p>
+<p>
+Better:</p>
+<div class="code" data-lang=""><pre tabindex="0"><code>Source: contract_14.md
+Clause: termination notice
+Relevant text: "Either party may terminate with 30 days' written notice."</code></pre></div>
+<p>
+This reduces token load and improves evidence density.</p>
+<h3 id="example-compression">Example Compression<a class="anchor" href="#example-compression" aria-label="Link to this section">#</a></h3>
+<p>
+Few-shot examples are powerful and expensive.</p>
+<p>
+A full conversational demonstration may be unnecessary when compact input/output pairs teach the pattern:</p>
+<div class="code" data-lang=""><pre tabindex="0"><code>Input: "Refund requested after 45 days"
+Output: {"category":"billing","policy_issue":"outside_standard_window"}</code></pre></div>
+<p>
+Benchmark example count. Do not assume more examples always help.</p>
+<h2 id="s2-12"><span class="num">2.12</span> Few-Shot Token Economics<a class="anchor" href="#s2-12" aria-label="Link to this section">#</a></h2>
+<p>
+Few-shot examples are one of the largest discretionary line items in a <a class="term" href="glossary.html#context-budget" data-term="context-budget">context budget</a>. A single demonstration of a nested extraction can cost more tokens than the instruction, the schema, and the user request combined, and it is charged on every call.</p>
+<p>
+That makes example count a budgeting decision as much as a quality one. The relevant number is not how much a set of examples helps, but how much it helps per thousand tokens it occupies - because those tokens are taken from retrieval, conversation state, and output allowance, which were also buying something.</p>
+<p>
+<a class="ref" href="chapter-07.html">Chapter 7</a> covers how to measure that trade-off and where the returns flatten. The economics point here is narrower: examples are a recurring cost, not a one-time setup, and they compete with every other consumer of the window.</p>
+<h2 id="s2-13"><span class="num">2.13</span> Output Tokens Matter Too<a class="anchor" href="#s2-13" aria-label="Link to this section">#</a></h2>
+<p>
+Developers often obsess over input prompt size and forget output budget. Output tokens are usually slower and may be priced differently from input tokens. They also affect user experience and downstream parsing.</p>
+<p>
+Unbounded generation causes:</p>
+<ul>
+<li>
+latency spikes</li>
+<li>
+cost spikes</li>
+<li>
+verbose answers</li>
+<li>
+schema drift</li>
+<li>
+incomplete streams</li>
+<li>
+poor UX</li>
+</ul>
+<p>
+Control output through:</p>
+<ul>
+<li>
+schema fields</li>
+<li>
+explicit length constraints</li>
+<li>
+maximum output token settings</li>
+<li>
+<a class="term" href="glossary.html#stop-condition-stop-sequence" data-term="stop-condition-stop-sequence">stop conditions</a> where appropriate</li>
+<li>
+task-specific verbosity policy</li>
+<li>
+post-generation validation</li>
+</ul>
+<p>
+Do not ask for "complete detail" unless you are prepared to pay for it and parse it.</p>
+<h2 id="s2-14"><span class="num">2.14</span> Cross-Provider Token and Context Differences<a class="anchor" href="#s2-14" aria-label="Link to this section">#</a></h2>
+<p>
+Token counts do not port cleanly across providers, or between generations of one provider's models. A new tokeniser can count the same text differently, which moves both cost and the point at which a prompt overflows. Re-measure budgets at every migration, using the target provider's own counter.</p>
+<p>
+Truncation, streaming, caching, and cost profile differ too. In practice:</p>
+<ul>
+<li>
+A prompt that fits on one provider may overflow on another.</li>
+<li>
+JSON, XML, Markdown, and code may tokenise differently.</li>
+<li>
+Long-context performance may differ even when capacity looks similar.</li>
+<li>
+<a class="term" href="glossary.html#context-caching" data-term="context-caching">Context caching</a> can change the economics of repeated static prompts.</li>
+<li>
+Output length controls may behave differently.</li>
+</ul>
+<p>
+Treat provider migration as an engineering project, not a string copy.</p>
+<p>
+Measure:</p>
+<ul>
+<li>
+input tokens</li>
+<li>
+output tokens</li>
+<li>
+latency</li>
+<li>
+schema failure rate</li>
+<li>
+answer quality</li>
+<li>
+cost per successful task</li>
+<li>
+truncation and refusal patterns</li>
+</ul>
+<p>
+The cheapest model is the one with the lowest cost per reliably completed task, which is rarely the one with the lowest per-token price.</p>
+<h2 id="s2-15"><span class="num">2.15</span> Measuring Tokens Programmatically<a class="anchor" href="#s2-15" aria-label="Link to this section">#</a></h2>
+<p>
+Never rely only on estimates in production.</p>
+<p>
+At minimum, log:</p>
+<ul>
+<li>
+prompt version</li>
+<li>
+model/provider</li>
+<li>
+input token count</li>
+<li>
+output token count</li>
+<li>
+cached token count if available</li>
+<li>
+retrieval token count</li>
+<li>
+conversation-state token count</li>
+<li>
+latency</li>
+<li>
+cost estimate</li>
+<li>
+validation result</li>
+<li>
+evaluation outcome where available</li>
+</ul>
+<p>
+Use provider token counters when available. Use local estimators only as approximations, especially when comparing providers.</p>
+<p>
+The production dashboard should answer:</p>
+<ul>
+<li>
+Which prompt versions are growing?</li>
+<li>
+Which context blocks consume the most tokens?</li>
+<li>
+Which retrieval paths waste context?</li>
+<li>
+Which tasks produce long outputs?</li>
+<li>
+Which model has the best cost per passing evaluation?</li>
+</ul>
+<p>
+Token observability turns optimisation from superstition into engineering.</p>
+<h2 id="s2-16"><span class="num">2.16</span> Chapter Mental Model Summary<a class="anchor" href="#s2-16" aria-label="Link to this section">#</a></h2>
+<p>
+Tokens are the resource units of LLM systems, and context windows are capacity limits, not guarantees of attention or reasoning. Because long context brings <a class="term" href="glossary.html#lost-in-the-middle" data-term="lost-in-the-middle">lost-in-the-middle</a> behaviour, dilution, and instruction competition, good systems budget, compress, measure, and route context deliberately.</p>
+<p>
+The next chapter covers the other end of the same call: how the model turns a distribution over tokens into the text you receive.</p>
+</article>
+<nav class="turn" aria-label="Previous and next"><a rel="prev" href="chapter-01.html"><span>Previous</span>Transformer Mechanics That Matter for Prompt Engineering</a><a rel="next" href="chapter-03.html"><span>Next</span>Autoregressive Generation, Sampling Theory, and Decoding Control</a></nav>
+
+</main>
+<aside class="here" aria-label="On this page"><p>On this page</p><ol><li><a href="#s2-1"><span class=num>2.1</span> Models Do Not Read Text</a></li><li><a href="#s2-2"><span class=num>2.2</span> Why Tokenisation Exists</a></li><li><a href="#s2-3"><span class=num>2.3</span> How BPE-Style Tokenisation Works</a></li><li><a href="#s2-4"><span class=num>2.4</span> Byte-Level Fallback</a></li><li><a href="#s2-5"><span class=num>2.5</span> Tokenisation Anomalies Developers Actually Hit</a></li><li><a href="#s2-6"><span class=num>2.6</span> Tokens Are the Currency of Inference</a></li><li><a href="#s2-7"><span class=num>2.7</span> Context Windows Are Capacity, Not Understanding</a></li><li><a href="#s2-8"><span class=num>2.8</span> The Context Budget Model</a></li><li><a href="#s2-9"><span class=num>2.9</span> Long-Context Failure Modes</a></li><li><a href="#s2-10"><span class=num>2.10</span> Prompt Budgeting</a></li><li><a href="#s2-11"><span class=num>2.11</span> Compression Techniques</a></li><li><a href="#s2-12"><span class=num>2.12</span> Few-Shot Token Economics</a></li><li><a href="#s2-13"><span class=num>2.13</span> Output Tokens Matter Too</a></li><li><a href="#s2-14"><span class=num>2.14</span> Cross-Provider Token and Context Differences</a></li><li><a href="#s2-15"><span class=num>2.15</span> Measuring Tokens Programmatically</a></li><li><a href="#s2-16"><span class=num>2.16</span> Chapter Mental Model Summary</a></li></ol></aside>
+</div>
+</body>
+</html>

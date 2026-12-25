@@ -1,0 +1,604 @@
+<!doctype html>
+<html lang="en-GB" data-report="https://github.com/iskoni/prompts-in-production/issues/new">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chapter 10: Prompt Reliability Engineering | Production Prompt Engineering for Professional Developers</title>
+<meta name="description" content="Prompt reliability comes from treating prompts as production artifacts: specified, reviewed, versioned, tested, monitored, and revised under change control">
+<meta name="author" content="Maksim Gavrilkov">
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/book.css">
+<script src="assets/theme.js"></script>
+<script src="assets/book.js" defer></script>
+</head>
+<body data-page="chapter-10" class="on-chapter">
+<a class="skip" href="#main">Skip to the text</a>
+<header class="bar">
+<button class="menu" aria-expanded="false" aria-controls="contents">Contents</button>
+<a class="home" href="index.html">Production Prompt Engineering</a>
+<button class="find" aria-haspopup="dialog">Search <kbd>/</kbd></button>
+<button class="theme" aria-label="Change colour theme">Theme</button>
+<div class="progress" aria-hidden="true"></div>
+</header>
+<div class="layout">
+<nav id="contents" aria-label="Contents">
+<a href="index.html">Contents</a>
+<a href="about.html">About this book</a>
+<details><summary><span class="num">I</span> LLM Foundations for Developers</summary><ol>
+<li><a href="part-1.html" data-page="part-1"><span class="num"></span> Introduction</a></li>
+<li><a href="chapter-01.html" data-page="chapter-01"><span class="num">1</span> Transformer Mechanics That Matter for Prompt Engineering</a></li>
+<li><a href="chapter-02.html" data-page="chapter-02"><span class="num">2</span> Tokenisation, Context Windows, and Prompt Economics</a></li>
+<li><a href="chapter-03.html" data-page="chapter-03"><span class="num">3</span> Autoregressive Generation, Sampling Theory, and Decoding Control</a></li>
+<li><a href="chapter-04.html" data-page="chapter-04"><span class="num">4</span> Instruction Hierarchies, Context Construction, and Prompt Control Surfaces</a></li>
+</ol></details>
+<details open><summary><span class="num">II</span> Core Prompt Design</summary><ol>
+<li><a href="part-2.html" data-page="part-2"><span class="num"></span> Introduction</a></li>
+<li><a href="chapter-05.html" data-page="chapter-05"><span class="num">5</span> The PROMPT-Contract: Writing High-Reliability Instructions</a></li>
+<li><a href="chapter-06.html" data-page="chapter-06"><span class="num">6</span> Role Conditioning, Audience Modelling, and Behavioural Framing</a></li>
+<li><a href="chapter-07.html" data-page="chapter-07"><span class="num">7</span> Few-Shot Methodology: Examples as Latent Programs</a></li>
+<li><a href="chapter-08.html" data-page="chapter-08"><span class="num">8</span> Schema Design, Output Contracts, and Structured Generation</a></li>
+<li><a href="chapter-09.html" data-page="chapter-09"><span class="num">9</span> Context Engineering as a Discipline</a></li>
+<li><a href="chapter-10.html" data-page="chapter-10" aria-current="page"><span class="num">10</span> Prompt Reliability Engineering</a></li>
+</ol></details>
+<details><summary><span class="num">III</span> The Prompt Failure Atlas</summary><ol>
+<li><a href="part-3.html" data-page="part-3"><span class="num"></span> Introduction</a></li>
+<li><a href="chapter-11.html" data-page="chapter-11"><span class="num">11</span> Ambiguity, Scope, and Requirement Failures</a></li>
+<li><a href="chapter-12.html" data-page="chapter-12"><span class="num">12</span> Instruction Conflicts, Priority Failures, and Context Drift</a></li>
+<li><a href="chapter-13.html" data-page="chapter-13"><span class="num">13</span> Hallucination, Grounding Failures, and Evidence Discipline</a></li>
+<li><a href="chapter-14.html" data-page="chapter-14"><span class="num">14</span> Overconstraint, Underconstraint, Refusals, and Prompt Collapse</a></li>
+<li><a href="chapter-15.html" data-page="chapter-15"><span class="num">15</span> Prompt Ablation, Mutation Testing, and Comparative Debugging</a></li>
+</ol></details>
+<details><summary><span class="num">IV</span> Advanced Prompt Architectures</summary><ol>
+<li><a href="part-4.html" data-page="part-4"><span class="num"></span> Introduction</a></li>
+<li><a href="chapter-16.html" data-page="chapter-16"><span class="num">16</span> Multi-Stage Prompting, Chaining, and Decomposition</a></li>
+<li><a href="chapter-17.html" data-page="chapter-17"><span class="num">17</span> Reasoning Prompting and Structured Deliberation</a></li>
+<li><a href="chapter-18.html" data-page="chapter-18"><span class="num">18</span> Critic, Verifier, Repair, and Self-Review Loops</a></li>
+<li><a href="chapter-19.html" data-page="chapter-19"><span class="num">19</span> Planner-Executor and Router Architectures</a></li>
+<li><a href="chapter-20.html" data-page="chapter-20"><span class="num">20</span> Long-Context, Tool-Aware, and Retrieval-Aware Prompting</a></li>
+</ol></details>
+<details><summary><span class="num">V</span> API Integration and Application Engineering</summary><ol>
+<li><a href="part-5.html" data-page="part-5"><span class="num"></span> Introduction</a></li>
+<li><a href="chapter-21.html" data-page="chapter-21"><span class="num">21</span> Multi-Provider API Design and the Vendor Compliance Matrix</a></li>
+<li><a href="chapter-22.html" data-page="chapter-22"><span class="num">22</span> Structured Outputs in Practice: JSON Schema, Validation, and Repair</a></li>
+<li><a href="chapter-23.html" data-page="chapter-23"><span class="num">23</span> Streaming, State, Conversation Memory, and Context Lifecycles</a></li>
+<li><a href="chapter-24.html" data-page="chapter-24"><span class="num">24</span> Reliability Mechanics: Retries, Rate Limits, Idempotency, Caching, and Cost Control</a></li>
+<li><a href="chapter-25.html" data-page="chapter-25"><span class="num">25</span> The Evaluation-First Development Workflow</a></li>
+</ol></details>
+<details><summary><span class="num">VI</span> Common Application Patterns</summary><ol>
+<li><a href="part-6.html" data-page="part-6"><span class="num"></span> Introduction</a></li>
+<li><a href="chapter-26.html" data-page="chapter-26"><span class="num">26</span> Extraction, Classification, and Transformation Systems</a></li>
+<li><a href="chapter-27.html" data-page="chapter-27"><span class="num">27</span> Summarisation, Synthesis, and Report Generation Systems</a></li>
+<li><a href="chapter-28.html" data-page="chapter-28"><span class="num">28</span> Coding Assistants and AI Development Workflows</a></li>
+<li><a href="chapter-29.html" data-page="chapter-29"><span class="num">29</span> Copilots, Human-in-the-Loop Interfaces, and Workflow Automation</a></li>
+<li><a href="chapter-30.html" data-page="chapter-30"><span class="num">30</span> Customer Support, Internal Knowledge, and Operational Assistants</a></li>
+</ol></details>
+<details><summary><span class="num">VII</span> Retrieval-Augmented Generation</summary><ol>
+<li><a href="part-7.html" data-page="part-7"><span class="num"></span> Introduction</a></li>
+<li><a href="chapter-31.html" data-page="chapter-31"><span class="num">31</span> RAG Fundamentals: Embeddings, Chunking, Indexing, and Retrieval Strategy</a></li>
+<li><a href="chapter-32.html" data-page="chapter-32"><span class="num">32</span> Context Packing, Evidence Selection, Citations, and Grounded Generation</a></li>
+<li><a href="chapter-33.html" data-page="chapter-33"><span class="num">33</span> RAG Evaluation, Failure Analysis, and Retrieval Security</a></li>
+</ol></details>
+<details><summary><span class="num">VIII</span> Agents, Tools, PromptOps, and Production Security</summary><ol>
+<li><a href="part-8.html" data-page="part-8"><span class="num"></span> Introduction</a></li>
+<li><a href="chapter-34.html" data-page="chapter-34"><span class="num">34</span> Tool Calling, Function Interfaces, and MCP</a></li>
+<li><a href="chapter-35.html" data-page="chapter-35"><span class="num">35</span> Agent Loops, Action Policies, State Machines, and Memory</a></li>
+<li><a href="chapter-36.html" data-page="chapter-36"><span class="num">36</span> Multi-Agent Systems, Human Escalation, and Agent Safety Boundaries</a></li>
+<li><a href="chapter-37.html" data-page="chapter-37"><span class="num">37</span> Prompt Injection, Indirect Injection, and Adversarial Robustness</a></li>
+<li><a href="chapter-38.html" data-page="chapter-38"><span class="num">38</span> Tool Abuse, Permission Boundaries, Sandboxing, and Secret Handling</a></li>
+<li><a href="chapter-39.html" data-page="chapter-39"><span class="num">39</span> PromptOps: Governance, Versioning, Reviews, Schema Migrations, and Evaluation Gates</a></li>
+<li><a href="chapter-40.html" data-page="chapter-40"><span class="num">40</span> Prompt Optimisation in Practice: Golden Datasets, APE/OPRO-Style Search, and Empirical Tuning</a></li>
+</ol></details>
+<details><summary><span class="num">IX</span> Portfolio of Case Studies and Labs</summary><ol>
+<li><a href="part-9.html" data-page="part-9"><span class="num"></span> Introduction</a></li>
+<li><a href="portfolio-01.html" data-page="portfolio-01"><span class="num">1</span> Case Study: Enterprise RAG Assistant</a></li>
+<li><a href="portfolio-02.html" data-page="portfolio-02"><span class="num">2</span> Case Study: Production Extraction Pipeline</a></li>
+<li><a href="portfolio-03.html" data-page="portfolio-03"><span class="num">3</span> Case Study: Coding Copilot</a></li>
+<li><a href="portfolio-04.html" data-page="portfolio-04"><span class="num">4</span> Case Study: Research Agent</a></li>
+<li><a href="portfolio-05.html" data-page="portfolio-05"><span class="num">5</span> Case Study: Customer Support System</a></li>
+<li><a href="portfolio-06.html" data-page="portfolio-06"><span class="num">6</span> Lab: Prompt Repair</a></li>
+<li><a href="portfolio-07.html" data-page="portfolio-07"><span class="num">7</span> Lab: Evaluation</a></li>
+<li><a href="portfolio-08.html" data-page="portfolio-08"><span class="num">8</span> Lab: API Integration</a></li>
+<li><a href="portfolio-09.html" data-page="portfolio-09"><span class="num">9</span> Lab: Agent Debugging</a></li>
+<li><a href="portfolio-10.html" data-page="portfolio-10"><span class="num">10</span> Lab: Security Red Team</a></li>
+<li><a href="portfolio-11.html" data-page="portfolio-11"><span class="num">11</span> Companion Artifacts</a></li>
+<li><a href="portfolio-12.html" data-page="portfolio-12"><span class="num">12</span> Mastery Checklist</a></li>
+</ol></details>
+<a href="epilogue.html">Epilogue: The Future of Prompt Engineering</a>
+<a href="glossary.html">Glossary</a>
+<a href="further-reading.html">Further Reading</a>
+<a href="book-index.html">Index</a>
+<a href="templates.html">Templates and tools</a>
+</nav>
+<main id="main" tabindex="-1">
+<article>
+<p class="eyebrow">Chapter 10</p>
+<h1>Prompt Reliability Engineering</h1>
+<p>
+Prompt reliability comes from treating prompts as production artifacts: specified, reviewed, versioned, tested, monitored, and revised under change control. No single sentence achieves it.</p>
+<p>
+Part II closes by turning the previous chapters into an engineering workflow. The <a class="term" href="glossary.html#prompt-contract" data-term="prompt-contract">PROMPT-Contract</a> supplies the behavioural interface, <a class="term" href="glossary.html#role-conditioning" data-term="role-conditioning">role conditioning</a> the operating frame, <a class="term" href="glossary.html#few-shot-example" data-term="few-shot-example">few-shot examples</a> the latent behaviour, schemas the <a class="term" href="glossary.html#output-contract" data-term="output-contract">Output Contract</a>, and <a class="term" href="glossary.html#context-engineering" data-term="context-engineering">context engineering</a> the runtime environment.</p>
+<p>
+Reliability engineering asks: How do we keep all of that working when inputs change, models change, providers change, policies change, and users behave creatively?</p>
+<h2 id="s10-1"><span class="num">10.1</span> Reliability Is Behavioural Stability<a class="anchor" href="#s10-1" aria-label="Link to this section">#</a></h2>
+<p>
+In ordinary software, reliability often means the system returns the same result for the same input. With LLMs, reliability is subtler.</p>
+<p>
+You may not need byte-for-byte identical output. You usually need stable behaviour across acceptable variation:</p>
+<ul>
+<li>
+the right task is performed</li>
+<li>
+the right evidence is used</li>
+<li>
+the right schema is followed</li>
+<li>
+unsafe actions are refused or escalated</li>
+<li>
+uncertainty is handled consistently</li>
+<li>
+tone fits the product context</li>
+<li>
+downstream software can consume the result</li>
+</ul>
+<p>
+Reliable prompts do not eliminate variation. They bound it.</p>
+<h2 id="s10-2"><span class="num">10.2</span> The Reliability Surface<a class="anchor" href="#s10-2" aria-label="Link to this section">#</a></h2>
+<p>
+A production prompt has many reliability surfaces:</p>
+<ul>
+<li>
+instruction compliance</li>
+<li>
+output format compliance</li>
+<li>
+factual grounding</li>
+<li>
+label consistency</li>
+<li>
+tool selection</li>
+<li>
+refusal behaviour</li>
+<li>
+latency</li>
+<li>
+token cost</li>
+<li>
+security posture</li>
+<li>
+provider portability</li>
+<li>
+behaviour under missing information</li>
+<li>
+behaviour under adversarial input</li>
+</ul>
+<p>
+If you optimise only one surface, you can damage another. For example, making instructions stricter may improve schema compliance but increase false refusals. Adding examples may improve label accuracy but increase cost and reduce room for retrieved evidence. Lowering temperature, on a model that allows it, may improve consistency but reduce robustness on open-ended synthesis. Reliability engineering is trade-off management.</p>
+<h2 id="s10-3"><span class="num">10.3</span> Reliability Budgets<a class="anchor" href="#s10-3" aria-label="Link to this section">#</a></h2>
+<p>
+A <a class="term" href="glossary.html#reliability-budget" data-term="reliability-budget">reliability budget</a> makes acceptable failure explicit.</p>
+<p>
+Example:</p>
+<div class="code" data-lang="YAML"><pre tabindex="0"><code><span class="nt">workflow</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">ticket_triage</span>
+<span class="nt">reliability_budget</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">schema_invalid_rate</span><span class="p">:</span><span class="w"> </span><span class="s">"&lt;</span><span class="nv"> </span><span class="s">1%"</span>
+<span class="w">  </span><span class="nt">wrong_category_rate</span><span class="p">:</span><span class="w"> </span><span class="s">"&lt;</span><span class="nv"> </span><span class="s">3%"</span>
+<span class="w">  </span><span class="nt">missed_security_escalation_rate</span><span class="p">:</span><span class="w"> </span><span class="s">"0%"</span>
+<span class="w">  </span><span class="nt">unsupported_claim_rate</span><span class="p">:</span><span class="w"> </span><span class="s">"&lt;</span><span class="nv"> </span><span class="s">0.5%"</span>
+<span class="w">  </span><span class="nt">p95_latency_ms</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">3000</span>
+<span class="w">  </span><span class="nt">max_cost_per_request_usd</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">0.04</span></code></pre></div>
+<p>
+A rate in a budget is only as good as the sample behind it: checking "&lt; 0.5%" takes hundreds of cases, not dozens (<a class="ref" href="chapter-25.html#s25-7">Section 25.7</a>). The exact numbers depend on the workflow. A creative drafting assistant can tolerate more variation than a security escalation classifier. A batch research workflow can tolerate more latency than an interactive support assistant.</p>
+<p>
+Budgets clarify trade-offs:</p>
+<ul>
+<li>
+If schema failures are too high, strengthen <a class="term" href="glossary.html#structured-output" data-term="structured-output">structured output</a> and validation.</li>
+<li>
+If cost is too high, compress context or remove low-value examples.</li>
+<li>
+If false refusals are too high, revise constraints and <a class="term" href="glossary.html#failure-policy" data-term="failure-policy">Failure Policy</a>.</li>
+<li>
+If missed escalations are unacceptable, route more cases to human review.</li>
+</ul>
+<p>
+Without budgets, reliability debates become taste debates. With budgets, the team can ask: did this prompt version stay inside the envelope?</p>
+<h2 id="s10-4"><span class="num">10.4</span> The Prompt Reliability Loop<a class="anchor" href="#s10-4" aria-label="Link to this section">#</a></h2>
+<p>
+The loop below is the shape; <a class="ref" href="chapter-25.html">Chapter 25</a> is the practice. <a class="term" href="glossary.html#golden-dataset" data-term="golden-dataset">Golden dataset</a> construction, blocking versus warning thresholds, LLM-judge calibration, and the release review all belong there. What follows is the reliability discipline a single prompt needs before it is worth building a harness around.</p>
+<p>
+A practical prompt reliability loop looks like this:</p>
+<figure id="fig-10-1"><div class="diagram" role="img" aria-label="Top-to-bottom cycle: define the PROMPT-Contract, create a golden dataset, run a baseline evaluation, change the prompt, schema, examples or context, run diff tests, review failures, version and release, monitor production, and feed incidents back into the dataset, which returns to the baseline evaluation step."><svg data-turned="" xmlns="http://www.w3.org/2000/svg" id="d326a5512c307" class="mermaid mermaid-flowchart" viewBox="0 0 325 734" width="100%" aria-hidden="true" data-mermaid-version="13.0.0" style="min-width:244px;max-width:325px;--_ff:var(--mermaid-fontFamily,Arial, 'Liberation Sans', Helvetica, sans-serif);--_fs:var(--mermaid-fontSize,15px);--_mb:var(--mermaid-mainBkg,var(--d-node));--_nb:var(--mermaid-nodeBorder,var(--d-edge));--_nt:var(--mermaid-nodeTextColor,var(--d-text));--_sw:var(--mermaid-strokeWidth,1px);--_l:var(--mermaid-lineColor,var(--d-line));--_ah:var(--mermaid-arrowheadColor,var(--d-line))" font-family="var(--_ff)" font-size="var(--_fs)"><g class="edgePaths" fill="none" stroke="var(--_l)" stroke-width="var(--_sw)" stroke-linecap="round"><g class="edge flowchart-link edge-thickness-normal edge-pattern-solid" data-id="L_A_B_0" data-ast="e:A&gt;B"><path d="M199.74,50L199.74,81" fill="none"/><path class="marker" d="M199.74,88L195.74,80L203.74,80Z" fill="var(--_ah)" stroke="none"/></g><g class="edge flowchart-link edge-thickness-normal edge-pattern-solid" data-id="L_B_C_0" data-ast="e:B&gt;C"><path d="M199.74,130L199.74,161" fill="none"/><path class="marker" d="M199.74,168L195.74,160L203.74,160Z" fill="var(--_ah)" stroke="none"/></g><g class="edge flowchart-link edge-thickness-normal edge-pattern-solid" data-id="L_C_D_0" data-ast="e:C&gt;D"><path d="M126.83,210L126.83,241" fill="none"/><path class="marker" d="M126.83,248L122.83,240L130.83,240Z" fill="var(--_ah)" stroke="none"/></g><g class="edge flowchart-link edge-thickness-normal edge-pattern-solid" data-id="L_D_E_0" data-ast="e:D&gt;E"><path d="M126.83,308L126.83,339" fill="none"/><path class="marker" d="M126.83,346L122.83,338L130.83,338Z" fill="var(--_ah)" stroke="none"/></g><g class="edge flowchart-link edge-thickness-normal edge-pattern-solid" data-id="L_E_F_0" data-ast="e:E&gt;F"><path d="M126.83,388L126.83,419" fill="none"/><path class="marker" d="M126.83,426L122.83,418L130.83,418Z" fill="var(--_ah)" stroke="none"/></g><g class="edge flowchart-link edge-thickness-normal edge-pattern-solid" data-id="L_F_G_0" data-ast="e:F&gt;G"><path d="M126.83,468L126.83,499" fill="none"/><path class="marker" d="M126.83,506L122.83,498L130.83,498Z" fill="var(--_ah)" stroke="none"/></g><g class="edge flowchart-link edge-thickness-normal edge-pattern-solid" data-id="L_G_H_0" data-ast="e:G&gt;H"><path d="M126.83,548L126.83,579" fill="none"/><path class="marker" d="M126.83,586L122.83,578L130.83,578Z" fill="var(--_ah)" stroke="none"/></g><g class="edge flowchart-link edge-thickness-normal edge-pattern-solid" data-id="L_H_I_0" data-ast="e:H&gt;I"><path d="M126.83,628L126.83,659" fill="none"/><path class="marker" d="M126.83,666L122.83,658L130.83,658Z" fill="var(--_ah)" stroke="none"/></g><g class="edge flowchart-link edge-thickness-normal edge-pattern-solid" data-id="L_I_C_0" data-ast="e:I&gt;C"><path d="M272.65,666L272.65,217" fill="none"/><path class="marker" d="M272.65,210L276.65,218L268.65,218Z" fill="var(--_ah)" stroke="none"/></g></g><g class="edgeLabels"/><g class="nodes" fill="var(--_nt)"><g class="node default" data-id="A" data-ast="n:A" transform="translate(199.74,29)"><rect x="-116.36" y="-21" width="232.72" height="42" fill="var(--_mb)" stroke="var(--_nb)" stroke-width="var(--_sw)"/><text x="0" y="5" text-anchor="middle">Define PROMPT-Contract</text></g><g class="node default" data-id="B" data-ast="n:B" transform="translate(199.74,109)"><rect x="-107.61" y="-21" width="215.21" height="42" fill="var(--_mb)" stroke="var(--_nb)" stroke-width="var(--_sw)"/><text x="0" y="5" text-anchor="middle">Create golden dataset</text></g><g class="node default" data-id="C" data-ast="n:C" transform="translate(199.74,189)"><rect x="-90.3" y="-21" width="180.59" height="42" fill="var(--_mb)" stroke="var(--_nb)" stroke-width="var(--_sw)"/><text x="0" y="5" text-anchor="middle">Run baseline eval</text></g><g class="node default" data-id="D" data-ast="n:D" transform="translate(126.83,278)"><rect x="-118.83" y="-30" width="237.65" height="60" fill="var(--_mb)" stroke="var(--_nb)" stroke-width="var(--_sw)"/><text text-anchor="middle" xml:space="preserve"><tspan x="0" y="-4">Change prompt, schema,</tspan><tspan x="0" y="14">examples, or context</tspan></text></g><g class="node default" data-id="E" data-ast="n:E" transform="translate(126.83,367)"><rect x="-84" y="-21" width="168" height="42" fill="var(--_mb)" stroke="var(--_nb)" stroke-width="var(--_sw)"/><text x="0" y="5" text-anchor="middle">Run diff tests</text></g><g class="node default" data-id="F" data-ast="n:F" transform="translate(126.83,447)"><rect x="-84" y="-21" width="168" height="42" fill="var(--_mb)" stroke="var(--_nb)" stroke-width="var(--_sw)"/><text x="0" y="5" text-anchor="middle">Review failures</text></g><g class="node default" data-id="G" data-ast="n:G" transform="translate(126.83,527)"><rect x="-97.81" y="-21" width="195.61" height="42" fill="var(--_mb)" stroke="var(--_nb)" stroke-width="var(--_sw)"/><text x="0" y="5" text-anchor="middle">Version and release</text></g><g class="node default" data-id="H" data-ast="n:H" transform="translate(126.83,607)"><rect x="-95.17" y="-21" width="190.33" height="42" fill="var(--_mb)" stroke="var(--_nb)" stroke-width="var(--_sw)"/><text x="0" y="5" text-anchor="middle">Monitor production</text></g><g class="node default" data-id="I" data-ast="n:I" transform="translate(199.74,696)"><rect x="-115.26" y="-30" width="230.51" height="60" fill="var(--_mb)" stroke="var(--_nb)" stroke-width="var(--_sw)"/><text text-anchor="middle" xml:space="preserve"><tspan x="0" y="-4">Feed incidents back into</tspan><tspan x="0" y="14">dataset</tspan></text></g></g></svg></div><figcaption><b>Figure 10.1</b> The loop closes only when production incidents re-enter the dataset.</figcaption><details class="alt"><summary>Description</summary><p>Top-to-bottom cycle: define the PROMPT-Contract, create a golden dataset, run a baseline evaluation, change the prompt, schema, examples or context, run diff tests, review failures, version and release, monitor production, and feed incidents back into the dataset, which returns to the baseline evaluation step.</p></details></figure>
+<p>
+The reliability habit:</p>
+<p>
+A prompt change without an evaluation run is an unreviewed production deployment. This does not mean every prototype needs a full CI pipeline. It means any prompt that controls real product behaviour needs evidence before release.</p>
+<h2 id="s10-5"><span class="num">10.5</span> Prompt Linting<a class="anchor" href="#s10-5" aria-label="Link to this section">#</a></h2>
+<p>
+<a class="term" href="glossary.html#prompt-linting" data-term="prompt-linting">Prompt linting</a> catches common defects before evaluation. A prompt linter may be a checklist, a script, a reviewer rubric, or eventually a model-assisted review process. The point is to identify predictable flaws early.</p>
+<p>
+Common lint findings:</p>
+<ul>
+<li>
+vague objective</li>
+<li>
+missing Output Contract</li>
+<li>
+undefined audience</li>
+<li>
+conflicting instructions</li>
+<li>
+unbounded role authority</li>
+<li>
+no uncertainty policy</li>
+<li>
+no failure path</li>
+<li>
+schema examples disagree with schema</li>
+<li>
+retrieved context not labelled as untrusted</li>
+<li>
+<a class="term" href="glossary.html#tool-policy" data-term="tool-policy">tool policy</a> mixed with user data</li>
+<li>
+prompt contains obsolete provider-specific assumptions</li>
+<li>
+prompt includes secrets or unnecessary private data</li>
+</ul>
+<p>
+Linting does not prove a prompt works. It prevents obvious mistakes from reaching the expensive part of testing.</p>
+<h2 id="s10-6"><span class="num">10.6</span> Ambiguity Budget<a class="anchor" href="#s10-6" aria-label="Link to this section">#</a></h2>
+<p>
+Every prompt has an <a class="term" href="glossary.html#ambiguity-budget" data-term="ambiguity-budget">ambiguity budget</a>. A creative writing assistant can tolerate stylistic variation; a payment-dispute classifier cannot tolerate open-ended label invention. The stricter the downstream consumer, the lower the budget.</p>
+<p>
+High ambiguity budget:</p>
+<div class="code" data-lang=""><pre tabindex="0"><code>Draft three possible product announcement openings.</code></pre></div>
+<p>
+Low ambiguity budget:</p>
+<div class="code" data-lang=""><pre tabindex="0"><code>Classify the transaction dispute into exactly one allowed regulatory category.
+Return only the schema object.</code></pre></div>
+<p>
+Do not apply the same prompt style to both. Reliability begins with knowing how much freedom the model is allowed to have.</p>
+<h2 id="s10-7"><span class="num">10.7</span> Constraint Design<a class="anchor" href="#s10-7" aria-label="Link to this section">#</a></h2>
+<p>
+Constraints are necessary, but they can become self-defeating.</p>
+<p>
+Weak constraint:</p>
+<div class="code" data-lang=""><pre tabindex="0"><code>Be accurate.</code></pre></div>
+<p>
+Better:</p>
+<div class="code" data-lang=""><pre tabindex="0"><code>Use only facts present in the supplied evidence.
+If the evidence does not support an answer, set answer_status to
+"insufficient_evidence".</code></pre></div>
+<p>
+Weak <a class="term" href="glossary.html#negative-constraint" data-term="negative-constraint">negative constraint</a>:</p>
+<div class="code" data-lang=""><pre tabindex="0"><code>Do not hallucinate.</code></pre></div>
+<p>
+Better:</p>
+<div class="code" data-lang=""><pre tabindex="0"><code>Every factual claim in answer must be supported by at least one evidence_id.
+Unsupported claims must be listed in unsupported_claims instead of included in
+answer.</code></pre></div>
+<p>
+Good constraints are testable. They define observable behaviour. Bad constraints express wishes.</p>
+<h2 id="s10-8"><span class="num">10.8</span> Negative Instructions and Positive Alternatives<a class="anchor" href="#s10-8" aria-label="Link to this section">#</a></h2>
+<p>
+Negative instructions tell the model what not to do. They are sometimes necessary, especially for safety and scope. But a prompt composed mostly of prohibitions often leaves the model without a clear path.</p>
+<p>
+Weak:</p>
+<div class="code" data-lang=""><pre tabindex="0"><code>Do not be verbose.
+Do not mention internal policy.
+Do not make assumptions.
+Do not include irrelevant details.
+Do not answer if uncertain.</code></pre></div>
+<p>
+Better:</p>
+<div class="code" data-lang=""><pre tabindex="0"><code>Write at most five bullet points.
+Use only customer-visible policy.
+If required information is missing, return:
+{
+  "missing_information": [...],
+  "answer_status": "needs_more_information"
+}</code></pre></div>
+<p>
+For every important "do not", ask whether the prompt also defines the desired alternative (Section 5.6.2).</p>
+<h2 id="s10-9"><span class="num">10.9</span> Prompt Reviews<a class="anchor" href="#s10-9" aria-label="Link to this section">#</a></h2>
+<p>
+Prompts deserve code review when they affect production behaviour.</p>
+<p>
+A useful prompt review asks:</p>
+<ul>
+<li>
+What user workflow does this prompt control?</li>
+<li>
+What failure would hurt customers or operators?</li>
+<li>
+What changed from the previous version?</li>
+<li>
+What dataset was used for evaluation?</li>
+<li>
+Which failures remain acceptable?</li>
+<li>
+Which model and provider versions were tested?</li>
+<li>
+Does the Output Contract require migration?</li>
+<li>
+Does this change affect security boundaries?</li>
+</ul>
+<p>
+Review diffs should be readable. Store prompts in files or structured configuration, not as buried string literals scattered through application code. Prompt review is part of <a class="term" href="glossary.html#promptops" data-term="promptops">PromptOps</a>, but the habit starts here.</p>
+<h2 id="s10-10"><span class="num">10.10</span> Versioning Prompts<a class="anchor" href="#s10-10" aria-label="Link to this section">#</a></h2>
+<p>
+Prompts should have versions for the same reason APIs have versions: behaviour changes.</p>
+<p>
+Version at least:</p>
+<ul>
+<li>
+PROMPT-Contract</li>
+<li>
+output schema</li>
+<li>
+example set</li>
+<li>
+context packer</li>
+<li>
+model/provider configuration</li>
+<li>
+evaluation dataset</li>
+</ul>
+<p>
+A release record might include:</p>
+<div class="code" data-lang="YAML"><pre tabindex="0"><code><span class="nt">prompt_id</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">ticket_triage</span>
+<span class="nt">prompt_version</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">2.3.0</span>
+<span class="nt">schema_version</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">ticket_triage.v2</span>
+<span class="nt">model_profile</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">provider_a.structured_json</span>
+<span class="nt">context_packer_version</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">1.4.1</span>
+<span class="nt">golden_dataset_version</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">2026-06-16</span>
+<span class="nt">release_notes</span><span class="p">:</span>
+<span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">tightened urgency labels</span>
+<span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">added missing-information path</span>
+<span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">improved duplicate-charge examples</span></code></pre></div>
+<p>
+Without versioning, debugging becomes archaeology.</p>
+<h2 id="s10-11"><span class="num">10.11</span> Regression Testing<a class="anchor" href="#s10-11" aria-label="Link to this section">#</a></h2>
+<p>
+Prompt regressions are often non-obvious.</p>
+<p>
+A change made to improve one case can break another:</p>
+<ul>
+<li>
+adding examples improves common labels but harms rare labels</li>
+<li>
+stronger refusal policy blocks valid support requests</li>
+<li>
+shorter context reduces cost but removes key evidence</li>
+<li>
+schema simplification breaks downstream analytics</li>
+<li>
+provider migration changes tone or tool-call frequency</li>
+</ul>
+<p>
+<a class="term" href="glossary.html#regression-testing" data-term="regression-testing">Regression tests</a> should include:</p>
+<ul>
+<li>
+common happy paths</li>
+<li>
+boundary cases</li>
+<li>
+missing-information cases</li>
+<li>
+adversarial cases</li>
+<li>
+long-context cases</li>
+<li>
+schema edge cases</li>
+<li>
+provider comparison cases</li>
+</ul>
+<p>
+Do not evaluate only on examples that motivated the latest change. That produces local improvement and global decay.</p>
+<h2 id="s10-12"><span class="num">10.12</span> Testing Beyond the Golden Path<a class="anchor" href="#s10-12" aria-label="Link to this section">#</a></h2>
+<p>
+Regression cases prove that known behaviour survives a change. Two further techniques probe something different: whether the prompt learned the task, or merely latched onto surface cues.</p>
+<p>
+<a class="term" href="glossary.html#metamorphic-test" data-term="metamorphic-test">Metamorphic tests</a> hold meaning constant and vary the surface. Paraphrase the request, reorder retrieved chunks, rename entities while preserving structure, add plausible but irrelevant context. Behaviour that shifts under a transformation which preserved every relevant fact is behaviour resting on the wrong signal. Ablation removes one part of the prompt - the role, the examples, the final reminder, the schema description - and measures what changed. A section whose removal changes nothing is dead weight. A section whose removal improves results is fighting the rest of the contract.</p>
+<p>
+Both are diagnostic methods rather than release gates, and <a class="ref" href="chapter-15.html">Chapter 15</a> develops them as such. Reach for them when a prompt behaves inconsistently across inputs that should be equivalent.</p>
+<h2 id="s10-13"><span class="num">10.13</span> Release Gates and Rollback<a class="anchor" href="#s10-13" aria-label="Link to this section">#</a></h2>
+<p>
+Prompt releases need gates.</p>
+<p>
+A release gate might require:</p>
+<div class="code" data-lang="YAML"><pre tabindex="0"><code><span class="nt">prompt_release_gate</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">required_checks</span><span class="p">:</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">lint_passed</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">golden_dataset_passed</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">security_payload_suite_passed</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">schema_migration_checked</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">cost_delta_within_budget</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">latency_delta_within_budget</span>
+<span class="w">  </span><span class="nt">block_when</span><span class="p">:</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">missed_security_escalation_regression</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">unsupported_claim_rate_increased</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">parse_failure_rate_above_budget</span></code></pre></div>
+<p>
+When a prompt changes production behaviour, rollback should be boring:</p>
+<div class="code" data-lang="YAML"><pre tabindex="0"><code><span class="nt">rollback_plan</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">previous_prompt_version</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">ticket_triage.2.2.0</span>
+<span class="w">  </span><span class="nt">previous_schema_version</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">ticket_triage.v2</span>
+<span class="w">  </span><span class="nt">previous_context_packer</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">1.4.0</span>
+<span class="w">  </span><span class="nt">rollback_owner</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">support_platform_oncall</span>
+<span class="w">  </span><span class="nt">rollback_trigger</span><span class="p">:</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">p95_latency_ms &gt; 5000 for 15 minutes</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">schema_invalid_rate &gt; 3%</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">security_escalation_false_negative_detected</span></code></pre></div>
+<p>
+Rollback is difficult when prompts are hard-coded, unversioned, or coupled to <a class="term" href="glossary.html#schema-migration" data-term="schema-migration">schema migrations</a> without compatibility planning. This is one reason PROMPT-Contracts should be deployable configuration, not invisible prose inside business logic.</p>
+<h2 id="s10-14"><span class="num">10.14</span> Reliability and Cost<a class="anchor" href="#s10-14" aria-label="Link to this section">#</a></h2>
+<p>
+Reliable prompts are not always longer prompts.</p>
+<p>
+Longer prompts can:</p>
+<ul>
+<li>
+increase latency</li>
+<li>
+increase cost</li>
+<li>
+crowd out evidence</li>
+<li>
+introduce contradictions</li>
+<li>
+make maintenance harder</li>
+<li>
+reduce portability</li>
+</ul>
+<p>
+Shorter prompts can:</p>
+<ul>
+<li>
+omit important constraints</li>
+<li>
+rely on model defaults</li>
+<li>
+hide product policy</li>
+<li>
+weaken evaluation clarity</li>
+</ul>
+<p>
+The useful target is sufficient specification at acceptable cost, not minimal length.</p>
+<p>
+Measure marginal value:</p>
+<div class="code" data-lang=""><pre tabindex="0"><code>What reliability improvement does this section buy per additional 1,000 tokens?</code></pre></div>
+<p>
+Sometimes the answer is excellent. Sometimes the answer is zero.</p>
+<h2 id="s10-15"><span class="num">10.15</span> Reliability Under Model Change<a class="anchor" href="#s10-15" aria-label="Link to this section">#</a></h2>
+<p>
+Models change. Even when an API name stays stable, behaviour can shift through updates, routing, infrastructure changes, or provider-side optimisation.</p>
+<p>
+A production prompt should be tested under:</p>
+<ul>
+<li>
+current model</li>
+<li>
+candidate replacement model</li>
+<li>
+fallback model</li>
+<li>
+cheaper model tier if used for <a class="term" href="glossary.html#degraded-mode" data-term="degraded-mode">degraded mode</a></li>
+<li>
+different providers when portability matters</li>
+</ul>
+<p>
+Watch for:</p>
+<ul>
+<li>
+schema compliance changes</li>
+<li>
+refusal policy changes</li>
+<li>
+verbosity changes</li>
+<li>
+sensitivity to examples</li>
+<li>
+tool-call behaviour</li>
+<li>
+long-context recall</li>
+<li>
+citation discipline</li>
+<li>
+uncertainty handling</li>
+</ul>
+<p>
+Vendor differences are part of the reliability design.</p>
+<h2 id="s10-16"><span class="num">10.16</span> When Prompting Is the Wrong Fix<a class="anchor" href="#s10-16" aria-label="Link to this section">#</a></h2>
+<p>
+One of the most important reliability skills is knowing when to stop prompting. Do not use prompt changes to solve problems that belong elsewhere.</p>
+<p>
+Use code for:</p>
+<ul>
+<li>
+deterministic validation</li>
+<li>
+permissions</li>
+<li>
+arithmetic</li>
+<li>
+date calculations</li>
+<li>
+schema enforcement</li>
+<li>
+database filtering</li>
+<li>
+secret redaction</li>
+<li>
+rate limits</li>
+<li>
+irreversible action gates</li>
+</ul>
+<p>
+Use retrieval for:</p>
+<ul>
+<li>
+missing knowledge</li>
+<li>
+source grounding</li>
+<li>
+current policy</li>
+<li>
+customer-specific state</li>
+</ul>
+<p>
+Use human review for:</p>
+<ul>
+<li>
+high-risk decisions</li>
+<li>
+unclear policy</li>
+<li>
+legal or compliance judgement</li>
+<li>
+irreversible customer impact</li>
+</ul>
+<p>
+Use prompt engineering for behaviour specification, interpretation, synthesis, and controlled generation. Reliability improves when each layer does its actual job.</p>
+<h2 id="s10-17"><span class="num">10.17</span> Chapter Checklist<a class="anchor" href="#s10-17" aria-label="Link to this section">#</a></h2>
+<p>
+Before treating a prompt as production-ready, ask:</p>
+<ul class="checklist" data-key="chapter-10-s10-17">
+<li>
+Is the desired behaviour specified in a PROMPT-Contract?</li>
+<li>
+Are reliability budgets defined?</li>
+<li>
+Is the ambiguity budget appropriate for the workflow?</li>
+<li>
+Are constraints observable and testable?</li>
+<li>
+Are negative instructions paired with positive alternatives?</li>
+<li>
+Has the prompt passed lint review?</li>
+<li>
+Is there a golden dataset?</li>
+<li>
+Are regression and metamorphic tests included?</li>
+<li>
+Has ablation identified which sections matter?</li>
+<li>
+Are prompt, schema, examples, and context packer versioned?</li>
+<li>
+Has behaviour been tested on the target <a class="term" href="glossary.html#model-profile" data-term="model-profile">model profile</a>?</li>
+<li>
+Are cost and latency measured?</li>
+<li>
+Are release gates and rollback triggers defined?</li>
+<li>
+Are security boundaries enforced outside the prompt?</li>
+<li>
+Is there a rollback path?</li>
+</ul>
+</article>
+<nav class="turn" aria-label="Previous and next"><a rel="prev" href="chapter-09.html"><span>Previous</span>Context Engineering as a Discipline</a><a rel="next" href="part-3.html"><span>Next</span>Part III: The Prompt Failure Atlas</a></nav>
+
+</main>
+<aside class="here" aria-label="On this page"><p>On this page</p><ol><li><a href="#s10-1"><span class=num>10.1</span> Reliability Is Behavioural Stability</a></li><li><a href="#s10-2"><span class=num>10.2</span> The Reliability Surface</a></li><li><a href="#s10-3"><span class=num>10.3</span> Reliability Budgets</a></li><li><a href="#s10-4"><span class=num>10.4</span> The Prompt Reliability Loop</a></li><li><a href="#s10-5"><span class=num>10.5</span> Prompt Linting</a></li><li><a href="#s10-6"><span class=num>10.6</span> Ambiguity Budget</a></li><li><a href="#s10-7"><span class=num>10.7</span> Constraint Design</a></li><li><a href="#s10-8"><span class=num>10.8</span> Negative Instructions and Positive Alternatives</a></li><li><a href="#s10-9"><span class=num>10.9</span> Prompt Reviews</a></li><li><a href="#s10-10"><span class=num>10.10</span> Versioning Prompts</a></li><li><a href="#s10-11"><span class=num>10.11</span> Regression Testing</a></li><li><a href="#s10-12"><span class=num>10.12</span> Testing Beyond the Golden Path</a></li><li><a href="#s10-13"><span class=num>10.13</span> Release Gates and Rollback</a></li><li><a href="#s10-14"><span class=num>10.14</span> Reliability and Cost</a></li><li><a href="#s10-15"><span class=num>10.15</span> Reliability Under Model Change</a></li><li><a href="#s10-16"><span class=num>10.16</span> When Prompting Is the Wrong Fix</a></li><li><a href="#s10-17"><span class=num>10.17</span> Chapter Checklist</a></li></ol></aside>
+</div>
+</body>
+</html>

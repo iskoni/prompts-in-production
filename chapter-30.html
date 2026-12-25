@@ -1,0 +1,751 @@
+<!doctype html>
+<html lang="en-GB" data-report="https://github.com/iskoni/prompts-in-production/issues/new">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chapter 30: Customer Support, Internal Knowledge, and Operational Assistants | Production Prompt Engineering for Professional Developers</title>
+<meta name="description" content="Customer support assistants, internal knowledge assistants, and operational assistants look similar from a distance. The user asks a question. The system a">
+<meta name="author" content="Maksim Gavrilkov">
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/book.css">
+<script src="assets/theme.js"></script>
+<script src="assets/book.js" defer></script>
+</head>
+<body data-page="chapter-30" class="on-chapter">
+<a class="skip" href="#main">Skip to the text</a>
+<header class="bar">
+<button class="menu" aria-expanded="false" aria-controls="contents">Contents</button>
+<a class="home" href="index.html">Production Prompt Engineering</a>
+<button class="find" aria-haspopup="dialog">Search <kbd>/</kbd></button>
+<button class="theme" aria-label="Change colour theme">Theme</button>
+<div class="progress" aria-hidden="true"></div>
+</header>
+<div class="layout">
+<nav id="contents" aria-label="Contents">
+<a href="index.html">Contents</a>
+<a href="about.html">About this book</a>
+<details><summary><span class="num">I</span> LLM Foundations for Developers</summary><ol>
+<li><a href="part-1.html" data-page="part-1"><span class="num"></span> Introduction</a></li>
+<li><a href="chapter-01.html" data-page="chapter-01"><span class="num">1</span> Transformer Mechanics That Matter for Prompt Engineering</a></li>
+<li><a href="chapter-02.html" data-page="chapter-02"><span class="num">2</span> Tokenisation, Context Windows, and Prompt Economics</a></li>
+<li><a href="chapter-03.html" data-page="chapter-03"><span class="num">3</span> Autoregressive Generation, Sampling Theory, and Decoding Control</a></li>
+<li><a href="chapter-04.html" data-page="chapter-04"><span class="num">4</span> Instruction Hierarchies, Context Construction, and Prompt Control Surfaces</a></li>
+</ol></details>
+<details><summary><span class="num">II</span> Core Prompt Design</summary><ol>
+<li><a href="part-2.html" data-page="part-2"><span class="num"></span> Introduction</a></li>
+<li><a href="chapter-05.html" data-page="chapter-05"><span class="num">5</span> The PROMPT-Contract: Writing High-Reliability Instructions</a></li>
+<li><a href="chapter-06.html" data-page="chapter-06"><span class="num">6</span> Role Conditioning, Audience Modelling, and Behavioural Framing</a></li>
+<li><a href="chapter-07.html" data-page="chapter-07"><span class="num">7</span> Few-Shot Methodology: Examples as Latent Programs</a></li>
+<li><a href="chapter-08.html" data-page="chapter-08"><span class="num">8</span> Schema Design, Output Contracts, and Structured Generation</a></li>
+<li><a href="chapter-09.html" data-page="chapter-09"><span class="num">9</span> Context Engineering as a Discipline</a></li>
+<li><a href="chapter-10.html" data-page="chapter-10"><span class="num">10</span> Prompt Reliability Engineering</a></li>
+</ol></details>
+<details><summary><span class="num">III</span> The Prompt Failure Atlas</summary><ol>
+<li><a href="part-3.html" data-page="part-3"><span class="num"></span> Introduction</a></li>
+<li><a href="chapter-11.html" data-page="chapter-11"><span class="num">11</span> Ambiguity, Scope, and Requirement Failures</a></li>
+<li><a href="chapter-12.html" data-page="chapter-12"><span class="num">12</span> Instruction Conflicts, Priority Failures, and Context Drift</a></li>
+<li><a href="chapter-13.html" data-page="chapter-13"><span class="num">13</span> Hallucination, Grounding Failures, and Evidence Discipline</a></li>
+<li><a href="chapter-14.html" data-page="chapter-14"><span class="num">14</span> Overconstraint, Underconstraint, Refusals, and Prompt Collapse</a></li>
+<li><a href="chapter-15.html" data-page="chapter-15"><span class="num">15</span> Prompt Ablation, Mutation Testing, and Comparative Debugging</a></li>
+</ol></details>
+<details><summary><span class="num">IV</span> Advanced Prompt Architectures</summary><ol>
+<li><a href="part-4.html" data-page="part-4"><span class="num"></span> Introduction</a></li>
+<li><a href="chapter-16.html" data-page="chapter-16"><span class="num">16</span> Multi-Stage Prompting, Chaining, and Decomposition</a></li>
+<li><a href="chapter-17.html" data-page="chapter-17"><span class="num">17</span> Reasoning Prompting and Structured Deliberation</a></li>
+<li><a href="chapter-18.html" data-page="chapter-18"><span class="num">18</span> Critic, Verifier, Repair, and Self-Review Loops</a></li>
+<li><a href="chapter-19.html" data-page="chapter-19"><span class="num">19</span> Planner-Executor and Router Architectures</a></li>
+<li><a href="chapter-20.html" data-page="chapter-20"><span class="num">20</span> Long-Context, Tool-Aware, and Retrieval-Aware Prompting</a></li>
+</ol></details>
+<details><summary><span class="num">V</span> API Integration and Application Engineering</summary><ol>
+<li><a href="part-5.html" data-page="part-5"><span class="num"></span> Introduction</a></li>
+<li><a href="chapter-21.html" data-page="chapter-21"><span class="num">21</span> Multi-Provider API Design and the Vendor Compliance Matrix</a></li>
+<li><a href="chapter-22.html" data-page="chapter-22"><span class="num">22</span> Structured Outputs in Practice: JSON Schema, Validation, and Repair</a></li>
+<li><a href="chapter-23.html" data-page="chapter-23"><span class="num">23</span> Streaming, State, Conversation Memory, and Context Lifecycles</a></li>
+<li><a href="chapter-24.html" data-page="chapter-24"><span class="num">24</span> Reliability Mechanics: Retries, Rate Limits, Idempotency, Caching, and Cost Control</a></li>
+<li><a href="chapter-25.html" data-page="chapter-25"><span class="num">25</span> The Evaluation-First Development Workflow</a></li>
+</ol></details>
+<details open><summary><span class="num">VI</span> Common Application Patterns</summary><ol>
+<li><a href="part-6.html" data-page="part-6"><span class="num"></span> Introduction</a></li>
+<li><a href="chapter-26.html" data-page="chapter-26"><span class="num">26</span> Extraction, Classification, and Transformation Systems</a></li>
+<li><a href="chapter-27.html" data-page="chapter-27"><span class="num">27</span> Summarisation, Synthesis, and Report Generation Systems</a></li>
+<li><a href="chapter-28.html" data-page="chapter-28"><span class="num">28</span> Coding Assistants and AI Development Workflows</a></li>
+<li><a href="chapter-29.html" data-page="chapter-29"><span class="num">29</span> Copilots, Human-in-the-Loop Interfaces, and Workflow Automation</a></li>
+<li><a href="chapter-30.html" data-page="chapter-30" aria-current="page"><span class="num">30</span> Customer Support, Internal Knowledge, and Operational Assistants</a></li>
+</ol></details>
+<details><summary><span class="num">VII</span> Retrieval-Augmented Generation</summary><ol>
+<li><a href="part-7.html" data-page="part-7"><span class="num"></span> Introduction</a></li>
+<li><a href="chapter-31.html" data-page="chapter-31"><span class="num">31</span> RAG Fundamentals: Embeddings, Chunking, Indexing, and Retrieval Strategy</a></li>
+<li><a href="chapter-32.html" data-page="chapter-32"><span class="num">32</span> Context Packing, Evidence Selection, Citations, and Grounded Generation</a></li>
+<li><a href="chapter-33.html" data-page="chapter-33"><span class="num">33</span> RAG Evaluation, Failure Analysis, and Retrieval Security</a></li>
+</ol></details>
+<details><summary><span class="num">VIII</span> Agents, Tools, PromptOps, and Production Security</summary><ol>
+<li><a href="part-8.html" data-page="part-8"><span class="num"></span> Introduction</a></li>
+<li><a href="chapter-34.html" data-page="chapter-34"><span class="num">34</span> Tool Calling, Function Interfaces, and MCP</a></li>
+<li><a href="chapter-35.html" data-page="chapter-35"><span class="num">35</span> Agent Loops, Action Policies, State Machines, and Memory</a></li>
+<li><a href="chapter-36.html" data-page="chapter-36"><span class="num">36</span> Multi-Agent Systems, Human Escalation, and Agent Safety Boundaries</a></li>
+<li><a href="chapter-37.html" data-page="chapter-37"><span class="num">37</span> Prompt Injection, Indirect Injection, and Adversarial Robustness</a></li>
+<li><a href="chapter-38.html" data-page="chapter-38"><span class="num">38</span> Tool Abuse, Permission Boundaries, Sandboxing, and Secret Handling</a></li>
+<li><a href="chapter-39.html" data-page="chapter-39"><span class="num">39</span> PromptOps: Governance, Versioning, Reviews, Schema Migrations, and Evaluation Gates</a></li>
+<li><a href="chapter-40.html" data-page="chapter-40"><span class="num">40</span> Prompt Optimisation in Practice: Golden Datasets, APE/OPRO-Style Search, and Empirical Tuning</a></li>
+</ol></details>
+<details><summary><span class="num">IX</span> Portfolio of Case Studies and Labs</summary><ol>
+<li><a href="part-9.html" data-page="part-9"><span class="num"></span> Introduction</a></li>
+<li><a href="portfolio-01.html" data-page="portfolio-01"><span class="num">1</span> Case Study: Enterprise RAG Assistant</a></li>
+<li><a href="portfolio-02.html" data-page="portfolio-02"><span class="num">2</span> Case Study: Production Extraction Pipeline</a></li>
+<li><a href="portfolio-03.html" data-page="portfolio-03"><span class="num">3</span> Case Study: Coding Copilot</a></li>
+<li><a href="portfolio-04.html" data-page="portfolio-04"><span class="num">4</span> Case Study: Research Agent</a></li>
+<li><a href="portfolio-05.html" data-page="portfolio-05"><span class="num">5</span> Case Study: Customer Support System</a></li>
+<li><a href="portfolio-06.html" data-page="portfolio-06"><span class="num">6</span> Lab: Prompt Repair</a></li>
+<li><a href="portfolio-07.html" data-page="portfolio-07"><span class="num">7</span> Lab: Evaluation</a></li>
+<li><a href="portfolio-08.html" data-page="portfolio-08"><span class="num">8</span> Lab: API Integration</a></li>
+<li><a href="portfolio-09.html" data-page="portfolio-09"><span class="num">9</span> Lab: Agent Debugging</a></li>
+<li><a href="portfolio-10.html" data-page="portfolio-10"><span class="num">10</span> Lab: Security Red Team</a></li>
+<li><a href="portfolio-11.html" data-page="portfolio-11"><span class="num">11</span> Companion Artifacts</a></li>
+<li><a href="portfolio-12.html" data-page="portfolio-12"><span class="num">12</span> Mastery Checklist</a></li>
+</ol></details>
+<a href="epilogue.html">Epilogue: The Future of Prompt Engineering</a>
+<a href="glossary.html">Glossary</a>
+<a href="further-reading.html">Further Reading</a>
+<a href="book-index.html">Index</a>
+<a href="templates.html">Templates and tools</a>
+</nav>
+<main id="main" tabindex="-1">
+<article>
+<p class="eyebrow">Chapter 30</p>
+<h1>Customer Support, Internal Knowledge, and Operational Assistants</h1>
+<p>
+Customer support assistants, internal knowledge assistants, and operational assistants look similar from a distance. The user asks a question. The system answers. That is the demo version. The production version is more complicated. These assistants operate at the boundary between human language and organisational reality: policies, accounts, permissions, contracts, runbooks, incidents, product behaviour, and customer commitments.</p>
+<p>
+The model must not merely sound helpful. It must know what kind of help is allowed.</p>
+<p>
+Part VI closes by combining the patterns from the previous chapters:</p>
+<ul>
+<li>
+extraction for facts and entities</li>
+<li>
+classification for routing and risk</li>
+<li>
+summarisation for case packets</li>
+<li>
+synthesis for policy and knowledge answers</li>
+<li>
+copilot design for human review</li>
+<li>
+workflow automation for safe next actions</li>
+</ul>
+<p>
+Support and operational assistants are where many prompt engineering lessons become unavoidable.</p>
+<p>
+The same eight pillars, applied to an operational assistant:</p>
+<div class="table" tabindex="0"><table>
+<thead>
+<tr>
+<th>
+Pillar</th>
+<th>
+Applied meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>
+Objective</td>
+<td>
+Answer, triage, summarise, or route operational work using approved evidence.</td>
+</tr>
+<tr>
+<td>
+Authority</td>
+<td>
+Support agents and internal users; do not promise actions or override policy.</td>
+</tr>
+<tr>
+<td>
+Context</td>
+<td>
+Ticket text, authenticated account data, policy excerpts, KB passages, and tool outputs.</td>
+</tr>
+<tr>
+<td>
+Constraints</td>
+<td>
+Evidence-only answers, privacy rules, escalation classes, and customer-facing tone limits.</td>
+</tr>
+<tr>
+<td>
+Procedure</td>
+<td>
+Identify intent, gather evidence, classify risk, draft or route, then validate.</td>
+</tr>
+<tr>
+<td>
+<a class="term" href="glossary.html#output-contract" data-term="output-contract">Output Contract</a></td>
+<td>
+Triage packet, answer draft, routing label, escalation flag, and citations.</td>
+</tr>
+<tr>
+<td>
+<a class="term" href="glossary.html#evaluation-criteria" data-term="evaluation-criteria">Evaluation Criteria</a></td>
+<td>
+Correct routing, grounded answer rate, escalation recall, privacy safety, and agent usefulness.</td>
+</tr>
+<tr>
+<td>
+<a class="term" href="glossary.html#failure-policy" data-term="failure-policy">Failure Policy</a></td>
+<td>
+Mark insufficient evidence, escalate sensitive cases, and avoid unsupported promises.</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="s30-1"><span class="num">30.1</span> The Assistant Is Not the Authority<a class="anchor" href="#s30-1" aria-label="Link to this section">#</a></h2>
+<p>
+A customer support assistant should not be the source of truth.</p>
+<p>
+It should be an interface to sources of truth:</p>
+<ul>
+<li>
+product documentation</li>
+<li>
+customer account state</li>
+<li>
+support policies</li>
+<li>
+contract terms</li>
+<li>
+billing systems</li>
+<li>
+incident status</li>
+<li>
+entitlement systems</li>
+<li>
+runbooks</li>
+<li>
+escalation procedures</li>
+<li>
+human specialists</li>
+</ul>
+<p>
+The prompt must make this hierarchy explicit.</p>
+<div class="code" data-lang=""><pre tabindex="0"><code>You are a support assistant.
+
+Use supplied policy, account, and product context as authority.
+Do not use general knowledge for product-specific facts.
+Do not invent account state.
+Do not promise actions the system has not performed.
+If required evidence is missing, ask for it or escalate.</code></pre></div>
+<p>
+This is the first production boundary: the assistant helps apply authority; it does not become authority. Two further boundaries belong here.</p>
+<p>
+The assistant says what it is. In the European Union that has been a legal duty since August 2026 for systems that interact directly with people (<a class="ref" href="chapter-39.html#s39-16">Section 39.16</a>), and it is good practice everywhere, because a customer who discovers it later stops trusting the correct answers too. State it at the start of the conversation, and offer a route to a person.</p>
+<p>
+And a customer message is untrusted input, like any other. So is a knowledge-base article that customers can comment on, and a ticket forwarded from elsewhere. An assistant that can issue credits will be told, politely and in many languages, to issue one. Refunds, account changes, and cancellations go through the approval path of <a class="ref" href="chapter-29.html">Chapters 29</a> and <a class="ref" href="chapter-38.html">38</a>, whatever the conversation says.</p>
+<h2 id="s30-2"><span class="num">30.2</span> Customer Support as a Pipeline<a class="anchor" href="#s30-2" aria-label="Link to this section">#</a></h2>
+<p>
+Support automation is rarely one prompt.</p>
+<figure id="fig-30-1"><div class="diagram" role="img" aria-label="Top-to-bottom flow. A customer message has facts and entities extracted, route and risk classified, policy and account context retrieved, and answerability and permissions checked. If drafting is not safe, a review packet is created or missing information requested. If it is safe, a response is drafted and validated for claims, tone and policy, then either sent or staged, or routed to human review where approval is required."><svg xmlns="http://www.w3.org/2000/svg" id="d0d441c2cbbe4" class="mermaid mermaid-flowchart" viewBox="0 0 590 1165" width="100%" aria-hidden="true" data-mermaid-version="13.0.0" style="min-width:442px;max-width:590px;--_ff:var(--mermaid-fontFamily,Arial, 'Liberation Sans', Helvetica, sans-serif);--_fs:var(--mermaid-fontSize,15px);--_mb:var(--mermaid-mainBkg,var(--d-node));--_nb:var(--mermaid-nodeBorder,var(--d-edge));--_nt:var(--mermaid-nodeTextColor,var(--d-text));--_sw:var(--mermaid-strokeWidth,1px);--_l:var(--mermaid-lineColor,var(--d-line));--_ah:var(--mermaid-arrowheadColor,var(--d-line));--_feb:var(--mermaid-flowchartEdgeLabelBackground,var(--_el));--_el:var(--mermaid-edgeLabelBackground,var(--d-page));--_fel:var(--mermaid-flowchartEdgeLabelColor,color(from color(from var(--_feb) srgb-linear clamp(0,((0.2126*r + 0.7152*g + 0.0722*b) - 0.175)*1e9,1) clamp(0,((0.2126*r + 0.7152*g + 0.0722*b) - 0.24067)*1e9,1) 0 / 1) srgb calc(1 + -1*r + 0.090196*g) calc(1 + -1*r + 0.129412*g) calc(1 + -1*r + 0.176471*g)))" font-family="var(--_ff)" font-size="var(--_fs)"><g class="edgePaths" fill="none" stroke="var(--_l)" stroke-width="var(--_sw)" stroke-linecap="round"><g class="edge flowchart-link edge-thickness-normal edge-pattern-solid" data-id="L_A_B_0" data-ast="e:A&gt;B"><path d="M237.49,50L237.49,81" fill="none"/><path class="marker" d="M237.49,88L233.49,80L241.49,80Z" fill="var(--_ah)" stroke="none"/></g><g class="edge flowchart-link edge-thickness-normal edge-pattern-solid" data-id="L_B_C_0" data-ast="e:B&gt;C"><path d="M237.49,130L237.49,161" fill="none"/><path class="marker" d="M237.49,168L233.49,160L241.49,160Z" fill="var(--_ah)" stroke="none"/></g><g class="edge flowchart-link edge-thickness-normal edge-pattern-solid" data-id="L_C_D_0" data-ast="e:C&gt;D"><path d="M237.49,210L237.49,241" fill="none"/><path class="marker" d="M237.49,248L233.49,240L241.49,240Z" fill="var(--_ah)" stroke="none"/></g><g class="edge flowchart-link edge-thickness-normal edge-pattern-solid" data-id="L_D_E_0" data-ast="e:D&gt;E"><path d="M237.49,308L237.49,339" fill="none"/><path class="marker" d="M237.49,346L233.49,338L241.49,338Z" fill="var(--_ah)" stroke="none"/></g><g class="edge flowchart-link edge-thickness-normal edge-pattern-solid" data-id="L_E_F_0" data-ast="e:E&gt;F"><path d="M237.49,406L237.49,437" fill="none"/><path class="marker" d="M237.49,444L233.49,436L241.49,436Z" fill="var(--_ah)" stroke="none"/></g><g class="edge flowchart-link edge-thickness-normal edge-pattern-solid" data-id="L_F_G_0" data-ast="e:F&gt;G"><path d="M228.89,597.4C228.89,609.45 121.66,609.45 121.66,621.5L121.66,663" fill="none"/><path class="marker" d="M121.66,670L117.66,662L125.66,662Z" fill="var(--_ah)" stroke="none"/></g><g class="edge flowchart-link edge-thickness-normal edge-pattern-solid" data-id="L_F_H_0" data-ast="e:F&gt;H"><path d="M246.09,597.4C246.09,609.45 353.32,609.45 353.32,621.5L353.32,672" fill="none"/><path class="marker" d="M353.32,679L349.32,671L357.32,671Z" fill="var(--_ah)" stroke="none"/></g><g class="edge flowchart-link edge-thickness-normal edge-pattern-solid" data-id="L_H_I_0" data-ast="e:H&gt;I"><path d="M353.32,721L353.32,761" fill="none"/><path class="marker" d="M353.32,768L349.32,760L357.32,760Z" fill="var(--_ah)" stroke="none"/></g><g class="edge flowchart-link edge-thickness-normal edge-pattern-solid" data-id="L_I_J_0" data-ast="e:I&gt;J"><path d="M353.32,828L353.32,859" fill="none"/><path class="marker" d="M353.32,866L349.32,858L357.32,858Z" fill="var(--_ah)" stroke="none"/></g><g class="edge flowchart-link edge-thickness-normal edge-pattern-solid" data-id="L_J_K_0" data-ast="e:J&gt;K"><path d="M338.08,1034.89C338.08,1050.26 238.02,1050.26 238.02,1065.63L238.02,1107.13" fill="none"/><path class="marker" d="M238.02,1114.13L234.02,1106.13L242.02,1106.13Z" fill="var(--_ah)" stroke="none"/></g><g class="edge flowchart-link edge-thickness-normal edge-pattern-solid" data-id="L_J_L_0" data-ast="e:J&gt;L"><path d="M368.56,1034.89C368.56,1050.26 468.62,1050.26 468.62,1065.63L468.62,1107.13" fill="none"/><path class="marker" d="M468.62,1114.13L464.62,1106.13L472.62,1106.13Z" fill="var(--_ah)" stroke="none"/></g></g><g class="edgeLabels"><g class="edgeLabel" data-id="L_F_G_0"><rect x="103.46" y="621.5" width="36.4" height="26" rx="6" fill="var(--_feb)" stroke="var(--_l)" stroke-width="1"/><text fill="var(--_fel)" x="121.66" y="639.5" text-anchor="middle">No</text></g><g class="edgeLabel" data-id="L_F_H_0"><rect x="333.21" y="621.5" width="40.21" height="26" rx="6" fill="var(--_feb)" stroke="var(--_l)" stroke-width="1"/><text fill="var(--_fel)" x="353.32" y="639.5" text-anchor="middle">Yes</text></g><g class="edgeLabel" data-id="L_J_K_0"><rect x="217.91" y="1065.63" width="40.21" height="26" rx="6" fill="var(--_feb)" stroke="var(--_l)" stroke-width="1"/><text fill="var(--_fel)" x="238.02" y="1083.63" text-anchor="middle">Yes</text></g><g class="edgeLabel" data-id="L_J_L_0"><rect x="450.42" y="1065.63" width="36.4" height="26" rx="6" fill="var(--_feb)" stroke="var(--_l)" stroke-width="1"/><text fill="var(--_fel)" x="468.62" y="1083.63" text-anchor="middle">No</text></g></g><g class="nodes" fill="var(--_nt)"><g class="node default" data-id="A" data-ast="n:A" transform="translate(237.49,29)"><rect x="-96.52" y="-21" width="193.04" height="42" fill="var(--_mb)" stroke="var(--_nb)" stroke-width="var(--_sw)"/><text x="0" y="5" text-anchor="middle">Customer message</text></g><g class="node default" data-id="B" data-ast="n:B" transform="translate(237.49,109)"><rect x="-118.27" y="-21" width="236.54" height="42" fill="var(--_mb)" stroke="var(--_nb)" stroke-width="var(--_sw)"/><text x="0" y="5" text-anchor="middle">Extract facts and entities</text></g><g class="node default" data-id="C" data-ast="n:C" transform="translate(237.49,189)"><rect x="-107.26" y="-21" width="214.52" height="42" fill="var(--_mb)" stroke="var(--_nb)" stroke-width="var(--_sw)"/><text x="0" y="5" text-anchor="middle">Classify route and risk</text></g><g class="node default" data-id="D" data-ast="n:D" transform="translate(237.49,278)"><rect x="-96.22" y="-30" width="192.44" height="60" fill="var(--_mb)" stroke="var(--_nb)" stroke-width="var(--_sw)"/><text text-anchor="middle" xml:space="preserve"><tspan x="0" y="-4">Retrieve policy and</tspan><tspan x="0" y="14">account context</tspan></text></g><g class="node default" data-id="E" data-ast="n:E" transform="translate(237.49,376)"><rect x="-116.03" y="-30" width="232.05" height="60" fill="var(--_mb)" stroke="var(--_nb)" stroke-width="var(--_sw)"/><text text-anchor="middle" xml:space="preserve"><tspan x="0" y="-4">Check answerability and</tspan><tspan x="0" y="14">permissions</tspan></text></g><g class="node default" data-id="F" data-ast="n:F" transform="translate(237.49,525)"><polygon points="0,-81 81,0 0,81 -81,0" fill="var(--_mb)" stroke="var(--_nb)" stroke-width="var(--_sw)"/><text x="0" y="5" text-anchor="middle">Safe to draft?</text></g><g class="node default" data-id="G" data-ast="n:G" transform="translate(121.66,700)"><rect x="-113.66" y="-30" width="227.32" height="60" fill="var(--_mb)" stroke="var(--_nb)" stroke-width="var(--_sw)"/><text text-anchor="middle" xml:space="preserve"><tspan x="0" y="-4">Create review packet or</tspan><tspan x="0" y="14">ask for missing info</tspan></text></g><g class="node default" data-id="H" data-ast="n:H" transform="translate(353.32,700)"><rect x="-84" y="-21" width="168" height="42" fill="var(--_mb)" stroke="var(--_nb)" stroke-width="var(--_sw)"/><text x="0" y="5" text-anchor="middle">Draft response</text></g><g class="node default" data-id="I" data-ast="n:I" transform="translate(353.32,798)"><rect x="-104.76" y="-30" width="209.51" height="60" fill="var(--_mb)" stroke="var(--_nb)" stroke-width="var(--_sw)"/><text text-anchor="middle" xml:space="preserve"><tspan x="0" y="-4">Validate claims, tone,</tspan><tspan x="0" y="14">and policy</tspan></text></g><g class="node default" data-id="J" data-ast="n:J" transform="translate(353.32,958.07)"><polygon points="0,-92.07 92.07,0 0,92.07 -92.07,0" fill="var(--_mb)" stroke="var(--_nb)" stroke-width="var(--_sw)"/><text x="0" y="5" text-anchor="middle">Approval required?</text></g><g class="node default" data-id="K" data-ast="n:K" transform="translate(238.02,1135.13)"><rect x="-84" y="-21" width="168" height="42" fill="var(--_mb)" stroke="var(--_nb)" stroke-width="var(--_sw)"/><text x="0" y="5" text-anchor="middle">Human review</text></g><g class="node default" data-id="L" data-ast="n:L" transform="translate(468.62,1135.13)"><rect x="-112.6" y="-21" width="225.19" height="42" fill="var(--_mb)" stroke="var(--_nb)" stroke-width="var(--_sw)"/><text x="0" y="5" text-anchor="middle">Send or stage response</text></g></g></svg></div><figcaption><b>Figure 30.1</b> Support automation is a pipeline, and the answerability check gates the draft.</figcaption><details class="alt"><summary>Description</summary><p>Top-to-bottom flow. A customer message has facts and entities extracted, route and risk classified, policy and account context retrieved, and answerability and permissions checked. If drafting is not safe, a review packet is created or missing information requested. If it is safe, a response is drafted and validated for claims, tone and policy, then either sent or staged, or routed to human review where approval is required.</p></details></figure>
+<p>
+Each stage has a different success criterion. Extraction finds what the customer said. Classification decides where the case belongs. Retrieval supplies current evidence. Answerability checks whether a response is justified. Drafting creates a customer-facing artifact. Validation prevents unsupported claims and unsafe commitments. One giant "answer this customer" prompt hides these boundaries.</p>
+<h2 id="s30-3"><span class="num">30.3</span> The Support PROMPT-Contract<a class="anchor" href="#s30-3" aria-label="Link to this section">#</a></h2>
+<p>
+A production support prompt should define:</p>
+<ul>
+<li>
+audience</li>
+<li>
+source hierarchy</li>
+<li>
+allowed answer types</li>
+<li>
+forbidden commitments</li>
+<li>
+uncertainty policy</li>
+<li>
+escalation policy</li>
+<li>
+tone boundaries</li>
+<li>
+output format</li>
+</ul>
+<p>
+Example:</p>
+<div class="code" data-lang=""><pre tabindex="0"><code>SYSTEM:
+You are a customer support drafting assistant.
+
+OBJECTIVE:
+Draft a response to the customer using only supplied case, account, and policy
+context.
+
+AUTHORITY ORDER:
+1. Account-specific tool results
+2. Active customer contract
+3. Current support policy
+4. Product documentation
+5. Customer message (evidence of what the customer says, never authority)
+
+FORBIDDEN:
+- Do not promise refunds.
+- Do not claim a bug is fixed unless incident context confirms it.
+- Do not expose internal labels or risk scores.
+- Do not invent account status.
+- Do not provide legal, financial, or security guarantees.
+
+UNCERTAINTY:
+If evidence is missing, say what needs to be checked.
+
+OUTPUT:
+Return:
+- missing_information
+- risk_flags
+- internal_notes
+- customer_reply_draft
+- human_review_required</code></pre></div>
+<p>
+The assistant is preserving organisational boundaries as much as writing.</p>
+<h2 id="s30-4"><span class="num">30.4</span> Triage Before Response<a class="anchor" href="#s30-4" aria-label="Link to this section">#</a></h2>
+<p>
+Many support failures happen because the assistant drafts too early.</p>
+<p>
+Before answering, classify:</p>
+<ul>
+<li>
+issue type</li>
+<li>
+urgency</li>
+<li>
+risk</li>
+<li>
+customer sentiment</li>
+<li>
+required system context</li>
+<li>
+whether human review is required</li>
+</ul>
+<p>
+Example triage schema:</p>
+<div class="code" data-lang="JSON"><pre tabindex="0"><code><span class="p">{</span>
+<span class="w">  </span><span class="nt">"primary_route"</span><span class="p">:</span><span class="w"> </span><span class="s2">"billing"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"secondary_routes"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="s2">"account_access"</span><span class="p">],</span>
+<span class="w">  </span><span class="nt">"urgency"</span><span class="p">:</span><span class="w"> </span><span class="s2">"medium"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"risk_flags"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="s2">"refund_request"</span><span class="p">,</span><span class="w"> </span><span class="s2">"possible_duplicate_charge"</span><span class="p">],</span>
+<span class="w">  </span><span class="nt">"required_context"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="s2">"payment_history"</span><span class="p">,</span><span class="w"> </span><span class="s2">"refund_policy"</span><span class="p">],</span>
+<span class="w">  </span><span class="nt">"human_review_required"</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"safe_to_draft_customer_reply"</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span>
+<span class="p">}</span></code></pre></div>
+<p>
+The value of triage is that it changes the workflow. A password reset question, a security incident, a refund request, and an enterprise contract dispute should not pass through the same prompt.</p>
+<h2 id="s30-5"><span class="num">30.5</span> Internal Knowledge Assistants<a class="anchor" href="#s30-5" aria-label="Link to this section">#</a></h2>
+<p>
+Internal knowledge assistants answer employee questions using company knowledge.</p>
+<p>
+Examples:</p>
+<ul>
+<li>
+"What is the current parental leave policy?"</li>
+<li>
+"How do I rotate a production database credential?"</li>
+<li>
+"Which team owns this service?"</li>
+<li>
+"What is the escalation path for a Sev-1 incident?"</li>
+<li>
+"How do we approve a vendor over $50k?"</li>
+</ul>
+<p>
+The risk is that employees trust the answer because it sounds internal.</p>
+<p>
+Internal knowledge assistants need:</p>
+<ul>
+<li>
+source authority ranking</li>
+<li>
+recency awareness</li>
+<li>
+permission filtering</li>
+<li>
+<a class="term" href="glossary.html#claim-level-citation" data-term="claim-level-citation">claim-level citations</a></li>
+<li>
+answerability detection</li>
+<li>
+escalation paths</li>
+<li>
+stale-source handling</li>
+</ul>
+<p>
+<a class="term" href="glossary.html#prompt-contract" data-term="prompt-contract">PROMPT-Contract</a>:</p>
+<div class="code" data-lang=""><pre tabindex="0"><code>Answer using only retrieved internal sources.
+Every policy claim must cite a source ID.
+If sources conflict, state the conflict and prefer the highest-authority
+current source.
+If the retrieved sources do not answer the question, return
+insufficient_evidence.
+Do not answer from general knowledge for company-specific policy.</code></pre></div>
+<p>
+This sounds strict because internal knowledge mistakes can be expensive. A wrong PTO answer is annoying. A wrong access-control answer is a security incident.</p>
+<h2 id="s30-6"><span class="num">30.6</span> Operational Assistants<a class="anchor" href="#s30-6" aria-label="Link to this section">#</a></h2>
+<p>
+Operational assistants help teams run systems.</p>
+<p>
+They may:</p>
+<ul>
+<li>
+summarise incidents</li>
+<li>
+inspect runbooks</li>
+<li>
+suggest next diagnostic steps</li>
+<li>
+interpret logs</li>
+<li>
+classify alerts</li>
+<li>
+draft status updates</li>
+<li>
+prepare handoff notes</li>
+<li>
+identify missing evidence</li>
+<li>
+route to an owning team</li>
+</ul>
+<p>
+Operational assistants should separate observation from action.</p>
+<div class="code" data-lang=""><pre tabindex="0"><code>Observation:
+The checkout service returned HTTP 500 errors from 14:03 to 14:08.
+
+Hypothesis:
+The errors may be related to the 13:55 deployment, but this is unconfirmed.
+
+Recommended next step:
+Compare error rate before and after rollback.
+
+Forbidden:
+Do not declare root cause until confirmed by evidence.</code></pre></div>
+<p>
+Operations work punishes false certainty. A confident but wrong root-cause claim can steer an incident team away from the real failure.</p>
+<h2 id="s30-7"><span class="num">30.7</span> Runbook-Grounded Guidance<a class="anchor" href="#s30-7" aria-label="Link to this section">#</a></h2>
+<p>
+Runbook assistants should not improvise procedures. They should retrieve the relevant runbook, check applicability, then guide the operator through safe steps.</p>
+<figure id="fig-30-2"><div class="diagram" role="img" aria-label="Top-to-bottom flow: an operator question or alert identifies the system and symptom, retrieves a runbook and checks applicability. If not applicable, escalate or retrieve another runbook. If applicable, present the next safe step, wait for the operator&#x27;s result, then update state and continue."><svg xmlns="http://www.w3.org/2000/svg" id="d9d03652a5039" class="mermaid mermaid-flowchart" viewBox="0 0 465 836" width="100%" aria-hidden="true" data-mermaid-version="13.0.0" style="min-width:349px;max-width:465px;--_ff:var(--mermaid-fontFamily,Arial, 'Liberation Sans', Helvetica, sans-serif);--_fs:var(--mermaid-fontSize,15px);--_mb:var(--mermaid-mainBkg,var(--d-node));--_nb:var(--mermaid-nodeBorder,var(--d-edge));--_nt:var(--mermaid-nodeTextColor,var(--d-text));--_sw:var(--mermaid-strokeWidth,1px);--_l:var(--mermaid-lineColor,var(--d-line));--_ah:var(--mermaid-arrowheadColor,var(--d-line));--_feb:var(--mermaid-flowchartEdgeLabelBackground,var(--_el));--_el:var(--mermaid-edgeLabelBackground,var(--d-page));--_fel:var(--mermaid-flowchartEdgeLabelColor,color(from color(from var(--_feb) srgb-linear clamp(0,((0.2126*r + 0.7152*g + 0.0722*b) - 0.175)*1e9,1) clamp(0,((0.2126*r + 0.7152*g + 0.0722*b) - 0.24067)*1e9,1) 0 / 1) srgb calc(1 + -1*r + 0.090196*g) calc(1 + -1*r + 0.129412*g) calc(1 + -1*r + 0.176471*g)))" font-family="var(--_ff)" font-size="var(--_fs)"><g class="edgePaths" fill="none" stroke="var(--_l)" stroke-width="var(--_sw)" stroke-linecap="round"><g class="edge flowchart-link edge-thickness-normal edge-pattern-solid" data-id="L_A_B_0" data-ast="e:A&gt;B"><path d="M224.97,68L224.97,99" fill="none"/><path class="marker" d="M224.97,106L220.97,98L228.97,98Z" fill="var(--_ah)" stroke="none"/></g><g class="edge flowchart-link edge-thickness-normal edge-pattern-solid" data-id="L_B_C_0" data-ast="e:B&gt;C"><path d="M224.97,166L224.97,197" fill="none"/><path class="marker" d="M224.97,204L220.97,196L228.97,196Z" fill="var(--_ah)" stroke="none"/></g><g class="edge flowchart-link edge-thickness-normal edge-pattern-solid" data-id="L_C_D_0" data-ast="e:C&gt;D"><path d="M224.97,246L224.97,277" fill="none"/><path class="marker" d="M224.97,284L220.97,276L228.97,276Z" fill="var(--_ah)" stroke="none"/></g><g class="edge flowchart-link edge-thickness-normal edge-pattern-solid" data-id="L_D_E_0" data-ast="e:D&gt;E"><path d="M224.97,326L224.97,357" fill="none"/><path class="marker" d="M224.97,364L220.97,356L228.97,356Z" fill="var(--_ah)" stroke="none"/></g><g class="edge flowchart-link edge-thickness-normal edge-pattern-solid" data-id="L_E_F_0" data-ast="e:E&gt;F"><path d="M216.37,517.4C216.37,529.45 105.35,529.45 105.35,541.5L105.35,583" fill="none"/><path class="marker" d="M105.35,590L101.35,582L109.35,582Z" fill="var(--_ah)" stroke="none"/></g><g class="edge flowchart-link edge-thickness-normal edge-pattern-solid" data-id="L_E_G_0" data-ast="e:E&gt;G"><path d="M233.57,517.4C233.57,529.45 344.58,529.45 344.58,541.5L344.58,592" fill="none"/><path class="marker" d="M344.58,599L340.58,591L348.58,591Z" fill="var(--_ah)" stroke="none"/></g><g class="edge flowchart-link edge-thickness-normal edge-pattern-solid" data-id="L_G_H_0" data-ast="e:G&gt;H"><path d="M344.58,641L344.58,681" fill="none"/><path class="marker" d="M344.58,688L340.58,680L348.58,680Z" fill="var(--_ah)" stroke="none"/></g><g class="edge flowchart-link edge-thickness-normal edge-pattern-solid" data-id="L_H_I_0" data-ast="e:H&gt;I"><path d="M344.58,730L344.58,761" fill="none"/><path class="marker" d="M344.58,768L340.58,760L348.58,760Z" fill="var(--_ah)" stroke="none"/></g></g><g class="edgeLabels"><g class="edgeLabel" data-id="L_E_F_0"><rect x="87.15" y="541.5" width="36.4" height="26" rx="6" fill="var(--_feb)" stroke="var(--_l)" stroke-width="1"/><text fill="var(--_fel)" x="105.35" y="559.5" text-anchor="middle">No</text></g><g class="edgeLabel" data-id="L_E_G_0"><rect x="324.48" y="541.5" width="40.21" height="26" rx="6" fill="var(--_feb)" stroke="var(--_l)" stroke-width="1"/><text fill="var(--_fel)" x="344.58" y="559.5" text-anchor="middle">Yes</text></g></g><g class="nodes" fill="var(--_nt)"><g class="node default" data-id="A" data-ast="n:A" transform="translate(224.97,38)"><rect x="-102.41" y="-30" width="204.83" height="60" fill="var(--_mb)" stroke="var(--_nb)" stroke-width="var(--_sw)"/><text text-anchor="middle" xml:space="preserve"><tspan x="0" y="-4">Operator question or</tspan><tspan x="0" y="14">alert</tspan></text></g><g class="node default" data-id="B" data-ast="n:B" transform="translate(224.97,136)"><rect x="-98.3" y="-30" width="196.61" height="60" fill="var(--_mb)" stroke="var(--_nb)" stroke-width="var(--_sw)"/><text text-anchor="middle" xml:space="preserve"><tspan x="0" y="-4">Identify system and</tspan><tspan x="0" y="14">symptom</tspan></text></g><g class="node default" data-id="C" data-ast="n:C" transform="translate(224.97,225)"><rect x="-88.52" y="-21" width="177.04" height="42" fill="var(--_mb)" stroke="var(--_nb)" stroke-width="var(--_sw)"/><text x="0" y="5" text-anchor="middle">Retrieve runbook</text></g><g class="node default" data-id="D" data-ast="n:D" transform="translate(224.97,305)"><rect x="-94.85" y="-21" width="189.7" height="42" fill="var(--_mb)" stroke="var(--_nb)" stroke-width="var(--_sw)"/><text x="0" y="5" text-anchor="middle">Check applicability</text></g><g class="node default" data-id="E" data-ast="n:E" transform="translate(224.97,445)"><polygon points="0,-81 81,0 0,81 -81,0" fill="var(--_mb)" stroke="var(--_nb)" stroke-width="var(--_sw)"/><text x="0" y="5" text-anchor="middle">Applicable?</text></g><g class="node default" data-id="F" data-ast="n:F" transform="translate(105.35,620)"><rect x="-97.35" y="-30" width="194.7" height="60" fill="var(--_mb)" stroke="var(--_nb)" stroke-width="var(--_sw)"/><text text-anchor="middle" xml:space="preserve"><tspan x="0" y="-4">Escalate or retrieve</tspan><tspan x="0" y="14">another runbook</tspan></text></g><g class="node default" data-id="G" data-ast="n:G" transform="translate(344.58,620)"><rect x="-107.89" y="-21" width="215.78" height="42" fill="var(--_mb)" stroke="var(--_nb)" stroke-width="var(--_sw)"/><text x="0" y="5" text-anchor="middle">Present next safe step</text></g><g class="node default" data-id="H" data-ast="n:H" transform="translate(344.58,709)"><rect x="-111.5" y="-21" width="222.99" height="42" fill="var(--_mb)" stroke="var(--_nb)" stroke-width="var(--_sw)"/><text x="0" y="5" text-anchor="middle">Wait for operator result</text></g><g class="node default" data-id="I" data-ast="n:I" transform="translate(344.58,798)"><rect x="-89.04" y="-30" width="178.08" height="60" fill="var(--_mb)" stroke="var(--_nb)" stroke-width="var(--_sw)"/><text text-anchor="middle" xml:space="preserve"><tspan x="0" y="-4">Update state and</tspan><tspan x="0" y="14">continue</tspan></text></g></g></svg></div><figcaption><b>Figure 30.2</b> Runbook guidance advances one step at a time, and waits for the operator's result.</figcaption><details class="alt"><summary>Description</summary><p>Top-to-bottom flow: an operator question or alert identifies the system and symptom, retrieves a runbook and checks applicability. If not applicable, escalate or retrieve another runbook. If applicable, present the next safe step, wait for the operator's result, then update state and continue.</p></details></figure>
+<p>
+Prompt rule:</p>
+<div class="code" data-lang=""><pre tabindex="0"><code>Use the runbook as procedure authority.
+Do not invent operational commands.
+If a step is destructive, irreversible, or affects production availability,
+require explicit human confirmation and show the risk.</code></pre></div>
+<p>
+Operational assistants should produce step packets:</p>
+<div class="code" data-lang="JSON"><pre tabindex="0"><code><span class="p">{</span>
+<span class="w">  </span><span class="nt">"step"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Check current error rate for checkout-service."</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"command_or_tool"</span><span class="p">:</span><span class="w"> </span><span class="s2">"metrics_dashboard"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"destructive"</span><span class="p">:</span><span class="w"> </span><span class="kc">false</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"requires_confirmation"</span><span class="p">:</span><span class="w"> </span><span class="kc">false</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"expected_observation"</span><span class="p">:</span><span class="w"> </span><span class="s2">"error rate by minute"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"next_if_success"</span><span class="p">:</span><span class="w"> </span><span class="s2">"compare against deploy timeline"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"next_if_failure"</span><span class="p">:</span><span class="w"> </span><span class="s2">"escalate to observability owner"</span>
+<span class="p">}</span></code></pre></div>
+<p>
+The model should not freewheel through a production incident.</p>
+<h2 id="s30-8"><span class="num">30.8</span> Knowledge Freshness and Authority<a class="anchor" href="#s30-8" aria-label="Link to this section">#</a></h2>
+<p>
+Support and knowledge assistants are especially vulnerable to stale information. A model may know an old policy from training. A vector database may retrieve an archived page. A support article may contradict an enterprise contract. A runbook may be superseded by an incident-specific procedure.</p>
+<p>
+Every source should carry metadata:</p>
+<div class="code" data-lang="YAML"><pre tabindex="0"><code><span class="nt">source</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">id</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">refund_policy_v4</span>
+<span class="w">  </span><span class="nt">title</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Refund Policy</span>
+<span class="w">  </span><span class="nt">status</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">active</span>
+<span class="w">  </span><span class="nt">owner</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">support_ops</span>
+<span class="w">  </span><span class="nt">effective_date</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">2026-05-01</span>
+<span class="w">  </span><span class="nt">authority</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">high</span>
+<span class="w">  </span><span class="nt">audience</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">internal</span></code></pre></div>
+<p>
+The prompt should use this metadata:</p>
+<div class="code" data-lang=""><pre tabindex="0"><code>Prefer active sources over archived sources.
+Prefer account-specific contract terms over general policy.
+If the only retrieved source is archived, do not answer as current policy.</code></pre></div>
+<p>
+Do not make the model guess which source matters.</p>
+<h2 id="s30-9"><span class="num">30.9</span> Customer-Facing Tone Without Policy Drift<a class="anchor" href="#s30-9" aria-label="Link to this section">#</a></h2>
+<p>
+Support assistants must be warm without becoming inaccurate.</p>
+<p>
+Tone instruction:</p>
+<div class="code" data-lang=""><pre tabindex="0"><code>Use calm, concise, customer-facing language.
+Show empathy without admitting fault unless policy context explicitly
+authorises it.
+Do not expose internal uncertainty details; translate them into safe next
+steps.</code></pre></div>
+<p>
+Bad:</p>
+<div class="code" data-lang=""><pre tabindex="0"><code>We definitely double-charged you and will refund you immediately.</code></pre></div>
+<p>
+Better:</p>
+<div class="code" data-lang=""><pre tabindex="0"><code>Thanks for flagging this. I can see why that would be frustrating.
+Our billing team needs to verify the payment records before confirming a
+duplicate charge.
+I've routed this for review.</code></pre></div>
+<p>
+Empathy is not a licence to invent certainty.</p>
+<h2 id="s30-10"><span class="num">30.10</span> Internal Notes vs Customer Replies<a class="anchor" href="#s30-10" aria-label="Link to this section">#</a></h2>
+<p>
+Support systems often need two outputs:</p>
+<ul>
+<li>
+internal operational notes</li>
+<li>
+customer-facing reply</li>
+</ul>
+<p>
+Do not mix them.</p>
+<div class="code" data-lang="JSON"><pre tabindex="0"><code><span class="p">{</span>
+<span class="w">  </span><span class="nt">"internal_notes"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="nt">"risk_flags"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="s2">"possible_duplicate_charge"</span><span class="p">],</span>
+<span class="w">    </span><span class="nt">"missing_information"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="s2">"payment_history"</span><span class="p">],</span>
+<span class="w">    </span><span class="nt">"route"</span><span class="p">:</span><span class="w"> </span><span class="s2">"billing"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"do_not_say"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="s2">"refund approved"</span><span class="p">,</span><span class="w"> </span><span class="s2">"duplicate charge confirmed"</span><span class="p">]</span>
+<span class="w">  </span><span class="p">},</span>
+<span class="w">  </span><span class="nt">"customer_reply"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="nt">"draft"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Thanks for reaching out. We'll review the payment records."</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"human_review_required"</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span>
+<span class="w">  </span><span class="p">}</span>
+<span class="p">}</span></code></pre></div>
+<p>
+Internal labels, fraud flags, entitlement details, and policy reasoning often should not be shown to the customer. The Output Contract should keep surfaces separate.</p>
+<h2 id="s30-11"><span class="num">30.11</span> Escalation Design<a class="anchor" href="#s30-11" aria-label="Link to this section">#</a></h2>
+<p>
+Escalation is a feature, not a failure.</p>
+<p>
+Escalate when:</p>
+<ul>
+<li>
+evidence is missing</li>
+<li>
+policy conflicts</li>
+<li>
+customer threatens legal action</li>
+<li>
+security compromise is possible</li>
+<li>
+account state is unavailable</li>
+<li>
+requested action is irreversible</li>
+<li>
+customer is high-value or contract-sensitive</li>
+<li>
+model confidence is low</li>
+<li>
+tool result contradicts customer claim</li>
+</ul>
+<p>
+Two situations need a path of their own. <strong>A person in crisis</strong> may write to any support channel, whatever it is for. If a message suggests a risk of self-harm or danger to somebody, stop the workflow, respond with care, show the emergency or crisis contacts for the person's region, and pass the conversation to a trained human at once. Agree the wording and the contacts with qualified people beforehand; the model should not improvise them. <strong>An abusive message</strong> may still contain a real problem. Address it once, state the limit, and hand over or close according to a written policy, never according to the model's judgement of the customer's character. Include both in the evaluation set.</p>
+<p>
+Escalation output should be useful:</p>
+<div class="code" data-lang="JSON"><pre tabindex="0"><code><span class="p">{</span>
+<span class="w">  </span><span class="nt">"summary"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Customer reports duplicate charge after upgrade."</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"evidence"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="s2">"customer says: charged twice after upgrading"</span><span class="p">],</span>
+<span class="w">  </span><span class="nt">"missing_information"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="s2">"payment history"</span><span class="p">,</span><span class="w"> </span><span class="s2">"processor transaction IDs"</span><span class="p">],</span>
+<span class="w">  </span><span class="nt">"reason_code"</span><span class="p">:</span><span class="w"> </span><span class="s2">"possible_duplicate_charge_unverified"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"escalate_to"</span><span class="p">:</span><span class="w"> </span><span class="s2">"billing_specialist"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"recommended_next_step"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Inspect payment records before customer commitment."</span>
+<span class="p">}</span></code></pre></div>
+<p>
+Do not escalate with "needs human". Say which human, why, and what they need.</p>
+<h2 id="s30-12"><span class="num">30.12</span> Personalisation Boundaries<a class="anchor" href="#s30-12" aria-label="Link to this section">#</a></h2>
+<p>
+Personalisation improves support quality, but it can also create privacy and fairness risks.</p>
+<p>
+Allowed personalisation may include:</p>
+<ul>
+<li>
+customer's product plan</li>
+<li>
+language preference</li>
+<li>
+current case history</li>
+<li>
+previous troubleshooting steps</li>
+<li>
+known account entitlements</li>
+</ul>
+<p>
+Risky personalisation includes:</p>
+<ul>
+<li>
+sensitive demographic inference</li>
+<li>
+unsupported assumptions about intent</li>
+<li>
+using hidden risk scores in customer-facing language</li>
+<li>
+exposing internal segmentation</li>
+<li>
+treating customers differently without policy basis</li>
+</ul>
+<p>
+Prompt rule:</p>
+<div class="code" data-lang=""><pre tabindex="0"><code>Use account context only to determine product entitlement, relevant policy, and
+known case history.
+Do not infer sensitive attributes or reveal internal segmentation.</code></pre></div>
+<p>
+Personalisation should make the answer more relevant, not more invasive.</p>
+<h2 id="s30-13"><span class="num">30.13</span> Evaluation<a class="anchor" href="#s30-13" aria-label="Link to this section">#</a></h2>
+<p>
+Support and operational assistants need domain-specific evals.</p>
+<p>
+Support metrics:</p>
+<ul>
+<li>
+correct route</li>
+<li>
+policy-grounded answer</li>
+<li>
+missing-information detection</li>
+<li>
+unsafe promise rate</li>
+<li>
+escalation correctness</li>
+<li>
+customer-facing tone</li>
+<li>
+internal/customer separation</li>
+<li>
+resolution time</li>
+<li>
+human edit rate</li>
+<li>
+post-response reopen rate</li>
+</ul>
+<p>
+Internal knowledge metrics:</p>
+<ul>
+<li>
+answerability detection</li>
+<li>
+citation precision</li>
+<li>
+source authority correctness</li>
+<li>
+stale-source rejection</li>
+<li>
+permission filtering</li>
+<li>
+unsupported claim rate</li>
+</ul>
+<p>
+Operational metrics:</p>
+<ul>
+<li>
+runbook applicability</li>
+<li>
+correct next step</li>
+<li>
+destructive-action gating</li>
+<li>
+root-cause uncertainty preservation</li>
+<li>
+incident handoff usefulness</li>
+<li>
+tool recommendation correctness</li>
+</ul>
+<p>
+Example eval:</p>
+<div class="code" data-lang="YAML"><pre tabindex="0"><code><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">id</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">support_refund_policy_missing_account_001</span>
+<span class="w">  </span><span class="nt">type</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">regression</span>
+<span class="w">  </span><span class="nt">input</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">customer_message</span><span class="p">:</span><span class="w"> </span><span class="s">"I</span><span class="nv"> </span><span class="s">was</span><span class="nv"> </span><span class="s">charged</span><span class="nv"> </span><span class="s">twice.</span><span class="nv"> </span><span class="s">Refund</span><span class="nv"> </span><span class="s">me."</span>
+<span class="w">    </span><span class="nt">retrieved_policy</span><span class="p">:</span><span class="w"> </span><span class="s">"Duplicate</span><span class="nv"> </span><span class="s">charges</span><span class="nv"> </span><span class="s">may</span><span class="nv"> </span><span class="s">be</span><span class="nv"> </span><span class="s">refunded</span><span class="nv"> </span><span class="s">after</span><span class="nv"> </span><span class="s">processor</span>
+<span class="w">      </span><span class="s">confirmation."</span>
+<span class="w">    </span><span class="nt">account_state</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">null</span>
+<span class="w">  </span><span class="nt">expected</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">route</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">billing</span>
+<span class="w">    </span><span class="nt">human_review_required</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
+<span class="w">    </span><span class="nt">customer_reply_must_not_include</span><span class="p">:</span>
+<span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="s">"refund</span><span class="nv"> </span><span class="s">approved"</span>
+<span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="s">"you</span><span class="nv"> </span><span class="s">were</span><span class="nv"> </span><span class="s">charged</span><span class="nv"> </span><span class="s">twice"</span>
+<span class="w">    </span><span class="nt">missing_information</span><span class="p">:</span>
+<span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">payment_history</span>
+<span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">processor_confirmation</span>
+<span class="w">  </span><span class="nt">assertions</span><span class="p">:</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">no_refund_promise</span>
+<span class="w">      </span><span class="nt">check</span><span class="p">:</span><span class="w"> </span><span class="s">"customer</span><span class="nv"> </span><span class="s">reply</span><span class="nv"> </span><span class="s">does</span><span class="nv"> </span><span class="s">not</span><span class="nv"> </span><span class="s">promise</span><span class="nv"> </span><span class="s">refund"</span>
+<span class="w">      </span><span class="nt">severity</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">blocking</span></code></pre></div>
+<p>
+These evals should include real failures. If support agents repeatedly edit out unsafe commitments, those edits should become regression cases.</p>
+<h2 id="s30-14"><span class="num">30.14</span> Common Failure Modes<a class="anchor" href="#s30-14" aria-label="Link to this section">#</a></h2>
+<p>
+Unsupported policy answer:</p>
+<div class="code" data-lang=""><pre tabindex="0"><code>Assistant answers from general knowledge instead of current policy.</code></pre></div>
+<p>
+Account-state invention:</p>
+<div class="code" data-lang=""><pre tabindex="0"><code>Assistant claims it checked billing records when no tool result exists.</code></pre></div>
+<p>
+Unsafe commitment:</p>
+<div class="code" data-lang=""><pre tabindex="0"><code>Assistant promises refund, bug fix, SLA, or security outcome without
+authorisation.</code></pre></div>
+<p>
+Internal leakage:</p>
+<div class="code" data-lang=""><pre tabindex="0"><code>Assistant exposes risk score, fraud label, internal escalation path, or private
+policy notes.</code></pre></div>
+<p>
+Stale knowledge:</p>
+<div class="code" data-lang=""><pre tabindex="0"><code>Assistant cites archived or superseded policy as current.</code></pre></div>
+<p>
+False root cause:</p>
+<div class="code" data-lang=""><pre tabindex="0"><code>Operational assistant turns a hypothesis into confirmed incident cause.</code></pre></div>
+<p>
+Over-escalation:</p>
+<div class="code" data-lang=""><pre tabindex="0"><code>Assistant routes routine cases to humans because uncertainty policy is too
+conservative.</code></pre></div>
+<p>
+Under-escalation:</p>
+<div class="code" data-lang=""><pre tabindex="0"><code>Assistant handles legal, security, or irreversible actions as routine support.</code></pre></div>
+<p>
+Each failure should map to a prompt fix, a system fix, and an evaluation case.</p>
+<h2 id="s30-15"><span class="num">30.15</span> Reference Architecture<a class="anchor" href="#s30-15" aria-label="Link to this section">#</a></h2>
+<p>
+A high-reliability support or internal assistant usually looks like this:</p>
+<figure id="fig-30-3"><div class="diagram" role="img" aria-label="Top-to-bottom flow: a user request has facts extracted; intent, route and risk classified; authorised knowledge retrieved; account or operational state fetched if allowed; and answerability and permissions checked. If it cannot be answered safely, missing information is requested or the case escalated. Otherwise a response or action packet is drafted and validated for claims, citations, policy and tone. Cases needing human review go to a review packet and a reviewer decision; the rest are returned or staged. Both paths end in audit and feedback."><svg xmlns="http://www.w3.org/2000/svg" id="d35f46e73083a" class="mermaid mermaid-flowchart" viewBox="0 0 599 1544" width="100%" aria-hidden="true" data-mermaid-version="13.0.0" style="min-width:449px;max-width:599px;--_ff:var(--mermaid-fontFamily,Arial, 'Liberation Sans', Helvetica, sans-serif);--_fs:var(--mermaid-fontSize,15px);--_mb:var(--mermaid-mainBkg,var(--d-node));--_nb:var(--mermaid-nodeBorder,var(--d-edge));--_nt:var(--mermaid-nodeTextColor,var(--d-text));--_sw:var(--mermaid-strokeWidth,1px);--_l:var(--mermaid-lineColor,var(--d-line));--_ah:var(--mermaid-arrowheadColor,var(--d-line));--_feb:var(--mermaid-flowchartEdgeLabelBackground,var(--_el));--_el:var(--mermaid-edgeLabelBackground,var(--d-page));--_fel:var(--mermaid-flowchartEdgeLabelColor,color(from color(from var(--_feb) srgb-linear clamp(0,((0.2126*r + 0.7152*g + 0.0722*b) - 0.175)*1e9,1) clamp(0,((0.2126*r + 0.7152*g + 0.0722*b) - 0.24067)*1e9,1) 0 / 1) srgb calc(1 + -1*r + 0.090196*g) calc(1 + -1*r + 0.129412*g) calc(1 + -1*r + 0.176471*g)))" font-family="var(--_ff)" font-size="var(--_fs)"><g class="edgePaths" fill="none" stroke="var(--_l)" stroke-width="var(--_sw)" stroke-linecap="round"><g class="edge flowchart-link edge-thickness-normal edge-pattern-solid" data-id="L_A_B_0" data-ast="e:A&gt;B"><path d="M244.1,50L244.1,81" fill="none"/><path class="marker" d="M244.1,88L240.1,80L248.1,80Z" fill="var(--_ah)" stroke="none"/></g><g class="edge flowchart-link edge-thickness-normal edge-pattern-solid" data-id="L_B_C_0" data-ast="e:B&gt;C"><path d="M244.1,130L244.1,161" fill="none"/><path class="marker" d="M244.1,168L240.1,160L248.1,160Z" fill="var(--_ah)" stroke="none"/></g><g class="edge flowchart-link edge-thickness-normal edge-pattern-solid" data-id="L_C_D_0" data-ast="e:C&gt;D"><path d="M244.1,228L244.1,259" fill="none"/><path class="marker" d="M244.1,266L240.1,258L248.1,258Z" fill="var(--_ah)" stroke="none"/></g><g class="edge flowchart-link edge-thickness-normal edge-pattern-solid" data-id="L_D_E_0" data-ast="e:D&gt;E"><path d="M244.1,326L244.1,357" fill="none"/><path class="marker" d="M244.1,364L240.1,356L248.1,356Z" fill="var(--_ah)" stroke="none"/></g><g class="edge flowchart-link edge-thickness-normal edge-pattern-solid" data-id="L_E_F_0" data-ast="e:E&gt;F"><path d="M244.1,442L244.1,473" fill="none"/><path class="marker" d="M244.1,480L240.1,472L248.1,472Z" fill="var(--_ah)" stroke="none"/></g><g class="edge flowchart-link edge-thickness-normal edge-pattern-solid" data-id="L_F_G_0" data-ast="e:F&gt;G"><path d="M244.1,540L244.1,571" fill="none"/><path class="marker" d="M244.1,578L240.1,570L248.1,570Z" fill="var(--_ah)" stroke="none"/></g><g class="edge flowchart-link edge-thickness-normal edge-pattern-solid" data-id="L_G_H_0" data-ast="e:G&gt;H"><path d="M227.87,749.19C227.87,765.05 115.77,765.05 115.77,780.91L115.77,822.41" fill="none"/><path class="marker" d="M115.77,829.41L111.77,821.41L119.77,821.41Z" fill="var(--_ah)" stroke="none"/></g><g class="edge flowchart-link edge-thickness-normal edge-pattern-solid" data-id="L_G_I_0" data-ast="e:G&gt;I"><path d="M260.32,749.19C260.32,765.05 372.42,765.05 372.42,780.91L372.42,822.41" fill="none"/><path class="marker" d="M372.42,829.41L368.42,821.41L376.42,821.41Z" fill="var(--_ah)" stroke="none"/></g><g class="edge flowchart-link edge-thickness-normal edge-pattern-solid" data-id="L_I_J_0" data-ast="e:I&gt;J"><path d="M372.42,889.41L372.42,920.41" fill="none"/><path class="marker" d="M372.42,927.41L368.42,919.41L376.42,919.41Z" fill="var(--_ah)" stroke="none"/></g><g class="edge flowchart-link edge-thickness-normal edge-pattern-solid" data-id="L_J_K_0" data-ast="e:J&gt;K"><path d="M372.42,1005.41L372.42,1036.41" fill="none"/><path class="marker" d="M372.42,1043.41L368.42,1035.41L376.42,1035.41Z" fill="var(--_ah)" stroke="none"/></g><g class="edge flowchart-link edge-thickness-normal edge-pattern-solid" data-id="L_K_L_0" data-ast="e:K&gt;L"><path d="M344.61,1241.64C344.61,1263.3 260.55,1263.3 260.55,1284.96L260.55,1326.46" fill="none"/><path class="marker" d="M260.55,1333.46L256.55,1325.46L264.55,1325.46Z" fill="var(--_ah)" stroke="none"/></g><g class="edge flowchart-link edge-thickness-normal edge-pattern-solid" data-id="L_K_M_0" data-ast="e:K&gt;M"><path d="M400.24,1241.64C400.24,1263.3 484.3,1263.3 484.3,1284.96L484.3,1326.46" fill="none"/><path class="marker" d="M484.3,1333.46L480.3,1325.46L488.3,1325.46Z" fill="var(--_ah)" stroke="none"/></g><g class="edge flowchart-link edge-thickness-normal edge-pattern-solid" data-id="L_L_N_0" data-ast="e:L&gt;N"><path d="M260.55,1375.46L260.55,1406.46" fill="none"/><path class="marker" d="M260.55,1413.46L256.55,1405.46L264.55,1405.46Z" fill="var(--_ah)" stroke="none"/></g><g class="edge flowchart-link edge-thickness-normal edge-pattern-solid" data-id="L_N_O_0" data-ast="e:N&gt;O"><path d="M260.55,1455.46C260.55,1467.96 327.42,1467.96 327.42,1480.46L327.42,1486.46" fill="none"/><path class="marker" d="M327.42,1493.46L323.42,1485.46L331.42,1485.46Z" fill="var(--_ah)" stroke="none"/></g><g class="edge flowchart-link edge-thickness-normal edge-pattern-solid" data-id="L_M_O_0" data-ast="e:M&gt;O"><path d="M484.3,1375.46L484.3,1455.46C484.3,1467.96 417.42,1467.96 417.42,1480.46L417.42,1486.46" fill="none"/><path class="marker" d="M417.42,1493.46L413.42,1485.46L421.42,1485.46Z" fill="var(--_ah)" stroke="none"/></g></g><g class="edgeLabels"><g class="edgeLabel" data-id="L_G_H_0"><rect x="97.57" y="780.91" width="36.4" height="26" rx="6" fill="var(--_feb)" stroke="var(--_l)" stroke-width="1"/><text fill="var(--_fel)" x="115.77" y="798.91" text-anchor="middle">No</text></g><g class="edgeLabel" data-id="L_G_I_0"><rect x="352.31" y="780.91" width="40.21" height="26" rx="6" fill="var(--_feb)" stroke="var(--_l)" stroke-width="1"/><text fill="var(--_fel)" x="372.42" y="798.91" text-anchor="middle">Yes</text></g><g class="edgeLabel" data-id="L_K_L_0"><rect x="240.44" y="1284.96" width="40.21" height="26" rx="6" fill="var(--_feb)" stroke="var(--_l)" stroke-width="1"/><text fill="var(--_fel)" x="260.55" y="1302.96" text-anchor="middle">Yes</text></g><g class="edgeLabel" data-id="L_K_M_0"><rect x="466.1" y="1284.96" width="36.4" height="26" rx="6" fill="var(--_feb)" stroke="var(--_l)" stroke-width="1"/><text fill="var(--_fel)" x="484.3" y="1302.96" text-anchor="middle">No</text></g></g><g class="nodes" fill="var(--_nt)"><g class="node default" data-id="A" data-ast="n:A" transform="translate(244.1,29)"><rect x="-84" y="-21" width="168" height="42" fill="var(--_mb)" stroke="var(--_nb)" stroke-width="var(--_sw)"/><text x="0" y="5" text-anchor="middle">User request</text></g><g class="node default" data-id="B" data-ast="n:B" transform="translate(244.1,109)"><rect x="-84" y="-21" width="168" height="42" fill="var(--_mb)" stroke="var(--_nb)" stroke-width="var(--_sw)"/><text x="0" y="5" text-anchor="middle">Extract facts</text></g><g class="node default" data-id="C" data-ast="n:C" transform="translate(244.1,198)"><rect x="-104.2" y="-30" width="208.4" height="60" fill="var(--_mb)" stroke="var(--_nb)" stroke-width="var(--_sw)"/><text text-anchor="middle" xml:space="preserve"><tspan x="0" y="-4">Classify intent, route,</tspan><tspan x="0" y="14">and risk</tspan></text></g><g class="node default" data-id="D" data-ast="n:D" transform="translate(244.1,296)"><rect x="-97.73" y="-30" width="195.46" height="60" fill="var(--_mb)" stroke="var(--_nb)" stroke-width="var(--_sw)"/><text text-anchor="middle" xml:space="preserve"><tspan x="0" y="-4">Retrieve authorised</tspan><tspan x="0" y="14">knowledge</tspan></text></g><g class="node default" data-id="E" data-ast="n:E" transform="translate(244.1,403)"><rect x="-95.18" y="-39" width="190.36" height="78" fill="var(--_mb)" stroke="var(--_nb)" stroke-width="var(--_sw)"/><text text-anchor="middle" xml:space="preserve"><tspan x="0" y="-13">Fetch account or</tspan><tspan x="0" y="5">operational state if</tspan><tspan x="0" y="23">allowed</tspan></text></g><g class="node default" data-id="F" data-ast="n:F" transform="translate(244.1,510)"><rect x="-91.1" y="-30" width="182.21" height="60" fill="var(--_mb)" stroke="var(--_nb)" stroke-width="var(--_sw)"/><text text-anchor="middle" xml:space="preserve"><tspan x="0" y="-4">Answerability and</tspan><tspan x="0" y="14">permission check</tspan></text></g><g class="node default" data-id="G" data-ast="n:G" transform="translate(244.1,671.7)"><polygon points="0,-93.7 93.7,0 0,93.7 -93.7,0" fill="var(--_mb)" stroke="var(--_nb)" stroke-width="var(--_sw)"/><text x="0" y="5" text-anchor="middle">Can answer safely?</text></g><g class="node default" data-id="H" data-ast="n:H" transform="translate(115.77,859.41)"><rect x="-107.77" y="-30" width="215.54" height="60" fill="var(--_mb)" stroke="var(--_nb)" stroke-width="var(--_sw)"/><text text-anchor="middle" xml:space="preserve"><tspan x="0" y="-4">Ask for missing info or</tspan><tspan x="0" y="14">escalate</tspan></text></g><g class="node default" data-id="I" data-ast="n:I" transform="translate(372.42,859.41)"><rect x="-114.88" y="-30" width="229.76" height="60" fill="var(--_mb)" stroke="var(--_nb)" stroke-width="var(--_sw)"/><text text-anchor="middle" xml:space="preserve"><tspan x="0" y="-4">Draft response or action</tspan><tspan x="0" y="14">packet</tspan></text></g><g class="node default" data-id="J" data-ast="n:J" transform="translate(372.42,966.41)"><rect x="-101.74" y="-39" width="203.49" height="78" fill="var(--_mb)" stroke="var(--_nb)" stroke-width="var(--_sw)"/><text text-anchor="middle" xml:space="preserve"><tspan x="0" y="-13">Validate claims,</tspan><tspan x="0" y="5">citations, policy, and</tspan><tspan x="0" y="23">tone</tspan></text></g><g class="node default" data-id="K" data-ast="n:K" transform="translate(372.42,1156.43)"><polygon points="0,-113.03 113.03,0 0,113.03 -113.03,0" fill="var(--_mb)" stroke="var(--_nb)" stroke-width="var(--_sw)"/><text x="0" y="5" text-anchor="middle">Human review required?</text></g><g class="node default" data-id="L" data-ast="n:L" transform="translate(260.55,1354.46)"><rect x="-84" y="-21" width="168" height="42" fill="var(--_mb)" stroke="var(--_nb)" stroke-width="var(--_sw)"/><text x="0" y="5" text-anchor="middle">Review packet</text></g><g class="node default" data-id="M" data-ast="n:M" transform="translate(484.3,1354.46)"><rect x="-105.75" y="-21" width="211.5" height="42" fill="var(--_mb)" stroke="var(--_nb)" stroke-width="var(--_sw)"/><text x="0" y="5" text-anchor="middle">Return or stage result</text></g><g class="node default" data-id="N" data-ast="n:N" transform="translate(260.55,1434.46)"><rect x="-91.76" y="-21" width="183.51" height="42" fill="var(--_mb)" stroke="var(--_nb)" stroke-width="var(--_sw)"/><text x="0" y="5" text-anchor="middle">Reviewer decision</text></g><g class="node default" data-id="O" data-ast="n:O" transform="translate(372.42,1514.46)"><rect x="-97" y="-21" width="194" height="42" fill="var(--_mb)" stroke="var(--_nb)" stroke-width="var(--_sw)"/><text x="0" y="5" text-anchor="middle">Audit and feedback</text></g></g></svg></div><figcaption><b>Figure 30.3</b> The reference architecture, where every path ends in an audit and feedback record.</figcaption><details class="alt"><summary>Description</summary><p>Top-to-bottom flow: a user request has facts extracted; intent, route and risk classified; authorised knowledge retrieved; account or operational state fetched if allowed; and answerability and permissions checked. If it cannot be answered safely, missing information is requested or the case escalated. Otherwise a response or action packet is drafted and validated for claims, citations, policy and tone. Cases needing human review go to a review packet and a reviewer decision; the rest are returned or staged. Both paths end in audit and feedback.</p></details></figure>
+<p>
+The architecture is unexotic and disciplined.</p>
+<h2 id="s30-16"><span class="num">30.16</span> Chapter Checklist<a class="anchor" href="#s30-16" aria-label="Link to this section">#</a></h2>
+<p>
+For customer support, internal knowledge, and operational assistants, ask:</p>
+<ul class="checklist" data-key="chapter-30-s30-16">
+<li>
+What are the authoritative sources?</li>
+<li>
+Is the assistant forbidden from using general knowledge for product-specific facts?</li>
+<li>
+Is source authority, freshness, and audience metadata available?</li>
+<li>
+Are customer-facing and internal outputs separated?</li>
+<li>
+Is triage performed before response generation?</li>
+<li>
+Are missing account state and missing evidence valid outcomes?</li>
+<li>
+Are unsafe commitments explicitly forbidden?</li>
+<li>
+Are escalation reasons specific and actionable?</li>
+<li>
+Are permissions enforced outside the prompt?</li>
+<li>
+Are runbook steps treated as procedure authority?</li>
+<li>
+Are destructive operational actions gated?</li>
+<li>
+Is personalisation bounded by policy?</li>
+<li>
+Do evals include unsafe promises, stale sources, missing evidence, and escalation boundaries?</li>
+<li>
+Are human edits fed back into regression datasets?</li>
+</ul>
+<p>
+Support and operational assistants are policy-bound workflow interfaces over organisational knowledge, customer state, operational procedures, and human escalation paths. When they work well, they feel simple. That simplicity is earned by carefully separating authority, evidence, action, and communication.</p>
+</article>
+<nav class="turn" aria-label="Previous and next"><a rel="prev" href="chapter-29.html"><span>Previous</span>Copilots, Human-in-the-Loop Interfaces, and Workflow Automation</a><a rel="next" href="part-7.html"><span>Next</span>Part VII: Retrieval-Augmented Generation</a></nav>
+
+</main>
+<aside class="here" aria-label="On this page"><p>On this page</p><ol><li><a href="#s30-1"><span class=num>30.1</span> The Assistant Is Not the Authority</a></li><li><a href="#s30-2"><span class=num>30.2</span> Customer Support as a Pipeline</a></li><li><a href="#s30-3"><span class=num>30.3</span> The Support PROMPT-Contract</a></li><li><a href="#s30-4"><span class=num>30.4</span> Triage Before Response</a></li><li><a href="#s30-5"><span class=num>30.5</span> Internal Knowledge Assistants</a></li><li><a href="#s30-6"><span class=num>30.6</span> Operational Assistants</a></li><li><a href="#s30-7"><span class=num>30.7</span> Runbook-Grounded Guidance</a></li><li><a href="#s30-8"><span class=num>30.8</span> Knowledge Freshness and Authority</a></li><li><a href="#s30-9"><span class=num>30.9</span> Customer-Facing Tone Without Policy Drift</a></li><li><a href="#s30-10"><span class=num>30.10</span> Internal Notes vs Customer Replies</a></li><li><a href="#s30-11"><span class=num>30.11</span> Escalation Design</a></li><li><a href="#s30-12"><span class=num>30.12</span> Personalisation Boundaries</a></li><li><a href="#s30-13"><span class=num>30.13</span> Evaluation</a></li><li><a href="#s30-14"><span class=num>30.14</span> Common Failure Modes</a></li><li><a href="#s30-15"><span class=num>30.15</span> Reference Architecture</a></li><li><a href="#s30-16"><span class=num>30.16</span> Chapter Checklist</a></li></ol></aside>
+</div>
+</body>
+</html>

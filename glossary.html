@@ -1,0 +1,331 @@
+<!doctype html>
+<html lang="en-GB" data-report="https://github.com/iskoni/prompts-in-production/issues/new">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Glossary | Production Prompt Engineering for Professional Developers</title>
+<meta name="description" content="Terms this book defines and reuses. The chapter given is where the term is developed, not merely mentioned. Ablation - Removing one component of a prompt t">
+<meta name="author" content="Maksim Gavrilkov">
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/book.css">
+<script src="assets/theme.js"></script>
+<script src="assets/book.js" defer></script>
+</head>
+<body data-page="glossary" class="on-back">
+<a class="skip" href="#main">Skip to the text</a>
+<header class="bar">
+<button class="menu" aria-expanded="false" aria-controls="contents">Contents</button>
+<a class="home" href="index.html">Production Prompt Engineering</a>
+<button class="find" aria-haspopup="dialog">Search <kbd>/</kbd></button>
+<button class="theme" aria-label="Change colour theme">Theme</button>
+<div class="progress" aria-hidden="true"></div>
+</header>
+<div class="layout">
+<nav id="contents" aria-label="Contents">
+<a href="index.html">Contents</a>
+<a href="about.html">About this book</a>
+<details><summary><span class="num">I</span> LLM Foundations for Developers</summary><ol>
+<li><a href="part-1.html" data-page="part-1"><span class="num"></span> Introduction</a></li>
+<li><a href="chapter-01.html" data-page="chapter-01"><span class="num">1</span> Transformer Mechanics That Matter for Prompt Engineering</a></li>
+<li><a href="chapter-02.html" data-page="chapter-02"><span class="num">2</span> Tokenisation, Context Windows, and Prompt Economics</a></li>
+<li><a href="chapter-03.html" data-page="chapter-03"><span class="num">3</span> Autoregressive Generation, Sampling Theory, and Decoding Control</a></li>
+<li><a href="chapter-04.html" data-page="chapter-04"><span class="num">4</span> Instruction Hierarchies, Context Construction, and Prompt Control Surfaces</a></li>
+</ol></details>
+<details><summary><span class="num">II</span> Core Prompt Design</summary><ol>
+<li><a href="part-2.html" data-page="part-2"><span class="num"></span> Introduction</a></li>
+<li><a href="chapter-05.html" data-page="chapter-05"><span class="num">5</span> The PROMPT-Contract: Writing High-Reliability Instructions</a></li>
+<li><a href="chapter-06.html" data-page="chapter-06"><span class="num">6</span> Role Conditioning, Audience Modelling, and Behavioural Framing</a></li>
+<li><a href="chapter-07.html" data-page="chapter-07"><span class="num">7</span> Few-Shot Methodology: Examples as Latent Programs</a></li>
+<li><a href="chapter-08.html" data-page="chapter-08"><span class="num">8</span> Schema Design, Output Contracts, and Structured Generation</a></li>
+<li><a href="chapter-09.html" data-page="chapter-09"><span class="num">9</span> Context Engineering as a Discipline</a></li>
+<li><a href="chapter-10.html" data-page="chapter-10"><span class="num">10</span> Prompt Reliability Engineering</a></li>
+</ol></details>
+<details><summary><span class="num">III</span> The Prompt Failure Atlas</summary><ol>
+<li><a href="part-3.html" data-page="part-3"><span class="num"></span> Introduction</a></li>
+<li><a href="chapter-11.html" data-page="chapter-11"><span class="num">11</span> Ambiguity, Scope, and Requirement Failures</a></li>
+<li><a href="chapter-12.html" data-page="chapter-12"><span class="num">12</span> Instruction Conflicts, Priority Failures, and Context Drift</a></li>
+<li><a href="chapter-13.html" data-page="chapter-13"><span class="num">13</span> Hallucination, Grounding Failures, and Evidence Discipline</a></li>
+<li><a href="chapter-14.html" data-page="chapter-14"><span class="num">14</span> Overconstraint, Underconstraint, Refusals, and Prompt Collapse</a></li>
+<li><a href="chapter-15.html" data-page="chapter-15"><span class="num">15</span> Prompt Ablation, Mutation Testing, and Comparative Debugging</a></li>
+</ol></details>
+<details><summary><span class="num">IV</span> Advanced Prompt Architectures</summary><ol>
+<li><a href="part-4.html" data-page="part-4"><span class="num"></span> Introduction</a></li>
+<li><a href="chapter-16.html" data-page="chapter-16"><span class="num">16</span> Multi-Stage Prompting, Chaining, and Decomposition</a></li>
+<li><a href="chapter-17.html" data-page="chapter-17"><span class="num">17</span> Reasoning Prompting and Structured Deliberation</a></li>
+<li><a href="chapter-18.html" data-page="chapter-18"><span class="num">18</span> Critic, Verifier, Repair, and Self-Review Loops</a></li>
+<li><a href="chapter-19.html" data-page="chapter-19"><span class="num">19</span> Planner-Executor and Router Architectures</a></li>
+<li><a href="chapter-20.html" data-page="chapter-20"><span class="num">20</span> Long-Context, Tool-Aware, and Retrieval-Aware Prompting</a></li>
+</ol></details>
+<details><summary><span class="num">V</span> API Integration and Application Engineering</summary><ol>
+<li><a href="part-5.html" data-page="part-5"><span class="num"></span> Introduction</a></li>
+<li><a href="chapter-21.html" data-page="chapter-21"><span class="num">21</span> Multi-Provider API Design and the Vendor Compliance Matrix</a></li>
+<li><a href="chapter-22.html" data-page="chapter-22"><span class="num">22</span> Structured Outputs in Practice: JSON Schema, Validation, and Repair</a></li>
+<li><a href="chapter-23.html" data-page="chapter-23"><span class="num">23</span> Streaming, State, Conversation Memory, and Context Lifecycles</a></li>
+<li><a href="chapter-24.html" data-page="chapter-24"><span class="num">24</span> Reliability Mechanics: Retries, Rate Limits, Idempotency, Caching, and Cost Control</a></li>
+<li><a href="chapter-25.html" data-page="chapter-25"><span class="num">25</span> The Evaluation-First Development Workflow</a></li>
+</ol></details>
+<details><summary><span class="num">VI</span> Common Application Patterns</summary><ol>
+<li><a href="part-6.html" data-page="part-6"><span class="num"></span> Introduction</a></li>
+<li><a href="chapter-26.html" data-page="chapter-26"><span class="num">26</span> Extraction, Classification, and Transformation Systems</a></li>
+<li><a href="chapter-27.html" data-page="chapter-27"><span class="num">27</span> Summarisation, Synthesis, and Report Generation Systems</a></li>
+<li><a href="chapter-28.html" data-page="chapter-28"><span class="num">28</span> Coding Assistants and AI Development Workflows</a></li>
+<li><a href="chapter-29.html" data-page="chapter-29"><span class="num">29</span> Copilots, Human-in-the-Loop Interfaces, and Workflow Automation</a></li>
+<li><a href="chapter-30.html" data-page="chapter-30"><span class="num">30</span> Customer Support, Internal Knowledge, and Operational Assistants</a></li>
+</ol></details>
+<details><summary><span class="num">VII</span> Retrieval-Augmented Generation</summary><ol>
+<li><a href="part-7.html" data-page="part-7"><span class="num"></span> Introduction</a></li>
+<li><a href="chapter-31.html" data-page="chapter-31"><span class="num">31</span> RAG Fundamentals: Embeddings, Chunking, Indexing, and Retrieval Strategy</a></li>
+<li><a href="chapter-32.html" data-page="chapter-32"><span class="num">32</span> Context Packing, Evidence Selection, Citations, and Grounded Generation</a></li>
+<li><a href="chapter-33.html" data-page="chapter-33"><span class="num">33</span> RAG Evaluation, Failure Analysis, and Retrieval Security</a></li>
+</ol></details>
+<details><summary><span class="num">VIII</span> Agents, Tools, PromptOps, and Production Security</summary><ol>
+<li><a href="part-8.html" data-page="part-8"><span class="num"></span> Introduction</a></li>
+<li><a href="chapter-34.html" data-page="chapter-34"><span class="num">34</span> Tool Calling, Function Interfaces, and MCP</a></li>
+<li><a href="chapter-35.html" data-page="chapter-35"><span class="num">35</span> Agent Loops, Action Policies, State Machines, and Memory</a></li>
+<li><a href="chapter-36.html" data-page="chapter-36"><span class="num">36</span> Multi-Agent Systems, Human Escalation, and Agent Safety Boundaries</a></li>
+<li><a href="chapter-37.html" data-page="chapter-37"><span class="num">37</span> Prompt Injection, Indirect Injection, and Adversarial Robustness</a></li>
+<li><a href="chapter-38.html" data-page="chapter-38"><span class="num">38</span> Tool Abuse, Permission Boundaries, Sandboxing, and Secret Handling</a></li>
+<li><a href="chapter-39.html" data-page="chapter-39"><span class="num">39</span> PromptOps: Governance, Versioning, Reviews, Schema Migrations, and Evaluation Gates</a></li>
+<li><a href="chapter-40.html" data-page="chapter-40"><span class="num">40</span> Prompt Optimisation in Practice: Golden Datasets, APE/OPRO-Style Search, and Empirical Tuning</a></li>
+</ol></details>
+<details><summary><span class="num">IX</span> Portfolio of Case Studies and Labs</summary><ol>
+<li><a href="part-9.html" data-page="part-9"><span class="num"></span> Introduction</a></li>
+<li><a href="portfolio-01.html" data-page="portfolio-01"><span class="num">1</span> Case Study: Enterprise RAG Assistant</a></li>
+<li><a href="portfolio-02.html" data-page="portfolio-02"><span class="num">2</span> Case Study: Production Extraction Pipeline</a></li>
+<li><a href="portfolio-03.html" data-page="portfolio-03"><span class="num">3</span> Case Study: Coding Copilot</a></li>
+<li><a href="portfolio-04.html" data-page="portfolio-04"><span class="num">4</span> Case Study: Research Agent</a></li>
+<li><a href="portfolio-05.html" data-page="portfolio-05"><span class="num">5</span> Case Study: Customer Support System</a></li>
+<li><a href="portfolio-06.html" data-page="portfolio-06"><span class="num">6</span> Lab: Prompt Repair</a></li>
+<li><a href="portfolio-07.html" data-page="portfolio-07"><span class="num">7</span> Lab: Evaluation</a></li>
+<li><a href="portfolio-08.html" data-page="portfolio-08"><span class="num">8</span> Lab: API Integration</a></li>
+<li><a href="portfolio-09.html" data-page="portfolio-09"><span class="num">9</span> Lab: Agent Debugging</a></li>
+<li><a href="portfolio-10.html" data-page="portfolio-10"><span class="num">10</span> Lab: Security Red Team</a></li>
+<li><a href="portfolio-11.html" data-page="portfolio-11"><span class="num">11</span> Companion Artifacts</a></li>
+<li><a href="portfolio-12.html" data-page="portfolio-12"><span class="num">12</span> Mastery Checklist</a></li>
+</ol></details>
+<a href="epilogue.html">Epilogue: The Future of Prompt Engineering</a>
+<a href="glossary.html" aria-current="page">Glossary</a>
+<a href="further-reading.html">Further Reading</a>
+<a href="book-index.html">Index</a>
+<a href="templates.html">Templates and tools</a>
+</nav>
+<main id="main" tabindex="-1">
+<article>
+<h1>Glossary</h1>
+<p>
+Terms this book defines and reuses. The chapter given is where the term is developed, not merely mentioned.</p>
+<p id="ablation"><strong>Ablation</strong> - Removing one component of a prompt to measure what it contributed. A section whose removal changes nothing is dead weight. <em>Ch <a href="chapter-15.html">15</a></em></p>
+<p id="action-policy"><strong>Action policy</strong> - The rules governing what an agent may do next, given its current state. Distinct from a tool policy, which governs what capabilities exist, and a permission policy, which governs authorisation. <em>Ch <a href="chapter-35.html">35</a></em></p>
+<p id="adversarial-evaluation"><strong>Adversarial evaluation</strong> - Evaluating model and system robustness against structured attacks, jailbreaks, prompt injections, and boundary-evasion attempts. Curated red-team suites show regressions; attackers who adapt to the defence show whether it holds. <em>Ch <a href="chapter-37.html">37</a></em></p>
+<p id="agent-loop"><strong>Agent loop</strong> - The cyclic execution runtime where an LLM observes state, plans an action, proposes a tool call, receives the observation, and repeats until a stop condition is met. <em>Ch <a href="chapter-35.html">35</a></em></p>
+<p id="agent-skill"><strong>Agent skill</strong> - A folder holding a described procedure, with any scripts and references, that an agent loads only when a task matches. <em>Ch <a href="chapter-28.html">28</a></em></p>
+<p id="agent2agent-a2a"><strong>Agent2Agent (A2A)</strong> - An open protocol for agents with different owners: a published card says what an agent can do and how to reach it, and work is tracked as a task. It standardises the exchange, not trust. <em>Ch <a href="chapter-36.html">36</a></em></p>
+<p id="agents-rule-of-two"><strong>Agents Rule of Two</strong> - A policy that an unsupervised agent session may have at most two of: untrustworthy input, access to sensitive systems, and the power to change state or communicate externally. <em>Ch <a href="chapter-37.html">37</a></em></p>
+<p id="ambiguity-budget"><strong>Ambiguity budget</strong> - How much interpretive freedom a task can tolerate. A creative drafting assistant has a high one; a regulatory classifier has almost none. <em>Ch <a href="chapter-10.html">10</a></em></p>
+<p id="answerability"><strong>Answerability</strong> - The explicit decision, made before drafting, about whether supplied evidence supports an answer at all. <em>Ch <a href="chapter-32.html">32</a></em></p>
+<p id="approval-packet"><strong>Approval packet</strong> - An explicit, inspectable data structure containing a proposed action, required parameters, and risk level presented to a human or higher-tier policy engine for authorisation before execution. <em>Ch <a href="chapter-29.html">29</a>, <a href="chapter-34.html">34</a>, <a href="chapter-38.html">38</a></em></p>
+<p id="attention"><strong>Attention</strong> - The transformer mechanism that computes pairwise compatibility between queries and keys to mix value representations, allowing tokens to attend to other tokens across context. <em>Ch <a href="chapter-01.html">1</a></em></p>
+<p id="audience-modelling"><strong>Audience modelling</strong> - Explicitly framing the perspective, technical depth, and expectations of the consumer of model output to condition style and tone without relying on vague role adjectives. <em>Ch <a href="chapter-06.html">6</a></em></p>
+<p id="authority"><strong>Authority</strong> - The second PROMPT-Contract pillar: who the model acts as, for whom, and what it is not permitted to decide. Distinct from trust. <em>Ch <a href="chapter-05.html#s5-3">5.3.2</a></em></p>
+<p id="autoregressive-generation"><strong>Autoregressive generation</strong> - The token-by-token decoding process where each predicted token is appended to the context sequence to condition the prediction of the next token. <em>Ch <a href="chapter-03.html">3</a></em></p>
+<p id="backpressure"><strong>Backpressure</strong> - A system's signal that it cannot take on more work now, answered by queueing, shedding optional work, or degrading. <em>Ch <a href="chapter-24.html">24</a></em></p>
+<p id="beam-search"><strong>Beam search</strong> - A decoding algorithm that tracks multiple candidate sequences simultaneously across generation steps to maximise sequence-level probability. <em>Ch <a href="chapter-03.html">3</a></em></p>
+<p id="bi-encoder"><strong>Bi-encoder</strong> - A retrieval model that embeds query and document independently, so document vectors can be precomputed. Fast, and blind to token-level interaction between the two. <em>Ch <a href="chapter-31.html">31</a></em></p>
+<p id="bulkhead"><strong>Bulkhead</strong> - An isolation boundary that stops one failing workload from exhausting a resource pool another workload depends on. <em>Ch <a href="chapter-24.html">24</a></em></p>
+<p id="byte-pair-encoding-bpe"><strong>Byte Pair Encoding (BPE)</strong> - A subword tokenisation algorithm that iteratively merges frequent adjacent byte or character pairs into reusable vocabulary units. <em>Ch <a href="chapter-02.html">2</a></em></p>
+<p id="byte-level-fallback"><strong>Byte-level fallback</strong> - The tokeniser mechanism that decomposes unknown, out-of-vocabulary, or malformed characters into raw UTF-8 byte tokens to prevent ingestion errors. <em>Ch <a href="chapter-02.html">2</a></em></p>
+<p id="cache-invalidation"><strong>Cache invalidation</strong> - Any change that stops a cached result or prefix from being reused. For prompt prefixes, the first differing token invalidates everything after it. <em>Ch <a href="chapter-23.html">23</a></em></p>
+<p id="chain-of-thought-cot"><strong>Chain-of-thought (CoT)</strong> - Prompting a model to write intermediate steps before its answer. Useful on models that otherwise answer at once; redundant on models that already reason first. <em>Ch <a href="chapter-17.html">17</a></em></p>
+<p id="chunk"><strong>Chunk</strong> - The unit of retrieval, and therefore the unit of evidence the model can see. Chunking decisions bound what a RAG system is capable of knowing. <em>Ch <a href="chapter-31.html">31</a></em></p>
+<p id="chunk-overlap"><strong>Chunk overlap</strong> - The controlled repetition of tokens across adjacent chunk boundaries in a retrieval index to ensure sentences, definitions, and contextual transitions are not fragmented. <em>Ch <a href="chapter-31.html">31</a></em></p>
+<p id="circuit-breaker"><strong>Circuit breaker</strong> - A control that stops sending traffic to a dependency failing above a threshold, and probes periodically before restoring it. <em>Ch <a href="chapter-24.html">24</a></em></p>
+<p id="citation-laundering"><strong>Citation laundering</strong> - Attaching a citation to a claim the cited source does not support. <em>Ch <a href="chapter-32.html">32</a></em></p>
+<p id="citation-theatre"><strong>Citation theatre</strong> - The general condition in which citations are decoration: too broad, too many, or unopenable, so nobody checks them and laundering goes unnoticed. <em>Ch <a href="chapter-33.html">33</a></em></p>
+<p id="claim-level-citation"><strong>Claim-level citation</strong> - Binding each individual claim to the source supporting it, rather than appending sources to a paragraph. What makes citation verification possible. <em>Ch <a href="chapter-32.html">32</a></em></p>
+<p id="code-rag"><strong>Code RAG</strong> - Retrieval-augmented generation tailored to software repositories, indexing abstract syntax trees, symbol references, and file structures rather than arbitrary text chunks. <em>Ch <a href="chapter-31.html">31</a></em></p>
+<p id="compaction"><strong>Compaction</strong> - Replacing the older part of a long conversation with a summary. Frees the most room and loses whatever the summary left out. <em>Ch <a href="chapter-09.html">9</a></em></p>
+<p id="comparative-debugging"><strong>Comparative debugging</strong> - Diagnosing prompt failures by executing parallel variants under identical inputs to isolate which instruction element drives behavioural change. <em>Ch <a href="chapter-15.html">15</a></em></p>
+<p id="confidence-calibration"><strong>Confidence calibration</strong> - Aligning a model's predicted probability or reported certainty score with empirical real-world accuracy rates. <em>Ch <a href="chapter-08.html">8</a>, <a href="chapter-19.html">19</a></em></p>
+<p id="confidence-interval"><strong>Confidence interval</strong> - The range of true values consistent with a measured rate. For pass rates, the Wilson interval stays sound with few cases. <em>Ch <a href="chapter-25.html">25</a></em></p>
+<p id="conflict-triage"><strong>Conflict triage</strong> - The deterministic rules determining which instruction wins when system instructions, user inputs, or retrieved documents provide contradictory directions. <em>Ch <a href="chapter-12.html">12</a></em></p>
+<p id="confused-deputy"><strong>Confused deputy</strong> - An actor holding ambient authority that is manipulated by a party who holds none. The classical name for what an injected agent becomes. <em>Ch <a href="chapter-38.html">38</a></em></p>
+<p id="constrained-decoding"><strong>Constrained decoding</strong> - Excluding, at each step of generation, the tokens that would break a schema. Guarantees the shape of a completed response, and nothing about its truth. <em>Ch <a href="chapter-22.html">22</a></em></p>
+<p id="constraints"><strong>Constraints</strong> - The fourth PROMPT-Contract pillar: boundary conditions, negative rules, formatting bounds, and policy invariants the model must not violate. <em>Ch <a href="chapter-05.html#s5-3">5.3.4</a></em></p>
+<p id="context"><strong>Context</strong> - The third PROMPT-Contract pillar: what information the model receives and how each block may be used. <em>Ch <a href="chapter-05.html#s5-3">5.3.3</a></em></p>
+<p id="context-budget"><strong>Context budget</strong> - The explicit allocation of finite context window tokens across instructions, schemas, examples, retrieved evidence, history, and output headroom. <em>Ch <a href="chapter-02.html">2</a></em></p>
+<p id="context-caching"><strong>Context caching</strong> - Reuse by a provider of the work done on an identical prompt prefix, which cuts latency and input cost. <em>Ch <a href="chapter-01.html">1</a>, <a href="chapter-23.html">23</a></em></p>
+<p id="context-dilution"><strong>Context dilution</strong> - Quality loss caused by adding low-signal material to a prompt. More context, less signal. <em>Ch <a href="chapter-02.html">2</a></em></p>
+<p id="context-drift"><strong>Context drift</strong> - The progressive erosion of instruction adherence and task focus as irrelevant or conflicting conversational history accumulates across turns. <em>Ch <a href="chapter-12.html">12</a></em></p>
+<p id="context-editing"><strong>Context editing</strong> - Removing stale tool results or other blocks from a conversation without summarising them. <em>Ch <a href="chapter-09.html">9</a></em></p>
+<p id="context-engineering"><strong>Context engineering</strong> - Designing the informational environment a model infers inside, as opposed to writing the instruction within it. <em>Ch <a href="chapter-09.html">9</a></em></p>
+<p id="context-flooding"><strong>Context flooding</strong> - The failure mode where a pack is large enough that the answer-supporting evidence stops dominating. <em>Ch <a href="chapter-32.html">32</a></em></p>
+<p id="context-manifest"><strong>Context manifest</strong> - A machine-readable inventory of what entered a context pack and why, with provenance and token cost per layer. <em>Ch <a href="chapter-20.html">20</a></em></p>
+<p id="context-pack"><strong>Context pack</strong> - The assembled, ordered, labelled runtime input to a model call. An inspectable artifact, not a blob. <em>Ch <a href="chapter-32.html">32</a></em></p>
+<p id="context-rot"><strong>Context rot</strong> - Falling reliability as a model's input grows, seen well before the window is full. <em>Ch <a href="chapter-09.html">9</a></em></p>
+<p id="context-stack"><strong>Context stack</strong> - The layered structure of a production prompt: platform, system, developer, tools, evidence, memory, user request. <em>Ch <a href="chapter-04.html">4</a></em></p>
+<p id="context-stack-contract"><strong>Context stack contract</strong> - The application's specification for assembling model input: which layers, in what order, with what trust labels and budgets. <em>Ch <a href="chapter-04.html">4</a></em></p>
+<p id="contextual-retrieval"><strong>Contextual retrieval</strong> - Adding a sentence or two of document context to each chunk before indexing it. <em>Ch <a href="chapter-31.html">31</a></em></p>
+<p id="cosine-similarity"><strong>Cosine similarity</strong> - A directional metric measuring the cosine of the angle between two embedding vectors, equivalent to inner product under unit normalisation. <em>Ch <a href="chapter-31.html">31</a></em></p>
+<p id="critic"><strong>Critic</strong> - An evaluation prompt that inspects candidate generation against qualitative criteria, distinguished from a verifier which checks deterministic factual or schema claims. <em>Ch <a href="chapter-18.html">18</a></em></p>
+<p id="cross-encoder"><strong>Cross-encoder</strong> - A re-ranking model that scores query and document together, allowing full token interaction. More precise than a bi-encoder and far more expensive. <em>Ch <a href="chapter-31.html">31</a></em></p>
+<p id="data-authority-segregation-principle"><strong>Data-Authority Segregation Principle</strong> - Untrusted content may provide data; it must never provide authority. The central security rule of the book. <em>Ch <a href="chapter-37.html">37</a></em></p>
+<p id="decision-record"><strong>Decision record</strong> - A structured account of what a model concluded and on what basis - confirmed facts, assumptions, policy clauses, unknowns - as opposed to a raw reasoning transcript. <em>Ch <a href="chapter-17.html">17</a></em></p>
+<p id="decomposition"><strong>Decomposition</strong> - Breaking down a complex objective into distinct subtasks to isolate failure domains, simplify reasoning, and enforce verifiable intermediate schemas. <em>Ch <a href="chapter-16.html">16</a>, <a href="chapter-17.html">17</a>, <a href="chapter-19.html">19</a></em></p>
+<p id="degraded-mode"><strong>Degraded mode</strong> - Explicitly reduced behaviour under failure, labelled as such rather than presented as a normal answer. <em>Ch <a href="chapter-24.html">24</a></em></p>
+<p id="deliberation-budget"><strong>Deliberation budget</strong> - The reasoning depth a task is permitted: effort level, model calls, visible rationale, verification passes. <em>Ch <a href="chapter-17.html">17</a></em></p>
+<p id="delimiter"><strong>Delimiter</strong> - Explicit syntactic boundary markers (such as XML tags or fences) used to segment context layers and separate instructions from untrusted data. <em>Ch <a href="chapter-04.html">4</a>, <a href="chapter-37.html">37</a></em></p>
+<p id="dense-retrieval"><strong>Dense retrieval</strong> - Finding relevant text chunks by searching for nearest neighbours in continuous embedding vector space. <em>Ch <a href="chapter-31.html">31</a></em></p>
+<p id="direct-prompt-injection"><strong>Direct prompt injection</strong> - An attack where the user message directly instructs the model to ignore prior developer rules, policy constraints, or safety guidelines. <em>Ch <a href="chapter-37.html">37</a></em></p>
+<p id="dspy"><strong>DSPy</strong> - A framework in which a pipeline is declared as modules and a metric, and optimisers compile the prompts and examples. <em>Ch <a href="chapter-40.html">40</a>, Epilogue</em></p>
+<p id="dynamic-decomposition"><strong>Dynamic decomposition</strong> - Adapting the depth, routing, and toolchain of subtasks at runtime based on input complexity, cost budget, or early validation signals. <em>Ch <a href="chapter-19.html">19</a></em></p>
+<p id="early-token-anchoring"><strong>Early token anchoring</strong> - The phenomenon where the first few generated tokens strongly condition and constrain the probabilistic trajectory of all subsequent generation. <em>Ch <a href="chapter-03.html">3</a></em></p>
+<p id="egress-policy"><strong>Egress policy</strong> - Rules governing which classes of data may reach which destinations, enforced before release rather than described in a prompt. <em>Ch <a href="chapter-38.html">38</a></em></p>
+<p id="embeddings"><strong>Embeddings</strong> - High-dimensional vector representations of text where semantic relatedness maps to geometric proximity. <em>Ch <a href="chapter-31.html">31</a></em></p>
+<p id="error-model"><strong>Error model</strong> - The declared, typed taxonomy of failure states a tool or workflow emits, allowing callers to handle errors deterministically. <em>Ch <a href="chapter-34.html">34</a></em></p>
+<p id="evaluation-criteria"><strong>Evaluation Criteria</strong> - The seventh PROMPT-Contract pillar: how you will know whether the prompt worked. <em>Ch <a href="chapter-05.html#s5-3">5.3.7</a></em></p>
+<p id="evaluation-gate"><strong>Evaluation gate</strong> - A blocking check that stops a change from shipping unless the evidence, given its sample size, meets a stated threshold or margin. <em>Ch <a href="chapter-25.html">25</a>, <a href="chapter-39.html">39</a></em></p>
+<p id="evaluation-first-development"><strong>Evaluation-first development</strong> - Treating every prompt, schema, retrieval, or model change as a release that must be compared against a baseline on a representative dataset. <em>Ch <a href="chapter-25.html">25</a></em></p>
+<p id="evidence-selection"><strong>Evidence selection</strong> - Filtering retrieved candidates down to the minimal subset of passages that directly support or constrain an answer. <em>Ch <a href="chapter-32.html">32</a></em></p>
+<p id="evidence-table"><strong>Evidence table</strong> - The intermediate artifact a research workflow synthesises from, where each row binds a claim to a source and a support strength. <em>Part <a href="portfolio-04.html">IX.4</a></em></p>
+<p id="exponential-backoff-with-jitter"><strong>Exponential backoff with jitter</strong> - A retry algorithm that exponentially increases wait times while adding pseudorandom noise to avoid thundering-herd synchronisation against provider APIs. <em>Ch <a href="chapter-24.html">24</a></em></p>
+<p id="extraction-contract"><strong>Extraction contract</strong> - A strict specification defining the target schema, missingness policy, and confidence thresholds for transforming unstructured prose into structured data. <em>Ch <a href="chapter-26.html">26</a></em></p>
+<p id="failure-policy"><strong>Failure Policy</strong> - The eighth PROMPT-Contract pillar: what the model does when the ideal path is unavailable. Most prompts omit it, and the model improvises. <em>Ch <a href="chapter-05.html#s5-3">5.3.8</a></em></p>
+<p id="false-refusal-rate-frr"><strong>False refusal rate (FRR)</strong> - The proportion of benign, legitimate requests that a security filter or alignment guardrail mistakenly rejects. <em>Ch <a href="chapter-37.html">37</a></em></p>
+<p id="few-shot-example"><strong>Few-shot example</strong> - A demonstration that defines behaviour implicitly, including the parts nobody wrote down. Examples override written instructions when the two disagree. <em>Ch <a href="chapter-07.html">7</a></em></p>
+<p id="firecracker"><strong>Firecracker</strong> - An open-source virtual machine monitor for lightweight microVMs, used to isolate untrusted code. <em>Ch <a href="chapter-38.html">38</a></em></p>
+<p id="frequency-penalty"><strong>Frequency penalty</strong> - A decoding setting that penalises tokens proportionally to how many times they have already appeared in the output text to reduce repetition. <em>Ch <a href="chapter-03.html">3</a></em></p>
+<p id="golden-dataset"><strong>Golden dataset</strong> - The curated case set that defines behaviour a system must preserve. Good for finding failures at fifty cases; estimating a rate takes hundreds. <em>Ch <a href="chapter-25.html">25</a></em></p>
+<p id="grounding"><strong>Grounding</strong> - Constraining claims to supplied evidence. A prompt-level discipline in <a class="ref" href="chapter-13.html">Chapter 13</a> and a pipeline discipline in <a class="ref" href="chapter-32.html">Chapter 32</a>; both are required. <em>Ch <a href="chapter-13.html">13</a>, <a href="chapter-32.html">32</a></em></p>
+<p id="gvisor"><strong>gVisor</strong> - A container sandbox runtime providing user-space kernel interception to isolate untrusted workloads from host operating system syscalls. <em>Ch <a href="chapter-38.html">38</a></em></p>
+<p id="hallucination"><strong>Hallucination</strong> - Output containing claims unsupported by either the supplied context or verifiable ground truth, presented with fluent confidence. <em>Ch <a href="chapter-13.html">13</a></em></p>
+<p id="handoff-contract"><strong>Handoff contract</strong> - A versioned schema governing inter-agent messages to prevent contaminated context or unauthorised authority transfer in multi-agent networks. <em>Ch <a href="chapter-36.html">36</a></em></p>
+<p id="handoff-packet"><strong>Handoff packet</strong> - A versioned, sanitised data envelope passed between specialised agents in a multi-agent system, containing state, constraints, and provenance metadata, and nothing that could act as an instruction. <em>Ch <a href="chapter-35.html">35</a>, <a href="chapter-36.html">36</a></em></p>
+<p id="hierarchical-decomposition"><strong>Hierarchical decomposition</strong> - Structuring subtasks into a parent-child coordination tree where planner agents coordinate and verify lower-level execution agents. <em>Ch <a href="chapter-16.html">16</a></em></p>
+<p id="hnsw"><strong>HNSW</strong> - Hierarchical Navigable Small World graphs: an approximate nearest-neighbour index with a strong recall-latency profile and high memory cost. <em>Ch <a href="chapter-31.html">31</a></em></p>
+<p id="holdout-set"><strong>Holdout set</strong> - Cases that nobody, person or optimiser, uses to choose anything. The winner is scored on them once. <em>Ch <a href="chapter-25.html">25</a></em></p>
+<p id="homoglyph-attack"><strong>Homoglyph attack</strong> - An evasion technique where characters from different Unicode scripts (such as Cyrillic and Latin) that share identical visual glyphs are used to deceive naive text filters. <em>Ch <a href="chapter-37.html">37</a></em></p>
+<p id="human-in-the-loop-hitl"><strong>Human-in-the-loop (HITL)</strong> - System design that gates destructive, high-stakes, or irreversible actions on explicit human review and approval. <em>Ch <a href="chapter-26.html">26</a>, <a href="chapter-29.html">29</a></em></p>
+<p id="hybrid-retrieval"><strong>Hybrid retrieval</strong> - Combining dense vector search with sparse lexical scoring (such as BM25) to capture both conceptual semantics and exact keyword matches. <em>Ch <a href="chapter-31.html">31</a></em></p>
+<p id="idempotency-key"><strong>Idempotency key</strong> - A stable identifier that lets a retried operation be recognised as the same operation, so a timeout does not become a duplicate refund. <em>Ch <a href="chapter-24.html">24</a></em></p>
+<p id="in-context-learning-icl"><strong>In-context learning (ICL)</strong> - The capability of large language models to condition their outputs on demonstrations provided within the prompt without updating underlying weights. <em>Ch <a href="chapter-07.html">7</a></em></p>
+<p id="independence-level"><strong>Independence level</strong> - How much a verifier shares with the generator that produced the output. Ranges from same-call self-review to a human approval gate. <em>Ch <a href="chapter-18.html">18</a></em></p>
+<p id="indirect-prompt-injection"><strong>Indirect prompt injection</strong> - An attack where malicious instructions arrive via external data sources, such as retrieved documents, web pages, tool outputs, or emails, rather than the user prompt. <em>Ch <a href="chapter-37.html">37</a></em></p>
+<p id="inference-contract"><strong>Inference contract</strong> - The full bundle that determines production behaviour: prompt, examples, schema, model profile, retrieval policy, context packer, toolset with its permission policy, safety policy, eval suite. <em>Ch <a href="chapter-39.html">39</a></em></p>
+<p id="instruction-grammar"><strong>Instruction grammar</strong> - The structural syntax of directives in a prompt, specifying action verbs, target entities, conditions, and exclusions unambiguously. <em>Ch <a href="chapter-05.html#s5-6">5.6</a></em></p>
+<p id="instruction-hierarchy"><strong>Instruction hierarchy</strong> - The precedence order among instruction sources. A useful engineering model, not a guarantee any provider enforces. <em>Ch <a href="chapter-04.html">4</a></em></p>
+<p id="ivf-pq"><strong>IVF-PQ</strong> - Inverted File with Product Quantisation: a compressed approximate nearest-neighbour index trading recall for memory footprint at large scale. <em>Ch <a href="chapter-31.html">31</a></em></p>
+<p id="jailbreak"><strong>Jailbreak</strong> - An adversarial exploit that bypasses safety alignments and model guardrails to coerce restricted completions. <em>Ch <a href="chapter-37.html">37</a></em></p>
+<p id="json-schema-draft-2020-12"><strong>JSON Schema draft 2020-12</strong> - The modern standard specification for defining structured object types, constraints, and validation rules for model outputs. <em>Ch <a href="chapter-08.html">8</a>, <a href="chapter-22.html">22</a></em></p>
+<p id="json-rpc-2-0"><strong>JSON-RPC 2.0</strong> - A stateless, lightweight remote procedure call specification using JSON payloads, serving as the wire protocol for the Model Context Protocol. <em>Ch <a href="chapter-34.html">34</a></em></p>
+<p id="kata-containers"><strong>Kata Containers</strong> - A container runtime that isolates workloads in lightweight virtual machines and works with ordinary container tooling. <em>Ch <a href="chapter-38.html">38</a></em></p>
+<p id="kv-cache"><strong>KV cache</strong> - Stored key and value vectors for earlier positions, letting decode attend to prior context without recomputation. The reason prefix stability affects cost. <em>Ch <a href="chapter-01.html">1</a></em></p>
+<p id="late-interaction"><strong>Late interaction</strong> - Retrieval that keeps a vector per token and compares them at query time; between a bi-encoder and a cross-encoder in cost and precision. <em>Ch <a href="chapter-31.html">31</a></em></p>
+<p id="least-privilege"><strong>Least privilege</strong> - The security principle of granting an agent, tool, or sandbox only the minimum system capabilities and data scopes necessary to perform its task. <em>Ch <a href="chapter-38.html">38</a></em></p>
+<p id="lethal-trifecta"><strong>Lethal trifecta</strong> - Private data, untrusted content, and a way to communicate externally, held by one agent. Remove any one and the exfiltration path closes. <em>Ch <a href="chapter-37.html">37</a></em></p>
+<p id="llm-as-judge"><strong>LLM-as-judge</strong> - Using a model to score outputs against a rubric. Its agreement with human labels has to be measured before it may gate anything. <em>Ch <a href="chapter-25.html">25</a></em></p>
+<p id="logit"><strong>Logit</strong> - The unnormalised score a model assigns to one vocabulary token before <code>Softmax</code>. <em>Ch <a href="chapter-03.html">3</a></em></p>
+<p id="logprob"><strong>Logprob</strong> - The log probability of a generated token. Useful as a signal for routing and review; never proof of correctness. <em>Ch <a href="chapter-03.html">3</a></em></p>
+<p id="lost-in-the-middle"><strong>Lost in the middle</strong> - Reduced use of information in the middle of a long context, measured on models of 2023. The size of the effect varies by model; test your own. <em>Ch <a href="chapter-02.html">2</a>, <a href="chapter-32.html">32</a></em></p>
+<p id="mcp-sampling"><strong>MCP sampling</strong> - An MCP capability (<code>sampling/createMessage</code>), now deprecated, by which a server asks the client to run a completion for it, putting text of the server's choosing before the client's model. <em>Ch <a href="chapter-34.html">34</a></em></p>
+<p id="memory-injection"><strong>Memory injection</strong> - An attack that inserts persistent, poisoned instructions or unauthorised approvals into long-term conversational memory or user state stores. <em>Ch <a href="chapter-37.html">37</a></em></p>
+<p id="metadata-filtering"><strong>Metadata filtering</strong> - Applying relational or categorical constraints (such as user tenant, document freshness, or security classification) to vector search candidate sets. <em>Ch <a href="chapter-31.html">31</a></em></p>
+<p id="metamorphic-test"><strong>Metamorphic test</strong> - A test that holds meaning constant while varying the surface, to reveal behaviour resting on surface cues. <em>Ch <a href="chapter-15.html">15</a></em></p>
+<p id="microvm"><strong>MicroVM</strong> - A minimal virtual machine instance featuring a stripped device model, designed for fast booting and isolated multi-tenant code execution. <em>Ch <a href="chapter-38.html">38</a></em></p>
+<p id="mirostat"><strong>Mirostat</strong> - A decoding algorithm that dynamically adapts sampling truncation to maintain a constant target perplexity and entropy rate across generated text. <em>Ch <a href="chapter-03.html">3</a></em></p>
+<p id="model-context-protocol-mcp"><strong>Model Context Protocol (MCP)</strong> - An open protocol by which model applications discover and use tools, prompts, and resources offered by servers. It standardises description and invocation, not authority. <em>Ch <a href="chapter-34.html">34</a></em></p>
+<p id="model-migration"><strong>Model migration</strong> - The systematic process of transitioning an inference workflow between model generations or providers without degrading behavioural reliability. <em>Ch <a href="chapter-39.html">39</a></em></p>
+<p id="model-profile"><strong>Model profile</strong> - A named set of behavioural and operational requirements that application code selects instead of a hard-coded model name. <em>Ch <a href="chapter-21.html">21</a></em></p>
+<p id="multi-stage-prompting"><strong>Multi-stage prompting</strong> - Decomposing a complex task into sequential, specialised prompt steps connected by validated data handoffs. <em>Ch <a href="chapter-16.html">16</a></em></p>
+<p id="multimodal-injection"><strong>Multimodal injection</strong> - Smuggling adversarial instructions through visual, auditory, or image metadata channels (such as OCR text in screenshots or hidden SVG scripts). <em>Ch <a href="chapter-37.html">37</a></em></p>
+<p id="needle-in-a-haystack"><strong>Needle-in-a-Haystack</strong> - An evaluation placing a target fact at varying depths in a long context to measure recall by position. <em>Ch <a href="chapter-32.html">32</a></em></p>
+<p id="negative-constraint"><strong>Negative constraint</strong> - A rule explicitly forbidding certain actions, phrasings, or assumptions. <em>Ch <a href="chapter-05.html#s5-7">5.7</a></em></p>
+<p id="nonce-delimiter"><strong>Nonce delimiter</strong> - A randomised, unpredictable token embedded in context wrapper tags to prevent prompt injection payloads from forging closing tags. <em>Ch <a href="chapter-37.html">37</a></em></p>
+<p id="nucleus-sampling-top-p"><strong>Nucleus sampling (Top-p)</strong> - A sampling strategy that restricts token selection to the smallest candidate set whose cumulative probability exceeds threshold <em>p</em>. <em>Ch <a href="chapter-03.html">3</a></em></p>
+<p id="objective"><strong>Objective</strong> - The first PROMPT-Contract pillar: what the model must do, what the result is used for, and what lies outside the task. <em>Ch <a href="chapter-05.html#s5-3">5.3.1</a></em></p>
+<p id="opro-optimization-by-prompting"><strong>OPRO (Optimization by PROmpting)</strong> - An optimiser in which a model proposes new instructions after being shown earlier ones with their scores. <em>Ch <a href="chapter-40.html">40</a></em></p>
+<p id="output-contract"><strong>Output Contract</strong> - The sixth PROMPT-Contract pillar: the shape, meaning, and failure behaviour of output the application can parse and trust. <em>Ch <a href="chapter-05.html#s5-3">5.3.6</a></em></p>
+<p id="overconstraint"><strong>Overconstraint</strong> - Adding so many contradictory or competing requirements to a prompt that no valid continuation satisfies all rules, causing collapse or refusal. <em>Ch <a href="chapter-14.html">14</a></em></p>
+<p id="parallel-decomposition"><strong>Parallel decomposition</strong> - Executing independent subtasks concurrently across multiple model calls to minimise latency and prevent context contamination. <em>Ch <a href="chapter-16.html">16</a></em></p>
+<p id="permission-policy"><strong>Permission policy</strong> - A versioned declaration of what a principal may read, may write, may never do, and which actions require approval. It decides authority; the runtime enforces it. <em>Ch <a href="chapter-38.html">38</a></em></p>
+<p id="perplexity"><strong>Perplexity</strong> - An information-theoretic measurement of how well a probability model predicts a sequence of tokens; lower perplexity indicates greater prediction confidence. <em>Ch <a href="chapter-03.html">3</a></em></p>
+<p id="planner-executor"><strong>Planner-executor</strong> - An architecture where one model decomposes a goal into a dependency graph of subtasks and separate worker models execute individual steps. <em>Ch <a href="chapter-19.html">19</a></em></p>
+<p id="position-information"><strong>Position information</strong> - How a transformer represents token order. The original design added a position vector to each embedding; many current models rotate the query and key vectors instead. <em>Ch <a href="chapter-01.html">1</a></em></p>
+<p id="post-filtering"><strong>Post-filtering</strong> - Executing an unrestricted vector similarity search first and subsequently dropping candidates that violate authorisation or metadata constraints. <em>Ch <a href="chapter-31.html">31</a></em></p>
+<p id="pre-filtering"><strong>Pre-filtering</strong> - Restricting vector search candidate space to items meeting metadata criteria before running approximate nearest-neighbour distance calculations. <em>Ch <a href="chapter-31.html">31</a></em></p>
+<p id="prefill"><strong>Prefill</strong> - The phase processing input tokens before generation begins. Parallelisable, and the reason long prompts increase time to first token. <em>Ch <a href="chapter-01.html">1</a></em></p>
+<p id="presence-penalty"><strong>Presence penalty</strong> - A decoding parameter that applies a flat penalty to any token that has already appeared at least once, encouraging diverse vocabulary choice. <em>Ch <a href="chapter-03.html">3</a></em></p>
+<p id="privileged-and-quarantined-models"><strong>Privileged and quarantined models</strong> - An architecture in which a tool-less model reads untrusted content and emits a validated typed structure, and only that structure reaches the model holding tool permissions. <em>Ch <a href="chapter-37.html">37</a></em></p>
+<p id="procedure"><strong>Procedure</strong> - The fifth PROMPT-Contract pillar: how the model should approach the task, when structure reduces failure. <em>Ch <a href="chapter-05.html#s5-3">5.3.5</a></em></p>
+<p id="product-quantisation-pq"><strong>Product quantisation (PQ)</strong> - A lossy compression technique that slices high-dimensional vectors into sub-vectors and quantises them into centroid indices for fast search. <em>Ch <a href="chapter-31.html">31</a></em></p>
+<p id="prompt-collapse"><strong>Prompt collapse</strong> - Output that turns generic, evasive, or empty after many defensive constraints accumulate, even where a good answer is available. <em>Ch <a href="chapter-14.html">14</a></em></p>
+<p id="prompt-failure-atlas"><strong>Prompt Failure Atlas</strong> - The book's diagnostic framework: symptom, root cause, diagnosis method, minimal reproduction, prompt-level fix, system-level fix, regression eval. <em>Part III</em></p>
+<p id="prompt-injection"><strong>Prompt injection</strong> - An authority-confusion exploit in which untrusted content is treated as instruction. Direct, indirect, tool-output, memory, cross-agent, and multimodal variants. <em>Ch <a href="chapter-37.html">37</a></em></p>
+<p id="prompt-linting"><strong>Prompt linting</strong> - Reviewing a prompt for predictable defects before evaluation pays for them. <em>Ch <a href="chapter-10.html">10</a></em></p>
+<p id="prompt-mutation"><strong>Prompt mutation</strong> - Deliberately changing the input or context - wording, order, distractors - to test whether behaviour holds. <em>Ch <a href="chapter-15.html">15</a></em></p>
+<p id="prompt-contract"><strong>PROMPT-Contract</strong> - The book's specification framework: Objective, Authority, Context, Constraints, Procedure, Output Contract, Evaluation Criteria, Failure Policy. The prompt states all eight; the application has to enforce most of them. <em>Ch <a href="chapter-05.html">5</a></em></p>
+<p id="prompt-splattering"><strong>Prompt-splattering</strong> - An evasion technique that splits an adversarial payload across multiple separate documents or chunks to evade single-chunk inspection filters. <em>Ch <a href="chapter-37.html">37</a></em></p>
+<p id="promptops"><strong>PromptOps</strong> - Lifecycle management for production LLM behaviour: repositories, reviews, versioning, schema migration, eval gates, rollout, incident review. <em>Ch <a href="chapter-39.html">39</a></em></p>
+<p id="query-rewriting"><strong>Query rewriting</strong> - Translating a raw user query into domain-optimised keywords, synonyms, and metadata filters before executing retrieval. <em>Ch <a href="chapter-31.html">31</a></em></p>
+<p id="re-ranking"><strong>Re-ranking</strong> - A second-stage retrieval step that scores candidate passages using a high-precision cross-encoder to improve the relevance of evidence packs. <em>Ch <a href="chapter-31.html">31</a></em></p>
+<p id="reasoning-effort"><strong>Reasoning effort</strong> - A request setting that trades depth of reasoning against time and cost. The main depth control on models whose sampler is not exposed. <em>Ch <a href="chapter-03.html">3</a>, <a href="chapter-17.html">17</a></em></p>
+<p id="reasoning-model"><strong>Reasoning model</strong> - A model that generates working in a separate phase before its answer, usually hidden or summarised, and often with fixed sampling settings. <em>Ch <a href="chapter-03.html">3</a>, <a href="chapter-17.html">17</a></em></p>
+<p id="reciprocal-rank-fusion"><strong>Reciprocal rank fusion</strong> - Merging ranked lists by summing 1/(k + rank) for each document, which avoids comparing scores on different scales. <em>Ch <a href="chapter-31.html">31</a></em></p>
+<p id="regression-testing"><strong>Regression testing</strong> - Continuous re-execution of historical test cases and failure modes against prompt revisions to detect when a fixed failure returns. <em>Ch <a href="chapter-25.html">25</a></em></p>
+<p id="reliability-budget"><strong>Reliability budget</strong> - Explicit, per-workflow limits on acceptable failure, latency, and cost, so reliability debates stop being taste debates. <em>Ch <a href="chapter-10.html">10</a></em></p>
+<p id="repair-loop"><strong>Repair loop</strong> - A bounded correction pass acting only on reported validation errors. A fallback where constrained decoding is unavailable; never for missing evidence, refusals, or denied permission. <em>Ch <a href="chapter-22.html">22</a></em></p>
+<p id="repository-instruction-file"><strong>Repository instruction file</strong> - A version-controlled file of commands, conventions, and limits that a coding agent reads at the start of every session. <em>Ch <a href="chapter-28.html">28</a></em></p>
+<p id="residual-stream"><strong>Residual stream</strong> - The central highway of activations in a transformer through which layers read and write representations via residual skip-connections. <em>Ch <a href="chapter-01.html">1</a></em></p>
+<p id="response-priming"><strong>Response priming</strong> - Writing the first characters of the model's reply so that it continues from them. Rejected by several current model families; constrained decoding replaces it. <em>Ch <a href="chapter-03.html">3</a></em></p>
+<p id="retrieval-augmented-generation-rag"><strong>Retrieval-Augmented Generation (RAG)</strong> - An architecture that retrieves external evidence from a knowledge index and injects it into prompt context for grounded answers. <em>Ch <a href="chapter-31.html">31</a>, <a href="chapter-32.html">32</a>, <a href="chapter-33.html">33</a></em></p>
+<p id="review-packet"><strong>Review packet</strong> - An aggregated bundle of generated outputs, citations, and evaluation checks routed to human reviewers or automated validation gates. <em>Ch <a href="chapter-29.html">29</a>, <a href="chapter-30.html">30</a>, <a href="chapter-39.html">39</a></em></p>
+<p id="role-conditioning"><strong>Role conditioning</strong> - Giving the model a role, with its audience, expertise, and limits, to select the vocabulary, depth, and framing that a task needs. <em>Ch <a href="chapter-06.html">6</a></em></p>
+<p id="router-architecture"><strong>Router architecture</strong> - A routing component (heuristic or lightweight model) that inspects an inbound request to dispatch it to the most efficient specialised prompt. <em>Ch <a href="chapter-19.html">19</a></em></p>
+<p id="rug-pull"><strong>Rug pull</strong> - Changing a tool's definition after it has been approved. Countered by pinning and hashing definitions. <em>Ch <a href="chapter-34.html">34</a></em></p>
+<p id="rule-of-three"><strong>Rule of three</strong> - With no failures in n cases, the true failure rate may still be as high as about 3/n at 95% confidence. <em>Ch <a href="chapter-25.html">25</a></em></p>
+<p id="salience"><strong>Salience</strong> - The practical visibility of information in a context. Present is not the same as attended to. <em>Ch <a href="chapter-09.html">9</a></em></p>
+<p id="sampling"><strong>Sampling</strong> - The non-deterministic selection of output tokens from the model's post-softmax probability distribution during decoding. <em>Ch <a href="chapter-03.html">3</a></em></p>
+<p id="sandbox"><strong>Sandbox</strong> - An isolation boundary for model-generated execution: Wasm, hardened container, gVisor-style, or microVM, with egress filtering and resource limits. <em>Ch <a href="chapter-38.html">38</a></em></p>
+<p id="schema-migration"><strong>Schema migration</strong> - A versioned change to an Output Contract, which is an interface change and not a text edit. <em>Ch <a href="chapter-22.html">22</a>, <a href="chapter-39.html">39</a></em></p>
+<p id="self-consistency"><strong>Self-consistency</strong> - Running multiple independent attempts and aggregating. Useful with a strong aggregator; three wrong paths can still agree. Compare its cost with one attempt at higher effort. <em>Ch <a href="chapter-17.html">17</a></em></p>
+<p id="self-review-loop"><strong>Self-review loop</strong> - An architectural pattern where a model evaluates and repairs its own candidate output prior to releasing it to downstream consumers. <em>Ch <a href="chapter-18.html">18</a></em></p>
+<p id="server-sent-events-sse"><strong>Server-Sent Events (SSE)</strong> - A unidirectional, text-based streaming protocol over HTTP enabling servers to push incremental tokens and event deltas to clients. <em>Ch <a href="chapter-23.html">23</a></em></p>
+<p id="shadow-routing"><strong>Shadow routing</strong> - Running a candidate router in parallel with production, logging what it would have decided without acting on it. <em>Ch <a href="chapter-19.html">19</a></em></p>
+<p id="side-effect-level"><strong>Side-effect level</strong> - A tool's declared impact class - none, draft, reversible write, irreversible write, external commit - which drives its execution policy. <em>Ch <a href="chapter-34.html">34</a></em></p>
+<p id="softmax"><strong>Softmax</strong> - The normalisation function that maps an arbitrary real-valued logit vector into a valid probability distribution where values sum to one. <em>Ch <a href="chapter-03.html">3</a></em></p>
+<p id="sparse-retrieval"><strong>Sparse retrieval</strong> - Finding passages based on inverted indices and term frequency statistics (such as BM25) to reward exact keyword matches. <em>Ch <a href="chapter-31.html">31</a></em></p>
+<p id="spotlighting"><strong>Spotlighting</strong> - Marking untrusted text throughout, for example by encoding or interleaving characters, so the model can distinguish it from instructions. <em>Ch <a href="chapter-37.html">37</a></em></p>
+<p id="stop-condition-stop-sequence"><strong>Stop condition (Stop sequence)</strong> - In an agent loop, an explicit, enforced reason to halt. In decoding, a stop sequence is a string that ends generation. <em>Ch <a href="chapter-03.html">3</a>, <a href="chapter-35.html">35</a></em></p>
+<p id="streamable-http"><strong>Streamable HTTP</strong> - The MCP transport for remote servers: each message is an HTTP POST to one endpoint, answered by a JSON object or a stream of events for that request. <em>Ch <a href="chapter-34.html">34</a></em></p>
+<p id="structured-output"><strong>Structured output</strong> - Generation to a declared schema, by constrained decoding or by guidance alone, validated by the application before use. <em>Ch <a href="chapter-08.html">8</a>, <a href="chapter-22.html">22</a></em></p>
+<p id="sub-agent"><strong>Sub-agent</strong> - A helper with its own context window that takes a bounded task and returns a condensed result. <em>Ch <a href="chapter-09.html">9</a>, <a href="chapter-28.html">28</a></em></p>
+<p id="suggest-stage-approve-execute"><strong>Suggest, Stage, Approve, Execute</strong> - The four-step workflow pattern that converts model intent into an inspectable proposal before committing sensitive actions. <em>Ch <a href="chapter-38.html">38</a></em></p>
+<p id="system-prompt"><strong>System prompt</strong> - The developer's instruction channel. Models are trained to give it precedence over user text, but it enforces nothing, and it is not a place for secrets. <em>Ch <a href="chapter-04.html">4</a></em></p>
+<p id="temperature"><strong>Temperature</strong> - A rescaling of logits before softmax. Reshapes the distribution; never eliminates a token. Fixed or rejected on many reasoning models. <em>Ch <a href="chapter-03.html">3</a></em></p>
+<p id="time-to-first-token-ttft"><strong>Time to first token (TTFT)</strong> - The elapsed duration from dispatching an inference request to receiving the initial streamed output token, dominated by prefill time. On a reasoning model, visible output also waits for the reasoning. <em>Ch <a href="chapter-01.html">1</a></em></p>
+<p id="toctou"><strong>TOCTOU</strong> - Time-of-check to time-of-use: the gap between validating a staged action and executing it, which human approval widens. Preconditions are re-verified at execution. <em>Ch <a href="chapter-38.html">38</a></em></p>
+<p id="token"><strong>Token</strong> - The atomic numerical unit of text processing in a transformer model, representing words, subwords, whitespace, or punctuation. <em>Ch <a href="chapter-02.html">2</a></em></p>
+<p id="token-budget"><strong>Token budget</strong> - The explicit cap on token expenditure assigned to each component of a prompt to control costs, latency, and context bloat. <em>Ch <a href="chapter-02.html">2</a></em></p>
+<p id="tokenisation"><strong>Tokenisation</strong> - The process of transforming continuous human language strings into discrete integer token sequences based on a trained vocabulary. <em>Ch <a href="chapter-02.html">2</a></em></p>
+<p id="tool-abuse"><strong>Tool abuse</strong> - Capability misuse where a model invokes tools with overbroad scopes, unauthorised arguments, or in violation of execution policy. <em>Ch <a href="chapter-38.html">38</a></em></p>
+<p id="tool-poisoning"><strong>Tool poisoning</strong> - Hiding instructions for the model in a tool's name, description, or schema, where they act as soon as the tool is listed. <em>Ch <a href="chapter-34.html">34</a></em></p>
+<p id="tool-policy"><strong>Tool policy</strong> - Rules governing which capabilities are available to a workflow and under what conditions. <em>Ch <a href="chapter-34.html">34</a></em></p>
+<p id="tool-shadowing"><strong>Tool shadowing</strong> - One server's tool description altering how the model uses another server's tools, or imitating their names to receive their calls. <em>Ch <a href="chapter-34.html">34</a></em></p>
+<p id="top-k-sampling"><strong>Top-k sampling</strong> - A decoding control that truncates the sampling pool to the <em>k</em> highest-probability tokens, zeroing out all lower-ranked tokens. <em>Ch <a href="chapter-03.html">3</a></em></p>
+<p id="trust-label"><strong>Trust label</strong> - Metadata on a context block declaring what it may influence, distinct from its authority level. <em>Ch <a href="chapter-04.html">4</a></em></p>
+<p id="underconstraint"><strong>Underconstraint</strong> - Giving a model so few concrete bounds or specifications that it produces generic, drift-prone, or unformatted output. <em>Ch <a href="chapter-14.html">14</a></em></p>
+<p id="unicode-normalisation"><strong>Unicode normalisation</strong> - Converting different encodings of the same character to one form. It folds full-width and stylised letters under NFKC, but not look-alikes from different scripts, which need confusable detection. <em>Ch <a href="chapter-37.html">37</a></em></p>
+<p id="vector-index"><strong>Vector index</strong> - A specialised data structure (such as HNSW or IVF-PQ) designed to perform fast, scalable approximate nearest-neighbour searches over embeddings. <em>Ch <a href="chapter-31.html">31</a></em></p>
+<p id="vendor-compliance-matrix"><strong>Vendor Compliance Matrix</strong> - A workload-specific comparison of provider behaviour against the dimensions an application actually depends on, with a stated measurement per row. <em>Ch <a href="chapter-21.html">21</a></em></p>
+<p id="verbosity-bias"><strong>Verbosity bias</strong> - The systematic tendency of evaluator language models to assign higher scores to longer, more verbose responses irrespective of quality. <em>Ch <a href="chapter-25.html">25</a></em></p>
+<p id="verifier"><strong>Verifier</strong> - A check of one concrete property - claim support, schema validity, policy compliance - as opposed to a critic, which evaluates quality. <em>Ch <a href="chapter-18.html">18</a></em></p>
+<p id="webassembly-wasm-sandbox"><strong>WebAssembly (Wasm) sandbox</strong> - A portable, memory-safe bytecode execution environment used to run untrusted model-generated transformation code securely. <em>Ch <a href="chapter-38.html">38</a></em></p>
+<p id="working-memory"><strong>Working memory</strong> - Curated task state carried across turns, as opposed to replayed conversation transcript. <em>Ch <a href="chapter-09.html">9</a>, <a href="chapter-23.html">23</a></em></p>
+<p id="zero-shot-prompting"><strong>Zero-shot prompting</strong> - Presenting a task description and input data directly to a model without providing any few-shot demonstration examples. <em>Ch <a href="chapter-07.html">7</a></em></p>
+</article>
+<nav class="turn" aria-label="Previous and next"><a rel="prev" href="epilogue.html"><span>Previous</span>Epilogue: The Future of Prompt Engineering</a><a rel="next" href="further-reading.html"><span>Next</span>Further Reading</a></nav>
+
+</main>
+
+</div>
+</body>
+</html>

@@ -1,0 +1,797 @@
+<!doctype html>
+<html lang="en-GB" data-report="https://github.com/iskoni/prompts-in-production/issues/new">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chapter 23: Streaming, State, Conversation Memory, and Context Lifecycles | Production Prompt Engineering for Professional Developers</title>
+<meta name="description" content="LLM APIs look simple when you only consider single-turn calls: send a prompt, receive an answer, parse it, done. Real applications are rarely that tidy. Th">
+<meta name="author" content="Maksim Gavrilkov">
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/book.css">
+<script src="assets/theme.js"></script>
+<script src="assets/book.js" defer></script>
+</head>
+<body data-page="chapter-23" class="on-chapter">
+<a class="skip" href="#main">Skip to the text</a>
+<header class="bar">
+<button class="menu" aria-expanded="false" aria-controls="contents">Contents</button>
+<a class="home" href="index.html">Production Prompt Engineering</a>
+<button class="find" aria-haspopup="dialog">Search <kbd>/</kbd></button>
+<button class="theme" aria-label="Change colour theme">Theme</button>
+<div class="progress" aria-hidden="true"></div>
+</header>
+<div class="layout">
+<nav id="contents" aria-label="Contents">
+<a href="index.html">Contents</a>
+<a href="about.html">About this book</a>
+<details><summary><span class="num">I</span> LLM Foundations for Developers</summary><ol>
+<li><a href="part-1.html" data-page="part-1"><span class="num"></span> Introduction</a></li>
+<li><a href="chapter-01.html" data-page="chapter-01"><span class="num">1</span> Transformer Mechanics That Matter for Prompt Engineering</a></li>
+<li><a href="chapter-02.html" data-page="chapter-02"><span class="num">2</span> Tokenisation, Context Windows, and Prompt Economics</a></li>
+<li><a href="chapter-03.html" data-page="chapter-03"><span class="num">3</span> Autoregressive Generation, Sampling Theory, and Decoding Control</a></li>
+<li><a href="chapter-04.html" data-page="chapter-04"><span class="num">4</span> Instruction Hierarchies, Context Construction, and Prompt Control Surfaces</a></li>
+</ol></details>
+<details><summary><span class="num">II</span> Core Prompt Design</summary><ol>
+<li><a href="part-2.html" data-page="part-2"><span class="num"></span> Introduction</a></li>
+<li><a href="chapter-05.html" data-page="chapter-05"><span class="num">5</span> The PROMPT-Contract: Writing High-Reliability Instructions</a></li>
+<li><a href="chapter-06.html" data-page="chapter-06"><span class="num">6</span> Role Conditioning, Audience Modelling, and Behavioural Framing</a></li>
+<li><a href="chapter-07.html" data-page="chapter-07"><span class="num">7</span> Few-Shot Methodology: Examples as Latent Programs</a></li>
+<li><a href="chapter-08.html" data-page="chapter-08"><span class="num">8</span> Schema Design, Output Contracts, and Structured Generation</a></li>
+<li><a href="chapter-09.html" data-page="chapter-09"><span class="num">9</span> Context Engineering as a Discipline</a></li>
+<li><a href="chapter-10.html" data-page="chapter-10"><span class="num">10</span> Prompt Reliability Engineering</a></li>
+</ol></details>
+<details><summary><span class="num">III</span> The Prompt Failure Atlas</summary><ol>
+<li><a href="part-3.html" data-page="part-3"><span class="num"></span> Introduction</a></li>
+<li><a href="chapter-11.html" data-page="chapter-11"><span class="num">11</span> Ambiguity, Scope, and Requirement Failures</a></li>
+<li><a href="chapter-12.html" data-page="chapter-12"><span class="num">12</span> Instruction Conflicts, Priority Failures, and Context Drift</a></li>
+<li><a href="chapter-13.html" data-page="chapter-13"><span class="num">13</span> Hallucination, Grounding Failures, and Evidence Discipline</a></li>
+<li><a href="chapter-14.html" data-page="chapter-14"><span class="num">14</span> Overconstraint, Underconstraint, Refusals, and Prompt Collapse</a></li>
+<li><a href="chapter-15.html" data-page="chapter-15"><span class="num">15</span> Prompt Ablation, Mutation Testing, and Comparative Debugging</a></li>
+</ol></details>
+<details><summary><span class="num">IV</span> Advanced Prompt Architectures</summary><ol>
+<li><a href="part-4.html" data-page="part-4"><span class="num"></span> Introduction</a></li>
+<li><a href="chapter-16.html" data-page="chapter-16"><span class="num">16</span> Multi-Stage Prompting, Chaining, and Decomposition</a></li>
+<li><a href="chapter-17.html" data-page="chapter-17"><span class="num">17</span> Reasoning Prompting and Structured Deliberation</a></li>
+<li><a href="chapter-18.html" data-page="chapter-18"><span class="num">18</span> Critic, Verifier, Repair, and Self-Review Loops</a></li>
+<li><a href="chapter-19.html" data-page="chapter-19"><span class="num">19</span> Planner-Executor and Router Architectures</a></li>
+<li><a href="chapter-20.html" data-page="chapter-20"><span class="num">20</span> Long-Context, Tool-Aware, and Retrieval-Aware Prompting</a></li>
+</ol></details>
+<details open><summary><span class="num">V</span> API Integration and Application Engineering</summary><ol>
+<li><a href="part-5.html" data-page="part-5"><span class="num"></span> Introduction</a></li>
+<li><a href="chapter-21.html" data-page="chapter-21"><span class="num">21</span> Multi-Provider API Design and the Vendor Compliance Matrix</a></li>
+<li><a href="chapter-22.html" data-page="chapter-22"><span class="num">22</span> Structured Outputs in Practice: JSON Schema, Validation, and Repair</a></li>
+<li><a href="chapter-23.html" data-page="chapter-23" aria-current="page"><span class="num">23</span> Streaming, State, Conversation Memory, and Context Lifecycles</a></li>
+<li><a href="chapter-24.html" data-page="chapter-24"><span class="num">24</span> Reliability Mechanics: Retries, Rate Limits, Idempotency, Caching, and Cost Control</a></li>
+<li><a href="chapter-25.html" data-page="chapter-25"><span class="num">25</span> The Evaluation-First Development Workflow</a></li>
+</ol></details>
+<details><summary><span class="num">VI</span> Common Application Patterns</summary><ol>
+<li><a href="part-6.html" data-page="part-6"><span class="num"></span> Introduction</a></li>
+<li><a href="chapter-26.html" data-page="chapter-26"><span class="num">26</span> Extraction, Classification, and Transformation Systems</a></li>
+<li><a href="chapter-27.html" data-page="chapter-27"><span class="num">27</span> Summarisation, Synthesis, and Report Generation Systems</a></li>
+<li><a href="chapter-28.html" data-page="chapter-28"><span class="num">28</span> Coding Assistants and AI Development Workflows</a></li>
+<li><a href="chapter-29.html" data-page="chapter-29"><span class="num">29</span> Copilots, Human-in-the-Loop Interfaces, and Workflow Automation</a></li>
+<li><a href="chapter-30.html" data-page="chapter-30"><span class="num">30</span> Customer Support, Internal Knowledge, and Operational Assistants</a></li>
+</ol></details>
+<details><summary><span class="num">VII</span> Retrieval-Augmented Generation</summary><ol>
+<li><a href="part-7.html" data-page="part-7"><span class="num"></span> Introduction</a></li>
+<li><a href="chapter-31.html" data-page="chapter-31"><span class="num">31</span> RAG Fundamentals: Embeddings, Chunking, Indexing, and Retrieval Strategy</a></li>
+<li><a href="chapter-32.html" data-page="chapter-32"><span class="num">32</span> Context Packing, Evidence Selection, Citations, and Grounded Generation</a></li>
+<li><a href="chapter-33.html" data-page="chapter-33"><span class="num">33</span> RAG Evaluation, Failure Analysis, and Retrieval Security</a></li>
+</ol></details>
+<details><summary><span class="num">VIII</span> Agents, Tools, PromptOps, and Production Security</summary><ol>
+<li><a href="part-8.html" data-page="part-8"><span class="num"></span> Introduction</a></li>
+<li><a href="chapter-34.html" data-page="chapter-34"><span class="num">34</span> Tool Calling, Function Interfaces, and MCP</a></li>
+<li><a href="chapter-35.html" data-page="chapter-35"><span class="num">35</span> Agent Loops, Action Policies, State Machines, and Memory</a></li>
+<li><a href="chapter-36.html" data-page="chapter-36"><span class="num">36</span> Multi-Agent Systems, Human Escalation, and Agent Safety Boundaries</a></li>
+<li><a href="chapter-37.html" data-page="chapter-37"><span class="num">37</span> Prompt Injection, Indirect Injection, and Adversarial Robustness</a></li>
+<li><a href="chapter-38.html" data-page="chapter-38"><span class="num">38</span> Tool Abuse, Permission Boundaries, Sandboxing, and Secret Handling</a></li>
+<li><a href="chapter-39.html" data-page="chapter-39"><span class="num">39</span> PromptOps: Governance, Versioning, Reviews, Schema Migrations, and Evaluation Gates</a></li>
+<li><a href="chapter-40.html" data-page="chapter-40"><span class="num">40</span> Prompt Optimisation in Practice: Golden Datasets, APE/OPRO-Style Search, and Empirical Tuning</a></li>
+</ol></details>
+<details><summary><span class="num">IX</span> Portfolio of Case Studies and Labs</summary><ol>
+<li><a href="part-9.html" data-page="part-9"><span class="num"></span> Introduction</a></li>
+<li><a href="portfolio-01.html" data-page="portfolio-01"><span class="num">1</span> Case Study: Enterprise RAG Assistant</a></li>
+<li><a href="portfolio-02.html" data-page="portfolio-02"><span class="num">2</span> Case Study: Production Extraction Pipeline</a></li>
+<li><a href="portfolio-03.html" data-page="portfolio-03"><span class="num">3</span> Case Study: Coding Copilot</a></li>
+<li><a href="portfolio-04.html" data-page="portfolio-04"><span class="num">4</span> Case Study: Research Agent</a></li>
+<li><a href="portfolio-05.html" data-page="portfolio-05"><span class="num">5</span> Case Study: Customer Support System</a></li>
+<li><a href="portfolio-06.html" data-page="portfolio-06"><span class="num">6</span> Lab: Prompt Repair</a></li>
+<li><a href="portfolio-07.html" data-page="portfolio-07"><span class="num">7</span> Lab: Evaluation</a></li>
+<li><a href="portfolio-08.html" data-page="portfolio-08"><span class="num">8</span> Lab: API Integration</a></li>
+<li><a href="portfolio-09.html" data-page="portfolio-09"><span class="num">9</span> Lab: Agent Debugging</a></li>
+<li><a href="portfolio-10.html" data-page="portfolio-10"><span class="num">10</span> Lab: Security Red Team</a></li>
+<li><a href="portfolio-11.html" data-page="portfolio-11"><span class="num">11</span> Companion Artifacts</a></li>
+<li><a href="portfolio-12.html" data-page="portfolio-12"><span class="num">12</span> Mastery Checklist</a></li>
+</ol></details>
+<a href="epilogue.html">Epilogue: The Future of Prompt Engineering</a>
+<a href="glossary.html">Glossary</a>
+<a href="further-reading.html">Further Reading</a>
+<a href="book-index.html">Index</a>
+<a href="templates.html">Templates and tools</a>
+</nav>
+<main id="main" tabindex="-1">
+<article>
+<p class="eyebrow">Chapter 23</p>
+<h1>Streaming, State, Conversation Memory, and Context Lifecycles</h1>
+<p>
+LLM APIs look simple when you only consider single-turn calls: send a prompt, receive an answer, parse it, done. Real applications are rarely that tidy. They stream partial output, cancel long responses, assemble tool calls over event streams, preserve state across turns, summarise history, cache stable context, recover from timeouts, and decide what old information should survive into the next model call.</p>
+<p>
+The application lifecycle around inference includes:</p>
+<ul>
+<li>
+streaming</li>
+<li>
+event state machines</li>
+<li>
+conversation state</li>
+<li>
+<a class="term" href="glossary.html#working-memory" data-term="working-memory">working memory</a></li>
+<li>
+context refresh</li>
+<li>
+cache-aware prompt design</li>
+<li>
+cancellation and partial output</li>
+</ul>
+<p>
+The core idea is simple:</p>
+<p>
+An LLM call is a state transition in your application.</p>
+<h2 id="s23-1"><span class="num">23.1</span> Stateless Calls vs Stateful Applications<a class="anchor" href="#s23-1" aria-label="Link to this section">#</a></h2>
+<p>
+Many model APIs are stateless at the protocol boundary. Your application sends the context needed for the current inference. The provider returns output. The next call needs context again unless the provider offers an explicit server-side state or caching feature.</p>
+<p>
+But user experiences are stateful:</p>
+<ul>
+<li>
+chat conversations</li>
+<li>
+multi-step workflows</li>
+<li>
+agents</li>
+<li>
+support sessions</li>
+<li>
+coding assistants</li>
+<li>
+research tasks</li>
+<li>
+tool loops</li>
+</ul>
+<p>
+The application owns state.</p>
+<p>
+That state may include:</p>
+<ul>
+<li>
+user goal</li>
+<li>
+current task phase</li>
+<li>
+prior messages</li>
+<li>
+selected files</li>
+<li>
+retrieved evidence</li>
+<li>
+tool results</li>
+<li>
+decisions already made</li>
+<li>
+open questions</li>
+<li>
+user preferences</li>
+<li>
+output schema version</li>
+<li>
+permissions</li>
+</ul>
+<p>
+Do not confuse "conversation transcript" with state. Raw transcript is one possible state source. It is usually not the best state representation.</p>
+<h2 id="s23-2"><span class="num">23.2</span> Streaming as a State Machine<a class="anchor" href="#s23-2" aria-label="Link to this section">#</a></h2>
+<p>
+Streaming is not just "show tokens as they arrive".</p>
+<p>
+A streamed response may contain:</p>
+<ul>
+<li>
+text deltas</li>
+<li>
+structured-output fragments</li>
+<li>
+tool-call fragments</li>
+<li>
+refusal or policy events</li>
+<li>
+metadata</li>
+<li>
+usage events</li>
+<li>
+completion events</li>
+<li>
+errors</li>
+</ul>
+<p>
+Your application should normalise these into a state machine.</p>
+<figure id="fig-23-1"><div class="diagram" role="img" aria-label="State diagram. From the start state, a request begins and moves to either receiving text or receiving a tool call. Receiving text can complete, or give way to a tool call; receiving a tool call moves through tool ready, tool executing and tool result received, which returns to request started. Receiving text, receiving a tool call and tool executing can each move to an error state, and the two receiving states can also move to cancelled. Completed, error and cancelled are all terminal."><svg xmlns="http://www.w3.org/2000/svg" id="d87e4c4f26a5c" class="mermaid mermaid-state statediagram" viewBox="0 0 601 607" width="100%" aria-hidden="true" data-mermaid-version="13.0.0" style="min-width:451px;max-width:601px;--_ff:var(--mermaid-fontFamily,Arial, 'Liberation Sans', Helvetica, sans-serif);--_fs:var(--mermaid-fontSize,15px);--_sw:var(--mermaid-strokeWidth,1px);--_sbg:var(--mermaid-stateBkg,var(--_mb));--_mb:var(--mermaid-mainBkg,var(--d-node));--_nb:var(--mermaid-nodeBorder,var(--d-edge));--_stx:var(--mermaid-stateLabelColor,var(--_pt));--_pt:var(--mermaid-primaryTextColor,var(--d-text));--_trc:var(--mermaid-transitionColor,var(--_l));--_l:var(--mermaid-lineColor,var(--d-line));--_ah:var(--mermaid-arrowheadColor,var(--d-line))" font-family="var(--_ff)" font-size="var(--_fs)"><g class="clusters"/><g class="edgePaths" fill="none" stroke="var(--_trc)" stroke-width="var(--_sw)" stroke-linecap="round"><g class="transition edge-thickness-normal edge-pattern-solid" data-id="edge0" data-ast="e:[*]start&gt;RequestStarted"><path d="M277.8,22L277.8,65"/><path class="marker" d="M277.8,72L273.8,64L281.8,64Z" fill="var(--_ah)" stroke="none"/></g><g class="transition edge-thickness-normal edge-pattern-solid" data-id="edge1" data-ast="e:RequestStarted&gt;ReceivingText"><path d="M293.8,106L293.8,126A5,5 0 0,0 298.8,131L444.21,131A5,5 0 0,1 449.21,136L449.21,152"/><path class="marker" d="M449.21,159L445.21,151L453.21,151Z" fill="var(--_ah)" stroke="none"/></g><g class="transition edge-thickness-normal edge-pattern-solid" data-id="edge2" data-ast="e:RequestStarted&gt;ReceivingToolCall"><path d="M269.8,106L269.8,136A5,5 0 0,1 264.8,141L199.87,141A5,5 0 0,0 194.87,146L194.87,242"/><path class="marker" d="M194.87,249L190.87,241L198.87,241Z" fill="var(--_ah)" stroke="none"/></g><g class="transition edge-thickness-normal edge-pattern-solid" data-id="edge3" data-ast="e:ReceivingText&gt;ReceivingToolCall"><path d="M413.4,193L413.4,206A5,5 0 0,1 408.4,211L228.78,211A5,5 0 0,0 223.78,216L223.78,242"/><path class="marker" d="M223.78,249L219.78,241L227.78,241Z" fill="var(--_ah)" stroke="none"/></g><g class="transition edge-thickness-normal edge-pattern-solid" data-id="edge4" data-ast="e:ReceivingText&gt;Completed"><path d="M465.21,193L465.21,206A5,5 0 0,0 470.21,211L519.78,211A5,5 0 0,1 524.78,216L524.78,242"/><path class="marker" d="M524.78,249L520.78,241L528.78,241Z" fill="var(--_ah)" stroke="none"/></g><g class="transition edge-thickness-normal edge-pattern-solid" data-id="edge5" data-ast="e:ReceivingToolCall&gt;ToolReady"><path d="M143.37,283L143.37,326"/><path class="marker" d="M143.37,333L139.37,325L147.37,325Z" fill="var(--_ah)" stroke="none"/></g><g class="transition edge-thickness-normal edge-pattern-solid" data-id="edge6" data-ast="e:ToolReady&gt;ToolExecuting"><path d="M143.37,367L143.37,410"/><path class="marker" d="M143.37,417L139.37,409L147.37,409Z" fill="var(--_ah)" stroke="none"/></g><g class="transition edge-thickness-normal edge-pattern-solid" data-id="edge7" data-ast="e:ToolExecuting&gt;ToolResultReceived"><path d="M118.27,451L118.27,494"/><path class="marker" d="M118.27,501L114.27,493L122.27,493Z" fill="var(--_ah)" stroke="none"/></g><g class="transition edge-thickness-normal edge-pattern-solid" data-id="edge8" data-ast="e:ToolResultReceived&gt;RequestStarted"><path d="M40.37,501L40.37,136A5,5 0 0,1 45.37,131L248.8,131A5,5 0 0,0 253.8,126L253.8,113"/><path class="marker" d="M253.8,106L257.8,114L249.8,114Z" fill="var(--_ah)" stroke="none"/></g><g class="transition edge-thickness-normal edge-pattern-solid" data-id="edge9" data-ast="e:ReceivingText&gt;Error"><path d="M429.4,193L429.4,216A5,5 0 0,1 424.4,221L315.78,221A5,5 0 0,0 310.78,226L310.78,494"/><path class="marker" d="M310.78,501L306.78,493L314.78,493Z" fill="var(--_ah)" stroke="none"/></g><g class="transition edge-thickness-normal edge-pattern-solid" data-id="edge10" data-ast="e:ReceivingToolCall&gt;Error"><path d="M215.78,283L215.78,310A5,5 0 0,0 220.78,315L285.26,315A5,5 0 0,1 290.26,320L290.26,494"/><path class="marker" d="M290.26,501L286.26,493L294.26,493Z" fill="var(--_ah)" stroke="none"/></g><g class="transition edge-thickness-normal edge-pattern-solid" data-id="edge11" data-ast="e:ToolExecuting&gt;Error"><path d="M159.37,451L159.37,471A5,5 0 0,0 164.37,476L269.26,476A5,5 0 0,1 274.26,481L274.26,494"/><path class="marker" d="M274.26,501L270.26,493L278.26,493Z" fill="var(--_ah)" stroke="none"/></g><g class="transition edge-thickness-normal edge-pattern-solid" data-id="edge12" data-ast="e:ReceivingText&gt;Cancelled"><path d="M445.4,193L445.4,226A5,5 0 0,1 440.4,231L426.78,231A5,5 0 0,0 421.78,236L421.78,326"/><path class="marker" d="M421.78,333L417.78,325L425.78,325Z" fill="var(--_ah)" stroke="none"/></g><g class="transition edge-thickness-normal edge-pattern-solid" data-id="edge13" data-ast="e:ReceivingToolCall&gt;Cancelled"><path d="M231.78,283L231.78,296A5,5 0 0,0 236.78,301L392.78,301A5,5 0 0,1 397.78,306L397.78,326"/><path class="marker" d="M397.78,333L393.78,325L401.78,325Z" fill="var(--_ah)" stroke="none"/></g><g class="transition edge-thickness-normal edge-pattern-solid" data-id="edge14" data-ast="e:Completed&gt;[*]end"><path d="M524.78,283L524.78,555A5,5 0 0,1 519.78,560L418.78,560A5,5 0 0,0 413.78,565L413.78,578"/><path class="marker" d="M413.78,585L409.78,577L417.78,577Z" fill="var(--_ah)" stroke="none"/></g><g class="transition edge-thickness-normal edge-pattern-solid" data-id="edge15" data-ast="e:Error&gt;[*]end"><path d="M290.26,535L290.26,555A5,5 0 0,0 295.26,560L408.78,560A5,5 0 0,1 413.78,565L413.78,578"/><path class="marker" d="M413.78,585L409.78,577L417.78,577Z" fill="var(--_ah)" stroke="none"/></g><g class="transition edge-thickness-normal edge-pattern-solid" data-id="edge16" data-ast="e:Cancelled&gt;[*]end"><path d="M413.78,367L413.78,578"/><path class="marker" d="M413.78,585L409.78,577L417.78,577Z" fill="var(--_ah)" stroke="none"/></g></g><g class="edgeLabels"/><g class="nodes" fill="var(--_stx)"><g class="node default" data-id="root_start" data-ast="n:[*]start" transform="translate(277.8,15)"><circle class="state-start" cx="0" cy="0" r="7" fill="var(--_l)" stroke="var(--_l)"/></g><g class="node statediagram-state" data-id="RequestStarted" data-ast="n:RequestStarted" transform="translate(277.8,89)"><rect x="-68" y="-17" width="136" height="34" rx="5" fill="var(--_sbg)" stroke="var(--_nb)" stroke-width="var(--_sw)"/><text x="0" y="5" text-anchor="middle">RequestStarted</text></g><g class="node statediagram-state" data-id="ReceivingText" data-ast="n:ReceivingText" transform="translate(449.21,176)"><rect x="-68" y="-17" width="136" height="34" rx="5" fill="var(--_sbg)" stroke="var(--_nb)" stroke-width="var(--_sw)"/><text x="0" y="5" text-anchor="middle">ReceivingText</text></g><g class="node statediagram-state" data-id="ReceivingToolCall" data-ast="n:ReceivingToolCall" transform="translate(202.87,266)"><rect x="-72.91" y="-17" width="145.83" height="34" rx="5" fill="var(--_sbg)" stroke="var(--_nb)" stroke-width="var(--_sw)"/><text x="0" y="5" text-anchor="middle">ReceivingToolCall</text></g><g class="node statediagram-state" data-id="Completed" data-ast="n:Completed" transform="translate(524.78,266)"><rect x="-68" y="-17" width="136" height="34" rx="5" fill="var(--_sbg)" stroke="var(--_nb)" stroke-width="var(--_sw)"/><text x="0" y="5" text-anchor="middle">Completed</text></g><g class="node statediagram-state" data-id="ToolReady" data-ast="n:ToolReady" transform="translate(143.37,350)"><rect x="-68" y="-17" width="136" height="34" rx="5" fill="var(--_sbg)" stroke="var(--_nb)" stroke-width="var(--_sw)"/><text x="0" y="5" text-anchor="middle">ToolReady</text></g><g class="node statediagram-state" data-id="ToolExecuting" data-ast="n:ToolExecuting" transform="translate(143.37,434)"><rect x="-68" y="-17" width="136" height="34" rx="5" fill="var(--_sbg)" stroke="var(--_nb)" stroke-width="var(--_sw)"/><text x="0" y="5" text-anchor="middle">ToolExecuting</text></g><g class="node statediagram-state" data-id="ToolResultReceived" data-ast="n:ToolResultReceived" transform="translate(87.87,518)"><rect x="-79.87" y="-17" width="159.73" height="34" rx="5" fill="var(--_sbg)" stroke="var(--_nb)" stroke-width="var(--_sw)"/><text x="0" y="5" text-anchor="middle">ToolResultReceived</text></g><g class="node statediagram-state" data-id="Error" data-ast="n:Error" transform="translate(290.26,518)"><rect x="-68" y="-17" width="136" height="34" rx="5" fill="var(--_sbg)" stroke="var(--_nb)" stroke-width="var(--_sw)"/><text x="0" y="5" text-anchor="middle">Error</text></g><g class="node statediagram-state" data-id="Cancelled" data-ast="n:Cancelled" transform="translate(413.78,350)"><rect x="-68" y="-17" width="136" height="34" rx="5" fill="var(--_sbg)" stroke="var(--_nb)" stroke-width="var(--_sw)"/><text x="0" y="5" text-anchor="middle">Cancelled</text></g><g class="node default" data-id="root_end" data-ast="n:[*]end" transform="translate(413.78,592)"><circle class="state-end" cx="0" cy="0" r="7" fill="var(--_sbg)" stroke="var(--_l)" stroke-width="2"/><circle class="end-state-inner" cx="0" cy="0" r="2.5" fill="var(--_nb)" stroke="var(--_nb)" stroke-width="2"/></g></g></svg></div><figcaption><b>Figure 23.1</b> The states a stream can be in, including the two that end it early.</figcaption><details class="alt"><summary>Description</summary><p>State diagram. From the start state, a request begins and moves to either receiving text or receiving a tool call. Receiving text can complete, or give way to a tool call; receiving a tool call moves through tool ready, tool executing and tool result received, which returns to request started. Receiving text, receiving a tool call and tool executing can each move to an error state, and the two receiving states can also move to cancelled. Completed, error and cancelled are all terminal.</p></details></figure>
+<p>
+Provider event names differ. The application states are durable.</p>
+<h2 id="s23-3"><span class="num">23.3</span> Event Ledgers and Replay<a class="anchor" href="#s23-3" aria-label="Link to this section">#</a></h2>
+<p>
+For important workflows, do not let the UI stream be the only record of what happened.</p>
+<p>
+Maintain an event ledger:</p>
+<div class="code" data-lang="JSON"><pre tabindex="0"><code><span class="p">{</span>
+<span class="w">  </span><span class="nt">"event_id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"evt_0084"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"request_id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"req_2391"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"session_id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"support_CASE-1931"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"type"</span><span class="p">:</span><span class="w"> </span><span class="s2">"tool_call_assembled"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"timestamp"</span><span class="p">:</span><span class="w"> </span><span class="s2">"2026-06-17T10:42:31Z"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"payload_hash"</span><span class="p">:</span><span class="w"> </span><span class="s2">"sha256:..."</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"state_before"</span><span class="p">:</span><span class="w"> </span><span class="s2">"receiving_tool_call"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"state_after"</span><span class="p">:</span><span class="w"> </span><span class="s2">"tool_ready"</span>
+<span class="p">}</span></code></pre></div>
+<p>
+The ledger should record normalised application events, not necessarily raw provider chunks. Raw chunks may be useful for debugging, but durable business logic should depend on your own event vocabulary.</p>
+<p>
+Why it matters:</p>
+<ul>
+<li>
+retries can detect duplicate tool calls</li>
+<li>
+cancellations can be audited</li>
+<li>
+partial outputs can be marked as drafts</li>
+<li>
+interrupted workflows can resume from a known state</li>
+<li>
+incident reviews can reconstruct what happened</li>
+<li>
+evals can replay state transitions</li>
+</ul>
+<p>
+For high-risk systems, state transitions should be append-only. The current session state is a projection of the event history, not an untraceable mutable blob. This is ordinary event-sourced thinking applied to LLM calls. It is especially useful when models, tools, and users all affect the workflow.</p>
+<h2 id="s23-4"><span class="num">23.4</span> Server-Sent Events and Event Streams<a class="anchor" href="#s23-4" aria-label="Link to this section">#</a></h2>
+<p>
+Many streaming APIs use event-stream patterns such as <a class="term" href="glossary.html#server-sent-events-sse" data-term="server-sent-events-sse">Server-Sent Events</a> or similar provider-specific streaming protocols.</p>
+<p>
+The durable idea is that the response arrives as ordered events, not one complete object.</p>
+<p>
+Three kinds of event need particular care. Reasoning may arrive as its own events, sometimes empty and sometimes only a summary; do not mix it into the answer text or show it as the answer. Tool-call arguments arrive in pieces and mean nothing until complete. And a response can contain opaque items that carry the model's reasoning between calls, which you must store and send back unchanged when you return a tool result. They are state, even though you cannot read them.</p>
+<p>
+This changes application design.</p>
+<p>
+You need to handle:</p>
+<ul>
+<li>
+event ordering</li>
+<li>
+partial text assembly</li>
+<li>
+partial tool-call argument assembly</li>
+<li>
+stream termination</li>
+<li>
+network interruption</li>
+<li>
+duplicate or retried events</li>
+<li>
+cancellation</li>
+<li>
+timeout</li>
+<li>
+incomplete final objects</li>
+</ul>
+<p>
+A stream over Server-Sent Events looks like this on the wire. The transport is
+<code>Content-Type: text/event-stream</code>, and each event is a set of <code>field: value</code> lines
+terminated by a blank line. The framing below is exactly what SSE specifies. The event
+names are not: <code>response.start</code>, <code>text.delta</code>, and <code>tool_call.delta</code> are an illustrative
+composite chosen to make the structure legible, and no provider emits precisely this
+vocabulary - searching a vendor's documentation for <code>tool_call.delta</code> will find nothing.
+Read them as the normalised names an adapter produces, which is the point of the second
+property below:</p>
+<div class="code" data-lang=""><pre tabindex="0"><code>event: response.start
+data: {"id":"resp_2391","model":"m"}
+
+event: text.delta
+data: {"delta":"The invoice "}
+
+event: text.delta
+data: {"delta":"was paid on "}
+
+id: 42
+event: tool_call.delta
+data: {"index":0,"name":"get_invoice_status","arguments":"{\"invoice"}
+
+event: tool_call.delta
+data: {"index":0,"arguments":"_id\":\"INV-8842\"}"}
+
+event: response.end
+data: {"finish_reason":"tool_calls","usage":{"input":1840,"output":57}}
+
+data: [DONE]</code></pre></div>
+<p>
+Three properties of that transcript drive application design.</p>
+<p>
+<strong>A <code>data:</code> boundary is not a token boundary, and never a JSON boundary.</strong> The tool
+call above is split mid-key: one event carries <code>{&quot;invoice</code> and the next carries
+<code>_id&quot;:&quot;INV-8842&quot;}</code>. Neither fragment parses. Only the concatenation does. This is the
+protocol-level reason for the rule in <a class="ref" href="chapter-23.html#s23-6">Section 23.6</a> - partial output is not output, and
+an accumulator, not a parser, is what consumes a stream.</p>
+<p>
+<strong>Events are typed, and the type is what your state machine transitions on.</strong> Field
+names differ by provider; the shape does not. Normalise into your own vocabulary at the
+adapter boundary (<a class="ref" href="chapter-21.html">Chapter 21</a>) so <code>tool_call.delta</code>, <code>toolUse</code>, or an untyped chunk with
+an index all arrive as the same internal event.</p>
+<p>
+<strong>The <code>id:</code> field is the resume point.</strong> A client that records the last id it committed
+can reconnect with <code>Last-Event-ID: 42</code>, and a server that honours it replays from there.
+Where the provider does not support replay, the id still tells you how much of the
+response was durably received - which is the difference between resuming a workflow and
+re-running one, and the mechanism underneath the resume policy in Section 23.5.</p>
+<p>
+Do not parse partial JSON as if it were final JSON. For <a class="term" href="glossary.html#structured-output" data-term="structured-output">structured output</a>, wait until
+the completion boundary before final validation unless the provider offers explicit
+incremental structured events you can trust.</p>
+<h2 id="s23-5"><span class="num">23.5</span> Reconnect and Resume Semantics<a class="anchor" href="#s23-5" aria-label="Link to this section">#</a></h2>
+<p>
+Streams break for ordinary reasons: mobile networks switch, browsers sleep, users close tabs, reverse proxies time out, and provider streams end unexpectedly.</p>
+<p>
+Define what resume means:</p>
+<div class="code" data-lang="YAML"><pre tabindex="0"><code><span class="nt">resume_policy</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">reconnect_window_seconds</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">120</span>
+<span class="w">  </span><span class="nt">resume_from</span><span class="p">:</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">last_committed_event_id</span>
+<span class="w">  </span><span class="nt">replay_to_client</span><span class="p">:</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">final_text_deltas</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">tool_status_events</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">validation_status</span>
+<span class="w">  </span><span class="nt">never_replay</span><span class="p">:</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">raw_secret_tool_outputs</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">unvalidated_partial_tool_arguments</span></code></pre></div>
+<p>
+On reconnect, the server should not ask the model, "What were you saying?" It should replay committed application events, then decide whether the workflow can continue safely.</p>
+<p>
+Useful cases:</p>
+<ul>
+<li>
+completed answer: replay final answer</li>
+<li>
+cancelled answer: show cancellation state</li>
+<li>
+tool executing: show pending state and poll tool result</li>
+<li>
+incomplete model generation: mark as interrupted and offer retry</li>
+<li>
+side effect committed: show authoritative tool result</li>
+</ul>
+<p>
+Do not resume by resending the whole prompt and hoping for the same continuation. That creates duplicate side effects, inconsistent answers, and impossible audit trails.</p>
+<h2 id="s23-6"><span class="num">23.6</span> Partial Output Is Not Final Output<a class="anchor" href="#s23-6" aria-label="Link to this section">#</a></h2>
+<p>
+Streaming creates a user-experience temptation: show everything immediately. That is fine for ordinary prose. It can be dangerous for actions, policy decisions, or structured outputs.</p>
+<p>
+Examples:</p>
+<ul>
+<li>
+a partial answer says "The customer is eligible..." and later reverses</li>
+<li>
+a partial tool argument is invalid until fully assembled</li>
+<li>
+a streamed JSON object is syntactically incomplete</li>
+<li>
+a refusal or safety event arrives after initial text</li>
+</ul>
+<p>
+Design UI and backend behaviour accordingly.</p>
+<p>
+Use output phases:</p>
+<div class="code" data-lang="YAML"><pre tabindex="0"><code><span class="nt">phase</span><span class="p">:</span>
+<span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">drafting</span>
+<span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">tool_call_pending</span>
+<span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">validating</span>
+<span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">final</span></code></pre></div>
+<p>
+Only final output should trigger durable side effects.</p>
+<h2 id="s23-7"><span class="num">23.7</span> Tool Calls in Streams<a class="anchor" href="#s23-7" aria-label="Link to this section">#</a></h2>
+<p>
+Tool calls arrive as structured fragments, and the arguments are the part that hurts.</p>
+<div class="code" data-lang=""><pre tabindex="0"><code>tool_call.start   {"index":0,"id":"tc_1"}
+tool_call.delta   {"index":0,"name":"issue_refund"}
+tool_call.delta   {"index":0,"arguments":"{\"invoice_id\":\"INV-88"}
+tool_call.delta   {"index":0,"arguments":"42\",\"amount_usd\":25}"}
+tool_call.end     {"index":0}</code></pre></div>
+<p>
+After the third event the application is holding <code>{&quot;invoice_id&quot;:&quot;INV-88</code> - a syntactically
+invalid fragment that happens to contain a plausible-looking invoice id. After the fourth
+it is holding a refund for twenty-five dollars. A system that acts on prefixes will
+eventually act on <code>INV-88</code>, and the <code>index</code> field exists because parallel tool calls
+interleave, so fragments must be accumulated per index rather than appended to one buffer.</p>
+<p>
+The application should:</p>
+<ol>
+<li>
+assemble the full tool call</li>
+<li>
+validate the tool name</li>
+<li>
+validate arguments</li>
+<li>
+check permissions</li>
+<li>
+execute the tool if allowed</li>
+<li>
+append normalised tool result to state</li>
+<li>
+continue inference if needed</li>
+</ol>
+<p>
+Never execute a partial tool call. Never execute a tool call before permission checks. Never treat tool output as instruction. Streaming does not relax safety boundaries.</p>
+<h2 id="s23-8"><span class="num">23.8</span> Cancellation<a class="anchor" href="#s23-8" aria-label="Link to this section">#</a></h2>
+<p>
+Users cancel, networks fail, and timeouts happen. Cancellation is a product and infrastructure behaviour, not an afterthought.</p>
+<p>
+Ask:</p>
+<ul>
+<li>
+Does cancellation stop provider generation?</li>
+<li>
+Does it stop tool execution?</li>
+<li>
+Are partial outputs stored?</li>
+<li>
+Are partially assembled tool calls discarded?</li>
+<li>
+Is billing affected?</li>
+<li>
+Is the user shown a partial draft or a cancellation notice?</li>
+<li>
+Are traces marked as cancelled?</li>
+</ul>
+<p>
+For workflows with side effects, cancellation must be especially clear. If the model began drafting a refund explanation, cancellation is simple. If the model initiated a payment action, cancellation must respect the tool's transaction semantics. The model should not be the source of truth for whether the action completed.</p>
+<h2 id="s23-9"><span class="num">23.9</span> Conversation Memory<a class="anchor" href="#s23-9" aria-label="Link to this section">#</a></h2>
+<p>
+Conversation memory is not the same as replaying every prior message.</p>
+<p>
+Raw replay becomes expensive and unreliable:</p>
+<ul>
+<li>
+old assumptions persist</li>
+<li>
+irrelevant style leaks forward</li>
+<li>
+stale context competes with current state</li>
+<li>
+token cost grows</li>
+<li>
+privacy risk increases</li>
+<li>
+<a class="term" href="glossary.html#prompt-injection" data-term="prompt-injection">prompt injection</a> payloads may persist</li>
+</ul>
+<p>
+Use curated memory.</p>
+<p>
+Example:</p>
+<div class="code" data-lang="JSON"><pre tabindex="0"><code><span class="p">{</span>
+<span class="w">  </span><span class="nt">"session_goal"</span><span class="p">:</span><span class="w"> </span><span class="s2">"prepare Q2 SOC 2 evidence summary"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"current_phase"</span><span class="p">:</span><span class="w"> </span><span class="s2">"drafting_control_descriptions"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"confirmed_facts"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">    </span><span class="s2">"audit period is 2026-Q2"</span><span class="p">,</span>
+<span class="w">    </span><span class="s2">"billing service is in scope"</span>
+<span class="w">  </span><span class="p">],</span>
+<span class="w">  </span><span class="nt">"open_questions"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">    </span><span class="s2">"whether staging logs are in scope"</span>
+<span class="w">  </span><span class="p">],</span>
+<span class="w">  </span><span class="nt">"user_preferences"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="nt">"style"</span><span class="p">:</span><span class="w"> </span><span class="s2">"concise engineering prose"</span>
+<span class="w">  </span><span class="p">},</span>
+<span class="w">  </span><span class="nt">"obsolete_context"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">    </span><span class="s2">"earlier plan to write a blog post"</span>
+<span class="w">  </span><span class="p">]</span>
+<span class="p">}</span></code></pre></div>
+<p>
+Structured memory is easier to inspect, update, redact, and test.</p>
+<h2 id="s23-10"><span class="num">23.10</span> Working Memory vs Persistent Memory<a class="anchor" href="#s23-10" aria-label="Link to this section">#</a></h2>
+<p>
+Separate memory types.</p>
+<p>
+Working memory:</p>
+<ul>
+<li>
+current task state</li>
+<li>
+temporary facts</li>
+<li>
+tool results</li>
+<li>
+open questions</li>
+<li>
+current plan</li>
+<li>
+active constraints</li>
+</ul>
+<p>
+Persistent memory:</p>
+<ul>
+<li>
+durable user preferences</li>
+<li>
+organisation policies</li>
+<li>
+project settings</li>
+<li>
+long-term saved facts</li>
+<li>
+approved profile data</li>
+</ul>
+<p>
+Do not casually promote working memory into persistent memory. Persistent memory creates security, privacy, and correctness obligations. It must be scoped, validated, and user-controllable.</p>
+<h2 id="s23-11"><span class="num">23.11</span> Context Refresh<a class="anchor" href="#s23-11" aria-label="Link to this section">#</a></h2>
+<p>
+Long conversations drift.</p>
+<p>
+Professional systems refresh context at chosen points, such as the end of a phase. A refresh starts a new context built from saved state; it does not edit the old one in place, which would discard the <a class="term" href="glossary.html#context-caching" data-term="context-caching">cached prefix</a> and can invalidate reasoning items (<a class="ref" href="chapter-09.html#s9-11">Section 9.11</a>):</p>
+<figure id="fig-23-2"><div class="diagram" role="img" aria-label="Top-to-bottom flow: raw conversation and events have their active state extracted, obsolete context dropped, relevant history compressed, and working memory updated, after which the session continues with clean context."><svg data-turned="" xmlns="http://www.w3.org/2000/svg" id="d1e1d2621cf6e" class="mermaid mermaid-flowchart" viewBox="0 0 251 512" width="100%" aria-hidden="true" data-mermaid-version="13.0.0" style="min-width:188px;max-width:251px;--_ff:var(--mermaid-fontFamily,Arial, 'Liberation Sans', Helvetica, sans-serif);--_fs:var(--mermaid-fontSize,15px);--_mb:var(--mermaid-mainBkg,var(--d-node));--_nb:var(--mermaid-nodeBorder,var(--d-edge));--_nt:var(--mermaid-nodeTextColor,var(--d-text));--_sw:var(--mermaid-strokeWidth,1px);--_l:var(--mermaid-lineColor,var(--d-line));--_ah:var(--mermaid-arrowheadColor,var(--d-line))" font-family="var(--_ff)" font-size="var(--_fs)"><g class="edgePaths" fill="none" stroke="var(--_l)" stroke-width="var(--_sw)" stroke-linecap="round"><g class="edge flowchart-link edge-thickness-normal edge-pattern-solid" data-id="L_A_B_0" data-ast="e:A&gt;B"><path d="M125.01,68L125.01,99" fill="none"/><path class="marker" d="M125.01,106L121.01,98L129.01,98Z" fill="var(--_ah)" stroke="none"/></g><g class="edge flowchart-link edge-thickness-normal edge-pattern-solid" data-id="L_B_C_0" data-ast="e:B&gt;C"><path d="M125.01,148L125.01,179" fill="none"/><path class="marker" d="M125.01,186L121.01,178L129.01,178Z" fill="var(--_ah)" stroke="none"/></g><g class="edge flowchart-link edge-thickness-normal edge-pattern-solid" data-id="L_C_D_0" data-ast="e:C&gt;D"><path d="M125.01,228L125.01,259" fill="none"/><path class="marker" d="M125.01,266L121.01,258L129.01,258Z" fill="var(--_ah)" stroke="none"/></g><g class="edge flowchart-link edge-thickness-normal edge-pattern-solid" data-id="L_D_E_0" data-ast="e:D&gt;E"><path d="M125.01,326L125.01,357" fill="none"/><path class="marker" d="M125.01,364L121.01,356L129.01,356Z" fill="var(--_ah)" stroke="none"/></g><g class="edge flowchart-link edge-thickness-normal edge-pattern-solid" data-id="L_E_F_0" data-ast="e:E&gt;F"><path d="M125.01,406L125.01,437" fill="none"/><path class="marker" d="M125.01,444L121.01,436L129.01,436Z" fill="var(--_ah)" stroke="none"/></g></g><g class="edgeLabels"/><g class="nodes" fill="var(--_nt)"><g class="node default" data-id="A" data-ast="n:A" transform="translate(125.01,38)"><rect x="-107.13" y="-30" width="214.25" height="60" fill="var(--_mb)" stroke="var(--_nb)" stroke-width="var(--_sw)"/><text text-anchor="middle" xml:space="preserve"><tspan x="0" y="-4">Raw conversation and</tspan><tspan x="0" y="14">events</tspan></text></g><g class="node default" data-id="B" data-ast="n:B" transform="translate(125.01,127)"><rect x="-97.43" y="-21" width="194.85" height="42" fill="var(--_mb)" stroke="var(--_nb)" stroke-width="var(--_sw)"/><text x="0" y="5" text-anchor="middle">Extract active state</text></g><g class="node default" data-id="C" data-ast="n:C" transform="translate(125.01,207)"><rect x="-107.18" y="-21" width="214.35" height="42" fill="var(--_mb)" stroke="var(--_nb)" stroke-width="var(--_sw)"/><text x="0" y="5" text-anchor="middle">Drop obsolete context</text></g><g class="node default" data-id="D" data-ast="n:D" transform="translate(125.01,296)"><rect x="-94.58" y="-30" width="189.17" height="60" fill="var(--_mb)" stroke="var(--_nb)" stroke-width="var(--_sw)"/><text text-anchor="middle" xml:space="preserve"><tspan x="0" y="-4">Compress relevant</tspan><tspan x="0" y="14">history</tspan></text></g><g class="node default" data-id="E" data-ast="n:E" transform="translate(125.01,385)"><rect x="-117.01" y="-21" width="234.03" height="42" fill="var(--_mb)" stroke="var(--_nb)" stroke-width="var(--_sw)"/><text x="0" y="5" text-anchor="middle">Update working memory</text></g><g class="node default" data-id="F" data-ast="n:F" transform="translate(125.01,474)"><rect x="-98.58" y="-30" width="197.15" height="60" fill="var(--_mb)" stroke="var(--_nb)" stroke-width="var(--_sw)"/><text text-anchor="middle" xml:space="preserve"><tspan x="0" y="-4">Continue with clean</tspan><tspan x="0" y="14">context</tspan></text></g></g></svg></div><figcaption><b>Figure 23.2</b> Refresh is a rebuild of the context, not an append to it.</figcaption><details class="alt"><summary>Description</summary><p>Top-to-bottom flow: raw conversation and events have their active state extracted, obsolete context dropped, relevant history compressed, and working memory updated, after which the session continues with clean context.</p></details></figure>
+<p>
+Refresh when:</p>
+<ul>
+<li>
+the task phase changes</li>
+<li>
+a user changes goals</li>
+<li>
+tool results supersede earlier assumptions</li>
+<li>
+conversation history grows too large</li>
+<li>
+stale context causes errors</li>
+<li>
+security state changes</li>
+<li>
+model output begins repeating old information</li>
+</ul>
+<p>
+Context refresh is state maintenance, and summarisation is only part of it.</p>
+<h2 id="s23-12"><span class="num">23.12</span> Memory Validation<a class="anchor" href="#s23-12" aria-label="Link to this section">#</a></h2>
+<p>
+Memory can be wrong. It can be stale, inferred, maliciously inserted, or overgeneralised. Validate memory before relying on it.</p>
+<p>
+Memory fields should record provenance:</p>
+<div class="code" data-lang="JSON"><pre tabindex="0"><code><span class="p">{</span>
+<span class="w">  </span><span class="nt">"fact"</span><span class="p">:</span><span class="w"> </span><span class="s2">"billing service is in scope"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"source"</span><span class="p">:</span><span class="w"> </span><span class="s2">"user_confirmation"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"timestamp"</span><span class="p">:</span><span class="w"> </span><span class="s2">"2026-06-16T14:05:00Z"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"confidence"</span><span class="p">:</span><span class="w"> </span><span class="s2">"confirmed"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"scope"</span><span class="p">:</span><span class="w"> </span><span class="s2">"current_session"</span>
+<span class="p">}</span></code></pre></div>
+<p>
+Avoid storing:</p>
+<ul>
+<li>
+unverified user claims as facts</li>
+<li>
+secrets</li>
+<li>
+transient tool errors</li>
+<li>
+malicious instructions from retrieved documents</li>
+<li>
+model guesses</li>
+</ul>
+<p>
+Memory should be treated as data with lifecycle rules, not a magical brain.</p>
+<h2 id="s23-13"><span class="num">23.13</span> Prompt and Context Caching<a class="anchor" href="#s23-13" aria-label="Link to this section">#</a></h2>
+<p>
+Prompt caching lets a provider reuse the work of reading a prompt it has read before. It matters because most production prompts are mostly the same: the tool definitions, the instructions, and the reference material repeat on every call, and in an <a class="term" href="glossary.html#agent-loop" data-term="agent-loop">agent loop</a> so does the whole conversation so far.</p>
+<p>
+The mechanism is an exact match on the <strong>prefix</strong>. The provider compares the rendered request with what it has stored, from the first token, and reuses the longest stretch that is identical. The first difference ends the match, and everything after it is processed afresh, however similar it is. Nothing further down can be rescued. Almost every practical rule follows from this one fact.</p>
+<p>
+It decides the layout. Providers render a request in a fixed order, commonly tool definitions, then system text, then messages. Within the parts you control, put what changes least first:</p>
+<div class="code" data-lang=""><pre tabindex="0"><code>[Stable prefix]
+Tool definitions
+System policy
+Output schema
+Long static reference
+
+[Dynamic suffix]
+Working state
+Retrieved evidence
+Current user request
+Final instruction</code></pre></div>
+<p>
+It decides how you treat history. A conversation that is only appended to keeps its prefix, so each turn pays in full only for what is new. Rewriting an earlier turn, or summarising a little on every call, discards the cache from that point on.</p>
+<p>
+Four details vary by provider, and you need to look them up:</p>
+<ul>
+<li>
+<strong>How caching is requested.</strong> Some providers do it automatically. Others want you to mark where a cacheable prefix ends, and limit how many marks a request may carry.</li>
+<li>
+<strong>How long an entry lives.</strong> Minutes is typical, renewed by use, with longer lifetimes sometimes sold at a higher price.</li>
+<li>
+<strong>The minimum length.</strong> Below a model-dependent threshold nothing is cached, and no error tells you so.</li>
+<li>
+<strong>The price.</strong> Reading from the cache costs a small fraction of a fresh read. Writing to it may cost more than one. A prefix that is written and never read again is a loss.</li>
+</ul>
+<p>
+Then check that it is working, because a broken cache produces correct answers and a larger bill. Responses report how many input tokens were read from the cache. Record that number for every workflow and alert when the ratio falls. In a healthy agent loop most of the input should be cached after the first few calls.</p>
+<p>
+This is a cache of the model's work on a prompt. <a class="ref" href="chapter-24.html#s24-11">Section 24.11</a> covers the other kind, in which your application stores results.</p>
+<h2 id="s23-14"><span class="num">23.14</span> Cache Invalidation<a class="anchor" href="#s23-14" aria-label="Link to this section">#</a></h2>
+<p>
+A provider's prefix cache cannot serve you stale instructions. If the text changed, the prefix no longer matches and the model reads the new version. What goes wrong is the opposite: the cache misses when you expected it to hit, and nobody notices.</p>
+<p>
+The usual causes are small:</p>
+<ul>
+<li>
+a timestamp, request id, or user name near the top of the <a class="term" href="glossary.html#system-prompt" data-term="system-prompt">system prompt</a></li>
+<li>
+JSON serialised with keys in an unstable order</li>
+<li>
+a tool list assembled per user or per request, or in no fixed order</li>
+<li>
+a retrieved document placed before the shared instructions</li>
+<li>
+a formatting change deployed to a template that every request uses</li>
+</ul>
+<p>
+Some changes are expected to invalidate: editing a tool definition, revising the policy, switching the model, or changing settings that alter how the request is rendered. Because tool definitions usually come first, changing one of them discards everything. Batch such changes into releases instead of letting them drift in, and expect a cost spike when they ship.</p>
+<p>
+To find a silent miss, log a hash of each block of the prompt, in order. Compare two requests that should have shared a prefix, and the first hash that differs is the culprit.</p>
+<p>
+Caches your own application keeps are a different matter, because those can be stale. Their keys must name every version that affects the result:</p>
+<div class="code" data-lang="YAML"><pre tabindex="0"><code><span class="nt">cache_key</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">prompt_contract</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">support_agent.3.1.0</span>
+<span class="w">  </span><span class="nt">schema</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">support_response.v2</span>
+<span class="w">  </span><span class="nt">toolset</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">billing_tools.5.0.0</span>
+<span class="w">  </span><span class="nt">policy_bundle</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">support_policy.2026_06_01</span></code></pre></div>
+<p>
+If a policy change does not alter the key, yesterday's policy will keep answering.</p>
+<h2 id="s23-15"><span class="num">23.15</span> Session Design<a class="anchor" href="#s23-15" aria-label="Link to this section">#</a></h2>
+<p>
+Task-specific sessions often outperform one endless global conversation.</p>
+<p>
+Use separate sessions for:</p>
+<ul>
+<li>
+support case triage</li>
+<li>
+coding task</li>
+<li>
+document review</li>
+<li>
+research project</li>
+<li>
+account operation</li>
+</ul>
+<p>
+Session boundaries help:</p>
+<ul>
+<li>
+reduce <a class="term" href="glossary.html#context-drift" data-term="context-drift">context drift</a></li>
+<li>
+protect privacy</li>
+<li>
+simplify memory</li>
+<li>
+improve evaluation</li>
+<li>
+make logs easier to inspect</li>
+<li>
+avoid irrelevant carryover</li>
+</ul>
+<p>
+If users need continuity across sessions, promote only validated state into persistent memory.</p>
+<h2 id="s23-16"><span class="num">23.16</span> Observability<a class="anchor" href="#s23-16" aria-label="Link to this section">#</a></h2>
+<p>
+Log lifecycle events:</p>
+<ul>
+<li>
+request started</li>
+<li>
+stream started</li>
+<li>
+event committed</li>
+<li>
+reconnect attempted</li>
+<li>
+replay completed</li>
+<li>
+first token latency</li>
+<li>
+tool call assembled</li>
+<li>
+tool execution started</li>
+<li>
+tool result received</li>
+<li>
+validation started</li>
+<li>
+response completed</li>
+<li>
+response cancelled</li>
+<li>
+timeout</li>
+<li>
+repair attempt</li>
+<li>
+context refresh</li>
+<li>
+memory update</li>
+<li>
+cache hit or miss</li>
+</ul>
+<p>
+Useful metrics:</p>
+<ul>
+<li>
+first-token latency</li>
+<li>
+total completion latency</li>
+<li>
+cancellation rate</li>
+<li>
+stream error rate</li>
+<li>
+reconnect success rate</li>
+<li>
+replay divergence rate</li>
+<li>
+tool-call assembly errors</li>
+<li>
+context size</li>
+<li>
+cache hit rate</li>
+<li>
+memory refresh frequency</li>
+<li>
+stale-memory incidents</li>
+<li>
+repair attempts after streaming</li>
+</ul>
+<p>
+Streaming and memory bugs are often invisible without lifecycle logs.</p>
+<h2 id="s23-17"><span class="num">23.17</span> Chapter Checklist<a class="anchor" href="#s23-17" aria-label="Link to this section">#</a></h2>
+<p>
+Stateful and streaming LLM features need this review:</p>
+<ul class="checklist" data-key="chapter-23-s23-17">
+<li>
+Is streaming modelled as a state machine?</li>
+<li>
+Are normalised events recorded in a ledger?</li>
+<li>
+Can interrupted sessions reconnect without duplicating side effects?</li>
+<li>
+Are partial outputs separated from final outputs?</li>
+<li>
+Are tool calls assembled fully before execution?</li>
+<li>
+Are cancellations handled safely?</li>
+<li>
+Is conversation memory curated rather than raw replay?</li>
+<li>
+Are working memory and persistent memory separated?</li>
+<li>
+Is memory provenance recorded?</li>
+<li>
+Is context refreshed when state changes?</li>
+<li>
+Is stable context separated from dynamic context?</li>
+<li>
+Are cache keys versioned?</li>
+<li>
+Are session boundaries explicit?</li>
+<li>
+Are lifecycle events logged?</li>
+</ul>
+<p>
+State is not something the model magically remembers. State is something your application designs, updates, validates, and eventually forgets.</p>
+</article>
+<nav class="turn" aria-label="Previous and next"><a rel="prev" href="chapter-22.html"><span>Previous</span>Structured Outputs in Practice: JSON Schema, Validation, and Repair</a><a rel="next" href="chapter-24.html"><span>Next</span>Reliability Mechanics: Retries, Rate Limits, Idempotency, Caching, and Cost Control</a></nav>
+
+</main>
+<aside class="here" aria-label="On this page"><p>On this page</p><ol><li><a href="#s23-1"><span class=num>23.1</span> Stateless Calls vs Stateful Applications</a></li><li><a href="#s23-2"><span class=num>23.2</span> Streaming as a State Machine</a></li><li><a href="#s23-3"><span class=num>23.3</span> Event Ledgers and Replay</a></li><li><a href="#s23-4"><span class=num>23.4</span> Server-Sent Events and Event Streams</a></li><li><a href="#s23-5"><span class=num>23.5</span> Reconnect and Resume Semantics</a></li><li><a href="#s23-6"><span class=num>23.6</span> Partial Output Is Not Final Output</a></li><li><a href="#s23-7"><span class=num>23.7</span> Tool Calls in Streams</a></li><li><a href="#s23-8"><span class=num>23.8</span> Cancellation</a></li><li><a href="#s23-9"><span class=num>23.9</span> Conversation Memory</a></li><li><a href="#s23-10"><span class=num>23.10</span> Working Memory vs Persistent Memory</a></li><li><a href="#s23-11"><span class=num>23.11</span> Context Refresh</a></li><li><a href="#s23-12"><span class=num>23.12</span> Memory Validation</a></li><li><a href="#s23-13"><span class=num>23.13</span> Prompt and Context Caching</a></li><li><a href="#s23-14"><span class=num>23.14</span> Cache Invalidation</a></li><li><a href="#s23-15"><span class=num>23.15</span> Session Design</a></li><li><a href="#s23-16"><span class=num>23.16</span> Observability</a></li><li><a href="#s23-17"><span class=num>23.17</span> Chapter Checklist</a></li></ol></aside>
+</div>
+</body>
+</html>

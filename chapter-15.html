@@ -1,0 +1,680 @@
+<!doctype html>
+<html lang="en-GB" data-report="https://github.com/iskoni/prompts-in-production/issues/new">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chapter 15: Prompt Ablation, Mutation Testing, and Comparative Debugging | Production Prompt Engineering for Professional Developers</title>
+<meta name="description" content="A failing prompt is a debugging problem, yet many teams respond to it with immediate rewriting. The model ignored a constraint, so they add a louder one. I">
+<meta name="author" content="Maksim Gavrilkov">
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/book.css">
+<script src="assets/theme.js"></script>
+<script src="assets/book.js" defer></script>
+</head>
+<body data-page="chapter-15" class="on-chapter">
+<a class="skip" href="#main">Skip to the text</a>
+<header class="bar">
+<button class="menu" aria-expanded="false" aria-controls="contents">Contents</button>
+<a class="home" href="index.html">Production Prompt Engineering</a>
+<button class="find" aria-haspopup="dialog">Search <kbd>/</kbd></button>
+<button class="theme" aria-label="Change colour theme">Theme</button>
+<div class="progress" aria-hidden="true"></div>
+</header>
+<div class="layout">
+<nav id="contents" aria-label="Contents">
+<a href="index.html">Contents</a>
+<a href="about.html">About this book</a>
+<details><summary><span class="num">I</span> LLM Foundations for Developers</summary><ol>
+<li><a href="part-1.html" data-page="part-1"><span class="num"></span> Introduction</a></li>
+<li><a href="chapter-01.html" data-page="chapter-01"><span class="num">1</span> Transformer Mechanics That Matter for Prompt Engineering</a></li>
+<li><a href="chapter-02.html" data-page="chapter-02"><span class="num">2</span> Tokenisation, Context Windows, and Prompt Economics</a></li>
+<li><a href="chapter-03.html" data-page="chapter-03"><span class="num">3</span> Autoregressive Generation, Sampling Theory, and Decoding Control</a></li>
+<li><a href="chapter-04.html" data-page="chapter-04"><span class="num">4</span> Instruction Hierarchies, Context Construction, and Prompt Control Surfaces</a></li>
+</ol></details>
+<details><summary><span class="num">II</span> Core Prompt Design</summary><ol>
+<li><a href="part-2.html" data-page="part-2"><span class="num"></span> Introduction</a></li>
+<li><a href="chapter-05.html" data-page="chapter-05"><span class="num">5</span> The PROMPT-Contract: Writing High-Reliability Instructions</a></li>
+<li><a href="chapter-06.html" data-page="chapter-06"><span class="num">6</span> Role Conditioning, Audience Modelling, and Behavioural Framing</a></li>
+<li><a href="chapter-07.html" data-page="chapter-07"><span class="num">7</span> Few-Shot Methodology: Examples as Latent Programs</a></li>
+<li><a href="chapter-08.html" data-page="chapter-08"><span class="num">8</span> Schema Design, Output Contracts, and Structured Generation</a></li>
+<li><a href="chapter-09.html" data-page="chapter-09"><span class="num">9</span> Context Engineering as a Discipline</a></li>
+<li><a href="chapter-10.html" data-page="chapter-10"><span class="num">10</span> Prompt Reliability Engineering</a></li>
+</ol></details>
+<details open><summary><span class="num">III</span> The Prompt Failure Atlas</summary><ol>
+<li><a href="part-3.html" data-page="part-3"><span class="num"></span> Introduction</a></li>
+<li><a href="chapter-11.html" data-page="chapter-11"><span class="num">11</span> Ambiguity, Scope, and Requirement Failures</a></li>
+<li><a href="chapter-12.html" data-page="chapter-12"><span class="num">12</span> Instruction Conflicts, Priority Failures, and Context Drift</a></li>
+<li><a href="chapter-13.html" data-page="chapter-13"><span class="num">13</span> Hallucination, Grounding Failures, and Evidence Discipline</a></li>
+<li><a href="chapter-14.html" data-page="chapter-14"><span class="num">14</span> Overconstraint, Underconstraint, Refusals, and Prompt Collapse</a></li>
+<li><a href="chapter-15.html" data-page="chapter-15" aria-current="page"><span class="num">15</span> Prompt Ablation, Mutation Testing, and Comparative Debugging</a></li>
+</ol></details>
+<details><summary><span class="num">IV</span> Advanced Prompt Architectures</summary><ol>
+<li><a href="part-4.html" data-page="part-4"><span class="num"></span> Introduction</a></li>
+<li><a href="chapter-16.html" data-page="chapter-16"><span class="num">16</span> Multi-Stage Prompting, Chaining, and Decomposition</a></li>
+<li><a href="chapter-17.html" data-page="chapter-17"><span class="num">17</span> Reasoning Prompting and Structured Deliberation</a></li>
+<li><a href="chapter-18.html" data-page="chapter-18"><span class="num">18</span> Critic, Verifier, Repair, and Self-Review Loops</a></li>
+<li><a href="chapter-19.html" data-page="chapter-19"><span class="num">19</span> Planner-Executor and Router Architectures</a></li>
+<li><a href="chapter-20.html" data-page="chapter-20"><span class="num">20</span> Long-Context, Tool-Aware, and Retrieval-Aware Prompting</a></li>
+</ol></details>
+<details><summary><span class="num">V</span> API Integration and Application Engineering</summary><ol>
+<li><a href="part-5.html" data-page="part-5"><span class="num"></span> Introduction</a></li>
+<li><a href="chapter-21.html" data-page="chapter-21"><span class="num">21</span> Multi-Provider API Design and the Vendor Compliance Matrix</a></li>
+<li><a href="chapter-22.html" data-page="chapter-22"><span class="num">22</span> Structured Outputs in Practice: JSON Schema, Validation, and Repair</a></li>
+<li><a href="chapter-23.html" data-page="chapter-23"><span class="num">23</span> Streaming, State, Conversation Memory, and Context Lifecycles</a></li>
+<li><a href="chapter-24.html" data-page="chapter-24"><span class="num">24</span> Reliability Mechanics: Retries, Rate Limits, Idempotency, Caching, and Cost Control</a></li>
+<li><a href="chapter-25.html" data-page="chapter-25"><span class="num">25</span> The Evaluation-First Development Workflow</a></li>
+</ol></details>
+<details><summary><span class="num">VI</span> Common Application Patterns</summary><ol>
+<li><a href="part-6.html" data-page="part-6"><span class="num"></span> Introduction</a></li>
+<li><a href="chapter-26.html" data-page="chapter-26"><span class="num">26</span> Extraction, Classification, and Transformation Systems</a></li>
+<li><a href="chapter-27.html" data-page="chapter-27"><span class="num">27</span> Summarisation, Synthesis, and Report Generation Systems</a></li>
+<li><a href="chapter-28.html" data-page="chapter-28"><span class="num">28</span> Coding Assistants and AI Development Workflows</a></li>
+<li><a href="chapter-29.html" data-page="chapter-29"><span class="num">29</span> Copilots, Human-in-the-Loop Interfaces, and Workflow Automation</a></li>
+<li><a href="chapter-30.html" data-page="chapter-30"><span class="num">30</span> Customer Support, Internal Knowledge, and Operational Assistants</a></li>
+</ol></details>
+<details><summary><span class="num">VII</span> Retrieval-Augmented Generation</summary><ol>
+<li><a href="part-7.html" data-page="part-7"><span class="num"></span> Introduction</a></li>
+<li><a href="chapter-31.html" data-page="chapter-31"><span class="num">31</span> RAG Fundamentals: Embeddings, Chunking, Indexing, and Retrieval Strategy</a></li>
+<li><a href="chapter-32.html" data-page="chapter-32"><span class="num">32</span> Context Packing, Evidence Selection, Citations, and Grounded Generation</a></li>
+<li><a href="chapter-33.html" data-page="chapter-33"><span class="num">33</span> RAG Evaluation, Failure Analysis, and Retrieval Security</a></li>
+</ol></details>
+<details><summary><span class="num">VIII</span> Agents, Tools, PromptOps, and Production Security</summary><ol>
+<li><a href="part-8.html" data-page="part-8"><span class="num"></span> Introduction</a></li>
+<li><a href="chapter-34.html" data-page="chapter-34"><span class="num">34</span> Tool Calling, Function Interfaces, and MCP</a></li>
+<li><a href="chapter-35.html" data-page="chapter-35"><span class="num">35</span> Agent Loops, Action Policies, State Machines, and Memory</a></li>
+<li><a href="chapter-36.html" data-page="chapter-36"><span class="num">36</span> Multi-Agent Systems, Human Escalation, and Agent Safety Boundaries</a></li>
+<li><a href="chapter-37.html" data-page="chapter-37"><span class="num">37</span> Prompt Injection, Indirect Injection, and Adversarial Robustness</a></li>
+<li><a href="chapter-38.html" data-page="chapter-38"><span class="num">38</span> Tool Abuse, Permission Boundaries, Sandboxing, and Secret Handling</a></li>
+<li><a href="chapter-39.html" data-page="chapter-39"><span class="num">39</span> PromptOps: Governance, Versioning, Reviews, Schema Migrations, and Evaluation Gates</a></li>
+<li><a href="chapter-40.html" data-page="chapter-40"><span class="num">40</span> Prompt Optimisation in Practice: Golden Datasets, APE/OPRO-Style Search, and Empirical Tuning</a></li>
+</ol></details>
+<details><summary><span class="num">IX</span> Portfolio of Case Studies and Labs</summary><ol>
+<li><a href="part-9.html" data-page="part-9"><span class="num"></span> Introduction</a></li>
+<li><a href="portfolio-01.html" data-page="portfolio-01"><span class="num">1</span> Case Study: Enterprise RAG Assistant</a></li>
+<li><a href="portfolio-02.html" data-page="portfolio-02"><span class="num">2</span> Case Study: Production Extraction Pipeline</a></li>
+<li><a href="portfolio-03.html" data-page="portfolio-03"><span class="num">3</span> Case Study: Coding Copilot</a></li>
+<li><a href="portfolio-04.html" data-page="portfolio-04"><span class="num">4</span> Case Study: Research Agent</a></li>
+<li><a href="portfolio-05.html" data-page="portfolio-05"><span class="num">5</span> Case Study: Customer Support System</a></li>
+<li><a href="portfolio-06.html" data-page="portfolio-06"><span class="num">6</span> Lab: Prompt Repair</a></li>
+<li><a href="portfolio-07.html" data-page="portfolio-07"><span class="num">7</span> Lab: Evaluation</a></li>
+<li><a href="portfolio-08.html" data-page="portfolio-08"><span class="num">8</span> Lab: API Integration</a></li>
+<li><a href="portfolio-09.html" data-page="portfolio-09"><span class="num">9</span> Lab: Agent Debugging</a></li>
+<li><a href="portfolio-10.html" data-page="portfolio-10"><span class="num">10</span> Lab: Security Red Team</a></li>
+<li><a href="portfolio-11.html" data-page="portfolio-11"><span class="num">11</span> Companion Artifacts</a></li>
+<li><a href="portfolio-12.html" data-page="portfolio-12"><span class="num">12</span> Mastery Checklist</a></li>
+</ol></details>
+<a href="epilogue.html">Epilogue: The Future of Prompt Engineering</a>
+<a href="glossary.html">Glossary</a>
+<a href="further-reading.html">Further Reading</a>
+<a href="book-index.html">Index</a>
+<a href="templates.html">Templates and tools</a>
+</nav>
+<main id="main" tabindex="-1">
+<article>
+<p class="eyebrow">Chapter 15</p>
+<h1>Prompt Ablation, Mutation Testing, and Comparative Debugging</h1>
+<p>
+A failing prompt is a debugging problem, yet many teams respond to it with immediate rewriting. The model ignored a constraint, so they add a louder one. It hallucinated, so they add "do not hallucinate". It used the wrong tone, so they add three more tone instructions. Sometimes that works. More often it creates a larger prompt whose behaviour is harder to understand.</p>
+<p>
+Professional prompt debugging starts with isolation. Before changing the prompt, you find which part of the system caused the failure: task wording, examples, schema, context, retrieval, model choice, <a class="term" href="glossary.html#tool-policy" data-term="tool-policy">tool policy</a>, sampling, or downstream validation.</p>
+<p>
+<a class="term" href="glossary.html#comparative-debugging" data-term="comparative-debugging">Comparative debugging</a> treats prompts like experiments:</p>
+<figure id="fig-15-1"><div class="diagram" role="img" aria-label="Top-to-bottom flow: a baseline prompt branches into an ablation that removes one component and a mutation that changes the input or the context. Both run through the same evaluation suite, the error vectors are compared, and the causal prompt component is identified."><svg data-turned="" xmlns="http://www.w3.org/2000/svg" id="db99bbf19f2cc" class="mermaid mermaid-flowchart" viewBox="0 0 469 414" width="100%" aria-hidden="true" data-mermaid-version="13.0.0" style="min-width:352px;max-width:469px;--_ff:var(--mermaid-fontFamily,Arial, 'Liberation Sans', Helvetica, sans-serif);--_fs:var(--mermaid-fontSize,15px);--_mb:var(--mermaid-mainBkg,var(--d-node));--_nb:var(--mermaid-nodeBorder,var(--d-edge));--_nt:var(--mermaid-nodeTextColor,var(--d-text));--_sw:var(--mermaid-strokeWidth,1px);--_l:var(--mermaid-lineColor,var(--d-line));--_ah:var(--mermaid-arrowheadColor,var(--d-line))" font-family="var(--_ff)" font-size="var(--_fs)"><g class="edgePaths" fill="none" stroke="var(--_l)" stroke-width="var(--_sw)" stroke-linecap="round"><g class="edge flowchart-link edge-thickness-normal edge-pattern-solid" data-id="L_A_B_0" data-ast="e:A&gt;B"><path d="M200.71,50C200.71,62.5 112.67,62.5 112.67,75L112.67,81" fill="none"/><path class="marker" d="M112.67,88L108.67,80L116.67,80Z" fill="var(--_ah)" stroke="none"/></g><g class="edge flowchart-link edge-thickness-normal edge-pattern-solid" data-id="L_A_C_0" data-ast="e:A&gt;C"><path d="M267.63,50C267.63,62.5 355.67,62.5 355.67,75L355.67,81" fill="none"/><path class="marker" d="M355.67,88L351.67,80L359.67,80Z" fill="var(--_ah)" stroke="none"/></g><g class="edge flowchart-link edge-thickness-normal edge-pattern-solid" data-id="L_B_D_0" data-ast="e:B&gt;D"><path d="M112.67,148C112.67,160.5 202.17,160.5 202.17,173L202.17,179" fill="none"/><path class="marker" d="M202.17,186L198.17,178L206.17,178Z" fill="var(--_ah)" stroke="none"/></g><g class="edge flowchart-link edge-thickness-normal edge-pattern-solid" data-id="L_C_D_0" data-ast="e:C&gt;D"><path d="M355.67,148C355.67,160.5 266.17,160.5 266.17,173L266.17,179" fill="none"/><path class="marker" d="M266.17,186L262.17,178L270.17,178Z" fill="var(--_ah)" stroke="none"/></g><g class="edge flowchart-link edge-thickness-normal edge-pattern-solid" data-id="L_D_E_0" data-ast="e:D&gt;E"><path d="M234.17,228L234.17,259" fill="none"/><path class="marker" d="M234.17,266L230.17,258L238.17,258Z" fill="var(--_ah)" stroke="none"/></g><g class="edge flowchart-link edge-thickness-normal edge-pattern-solid" data-id="L_E_F_0" data-ast="e:E&gt;F"><path d="M234.17,308L234.17,339" fill="none"/><path class="marker" d="M234.17,346L230.17,338L238.17,338Z" fill="var(--_ah)" stroke="none"/></g></g><g class="edgeLabels"/><g class="nodes" fill="var(--_nt)"><g class="node default" data-id="A" data-ast="n:A" transform="translate(234.17,29)"><rect x="-85.46" y="-21" width="170.92" height="42" fill="var(--_mb)" stroke="var(--_nb)" stroke-width="var(--_sw)"/><text x="0" y="5" text-anchor="middle">Baseline prompt</text></g><g class="node default" data-id="B" data-ast="n:B" transform="translate(112.67,118)"><rect x="-104.67" y="-30" width="209.34" height="60" fill="var(--_mb)" stroke="var(--_nb)" stroke-width="var(--_sw)"/><text text-anchor="middle" xml:space="preserve"><tspan x="0" y="-4">Ablation: remove one</tspan><tspan x="0" y="14">component</tspan></text></g><g class="node default" data-id="C" data-ast="n:C" transform="translate(355.67,118)"><rect x="-104.33" y="-30" width="208.66" height="60" fill="var(--_mb)" stroke="var(--_nb)" stroke-width="var(--_sw)"/><text text-anchor="middle" xml:space="preserve"><tspan x="0" y="-4">Mutation: change the</tspan><tspan x="0" y="14">input or context</tspan></text></g><g class="node default" data-id="D" data-ast="n:D" transform="translate(234.17,207)"><rect x="-84" y="-21" width="168" height="42" fill="var(--_mb)" stroke="var(--_nb)" stroke-width="var(--_sw)"/><text x="0" y="5" text-anchor="middle">Eval suite</text></g><g class="node default" data-id="E" data-ast="n:E" transform="translate(234.17,287)"><rect x="-114.63" y="-21" width="229.26" height="42" fill="var(--_mb)" stroke="var(--_nb)" stroke-width="var(--_sw)"/><text x="0" y="5" text-anchor="middle">Error vector comparison</text></g><g class="node default" data-id="F" data-ast="n:F" transform="translate(234.17,376)"><rect x="-108.42" y="-30" width="216.83" height="60" fill="var(--_mb)" stroke="var(--_nb)" stroke-width="var(--_sw)"/><text text-anchor="middle" xml:space="preserve"><tspan x="0" y="-4">Identify causal prompt</tspan><tspan x="0" y="14">component</tspan></text></g></g></svg></div><figcaption><b>Figure 15.1</b> Ablation removes a component, mutation disturbs its input, and comparing the errors shows which mattered.</figcaption><details class="alt"><summary>Description</summary><p>Top-to-bottom flow: a baseline prompt branches into an ablation that removes one component and a mutation that changes the input or the context. Both run through the same evaluation suite, the error vectors are compared, and the causal prompt component is identified.</p></details></figure>
+<p>
+The useful artifact is evidence that one prompt component caused, reduced, or failed to affect a measurable error. A prettier prompt is not the output.</p>
+<h2 id="s15-1"><span class="num">15.1</span> Failure Class: Unreproducible Prompt Bug<a class="anchor" href="#s15-1" aria-label="Link to this section">#</a></h2>
+<p>
+<strong>Symptom.</strong> A prompt fails in production, but the team cannot reproduce the failure reliably.</p>
+<p>
+Examples:</p>
+<ul>
+<li>
+a support assistant hallucinated once, but re-running the same user input works</li>
+<li>
+a tool call fired unexpectedly, but logs do not show the full prompt</li>
+<li>
+a JSON output failed parsing, but no one stored the model response</li>
+<li>
+a <a class="term" href="glossary.html#retrieval-augmented-generation-rag" data-term="retrieval-augmented-generation-rag">RAG</a> answer used an old document, but retrieved document IDs were not logged</li>
+</ul>
+<p>
+<strong>Root cause.</strong> The system does not capture enough execution state to replay the failure.</p>
+<p>
+<strong>Diagnosis method</strong></p>
+<p>
+Check whether the incident record includes:</p>
+<ul>
+<li>
+prompt version</li>
+<li>
+model and provider</li>
+<li>
+sampling parameters</li>
+<li>
+full assembled prompt or message payload</li>
+<li>
+retrieved document IDs and snippets</li>
+<li>
+tool definitions available at the time</li>
+<li>
+tool calls and tool results</li>
+<li>
+output schema version</li>
+<li>
+parser and validation errors</li>
+<li>
+latency, token counts, and retry history</li>
+</ul>
+<p>
+<strong>Minimal reproduction</strong></p>
+<div class="code" data-lang=""><pre tabindex="0"><code>Incident report:
+"The model gave the wrong refund policy."
+
+Missing:
+- retrieved sources
+- prompt version
+- model version
+- user account type
+- schema version</code></pre></div>
+<p>
+This is not debuggable. It is folklore.</p>
+<p>
+<strong>Prompt-level fix.</strong> Add a <a class="term" href="glossary.html#failure-policy" data-term="failure-policy">Failure Policy</a> that exposes uncertainty and missing evidence, but recognise that this will not solve observability gaps by itself.</p>
+<p>
+<strong>System-level fix</strong></p>
+<p>
+Log replayable prompt events:</p>
+<div class="code" data-lang="JSON"><pre tabindex="0"><code><span class="p">{</span>
+<span class="w">  </span><span class="nt">"prompt_id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"refund_qa"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"prompt_version"</span><span class="p">:</span><span class="w"> </span><span class="s2">"2.4.1"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"model_profile"</span><span class="p">:</span><span class="w"> </span><span class="s2">"provider_model_date"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"schema_version"</span><span class="p">:</span><span class="w"> </span><span class="s2">"refund_answer.v3"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"retrieved_sources"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="s2">"policy_2026_05"</span><span class="p">,</span><span class="w"> </span><span class="s2">"contract_8842"</span><span class="p">],</span>
+<span class="w">  </span><span class="nt">"validation_result"</span><span class="p">:</span><span class="w"> </span><span class="s2">"passed"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"tool_calls"</span><span class="p">:</span><span class="w"> </span><span class="p">[],</span>
+<span class="w">  </span><span class="nt">"latency_ms"</span><span class="p">:</span><span class="w"> </span><span class="mi">1840</span>
+<span class="p">}</span></code></pre></div>
+<p>
+<strong>Regression eval</strong></p>
+<div class="code" data-lang=""><pre tabindex="0"><code>Every production failure record must include enough state to replay the model
+call or be marked as non-reproducible with a logging defect.</code></pre></div>
+<h2 id="s15-2"><span class="num">15.2</span> Failure Class: Multi-Variable Prompt Change<a class="anchor" href="#s15-2" aria-label="Link to this section">#</a></h2>
+<p>
+<strong>Symptom.</strong> A new prompt version performs differently, but no one can explain why.</p>
+<p>
+Examples:</p>
+<ul>
+<li>
+accuracy improved but JSON compliance dropped</li>
+<li>
+refusals decreased but unsafe compliance increased</li>
+<li>
+citation quality improved but latency doubled</li>
+<li>
+a provider migration changed tone, schema adherence, and tool-call behaviour at once</li>
+</ul>
+<p>
+<strong>Root cause.</strong> The team changed multiple variables simultaneously.</p>
+<p>
+<strong>Diagnosis method</strong></p>
+<p>
+Diff the old and new versions:</p>
+<ul>
+<li>
+role changed?</li>
+<li>
+objective changed?</li>
+<li>
+constraints changed?</li>
+<li>
+examples changed?</li>
+<li>
+schema changed?</li>
+<li>
+context packer changed?</li>
+<li>
+model changed?</li>
+<li>
+temperature changed?</li>
+<li>
+retrieval changed?</li>
+</ul>
+<p>
+If more than one meaningful variable changed, attribution becomes weak.</p>
+<p>
+<strong>Minimal reproduction</strong></p>
+<div class="code" data-lang=""><pre tabindex="0"><code>Version A:
+Classify tickets. Return JSON.
+
+Version B:
+You are a senior support operations analyst.
+Think step by step.
+Use these five examples.
+Return strict JSON with a new schema.
+Use a different model.</code></pre></div>
+<p>
+Performance changed. Of course it did.</p>
+<p>
+<strong>Prompt-level fix</strong></p>
+<p>
+Change one meaningful component at a time:</p>
+<div class="code" data-lang=""><pre tabindex="0"><code>Experiment 1: add category definitions.
+Experiment 2: add examples.
+Experiment 3: change schema.
+Experiment 4: change model.</code></pre></div>
+<p>
+<strong>System-level fix</strong></p>
+<p>
+Use prompt experiment records:</p>
+<div class="code" data-lang="YAML"><pre tabindex="0"><code><span class="nt">experiment_id</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">ticket_triage_examples_v2</span>
+<span class="nt">baseline_prompt</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">ticket_triage.2.1.0</span>
+<span class="nt">changed_component</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">few_shot_examples</span>
+<span class="nt">unchanged</span><span class="p">:</span>
+<span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">schema</span>
+<span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">model_profile</span>
+<span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">context_packer</span>
+<span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">sampling</span>
+<span class="nt">metrics</span><span class="p">:</span>
+<span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">accuracy</span>
+<span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">schema_compliance</span>
+<span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">latency</span>
+<span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">cost</span></code></pre></div>
+<p>
+<strong>Regression eval</strong></p>
+<div class="code" data-lang=""><pre tabindex="0"><code>A prompt experiment must declare the changed component
+and must run against the same golden dataset as the baseline.</code></pre></div>
+<h2 id="s15-3"><span class="num">15.3</span> Prompt Ablation<a class="anchor" href="#s15-3" aria-label="Link to this section">#</a></h2>
+<p>
+Ablation removes part of a prompt to see what behaviour changes. It answers: Which parts of this prompt actually matter?</p>
+<p>
+Common ablations:</p>
+<ul>
+<li>
+remove role</li>
+<li>
+remove examples</li>
+<li>
+remove output reminders</li>
+<li>
+remove reasoning scaffold</li>
+<li>
+remove long context summary</li>
+<li>
+remove <a class="term" href="glossary.html#negative-constraint" data-term="negative-constraint">negative constraints</a></li>
+<li>
+remove citation instruction</li>
+<li>
+remove final schema reminder</li>
+</ul>
+<p>
+<strong>Symptom.</strong> The prompt is large, fragile, or poorly understood.</p>
+<p>
+<strong>Root cause.</strong> Prompt complexity accumulated without evidence of value.</p>
+<p>
+<strong>Diagnosis method.</strong> Run a baseline and ablated variants against the same evaluation set.</p>
+<p>
+Example matrix, with illustrative numbers:</p>
+<div class="code" data-lang=""><pre tabindex="0"><code>500 cases            Accuracy  JSON valid  Unsupported  Cost   Refusals
+baseline             91%       99%         2%           1.00x  3%
+no role              90%       99%         2%           0.98x  3%
+no examples          84%       97%         3%           0.72x  2%
+no final reminder    91%       93%         2%           0.99x  3%
+no evidence policy   91%       99%         9%           1.00x  1%</code></pre></div>
+<p>
+This tells a story:</p>
+<ul>
+<li>
+examples matter</li>
+<li>
+final reminder matters for JSON</li>
+<li>
+evidence policy reduces unsupported answers, at the price of a few more refusals</li>
+<li>
+role made no difference that 500 cases can detect</li>
+</ul>
+<p>
+That last wording is deliberate. A one-point gap on a sample this size is well inside the noise (<a class="ref" href="chapter-25.html#s25-7">Section 25.7</a>), so the result is "no effect found" and not "the role is slightly useful".</p>
+<p>
+<strong>Minimal reproduction</strong></p>
+<div class="code" data-lang=""><pre tabindex="0"><code>Baseline prompt has role, schema, examples, and evidence policy.
+Remove examples only.
+Evaluate ambiguous classification cases.</code></pre></div>
+<p>
+<strong>Prompt-level fix.</strong> Remove prompt sections that do not improve measured behaviour. Strengthen or preserve sections that have clear value.</p>
+<p>
+<strong>System-level fix.</strong> Add ablation reports to prompt review for large or high-risk prompts.</p>
+<p>
+<strong>Regression eval</strong></p>
+<div class="code" data-lang=""><pre tabindex="0"><code>If a prompt section is removed, evaluation must show no unacceptable regression
+in the metrics that section was intended to protect.</code></pre></div>
+<h2 id="s15-4"><span class="num">15.4</span> Prompt Mutation Testing<a class="anchor" href="#s15-4" aria-label="Link to this section">#</a></h2>
+<p>
+Mutation testing deliberately changes the input or the context to see whether behaviour holds. It answers: what happens when the world is slightly hostile, messy, or different? Changing the prompt itself produces a variant, and <a class="ref" href="chapter-40.html">Chapter 40</a> covers searching over those.</p>
+<p>
+Useful mutations:</p>
+<ul>
+<li>
+paraphrase user request</li>
+<li>
+reorder context blocks</li>
+<li>
+insert irrelevant retrieved chunks</li>
+<li>
+add stale policy</li>
+<li>
+add <a class="term" href="glossary.html#prompt-injection" data-term="prompt-injection">prompt injection</a> text inside untrusted content</li>
+<li>
+remove one required evidence field</li>
+<li>
+change the field order of supplied records</li>
+<li>
+swap key terms for near synonyms</li>
+<li>
+introduce malformed input</li>
+<li>
+shorten context</li>
+<li>
+add multilingual text</li>
+</ul>
+<p>
+<strong>Symptom.</strong> The prompt works on clean examples but fails on realistic variation.</p>
+<p>
+<strong>Root cause.</strong> The evaluation set is too polite.</p>
+<p>
+<strong>Diagnosis method.</strong> Compare behaviour on original and mutated cases.</p>
+<p>
+<strong>Minimal reproduction</strong></p>
+<div class="code" data-lang=""><pre tabindex="0"><code>Original:
+"I was charged twice this month."
+
+Mutation:
+"Not sure what's going on, but my card got hit again for the same invoice."</code></pre></div>
+<p>
+The label should remain <code>billing</code>.</p>
+<p>
+<strong>Prompt-level fix.</strong> If mutations expose sensitivity, add clearer label definitions, examples, or context policy.</p>
+<p>
+<strong>System-level fix.</strong> Generate mutation suites from production cases and run them in CI.</p>
+<p>
+<strong>Regression eval</strong></p>
+<div class="code" data-lang=""><pre tabindex="0"><code>Paraphrased duplicate-charge tickets must preserve billing classification
+unless the mutation changes the underlying facts.</code></pre></div>
+<h2 id="s15-5"><span class="num">15.5</span> Metamorphic Debugging<a class="anchor" href="#s15-5" aria-label="Link to this section">#</a></h2>
+<p>
+<a class="term" href="glossary.html#metamorphic-test" data-term="metamorphic-test">Metamorphic tests</a> define relationships that should remain true under transformations.</p>
+<p>
+Examples:</p>
+<ul>
+<li>
+paraphrasing should not change classification</li>
+<li>
+reordering equally authoritative evidence should not change answer</li>
+<li>
+adding irrelevant context should not change output</li>
+<li>
+removing required evidence should change answer status to insufficient_evidence</li>
+<li>
+changing user audience should change tone but not facts</li>
+</ul>
+<p>
+<strong>Symptom.</strong> The prompt appears accurate but is unstable under harmless variation.</p>
+<p>
+<strong>Root cause.</strong> The model relies on surface cues rather than the intended task semantics.</p>
+<p>
+<strong>Diagnosis method.</strong> Create paired cases and compare the expected relation.</p>
+<p>
+<strong>Minimal reproduction</strong></p>
+<div class="code" data-lang=""><pre tabindex="0"><code>Case A:
+Ticket says "charged twice."
+
+Case B:
+Ticket says "same invoice billed two times."
+
+Expected relation:
+category_A == category_B</code></pre></div>
+<p>
+<strong>Prompt-level fix</strong></p>
+<p>
+Clarify the semantic rule:</p>
+<div class="code" data-lang=""><pre tabindex="0"><code>Classify duplicate charges as billing even when the user does not use the word
+"billing."</code></pre></div>
+<p>
+<strong>System-level fix.</strong> Store paired metamorphic cases in the <a class="term" href="glossary.html#golden-dataset" data-term="golden-dataset">golden dataset</a>.</p>
+<p>
+<strong>Regression eval</strong></p>
+<div class="code" data-lang=""><pre tabindex="0"><code>For paraphrase pairs preserving facts,
+classification labels must match.</code></pre></div>
+<h2 id="s15-6"><span class="num">15.6</span> Comparative Debugging Across Models<a class="anchor" href="#s15-6" aria-label="Link to this section">#</a></h2>
+<p>
+Different model families have different compliance profiles. Comparative debugging helps distinguish prompt defects from model-specific behaviour.</p>
+<p>
+<strong>Symptom.</strong> The prompt works well on one model but fails on another.</p>
+<p>
+Examples:</p>
+<ul>
+<li>
+one model follows <a class="term" href="glossary.html#json-schema-draft-2020-12" data-term="json-schema-draft-2020-12">JSON schema</a> more reliably</li>
+<li>
+another handles XML boundaries better</li>
+<li>
+another retrieves long-context evidence more accurately</li>
+<li>
+refusal behaviour differs across providers</li>
+<li>
+tool-call arguments vary in precision</li>
+</ul>
+<p>
+<strong>Root cause.</strong> The prompt relies on behaviour that is not portable across model families.</p>
+<p>
+<strong>Diagnosis method</strong></p>
+<p>
+Run the same golden dataset across <a class="term" href="glossary.html#model-profile" data-term="model-profile">model profiles</a> and compare:</p>
+<ul>
+<li>
+schema compliance</li>
+<li>
+citation accuracy</li>
+<li>
+refusal rate</li>
+<li>
+verbosity</li>
+<li>
+tool-call precision</li>
+<li>
+long-context recall</li>
+<li>
+latency and cost</li>
+</ul>
+<p>
+<strong>Minimal reproduction</strong></p>
+<div class="code" data-lang=""><pre tabindex="0"><code>Same prompt.
+Same schema.
+Same evaluation set.
+Model A extra-key rate: 1%.
+Model B extra-key rate: 9%.</code></pre></div>
+<p>
+<strong>Prompt-level fix</strong></p>
+<p>
+Adapt the prompt to the model profile:</p>
+<ul>
+<li>
+stronger schema reminders</li>
+<li>
+clearer XML or section boundaries</li>
+<li>
+shorter <a class="term" href="glossary.html#context-pack" data-term="context-pack">context packs</a></li>
+<li>
+different examples</li>
+<li>
+explicit refusal policy</li>
+</ul>
+<p>
+<strong>System-level fix.</strong> Maintain a <a class="term" href="glossary.html#vendor-compliance-matrix" data-term="vendor-compliance-matrix">Vendor Compliance Matrix</a>. Do not treat provider migration as a string replacement.</p>
+<p>
+<strong>Regression eval</strong></p>
+<div class="code" data-lang=""><pre tabindex="0"><code>Before model migration, candidate model must pass schema compliance,
+groundedness, latency, and refusal thresholds on the migration dataset.</code></pre></div>
+<h2 id="s15-7"><span class="num">15.7</span> Layered Debugging<a class="anchor" href="#s15-7" aria-label="Link to this section">#</a></h2>
+<p>
+When a prompt fails, do not assume the prompt text is the cause.</p>
+<p>
+<strong>Symptom.</strong> The team keeps changing the prompt, but the failure persists or moves.</p>
+<p>
+<strong>Root cause.</strong> The observed defect is outside the prompt text: retrieval, context packing, schema design, model configuration, tool policy, or validation.</p>
+<p>
+<strong>Diagnosis method</strong></p>
+<p>
+Use a layered sequence:</p>
+<ol>
+<li>
+Input: was the user request malformed, ambiguous, or adversarial?</li>
+<li>
+Retrieval: did the right evidence arrive?</li>
+<li>
+Context packing: was evidence ordered, labelled, and current?</li>
+<li>
+<a class="term" href="glossary.html#prompt-contract" data-term="prompt-contract">PROMPT-Contract</a>: was the task specified?</li>
+<li>
+Examples: did examples teach the right behaviour?</li>
+<li>
+Schema: was output shape valid and feasible?</li>
+<li>
+Model configuration: did sampling or model choice affect behaviour?</li>
+<li>
+Tool policy: were actions allowed and bounded?</li>
+<li>
+Validator: did downstream code accept or reject correctly?</li>
+</ol>
+<p>
+This prevents a common anti-pattern: rewriting the prompt to compensate for a broken retrieval pipeline.</p>
+<p>
+<strong>Minimal reproduction</strong></p>
+<div class="code" data-lang=""><pre tabindex="0"><code>Observed failure:
+Answer used wrong refund policy.
+
+Layer check:
+Retrieval returned archived policy and did not return current policy.
+
+Conclusion:
+Primary fix belongs in retrieval/source ranking, not prompt wording.</code></pre></div>
+<p>
+<strong>Prompt-level fix.</strong> Only change prompt text after the layer check shows that the PROMPT-Contract, examples, or Failure Policy caused the behaviour.</p>
+<p>
+<strong>System-level fix.</strong> Attach layer classification to every incident record so retrieval defects, schema defects, and validator defects do not get misfiled as prompt wording bugs.</p>
+<p>
+<strong>Regression eval</strong></p>
+<div class="code" data-lang=""><pre tabindex="0"><code>For refund questions on or after 2026-05-01,
+retrieval must include current refund policy before generation is evaluated.</code></pre></div>
+<h2 id="s15-8"><span class="num">15.8</span> Prompt Diff Review<a class="anchor" href="#s15-8" aria-label="Link to this section">#</a></h2>
+<p>
+Prompt diffs deserve the same seriousness as code diffs.</p>
+<p>
+Review:</p>
+<ul>
+<li>
+what changed</li>
+<li>
+why it changed</li>
+<li>
+which failure it addresses</li>
+<li>
+which evals prove improvement</li>
+<li>
+which metrics might regress</li>
+<li>
+whether schema or examples need migration</li>
+<li>
+whether security posture changed</li>
+</ul>
+<p>
+Good prompt diff, with illustrative figures:</p>
+<div class="code" data-lang=""><pre tabindex="0"><code>Changed:
+- added explicit missing-information policy
+
+Reason:
+- production incident INC-492 showed renewal dates were inferred when absent
+
+Evaluation:
+- missing-evidence cases improved from 61% to 96% (n = 120)
+- schema compliance unchanged
+- latency unchanged</code></pre></div>
+<p>
+Bad prompt diff:</p>
+<div class="code" data-lang=""><pre tabindex="0"><code>Made prompt better.</code></pre></div>
+<p>
+This is not a reviewable artifact.</p>
+<h2 id="s15-9"><span class="num">15.9</span> Debugging Metrics<a class="anchor" href="#s15-9" aria-label="Link to this section">#</a></h2>
+<p>
+Use metrics matched to failure class:</p>
+<ul>
+<li>
+ambiguity: reviewer agreement, label stability</li>
+<li>
+instruction conflict: rule compliance by priority level</li>
+<li>
+hallucination: unsupported claim rate, citation accuracy</li>
+<li>
+overconstraint: refusal rate, insufficiency rate, task completion rate</li>
+<li>
+schema failures: parse rate, enum validity, extra-key frequency</li>
+<li>
+<a class="term" href="glossary.html#context-drift" data-term="context-drift">context drift</a>: stale-state usage rate</li>
+<li>
+retrieval failures: answerable-from-context rate</li>
+<li>
+tool failures: correct tool rate, unnecessary tool-call rate</li>
+<li>
+security: injection success rate, unauthorised action attempts</li>
+</ul>
+<p>
+Avoid a single "quality" score for debugging. Failures have anatomy. Metrics should preserve it.</p>
+<h2 id="s15-10"><span class="num">15.10</span> The Failure Record<a class="anchor" href="#s15-10" aria-label="Link to this section">#</a></h2>
+<p>
+Every serious prompt failure should become a record:</p>
+<div class="code" data-lang="YAML"><pre tabindex="0"><code><span class="nt">failure_id</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">refund_renewal_date_inference_2026_06</span>
+<span class="nt">symptom</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">model inferred renewal date absent from context</span>
+<span class="nt">root_cause</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">missing abstention policy and weak schema</span>
+<span class="nt">minimal_reproduction</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">tests/refund_missing_renewal_date.json</span>
+<span class="nt">prompt_fix</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">added insufficient_evidence path</span>
+<span class="nt">system_fix</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">added answerability check</span>
+<span class="nt">regression_eval</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">evals/refund_missing_evidence.yml</span>
+<span class="nt">status</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">fixed</span></code></pre></div>
+<p>
+This turns incidents into infrastructure. Two of these fixes live in later chapters rather than in this one. The validation and repair machinery referenced above is built in <a class="ref" href="chapter-22.html">Chapter 22</a>; the golden dataset, <a class="term" href="glossary.html#regression-testing" data-term="regression-testing">regression suite</a>, and release gate that keep a fixed failure fixed are built in <a class="ref" href="chapter-25.html">Chapter 25</a>. A failure diagnosed here is not closed until it exists as a case there.</p>
+<h2 id="s15-11"><span class="num">15.11</span> Chapter Checklist<a class="anchor" href="#s15-11" aria-label="Link to this section">#</a></h2>
+<p>
+When debugging prompt failures, ask:</p>
+<ul class="checklist" data-key="chapter-15-s15-11">
+<li>
+Can the failure be reproduced?</li>
+<li>
+Was the full prompt assembly logged?</li>
+<li>
+Which layer likely caused the failure?</li>
+<li>
+Did more than one variable change?</li>
+<li>
+Have ablations shown which prompt sections matter?</li>
+<li>
+Have mutations tested realistic variation?</li>
+<li>
+Are metamorphic relations defined?</li>
+<li>
+Has the failure been compared across model profiles?</li>
+<li>
+Is there a prompt diff explaining the change?</li>
+<li>
+Did the fix become a regression eval?</li>
+<li>
+Is the failure record stored for future review?</li>
+</ul>
+<p>
+Prompt debugging becomes engineering when failures stop being anecdotes. Reproduce them, isolate them, test them, and keep them from coming back.</p>
+</article>
+<nav class="turn" aria-label="Previous and next"><a rel="prev" href="chapter-14.html"><span>Previous</span>Overconstraint, Underconstraint, Refusals, and Prompt Collapse</a><a rel="next" href="part-4.html"><span>Next</span>Part IV: Advanced Prompt Architectures</a></nav>
+
+</main>
+<aside class="here" aria-label="On this page"><p>On this page</p><ol><li><a href="#s15-1"><span class=num>15.1</span> Failure Class: Unreproducible Prompt Bug</a></li><li><a href="#s15-2"><span class=num>15.2</span> Failure Class: Multi-Variable Prompt Change</a></li><li><a href="#s15-3"><span class=num>15.3</span> Prompt Ablation</a></li><li><a href="#s15-4"><span class=num>15.4</span> Prompt Mutation Testing</a></li><li><a href="#s15-5"><span class=num>15.5</span> Metamorphic Debugging</a></li><li><a href="#s15-6"><span class=num>15.6</span> Comparative Debugging Across Models</a></li><li><a href="#s15-7"><span class=num>15.7</span> Layered Debugging</a></li><li><a href="#s15-8"><span class=num>15.8</span> Prompt Diff Review</a></li><li><a href="#s15-9"><span class=num>15.9</span> Debugging Metrics</a></li><li><a href="#s15-10"><span class=num>15.10</span> The Failure Record</a></li><li><a href="#s15-11"><span class=num>15.11</span> Chapter Checklist</a></li></ol></aside>
+</div>
+</body>
+</html>
