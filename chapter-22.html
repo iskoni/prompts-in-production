@@ -173,32 +173,32 @@ JSON Schema is useful because it gives software a shared contract.</p>
 <p>
 Example:</p>
 <div class="code" data-lang="JSON"><pre tabindex="0"><code><span class="p">{</span>
-<span class="w">  </span><span class="nt">"$schema"</span><span class="p">:</span><span class="w"> </span><span class="s2">"https://json-schema.org/draft/2020-12/schema"</span><span class="p">,</span>
-<span class="w">  </span><span class="nt">"type"</span><span class="p">:</span><span class="w"> </span><span class="s2">"object"</span><span class="p">,</span>
-<span class="w">  </span><span class="nt">"required"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
-<span class="w">    </span><span class="s2">"schema_version"</span><span class="p">,</span><span class="w"> </span><span class="s2">"missing_information"</span><span class="p">,</span><span class="w"> </span><span class="s2">"category"</span><span class="p">,</span><span class="w"> </span><span class="s2">"urgency"</span><span class="p">,</span>
-<span class="w">    </span><span class="s2">"human_review_required"</span>
+<span class="w">  </span><span class="nt">&quot;$schema&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;https://json-schema.org/draft/2020-12/schema&quot;</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">&quot;type&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;object&quot;</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">&quot;required&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">    </span><span class="s2">&quot;schema_version&quot;</span><span class="p">,</span><span class="w"> </span><span class="s2">&quot;missing_information&quot;</span><span class="p">,</span><span class="w"> </span><span class="s2">&quot;category&quot;</span><span class="p">,</span><span class="w"> </span><span class="s2">&quot;urgency&quot;</span><span class="p">,</span>
+<span class="w">    </span><span class="s2">&quot;human_review_required&quot;</span>
 <span class="w">  </span><span class="p">],</span>
-<span class="w">  </span><span class="nt">"additionalProperties"</span><span class="p">:</span><span class="w"> </span><span class="kc">false</span><span class="p">,</span>
-<span class="w">  </span><span class="nt">"properties"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
-<span class="w">    </span><span class="nt">"schema_version"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
-<span class="w">      </span><span class="nt">"type"</span><span class="p">:</span><span class="w"> </span><span class="s2">"string"</span><span class="p">,</span>
-<span class="w">      </span><span class="nt">"const"</span><span class="p">:</span><span class="w"> </span><span class="s2">"ticket_triage.v2"</span>
+<span class="w">  </span><span class="nt">&quot;additionalProperties&quot;</span><span class="p">:</span><span class="w"> </span><span class="kc">false</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">&quot;properties&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="nt">&quot;schema_version&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">      </span><span class="nt">&quot;type&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;string&quot;</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">&quot;const&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;ticket_triage.v2&quot;</span>
 <span class="w">    </span><span class="p">},</span>
-<span class="w">    </span><span class="nt">"missing_information"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
-<span class="w">      </span><span class="nt">"type"</span><span class="p">:</span><span class="w"> </span><span class="s2">"array"</span><span class="p">,</span>
-<span class="w">      </span><span class="nt">"items"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nt">"type"</span><span class="p">:</span><span class="w"> </span><span class="s2">"string"</span><span class="w"> </span><span class="p">}</span>
+<span class="w">    </span><span class="nt">&quot;missing_information&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">      </span><span class="nt">&quot;type&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;array&quot;</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">&quot;items&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nt">&quot;type&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;string&quot;</span><span class="w"> </span><span class="p">}</span>
 <span class="w">    </span><span class="p">},</span>
-<span class="w">    </span><span class="nt">"category"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
-<span class="w">      </span><span class="nt">"type"</span><span class="p">:</span><span class="w"> </span><span class="s2">"string"</span><span class="p">,</span>
-<span class="w">      </span><span class="nt">"enum"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="s2">"billing"</span><span class="p">,</span><span class="w"> </span><span class="s2">"technical"</span><span class="p">,</span><span class="w"> </span><span class="s2">"account"</span><span class="p">,</span><span class="w"> </span><span class="s2">"security"</span><span class="p">,</span><span class="w"> </span><span class="s2">"other"</span><span class="p">]</span>
+<span class="w">    </span><span class="nt">&quot;category&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">      </span><span class="nt">&quot;type&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;string&quot;</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">&quot;enum&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="s2">&quot;billing&quot;</span><span class="p">,</span><span class="w"> </span><span class="s2">&quot;technical&quot;</span><span class="p">,</span><span class="w"> </span><span class="s2">&quot;account&quot;</span><span class="p">,</span><span class="w"> </span><span class="s2">&quot;security&quot;</span><span class="p">,</span><span class="w"> </span><span class="s2">&quot;other&quot;</span><span class="p">]</span>
 <span class="w">    </span><span class="p">},</span>
-<span class="w">    </span><span class="nt">"urgency"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
-<span class="w">      </span><span class="nt">"type"</span><span class="p">:</span><span class="w"> </span><span class="s2">"string"</span><span class="p">,</span>
-<span class="w">      </span><span class="nt">"enum"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="s2">"low"</span><span class="p">,</span><span class="w"> </span><span class="s2">"medium"</span><span class="p">,</span><span class="w"> </span><span class="s2">"high"</span><span class="p">]</span>
+<span class="w">    </span><span class="nt">&quot;urgency&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">      </span><span class="nt">&quot;type&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;string&quot;</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">&quot;enum&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="s2">&quot;low&quot;</span><span class="p">,</span><span class="w"> </span><span class="s2">&quot;medium&quot;</span><span class="p">,</span><span class="w"> </span><span class="s2">&quot;high&quot;</span><span class="p">]</span>
 <span class="w">    </span><span class="p">},</span>
-<span class="w">    </span><span class="nt">"human_review_required"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
-<span class="w">      </span><span class="nt">"type"</span><span class="p">:</span><span class="w"> </span><span class="s2">"boolean"</span>
+<span class="w">    </span><span class="nt">&quot;human_review_required&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">      </span><span class="nt">&quot;type&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;boolean&quot;</span>
 <span class="w">    </span><span class="p">}</span>
 <span class="w">  </span><span class="p">}</span>
 <span class="p">}</span></code></pre></div>
@@ -239,30 +239,30 @@ Schema validation checks structural correctness.</p>
 <p>
 Example failures:</p>
 <div class="code" data-lang="JSON"><pre tabindex="0"><code><span class="p">{</span>
-<span class="w">  </span><span class="nt">"schema_version"</span><span class="p">:</span><span class="w"> </span><span class="s2">"ticket_triage.v2"</span><span class="p">,</span>
-<span class="w">  </span><span class="nt">"missing_information"</span><span class="p">:</span><span class="w"> </span><span class="p">[],</span>
-<span class="w">  </span><span class="nt">"category"</span><span class="p">:</span><span class="w"> </span><span class="s2">"payment"</span><span class="p">,</span>
-<span class="w">  </span><span class="nt">"urgency"</span><span class="p">:</span><span class="w"> </span><span class="s2">"urgent"</span><span class="p">,</span>
-<span class="w">  </span><span class="nt">"human_review_required"</span><span class="p">:</span><span class="w"> </span><span class="s2">"yes"</span>
+<span class="w">  </span><span class="nt">&quot;schema_version&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;ticket_triage.v2&quot;</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">&quot;missing_information&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[],</span>
+<span class="w">  </span><span class="nt">&quot;category&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;payment&quot;</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">&quot;urgency&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;urgent&quot;</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">&quot;human_review_required&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;yes&quot;</span>
 <span class="p">}</span></code></pre></div>
 <p>
 The object may parse, but it violates enums and types.</p>
 <p>
 Validation should return precise errors:</p>
 <div class="code" data-lang="JSON"><pre tabindex="0"><code><span class="p">{</span>
-<span class="w">  </span><span class="nt">"valid"</span><span class="p">:</span><span class="w"> </span><span class="kc">false</span><span class="p">,</span>
-<span class="w">  </span><span class="nt">"errors"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">  </span><span class="nt">&quot;valid&quot;</span><span class="p">:</span><span class="w"> </span><span class="kc">false</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">&quot;errors&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
 <span class="w">    </span><span class="p">{</span>
-<span class="w">      </span><span class="nt">"path"</span><span class="p">:</span><span class="w"> </span><span class="s2">"$.category"</span><span class="p">,</span>
-<span class="w">      </span><span class="nt">"message"</span><span class="p">:</span><span class="w"> </span><span class="s2">"must be one of billing, technical, account, security, other"</span>
+<span class="w">      </span><span class="nt">&quot;path&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;$.category&quot;</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">&quot;message&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;must be one of billing, technical, account, security, other&quot;</span>
 <span class="w">    </span><span class="p">},</span>
 <span class="w">    </span><span class="p">{</span>
-<span class="w">      </span><span class="nt">"path"</span><span class="p">:</span><span class="w"> </span><span class="s2">"$.urgency"</span><span class="p">,</span>
-<span class="w">      </span><span class="nt">"message"</span><span class="p">:</span><span class="w"> </span><span class="s2">"must be one of low, medium, high"</span>
+<span class="w">      </span><span class="nt">&quot;path&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;$.urgency&quot;</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">&quot;message&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;must be one of low, medium, high&quot;</span>
 <span class="w">    </span><span class="p">},</span>
 <span class="w">    </span><span class="p">{</span>
-<span class="w">      </span><span class="nt">"path"</span><span class="p">:</span><span class="w"> </span><span class="s2">"$.human_review_required"</span><span class="p">,</span>
-<span class="w">      </span><span class="nt">"message"</span><span class="p">:</span><span class="w"> </span><span class="s2">"must be boolean"</span>
+<span class="w">      </span><span class="nt">&quot;path&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;$.human_review_required&quot;</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">&quot;message&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;must be boolean&quot;</span>
 <span class="w">    </span><span class="p">}</span>
 <span class="w">  </span><span class="p">]</span>
 <span class="p">}</span></code></pre></div>
@@ -326,11 +326,11 @@ Semantic validation checks whether fields make sense together.</p>
 <p>
 Example:</p>
 <div class="code" data-lang="JSON"><pre tabindex="0"><code><span class="p">{</span>
-<span class="w">  </span><span class="nt">"schema_version"</span><span class="p">:</span><span class="w"> </span><span class="s2">"ticket_triage.v2"</span><span class="p">,</span>
-<span class="w">  </span><span class="nt">"missing_information"</span><span class="p">:</span><span class="w"> </span><span class="p">[],</span>
-<span class="w">  </span><span class="nt">"category"</span><span class="p">:</span><span class="w"> </span><span class="s2">"billing"</span><span class="p">,</span>
-<span class="w">  </span><span class="nt">"urgency"</span><span class="p">:</span><span class="w"> </span><span class="s2">"low"</span><span class="p">,</span>
-<span class="w">  </span><span class="nt">"human_review_required"</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span>
+<span class="w">  </span><span class="nt">&quot;schema_version&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;ticket_triage.v2&quot;</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">&quot;missing_information&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[],</span>
+<span class="w">  </span><span class="nt">&quot;category&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;billing&quot;</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">&quot;urgency&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;low&quot;</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">&quot;human_review_required&quot;</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span>
 <span class="p">}</span></code></pre></div>
 <p>
 This might be valid against schema but semantically suspicious. Why is human review required if urgency is low and no information is missing?</p>
@@ -354,9 +354,9 @@ Business validation checks whether the output is allowed to affect the system.</
 <p>
 Example:</p>
 <div class="code" data-lang="JSON"><pre tabindex="0"><code><span class="p">{</span>
-<span class="w">  </span><span class="nt">"reason"</span><span class="p">:</span><span class="w"> </span><span class="s2">"duplicate charge"</span><span class="p">,</span>
-<span class="w">  </span><span class="nt">"action"</span><span class="p">:</span><span class="w"> </span><span class="s2">"issue_refund"</span><span class="p">,</span>
-<span class="w">  </span><span class="nt">"amount"</span><span class="p">:</span><span class="w"> </span><span class="mf">120.00</span>
+<span class="w">  </span><span class="nt">&quot;reason&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;duplicate charge&quot;</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">&quot;action&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;issue_refund&quot;</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">&quot;amount&quot;</span><span class="p">:</span><span class="w"> </span><span class="mf">120.00</span>
 <span class="p">}</span></code></pre></div>
 <p>
 This object can be syntactically valid, schema-valid, and semantically coherent.</p>
@@ -449,39 +449,39 @@ Infinite repair loops are not reliability. They are uncertainty with a meter run
 <h2 id="s22-10"><span class="num">22.10</span> A Concrete Validation and Repair Loop<a class="anchor" href="#s22-10" aria-label="Link to this section">#</a></h2>
 <p>
 The following Python shows the control flow. It uses <code>jsonschema</code> for schema validation and keeps the model call abstract so the pattern is not tied to one provider SDK.</p>
-<div class="code" data-lang="Python"><pre tabindex="0"><code><span class="kn">from</span><span class="w"> </span><span class="nn">__future__</span><span class="w"> </span><span class="kn">import</span> <span class="n">annotations</span>
+<div class="code" data-lang="Python"><pre tabindex="0"><code><span class="kn">from</span> <span class="nn">__future__</span> <span class="kn">import</span> <span class="n">annotations</span>
 
-<span class="kn">import</span><span class="w"> </span><span class="nn">json</span>
-<span class="kn">import</span><span class="w"> </span><span class="nn">math</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">dataclasses</span><span class="w"> </span><span class="kn">import</span> <span class="n">dataclass</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">Any</span><span class="p">,</span> <span class="n">Callable</span><span class="p">,</span> <span class="n">Literal</span>
+<span class="kn">import</span> <span class="nn">json</span>
+<span class="kn">import</span> <span class="nn">math</span>
+<span class="kn">from</span> <span class="nn">dataclasses</span> <span class="kn">import</span> <span class="n">dataclass</span>
+<span class="kn">from</span> <span class="nn">typing</span> <span class="kn">import</span> <span class="n">Any</span><span class="p">,</span> <span class="n">Callable</span><span class="p">,</span> <span class="n">Literal</span>
 
-<span class="kn">from</span><span class="w"> </span><span class="nn">jsonschema</span><span class="w"> </span><span class="kn">import</span> <span class="n">Draft202012Validator</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">jsonschema.exceptions</span><span class="w"> </span><span class="kn">import</span> <span class="n">ValidationError</span>
+<span class="kn">from</span> <span class="nn">jsonschema</span> <span class="kn">import</span> <span class="n">Draft202012Validator</span>
+<span class="kn">from</span> <span class="nn">jsonschema.exceptions</span> <span class="kn">import</span> <span class="n">ValidationError</span>
 
 <span class="nd">@dataclass</span>
-<span class="k">class</span><span class="w"> </span><span class="nc">StructuredResult</span><span class="p">:</span>
+<span class="k">class</span> <span class="nc">StructuredResult</span><span class="p">:</span>
     <span class="n">ok</span><span class="p">:</span> <span class="nb">bool</span>
     <span class="n">value</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Any</span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span>
     <span class="n">error_class</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>
     <span class="n">errors</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">str</span><span class="p">]]</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>
 
 <span class="nd">@dataclass</span>
-<span class="k">class</span><span class="w"> </span><span class="nc">ModelReply</span><span class="p">:</span>
-<span class="w">    </span><span class="sd">"""What came back, and whether the model finished saying it."""</span>
+<span class="k">class</span> <span class="nc">ModelReply</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;What came back, and whether the model finished saying it.&quot;&quot;&quot;</span>
     <span class="n">text</span><span class="p">:</span> <span class="nb">str</span>
-    <span class="n">status</span><span class="p">:</span> <span class="n">Literal</span><span class="p">[</span><span class="s2">"complete"</span><span class="p">,</span> <span class="s2">"truncated"</span><span class="p">,</span> <span class="s2">"refused"</span><span class="p">]</span> <span class="o">=</span> <span class="s2">"complete"</span>
+    <span class="n">status</span><span class="p">:</span> <span class="n">Literal</span><span class="p">[</span><span class="s2">&quot;complete&quot;</span><span class="p">,</span> <span class="s2">&quot;truncated&quot;</span><span class="p">,</span> <span class="s2">&quot;refused&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="s2">&quot;complete&quot;</span>
 
-<span class="k">def</span><span class="w"> </span><span class="nf">reject_constant</span><span class="p">(</span><span class="n">name</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Any</span><span class="p">:</span>
-    <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">name</span><span class="si">}</span><span class="s2"> is not JSON"</span><span class="p">)</span>
+<span class="k">def</span> <span class="nf">reject_constant</span><span class="p">(</span><span class="n">name</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Any</span><span class="p">:</span>
+    <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">name</span><span class="si">}</span><span class="s2"> is not JSON&quot;</span><span class="p">)</span>
 
-<span class="k">def</span><span class="w"> </span><span class="nf">finite_number</span><span class="p">(</span><span class="n">text</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">float</span><span class="p">:</span>
+<span class="k">def</span> <span class="nf">finite_number</span><span class="p">(</span><span class="n">text</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">float</span><span class="p">:</span>
     <span class="n">value</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">text</span><span class="p">)</span>
     <span class="k">if</span> <span class="ow">not</span> <span class="n">math</span><span class="o">.</span><span class="n">isfinite</span><span class="p">(</span><span class="n">value</span><span class="p">):</span>
-        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">text</span><span class="si">}</span><span class="s2"> is too large to represent"</span><span class="p">)</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">text</span><span class="si">}</span><span class="s2"> is too large to represent&quot;</span><span class="p">)</span>
     <span class="k">return</span> <span class="n">value</span>
 
-<span class="k">def</span><span class="w"> </span><span class="nf">parse_json</span><span class="p">(</span><span class="n">raw</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">StructuredResult</span><span class="p">:</span>
+<span class="k">def</span> <span class="nf">parse_json</span><span class="p">(</span><span class="n">raw</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">StructuredResult</span><span class="p">:</span>
     <span class="k">try</span><span class="p">:</span>
         <span class="c1"># Python accepts NaN and reads 1e999 as infinity. JSON has neither.</span>
         <span class="n">value</span> <span class="o">=</span> <span class="n">json</span><span class="o">.</span><span class="n">loads</span><span class="p">(</span><span class="n">raw</span><span class="p">,</span> <span class="n">parse_constant</span><span class="o">=</span><span class="n">reject_constant</span><span class="p">,</span>
@@ -491,23 +491,23 @@ The following Python shows the control flow. It uses <code>jsonschema</code> for
         <span class="k">return</span> <span class="n">StructuredResult</span><span class="p">(</span>
             <span class="n">ok</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span>
             <span class="n">value</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
-            <span class="n">error_class</span><span class="o">=</span><span class="s2">"parse_error"</span><span class="p">,</span>
-            <span class="n">errors</span><span class="o">=</span><span class="p">[{</span><span class="s2">"path"</span><span class="p">:</span> <span class="s2">"$"</span><span class="p">,</span> <span class="s2">"message"</span><span class="p">:</span> <span class="nb">str</span><span class="p">(</span><span class="n">exc</span><span class="p">)}],</span>
+            <span class="n">error_class</span><span class="o">=</span><span class="s2">&quot;parse_error&quot;</span><span class="p">,</span>
+            <span class="n">errors</span><span class="o">=</span><span class="p">[{</span><span class="s2">&quot;path&quot;</span><span class="p">:</span> <span class="s2">&quot;$&quot;</span><span class="p">,</span> <span class="s2">&quot;message&quot;</span><span class="p">:</span> <span class="nb">str</span><span class="p">(</span><span class="n">exc</span><span class="p">)}],</span>
         <span class="p">)</span>
     <span class="k">if</span> <span class="ow">not</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">value</span><span class="p">,</span> <span class="nb">dict</span><span class="p">):</span>
         <span class="k">return</span> <span class="n">StructuredResult</span><span class="p">(</span>
             <span class="n">ok</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span>
             <span class="n">value</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
-            <span class="n">error_class</span><span class="o">=</span><span class="s2">"schema_error"</span><span class="p">,</span>
-            <span class="n">errors</span><span class="o">=</span><span class="p">[{</span><span class="s2">"path"</span><span class="p">:</span> <span class="s2">"$"</span><span class="p">,</span> <span class="s2">"message"</span><span class="p">:</span> <span class="s2">"expected top-level object"</span><span class="p">}],</span>
+            <span class="n">error_class</span><span class="o">=</span><span class="s2">&quot;schema_error&quot;</span><span class="p">,</span>
+            <span class="n">errors</span><span class="o">=</span><span class="p">[{</span><span class="s2">&quot;path&quot;</span><span class="p">:</span> <span class="s2">&quot;$&quot;</span><span class="p">,</span> <span class="s2">&quot;message&quot;</span><span class="p">:</span> <span class="s2">&quot;expected top-level object&quot;</span><span class="p">}],</span>
         <span class="p">)</span>
     <span class="k">return</span> <span class="n">StructuredResult</span><span class="p">(</span><span class="n">ok</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">value</span><span class="o">=</span><span class="n">value</span><span class="p">)</span>
 
-<span class="k">def</span><span class="w"> </span><span class="nf">format_validation_error</span><span class="p">(</span><span class="n">exc</span><span class="p">:</span> <span class="n">ValidationError</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">str</span><span class="p">]:</span>
-    <span class="n">path</span> <span class="o">=</span> <span class="s2">"$"</span> <span class="o">+</span> <span class="s2">""</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="sa">f</span><span class="s2">".</span><span class="si">{</span><span class="n">part</span><span class="si">}</span><span class="s2">"</span> <span class="k">for</span> <span class="n">part</span> <span class="ow">in</span> <span class="n">exc</span><span class="o">.</span><span class="n">absolute_path</span><span class="p">)</span>
-    <span class="k">return</span> <span class="p">{</span><span class="s2">"path"</span><span class="p">:</span> <span class="n">path</span><span class="p">,</span> <span class="s2">"message"</span><span class="p">:</span> <span class="n">exc</span><span class="o">.</span><span class="n">message</span><span class="p">}</span>
+<span class="k">def</span> <span class="nf">format_validation_error</span><span class="p">(</span><span class="n">exc</span><span class="p">:</span> <span class="n">ValidationError</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">str</span><span class="p">]:</span>
+    <span class="n">path</span> <span class="o">=</span> <span class="s2">&quot;$&quot;</span> <span class="o">+</span> <span class="s2">&quot;&quot;</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;.</span><span class="si">{</span><span class="n">part</span><span class="si">}</span><span class="s2">&quot;</span> <span class="k">for</span> <span class="n">part</span> <span class="ow">in</span> <span class="n">exc</span><span class="o">.</span><span class="n">absolute_path</span><span class="p">)</span>
+    <span class="k">return</span> <span class="p">{</span><span class="s2">&quot;path&quot;</span><span class="p">:</span> <span class="n">path</span><span class="p">,</span> <span class="s2">&quot;message&quot;</span><span class="p">:</span> <span class="n">exc</span><span class="o">.</span><span class="n">message</span><span class="p">}</span>
 
-<span class="k">def</span><span class="w"> </span><span class="nf">validate_schema</span><span class="p">(</span><span class="n">value</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Any</span><span class="p">],</span>
+<span class="k">def</span> <span class="nf">validate_schema</span><span class="p">(</span><span class="n">value</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Any</span><span class="p">],</span>
                     <span class="n">schema</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Any</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="n">StructuredResult</span><span class="p">:</span>
     <span class="n">validator</span> <span class="o">=</span> <span class="n">Draft202012Validator</span><span class="p">(</span><span class="n">schema</span><span class="p">)</span>
     <span class="n">errors</span> <span class="o">=</span> <span class="nb">sorted</span><span class="p">(</span><span class="n">validator</span><span class="o">.</span><span class="n">iter_errors</span><span class="p">(</span><span class="n">value</span><span class="p">),</span>
@@ -516,50 +516,50 @@ The following Python shows the control flow. It uses <code>jsonschema</code> for
         <span class="k">return</span> <span class="n">StructuredResult</span><span class="p">(</span>
             <span class="n">ok</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span>
             <span class="n">value</span><span class="o">=</span><span class="n">value</span><span class="p">,</span>
-            <span class="n">error_class</span><span class="o">=</span><span class="s2">"schema_error"</span><span class="p">,</span>
+            <span class="n">error_class</span><span class="o">=</span><span class="s2">&quot;schema_error&quot;</span><span class="p">,</span>
             <span class="n">errors</span><span class="o">=</span><span class="p">[</span><span class="n">format_validation_error</span><span class="p">(</span><span class="n">e</span><span class="p">)</span> <span class="k">for</span> <span class="n">e</span> <span class="ow">in</span> <span class="n">errors</span><span class="p">],</span>
         <span class="p">)</span>
     <span class="k">return</span> <span class="n">StructuredResult</span><span class="p">(</span><span class="n">ok</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">value</span><span class="o">=</span><span class="n">value</span><span class="p">)</span>
 
-<span class="k">def</span><span class="w"> </span><span class="nf">validate_semantics</span><span class="p">(</span><span class="n">value</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Any</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="n">StructuredResult</span><span class="p">:</span>
-    <span class="k">if</span> <span class="n">value</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"answer_status"</span><span class="p">)</span> <span class="o">==</span> <span class="s2">"insufficient_evidence"</span><span class="p">:</span>
-        <span class="k">if</span> <span class="ow">not</span> <span class="n">value</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"missing_information"</span><span class="p">):</span>
+<span class="k">def</span> <span class="nf">validate_semantics</span><span class="p">(</span><span class="n">value</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Any</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="n">StructuredResult</span><span class="p">:</span>
+    <span class="k">if</span> <span class="n">value</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;answer_status&quot;</span><span class="p">)</span> <span class="o">==</span> <span class="s2">&quot;insufficient_evidence&quot;</span><span class="p">:</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="n">value</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;missing_information&quot;</span><span class="p">):</span>
             <span class="k">return</span> <span class="n">StructuredResult</span><span class="p">(</span>
                 <span class="n">ok</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span>
                 <span class="n">value</span><span class="o">=</span><span class="n">value</span><span class="p">,</span>
-                <span class="n">error_class</span><span class="o">=</span><span class="s2">"semantic_error"</span><span class="p">,</span>
+                <span class="n">error_class</span><span class="o">=</span><span class="s2">&quot;semantic_error&quot;</span><span class="p">,</span>
                 <span class="n">errors</span><span class="o">=</span><span class="p">[</span>
                     <span class="p">{</span>
-                        <span class="s2">"path"</span><span class="p">:</span> <span class="s2">"$.missing_information"</span><span class="p">,</span>
-                        <span class="s2">"message"</span><span class="p">:</span> <span class="s2">"must be non-empty when evidence is "</span>
-                                   <span class="s2">"insufficient"</span><span class="p">,</span>
+                        <span class="s2">&quot;path&quot;</span><span class="p">:</span> <span class="s2">&quot;$.missing_information&quot;</span><span class="p">,</span>
+                        <span class="s2">&quot;message&quot;</span><span class="p">:</span> <span class="s2">&quot;must be non-empty when evidence is &quot;</span>
+                                   <span class="s2">&quot;insufficient&quot;</span><span class="p">,</span>
                     <span class="p">}</span>
                 <span class="p">],</span>
             <span class="p">)</span>
     <span class="k">return</span> <span class="n">StructuredResult</span><span class="p">(</span><span class="n">ok</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">value</span><span class="o">=</span><span class="n">value</span><span class="p">)</span>
 
-<span class="k">def</span><span class="w"> </span><span class="nf">validate_business_rules</span><span class="p">(</span><span class="n">value</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Any</span><span class="p">],</span>
+<span class="k">def</span> <span class="nf">validate_business_rules</span><span class="p">(</span><span class="n">value</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Any</span><span class="p">],</span>
                             <span class="n">user_permissions</span><span class="p">:</span> <span class="nb">set</span><span class="p">[</span><span class="nb">str</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="n">StructuredResult</span><span class="p">:</span>
-    <span class="n">wants_refund</span> <span class="o">=</span> <span class="n">value</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"proposed_action"</span><span class="p">)</span> <span class="o">==</span> <span class="s2">"issue_refund"</span>
-    <span class="k">if</span> <span class="n">wants_refund</span> <span class="ow">and</span> <span class="s2">"refund.write"</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">user_permissions</span><span class="p">:</span>
+    <span class="n">wants_refund</span> <span class="o">=</span> <span class="n">value</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;proposed_action&quot;</span><span class="p">)</span> <span class="o">==</span> <span class="s2">&quot;issue_refund&quot;</span>
+    <span class="k">if</span> <span class="n">wants_refund</span> <span class="ow">and</span> <span class="s2">&quot;refund.write&quot;</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">user_permissions</span><span class="p">:</span>
         <span class="k">return</span> <span class="n">StructuredResult</span><span class="p">(</span>
             <span class="n">ok</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span>
             <span class="n">value</span><span class="o">=</span><span class="n">value</span><span class="p">,</span>
-            <span class="n">error_class</span><span class="o">=</span><span class="s2">"authorization_error"</span><span class="p">,</span>
-            <span class="n">errors</span><span class="o">=</span><span class="p">[{</span><span class="s2">"path"</span><span class="p">:</span> <span class="s2">"$.proposed_action"</span><span class="p">,</span>
-                     <span class="s2">"message"</span><span class="p">:</span> <span class="s2">"user lacks refund.write"</span><span class="p">}],</span>
+            <span class="n">error_class</span><span class="o">=</span><span class="s2">&quot;authorization_error&quot;</span><span class="p">,</span>
+            <span class="n">errors</span><span class="o">=</span><span class="p">[{</span><span class="s2">&quot;path&quot;</span><span class="p">:</span> <span class="s2">&quot;$.proposed_action&quot;</span><span class="p">,</span>
+                     <span class="s2">&quot;message&quot;</span><span class="p">:</span> <span class="s2">&quot;user lacks refund.write&quot;</span><span class="p">}],</span>
         <span class="p">)</span>
     <span class="k">return</span> <span class="n">StructuredResult</span><span class="p">(</span><span class="n">ok</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">value</span><span class="o">=</span><span class="n">value</span><span class="p">)</span>
 
-<span class="k">def</span><span class="w"> </span><span class="nf">build_repair_prompt</span><span class="p">(</span><span class="n">task</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">schema</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Any</span><span class="p">],</span>
+<span class="k">def</span> <span class="nf">build_repair_prompt</span><span class="p">(</span><span class="n">task</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">schema</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Any</span><span class="p">],</span>
                         <span class="n">previous_output</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
                         <span class="n">errors</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">str</span><span class="p">]])</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
-<span class="w">    </span><span class="sd">"""A repair is a new request, so it must stand on its own.</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;A repair is a new request, so it must stand on its own.</span>
 
 <span class="sd">    The model sees only what it is sent. Without the task and the schema it</span>
 <span class="sd">    can produce an object that validates and answers nothing.</span>
-<span class="sd">    """</span>
-    <span class="k">return</span> <span class="sa">f</span><span class="s2">"""</span><span class="si">{</span><span class="n">task</span><span class="si">}</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="k">return</span> <span class="sa">f</span><span class="s2">&quot;&quot;&quot;</span><span class="si">{</span><span class="n">task</span><span class="si">}</span>
 
 <span class="s2">Your previous output for this task failed validation.</span>
 
@@ -576,9 +576,9 @@ The following Python shows the control flow. It uses <code>jsonschema</code> for
 <span class="s2">Do not include Markdown or commentary.</span>
 <span class="s2">Do not change fields that already satisfy the schema unless an error</span>
 <span class="s2">requires it.</span>
-<span class="s2">"""</span>
+<span class="s2">&quot;&quot;&quot;</span>
 
-<span class="k">def</span><span class="w"> </span><span class="nf">run_structured_generation</span><span class="p">(</span>
+<span class="k">def</span> <span class="nf">run_structured_generation</span><span class="p">(</span>
     <span class="n">task</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
     <span class="n">schema</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Any</span><span class="p">],</span>
     <span class="n">call_model</span><span class="p">:</span> <span class="n">Callable</span><span class="p">[[</span><span class="nb">str</span><span class="p">],</span> <span class="n">ModelReply</span><span class="p">],</span>
@@ -589,12 +589,12 @@ The following Python shows the control flow. It uses <code>jsonschema</code> for
 
     <span class="k">for</span> <span class="n">attempt</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">max_repair_attempts</span> <span class="o">+</span> <span class="mi">1</span><span class="p">):</span>
         <span class="n">reply</span> <span class="o">=</span> <span class="n">call_model</span><span class="p">(</span><span class="n">prompt</span><span class="p">)</span>
-        <span class="k">if</span> <span class="n">reply</span><span class="o">.</span><span class="n">status</span> <span class="o">!=</span> <span class="s2">"complete"</span><span class="p">:</span>
+        <span class="k">if</span> <span class="n">reply</span><span class="o">.</span><span class="n">status</span> <span class="o">!=</span> <span class="s2">&quot;complete&quot;</span><span class="p">:</span>
             <span class="c1"># Neither outcome is malformed JSON. A truncated reply needs a</span>
             <span class="c1"># larger output cap; a refusal needs a person or another path.</span>
             <span class="k">return</span> <span class="n">StructuredResult</span><span class="p">(</span>
                 <span class="n">ok</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">value</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">error_class</span><span class="o">=</span><span class="n">reply</span><span class="o">.</span><span class="n">status</span><span class="p">,</span>
-                <span class="n">errors</span><span class="o">=</span><span class="p">[{</span><span class="s2">"path"</span><span class="p">:</span> <span class="s2">"$"</span><span class="p">,</span> <span class="s2">"message"</span><span class="p">:</span> <span class="sa">f</span><span class="s2">"reply was </span><span class="si">{</span><span class="n">reply</span><span class="o">.</span><span class="n">status</span><span class="si">}</span><span class="s2">"</span><span class="p">}])</span>
+                <span class="n">errors</span><span class="o">=</span><span class="p">[{</span><span class="s2">&quot;path&quot;</span><span class="p">:</span> <span class="s2">&quot;$&quot;</span><span class="p">,</span> <span class="s2">&quot;message&quot;</span><span class="p">:</span> <span class="sa">f</span><span class="s2">&quot;reply was </span><span class="si">{</span><span class="n">reply</span><span class="o">.</span><span class="n">status</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">}])</span>
 
         <span class="n">result</span> <span class="o">=</span> <span class="n">parse_json</span><span class="p">(</span><span class="n">reply</span><span class="o">.</span><span class="n">text</span><span class="p">)</span>
         <span class="k">if</span> <span class="n">result</span><span class="o">.</span><span class="n">ok</span><span class="p">:</span>
@@ -605,14 +605,14 @@ The following Python shows the control flow. It uses <code>jsonschema</code> for
             <span class="n">result</span> <span class="o">=</span> <span class="n">validate_business_rules</span><span class="p">(</span><span class="n">result</span><span class="o">.</span><span class="n">value</span> <span class="ow">or</span> <span class="p">{},</span>
                                              <span class="n">user_permissions</span><span class="p">)</span>
 
-        <span class="n">repairable</span> <span class="o">=</span> <span class="n">result</span><span class="o">.</span><span class="n">error_class</span> <span class="ow">in</span> <span class="p">{</span><span class="s2">"parse_error"</span><span class="p">,</span> <span class="s2">"schema_error"</span><span class="p">}</span>
+        <span class="n">repairable</span> <span class="o">=</span> <span class="n">result</span><span class="o">.</span><span class="n">error_class</span> <span class="ow">in</span> <span class="p">{</span><span class="s2">&quot;parse_error&quot;</span><span class="p">,</span> <span class="s2">&quot;schema_error&quot;</span><span class="p">}</span>
         <span class="k">if</span> <span class="n">result</span><span class="o">.</span><span class="n">ok</span> <span class="ow">or</span> <span class="ow">not</span> <span class="n">repairable</span> <span class="ow">or</span> <span class="n">attempt</span> <span class="o">==</span> <span class="n">max_repair_attempts</span><span class="p">:</span>
             <span class="k">return</span> <span class="n">result</span>
 
         <span class="n">prompt</span> <span class="o">=</span> <span class="n">build_repair_prompt</span><span class="p">(</span><span class="n">task</span><span class="p">,</span> <span class="n">schema</span><span class="p">,</span> <span class="n">reply</span><span class="o">.</span><span class="n">text</span><span class="p">,</span>
                                      <span class="n">result</span><span class="o">.</span><span class="n">errors</span> <span class="ow">or</span> <span class="p">[])</span>
 
-    <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"max_repair_attempts must not be negative"</span><span class="p">)</span></code></pre></div>
+    <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">&quot;max_repair_attempts must not be negative&quot;</span><span class="p">)</span></code></pre></div>
 <p>
 The key design choices are more important than the library:</p>
 <ul>
@@ -641,13 +641,13 @@ Some workflows need partial output.</p>
 <p>
 Example:</p>
 <div class="code" data-lang="JSON"><pre tabindex="0"><code><span class="p">{</span>
-<span class="w">  </span><span class="nt">"extracted_fields"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
-<span class="w">    </span><span class="nt">"invoice_id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"INV-8842"</span><span class="p">,</span>
-<span class="w">    </span><span class="nt">"transaction_id"</span><span class="p">:</span><span class="w"> </span><span class="kc">null</span>
+<span class="w">  </span><span class="nt">&quot;extracted_fields&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="nt">&quot;invoice_id&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;INV-8842&quot;</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">&quot;transaction_id&quot;</span><span class="p">:</span><span class="w"> </span><span class="kc">null</span>
 <span class="w">  </span><span class="p">},</span>
-<span class="w">  </span><span class="nt">"missing_information"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="s2">"transaction_id"</span><span class="p">],</span>
-<span class="w">  </span><span class="nt">"status"</span><span class="p">:</span><span class="w"> </span><span class="s2">"partial"</span><span class="p">,</span>
-<span class="w">  </span><span class="nt">"safe_next_action"</span><span class="p">:</span><span class="w"> </span><span class="s2">"request_missing_information"</span>
+<span class="w">  </span><span class="nt">&quot;missing_information&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="s2">&quot;transaction_id&quot;</span><span class="p">],</span>
+<span class="w">  </span><span class="nt">&quot;status&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;partial&quot;</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">&quot;safe_next_action&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;request_missing_information&quot;</span>
 <span class="p">}</span></code></pre></div>
 <p>
 This is better than forcing the model to produce a complete object when the input is incomplete. Schemas should make safe failure valid. If the schema requires completion even when information is absent, the model is pressured to invent.</p>
@@ -689,20 +689,20 @@ This shifts the contract from "one large object eventually appears" to "each emi
 <p>
 Complex workflows often return multiple objects:</p>
 <div class="code" data-lang="JSON"><pre tabindex="0"><code><span class="p">{</span>
-<span class="w">  </span><span class="nt">"summary"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
-<span class="w">    </span><span class="nt">"text"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Customer reports duplicate charge for invoice INV-8842."</span>
+<span class="w">  </span><span class="nt">&quot;summary&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="nt">&quot;text&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;Customer reports duplicate charge for invoice INV-8842.&quot;</span>
 <span class="w">  </span><span class="p">},</span>
-<span class="w">  </span><span class="nt">"classification"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
-<span class="w">    </span><span class="nt">"category"</span><span class="p">:</span><span class="w"> </span><span class="s2">"billing"</span><span class="p">,</span>
-<span class="w">    </span><span class="nt">"urgency"</span><span class="p">:</span><span class="w"> </span><span class="s2">"medium"</span>
+<span class="w">  </span><span class="nt">&quot;classification&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="nt">&quot;category&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;billing&quot;</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">&quot;urgency&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;medium&quot;</span>
 <span class="w">  </span><span class="p">},</span>
-<span class="w">  </span><span class="nt">"extraction"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
-<span class="w">    </span><span class="nt">"invoice_id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"INV-8842"</span><span class="p">,</span>
-<span class="w">    </span><span class="nt">"amount"</span><span class="p">:</span><span class="w"> </span><span class="kc">null</span>
+<span class="w">  </span><span class="nt">&quot;extraction&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="nt">&quot;invoice_id&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;INV-8842&quot;</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">&quot;amount&quot;</span><span class="p">:</span><span class="w"> </span><span class="kc">null</span>
 <span class="w">  </span><span class="p">},</span>
-<span class="w">  </span><span class="nt">"routing"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
-<span class="w">    </span><span class="nt">"team"</span><span class="p">:</span><span class="w"> </span><span class="s2">"billing_support"</span><span class="p">,</span>
-<span class="w">    </span><span class="nt">"human_review_required"</span><span class="p">:</span><span class="w"> </span><span class="kc">false</span>
+<span class="w">  </span><span class="nt">&quot;routing&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="nt">&quot;team&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;billing_support&quot;</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">&quot;human_review_required&quot;</span><span class="p">:</span><span class="w"> </span><span class="kc">false</span>
 <span class="w">  </span><span class="p">}</span>
 <span class="p">}</span></code></pre></div>
 <p>
@@ -784,15 +784,15 @@ Do not judge structured output by visual inspection. Parsers are wonderfully ind
 <p>
 Log structured-output events:</p>
 <div class="code" data-lang="JSON"><pre tabindex="0"><code><span class="p">{</span>
-<span class="w">  </span><span class="nt">"prompt_id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"ticket_triage"</span><span class="p">,</span>
-<span class="w">  </span><span class="nt">"prompt_version"</span><span class="p">:</span><span class="w"> </span><span class="s2">"2.3.0"</span><span class="p">,</span>
-<span class="w">  </span><span class="nt">"schema_version"</span><span class="p">:</span><span class="w"> </span><span class="s2">"ticket_triage.v2"</span><span class="p">,</span>
-<span class="w">  </span><span class="nt">"provider_profile"</span><span class="p">:</span><span class="w"> </span><span class="s2">"structured_json_extractor"</span><span class="p">,</span>
-<span class="w">  </span><span class="nt">"parse_status"</span><span class="p">:</span><span class="w"> </span><span class="s2">"passed"</span><span class="p">,</span>
-<span class="w">  </span><span class="nt">"schema_status"</span><span class="p">:</span><span class="w"> </span><span class="s2">"passed"</span><span class="p">,</span>
-<span class="w">  </span><span class="nt">"semantic_status"</span><span class="p">:</span><span class="w"> </span><span class="s2">"passed"</span><span class="p">,</span>
-<span class="w">  </span><span class="nt">"repair_attempts"</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span>
-<span class="w">  </span><span class="nt">"latency_ms"</span><span class="p">:</span><span class="w"> </span><span class="mi">840</span>
+<span class="w">  </span><span class="nt">&quot;prompt_id&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;ticket_triage&quot;</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">&quot;prompt_version&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;2.3.0&quot;</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">&quot;schema_version&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;ticket_triage.v2&quot;</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">&quot;provider_profile&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;structured_json_extractor&quot;</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">&quot;parse_status&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;passed&quot;</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">&quot;schema_status&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;passed&quot;</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">&quot;semantic_status&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;passed&quot;</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">&quot;repair_attempts&quot;</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">&quot;latency_ms&quot;</span><span class="p">:</span><span class="w"> </span><span class="mi">840</span>
 <span class="p">}</span></code></pre></div>
 <p>
 Track:</p>

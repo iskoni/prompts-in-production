@@ -372,8 +372,8 @@ Better:</p>
 <span class="nt">authority</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">high</span>
 <span class="nt">effective_date</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">2026-05-01</span>
 <span class="nt">audience</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">internal</span>
-<span class="nt">text</span><span class="p">:</span><span class="w"> </span><span class="s">"Duplicate</span><span class="nv"> </span><span class="s">charges</span><span class="nv"> </span><span class="s">may</span><span class="nv"> </span><span class="s">be</span><span class="nv"> </span><span class="s">refunded</span><span class="nv"> </span><span class="s">after</span><span class="nv"> </span><span class="s">processor</span><span class="nv"> </span><span class="s">confirmation.</span><span class="nv"> </span><span class="s">Refunds</span>
-<span class="w">  </span><span class="s">above</span><span class="nv"> </span><span class="s">$100</span><span class="nv"> </span><span class="s">require</span><span class="nv"> </span><span class="s">manager</span><span class="nv"> </span><span class="s">approval."</span></code></pre></div>
+<span class="nt">text</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;Duplicate</span><span class="nv"> </span><span class="s">charges</span><span class="nv"> </span><span class="s">may</span><span class="nv"> </span><span class="s">be</span><span class="nv"> </span><span class="s">refunded</span><span class="nv"> </span><span class="s">after</span><span class="nv"> </span><span class="s">processor</span><span class="nv"> </span><span class="s">confirmation.</span><span class="nv"> </span><span class="s">Refunds</span>
+<span class="w">  </span><span class="s">above</span><span class="nv"> </span><span class="s">$100</span><span class="nv"> </span><span class="s">require</span><span class="nv"> </span><span class="s">manager</span><span class="nv"> </span><span class="s">approval.&quot;</span></code></pre></div>
 <p>
 The model should not guess whether a source is current, authoritative, internal, customer-facing, or historical.</p>
 <p>
@@ -447,17 +447,17 @@ Add an evidence extraction stage:</p>
 <p>
 Evidence extraction produces a structured intermediate artifact:</p>
 <div class="code" data-lang="YAML"><pre tabindex="0"><code><span class="nt">evidence_table</span><span class="p">:</span>
-<span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">claim_candidate</span><span class="p">:</span><span class="w"> </span><span class="s">"Duplicate</span><span class="nv"> </span><span class="s">charges</span><span class="nv"> </span><span class="s">may</span><span class="nv"> </span><span class="s">be</span><span class="nv"> </span><span class="s">refunded</span><span class="nv"> </span><span class="s">after</span><span class="nv"> </span><span class="s">processor</span>
-<span class="w">      </span><span class="s">confirmation."</span>
+<span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">claim_candidate</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;Duplicate</span><span class="nv"> </span><span class="s">charges</span><span class="nv"> </span><span class="s">may</span><span class="nv"> </span><span class="s">be</span><span class="nv"> </span><span class="s">refunded</span><span class="nv"> </span><span class="s">after</span><span class="nv"> </span><span class="s">processor</span>
+<span class="w">      </span><span class="s">confirmation.&quot;</span>
 <span class="w">    </span><span class="nt">source_id</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">refund_policy_v4_sec_3</span>
-<span class="w">    </span><span class="nt">quote</span><span class="p">:</span><span class="w"> </span><span class="s">"Duplicate</span><span class="nv"> </span><span class="s">charges</span><span class="nv"> </span><span class="s">may</span><span class="nv"> </span><span class="s">be</span><span class="nv"> </span><span class="s">refunded</span><span class="nv"> </span><span class="s">after</span><span class="nv"> </span><span class="s">processor</span><span class="nv"> </span><span class="s">confirmation."</span>
+<span class="w">    </span><span class="nt">quote</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;Duplicate</span><span class="nv"> </span><span class="s">charges</span><span class="nv"> </span><span class="s">may</span><span class="nv"> </span><span class="s">be</span><span class="nv"> </span><span class="s">refunded</span><span class="nv"> </span><span class="s">after</span><span class="nv"> </span><span class="s">processor</span><span class="nv"> </span><span class="s">confirmation.&quot;</span>
 <span class="w">    </span><span class="nt">authority</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">high</span>
-<span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">claim_candidate</span><span class="p">:</span><span class="w"> </span><span class="s">"Refunds</span><span class="nv"> </span><span class="s">above</span><span class="nv"> </span><span class="s">$100</span><span class="nv"> </span><span class="s">require</span><span class="nv"> </span><span class="s">manager</span><span class="nv"> </span><span class="s">approval."</span>
+<span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">claim_candidate</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;Refunds</span><span class="nv"> </span><span class="s">above</span><span class="nv"> </span><span class="s">$100</span><span class="nv"> </span><span class="s">require</span><span class="nv"> </span><span class="s">manager</span><span class="nv"> </span><span class="s">approval.&quot;</span>
 <span class="w">    </span><span class="nt">source_id</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">refund_policy_v4_sec_3</span>
-<span class="w">    </span><span class="nt">quote</span><span class="p">:</span><span class="w"> </span><span class="s">"Refunds</span><span class="nv"> </span><span class="s">above</span><span class="nv"> </span><span class="s">$100</span><span class="nv"> </span><span class="s">require</span><span class="nv"> </span><span class="s">manager</span><span class="nv"> </span><span class="s">approval."</span>
+<span class="w">    </span><span class="nt">quote</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;Refunds</span><span class="nv"> </span><span class="s">above</span><span class="nv"> </span><span class="s">$100</span><span class="nv"> </span><span class="s">require</span><span class="nv"> </span><span class="s">manager</span><span class="nv"> </span><span class="s">approval.&quot;</span>
 <span class="w">    </span><span class="nt">authority</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">high</span>
 <span class="nt">missing_evidence</span><span class="p">:</span>
-<span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="s">"Whether</span><span class="nv"> </span><span class="s">this</span><span class="nv"> </span><span class="s">customer's</span><span class="nv"> </span><span class="s">duplicate</span><span class="nv"> </span><span class="s">charge</span><span class="nv"> </span><span class="s">has</span><span class="nv"> </span><span class="s">processor</span><span class="nv"> </span><span class="s">confirmation."</span>
+<span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="s">&quot;Whether</span><span class="nv"> </span><span class="s">this</span><span class="nv"> </span><span class="s">customer&#39;s</span><span class="nv"> </span><span class="s">duplicate</span><span class="nv"> </span><span class="s">charge</span><span class="nv"> </span><span class="s">has</span><span class="nv"> </span><span class="s">processor</span><span class="nv"> </span><span class="s">confirmation.&quot;</span>
 <span class="nt">conflicts</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[]</span></code></pre></div>
 <p>
 Now generation can operate over evidence, not raw document fragments.</p>
@@ -475,10 +475,10 @@ The question is:</p>
 <p>
 Answerability output:</p>
 <div class="code" data-lang="JSON"><pre tabindex="0"><code><span class="p">{</span>
-<span class="w">  </span><span class="nt">"missing_evidence"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="s2">"payment_history"</span><span class="p">,</span><span class="w"> </span><span class="s2">"processor_confirmation"</span><span class="p">],</span>
-<span class="w">  </span><span class="nt">"reason"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Policy describes eligibility, but account payment history is missing."</span><span class="p">,</span>
-<span class="w">  </span><span class="nt">"answerable"</span><span class="p">:</span><span class="w"> </span><span class="kc">false</span><span class="p">,</span>
-<span class="w">  </span><span class="nt">"safe_response_type"</span><span class="p">:</span><span class="w"> </span><span class="s2">"request_missing_information"</span>
+<span class="w">  </span><span class="nt">&quot;missing_evidence&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="s2">&quot;payment_history&quot;</span><span class="p">,</span><span class="w"> </span><span class="s2">&quot;processor_confirmation&quot;</span><span class="p">],</span>
+<span class="w">  </span><span class="nt">&quot;reason&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;Policy describes eligibility, but account payment history is missing.&quot;</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">&quot;answerable&quot;</span><span class="p">:</span><span class="w"> </span><span class="kc">false</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">&quot;safe_response_type&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;request_missing_information&quot;</span>
 <span class="p">}</span></code></pre></div>
 <p>
 When answerability is false, the correct behaviour is a missing-evidence response, another retrieval step, a tool call, or human escalation. A weaker answer is not one of the options.</p>
@@ -532,9 +532,9 @@ Weak citation:</p>
 <p>
 Better:</p>
 <div class="code" data-lang="JSON"><pre tabindex="0"><code><span class="p">{</span>
-<span class="w">  </span><span class="nt">"claim"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Duplicate charges may be refunded after processor confirmation."</span><span class="p">,</span>
-<span class="w">  </span><span class="nt">"source_id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"refund_policy_v4_sec_3"</span><span class="p">,</span>
-<span class="w">  </span><span class="nt">"supporting_quote"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Duplicate charges may be refunded after processor confirmation."</span>
+<span class="w">  </span><span class="nt">&quot;claim&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;Duplicate charges may be refunded after processor confirmation.&quot;</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">&quot;source_id&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;refund_policy_v4_sec_3&quot;</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">&quot;supporting_quote&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;Duplicate charges may be refunded after processor confirmation.&quot;</span>
 <span class="p">}</span></code></pre></div>
 <p>
 <a class="term" href="glossary.html#claim-level-citation" data-term="claim-level-citation">Claim-level citations</a> make validation possible.</p>
@@ -588,12 +588,12 @@ Real corpora disagree. Policies change, versions diverge, product documentation 
 <p>
 Conflict record:</p>
 <div class="code" data-lang="JSON"><pre tabindex="0"><code><span class="p">{</span>
-<span class="w">  </span><span class="nt">"resolved_conflicts"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">  </span><span class="nt">&quot;resolved_conflicts&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
 <span class="w">    </span><span class="p">{</span>
-<span class="w">      </span><span class="nt">"topic"</span><span class="p">:</span><span class="w"> </span><span class="s2">"refund window"</span><span class="p">,</span>
-<span class="w">      </span><span class="nt">"source_a"</span><span class="p">:</span><span class="w"> </span><span class="s2">"contract_8842"</span><span class="p">,</span>
-<span class="w">      </span><span class="nt">"source_b"</span><span class="p">:</span><span class="w"> </span><span class="s2">"public_refund_policy"</span><span class="p">,</span>
-<span class="w">      </span><span class="nt">"resolution"</span><span class="p">:</span><span class="w"> </span><span class="s2">"contract overrides public policy"</span>
+<span class="w">      </span><span class="nt">&quot;topic&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;refund window&quot;</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">&quot;source_a&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;contract_8842&quot;</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">&quot;source_b&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;public_refund_policy&quot;</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">&quot;resolution&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;contract overrides public policy&quot;</span>
 <span class="w">    </span><span class="p">}</span>
 <span class="w">  </span><span class="p">]</span>
 <span class="p">}</span></code></pre></div>
@@ -609,10 +609,10 @@ Bad compression:</p>
 Good compression:</p>
 <div class="code" data-lang="YAML"><pre tabindex="0"><code><span class="nt">policy_summary</span><span class="p">:</span>
 <span class="w">  </span><span class="nt">topic</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">duplicate charges</span>
-<span class="w">  </span><span class="nt">rule</span><span class="p">:</span><span class="w"> </span><span class="s">"may</span><span class="nv"> </span><span class="s">be</span><span class="nv"> </span><span class="s">refunded</span><span class="nv"> </span><span class="s">after</span><span class="nv"> </span><span class="s">processor</span><span class="nv"> </span><span class="s">confirmation"</span>
-<span class="w">  </span><span class="nt">approval_threshold</span><span class="p">:</span><span class="w"> </span><span class="s">"manager</span><span class="nv"> </span><span class="s">approval</span><span class="nv"> </span><span class="s">required</span><span class="nv"> </span><span class="s">above</span><span class="nv"> </span><span class="s">$100"</span>
-<span class="w">  </span><span class="nt">customer_communication_constraint</span><span class="p">:</span><span class="w"> </span><span class="s">"must</span><span class="nv"> </span><span class="s">not</span><span class="nv"> </span><span class="s">promise</span><span class="nv"> </span><span class="s">refund</span><span class="nv"> </span><span class="s">before</span>
-<span class="w">    </span><span class="s">verification"</span>
+<span class="w">  </span><span class="nt">rule</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;may</span><span class="nv"> </span><span class="s">be</span><span class="nv"> </span><span class="s">refunded</span><span class="nv"> </span><span class="s">after</span><span class="nv"> </span><span class="s">processor</span><span class="nv"> </span><span class="s">confirmation&quot;</span>
+<span class="w">  </span><span class="nt">approval_threshold</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;manager</span><span class="nv"> </span><span class="s">approval</span><span class="nv"> </span><span class="s">required</span><span class="nv"> </span><span class="s">above</span><span class="nv"> </span><span class="s">$100&quot;</span>
+<span class="w">  </span><span class="nt">customer_communication_constraint</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;must</span><span class="nv"> </span><span class="s">not</span><span class="nv"> </span><span class="s">promise</span><span class="nv"> </span><span class="s">refund</span><span class="nv"> </span><span class="s">before</span>
+<span class="w">    </span><span class="s">verification&quot;</span>
 <span class="w">  </span><span class="nt">source_id</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">refund_policy_v4_sec_3</span></code></pre></div>
 <p>
 Compression should preserve:</p>
@@ -683,22 +683,22 @@ For production RAG, <a class="term" href="glossary.html#structured-output" data-
 <p>
 Example:</p>
 <div class="code" data-lang="JSON"><pre tabindex="0"><code><span class="p">{</span>
-<span class="w">  </span><span class="nt">"claims"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">  </span><span class="nt">&quot;claims&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
 <span class="w">    </span><span class="p">{</span>
-<span class="w">      </span><span class="nt">"text"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Duplicate charges may be refunded after processor confirmation."</span><span class="p">,</span>
-<span class="w">      </span><span class="nt">"source_id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"refund_policy_v4_sec_3"</span><span class="p">,</span>
-<span class="w">      </span><span class="nt">"supporting_quote"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Duplicate charges may be refunded after processor confirmation."</span>
+<span class="w">      </span><span class="nt">&quot;text&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;Duplicate charges may be refunded after processor confirmation.&quot;</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">&quot;source_id&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;refund_policy_v4_sec_3&quot;</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">&quot;supporting_quote&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;Duplicate charges may be refunded after processor confirmation.&quot;</span>
 <span class="w">    </span><span class="p">},</span>
 <span class="w">    </span><span class="p">{</span>
-<span class="w">      </span><span class="nt">"text"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Refunds above $100 require manager approval."</span><span class="p">,</span>
-<span class="w">      </span><span class="nt">"source_id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"refund_policy_v4_sec_3"</span><span class="p">,</span>
-<span class="w">      </span><span class="nt">"supporting_quote"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Refunds above $100 require manager approval."</span>
+<span class="w">      </span><span class="nt">&quot;text&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;Refunds above $100 require manager approval.&quot;</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">&quot;source_id&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;refund_policy_v4_sec_3&quot;</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">&quot;supporting_quote&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;Refunds above $100 require manager approval.&quot;</span>
 <span class="w">    </span><span class="p">}</span>
 <span class="w">  </span><span class="p">],</span>
-<span class="w">  </span><span class="nt">"missing_evidence"</span><span class="p">:</span><span class="w"> </span><span class="p">[],</span>
-<span class="w">  </span><span class="nt">"unresolved_conflicts"</span><span class="p">:</span><span class="w"> </span><span class="p">[],</span>
-<span class="w">  </span><span class="nt">"answer_status"</span><span class="p">:</span><span class="w"> </span><span class="s2">"answered | insufficient_evidence | conflict_unresolved"</span><span class="p">,</span>
-<span class="w">  </span><span class="nt">"answer"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Refunds follow processor confirmation; above $100 a manager approves."</span>
+<span class="w">  </span><span class="nt">&quot;missing_evidence&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[],</span>
+<span class="w">  </span><span class="nt">&quot;unresolved_conflicts&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[],</span>
+<span class="w">  </span><span class="nt">&quot;answer_status&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;answered | insufficient_evidence | conflict_unresolved&quot;</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">&quot;answer&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;Refunds follow processor confirmation; above $100 a manager approves.&quot;</span>
 <span class="p">}</span></code></pre></div>
 <p>
 The UI can render this as natural language. The system can validate the structure.</p>
@@ -731,20 +731,20 @@ answer_status, answer, in that order.</code></pre></div>
 <p>
 Expected answer:</p>
 <div class="code" data-lang="JSON"><pre tabindex="0"><code><span class="p">{</span>
-<span class="w">  </span><span class="nt">"claims"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">  </span><span class="nt">&quot;claims&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
 <span class="w">    </span><span class="p">{</span>
-<span class="w">      </span><span class="nt">"text"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Duplicate charges may be refunded after processor confirmation."</span><span class="p">,</span>
-<span class="w">      </span><span class="nt">"source_id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"refund_policy_v4_sec_3"</span>
+<span class="w">      </span><span class="nt">&quot;text&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;Duplicate charges may be refunded after processor confirmation.&quot;</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">&quot;source_id&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;refund_policy_v4_sec_3&quot;</span>
 <span class="w">    </span><span class="p">},</span>
 <span class="w">    </span><span class="p">{</span>
-<span class="w">      </span><span class="nt">"text"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Refunds above $100 require manager approval."</span><span class="p">,</span>
-<span class="w">      </span><span class="nt">"source_id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"refund_policy_v4_sec_3"</span>
+<span class="w">      </span><span class="nt">&quot;text&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;Refunds above $100 require manager approval.&quot;</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">&quot;source_id&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;refund_policy_v4_sec_3&quot;</span>
 <span class="w">    </span><span class="p">}</span>
 <span class="w">  </span><span class="p">],</span>
-<span class="w">  </span><span class="nt">"missing_evidence"</span><span class="p">:</span><span class="w"> </span><span class="p">[],</span>
-<span class="w">  </span><span class="nt">"unresolved_conflicts"</span><span class="p">:</span><span class="w"> </span><span class="p">[],</span>
-<span class="w">  </span><span class="nt">"answer_status"</span><span class="p">:</span><span class="w"> </span><span class="s2">"answered"</span><span class="p">,</span>
-<span class="w">  </span><span class="nt">"answer"</span><span class="p">:</span><span class="w"> </span><span class="s2">"No. It needs processor confirmation, and manager approval above $100."</span>
+<span class="w">  </span><span class="nt">&quot;missing_evidence&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[],</span>
+<span class="w">  </span><span class="nt">&quot;unresolved_conflicts&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[],</span>
+<span class="w">  </span><span class="nt">&quot;answer_status&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;answered&quot;</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">&quot;answer&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;No. It needs processor confirmation, and manager approval above $100.&quot;</span>
 <span class="p">}</span></code></pre></div>
 <p>
 The answer is short because the evidence policy did the work.</p>

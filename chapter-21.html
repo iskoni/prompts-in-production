@@ -167,35 +167,35 @@ Most LLM API calls can be understood as a structured request-response exchange:<
 <p>
 A conceptual request includes:</p>
 <div class="code" data-lang="JSON"><pre tabindex="0"><code><span class="p">{</span>
-<span class="w">  </span><span class="nt">"model"</span><span class="p">:</span><span class="w"> </span><span class="s2">"selected_model_profile"</span><span class="p">,</span>
-<span class="w">  </span><span class="nt">"instructions"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">  </span><span class="nt">&quot;model&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;selected_model_profile&quot;</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">&quot;instructions&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
 <span class="w">    </span><span class="p">{</span>
-<span class="w">      </span><span class="nt">"role"</span><span class="p">:</span><span class="w"> </span><span class="s2">"system_or_developer"</span><span class="p">,</span>
-<span class="w">      </span><span class="nt">"content"</span><span class="p">:</span><span class="w"> </span><span class="s2">"stable behaviour and policy"</span>
+<span class="w">      </span><span class="nt">&quot;role&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;system_or_developer&quot;</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">&quot;content&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;stable behaviour and policy&quot;</span>
 <span class="w">    </span><span class="p">}</span>
 <span class="w">  </span><span class="p">],</span>
-<span class="w">  </span><span class="nt">"input"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">  </span><span class="nt">&quot;input&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
 <span class="w">    </span><span class="p">{</span>
-<span class="w">      </span><span class="nt">"role"</span><span class="p">:</span><span class="w"> </span><span class="s2">"user"</span><span class="p">,</span>
-<span class="w">      </span><span class="nt">"content"</span><span class="p">:</span><span class="w"> </span><span class="s2">"current request"</span>
+<span class="w">      </span><span class="nt">&quot;role&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;user&quot;</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">&quot;content&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;current request&quot;</span>
 <span class="w">    </span><span class="p">},</span>
 <span class="w">    </span><span class="p">{</span>
-<span class="w">      </span><span class="nt">"role"</span><span class="p">:</span><span class="w"> </span><span class="s2">"context"</span><span class="p">,</span>
-<span class="w">      </span><span class="nt">"content"</span><span class="p">:</span><span class="w"> </span><span class="s2">"retrieved evidence or runtime state"</span>
+<span class="w">      </span><span class="nt">&quot;role&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;context&quot;</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">&quot;content&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;retrieved evidence or runtime state&quot;</span>
 <span class="w">    </span><span class="p">}</span>
 <span class="w">  </span><span class="p">],</span>
-<span class="w">  </span><span class="nt">"generation"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
-<span class="w">    </span><span class="nt">"temperature"</span><span class="p">:</span><span class="w"> </span><span class="mf">0.2</span><span class="p">,</span>
-<span class="w">    </span><span class="nt">"max_output_tokens"</span><span class="p">:</span><span class="w"> </span><span class="mi">1200</span>
+<span class="w">  </span><span class="nt">&quot;generation&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="nt">&quot;temperature&quot;</span><span class="p">:</span><span class="w"> </span><span class="mf">0.2</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">&quot;max_output_tokens&quot;</span><span class="p">:</span><span class="w"> </span><span class="mi">1200</span>
 <span class="w">  </span><span class="p">},</span>
-<span class="w">  </span><span class="nt">"output_contract"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
-<span class="w">    </span><span class="nt">"type"</span><span class="p">:</span><span class="w"> </span><span class="s2">"json_schema"</span><span class="p">,</span>
-<span class="w">    </span><span class="nt">"schema"</span><span class="p">:</span><span class="w"> </span><span class="p">{}</span>
+<span class="w">  </span><span class="nt">&quot;output_contract&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="nt">&quot;type&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;json_schema&quot;</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">&quot;schema&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{}</span>
 <span class="w">  </span><span class="p">},</span>
-<span class="w">  </span><span class="nt">"tools"</span><span class="p">:</span><span class="w"> </span><span class="p">[],</span>
-<span class="w">  </span><span class="nt">"metadata"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
-<span class="w">    </span><span class="nt">"prompt_version"</span><span class="p">:</span><span class="w"> </span><span class="s2">"ticket_triage.2.3.0"</span><span class="p">,</span>
-<span class="w">    </span><span class="nt">"eval_profile"</span><span class="p">:</span><span class="w"> </span><span class="s2">"production"</span>
+<span class="w">  </span><span class="nt">&quot;tools&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[],</span>
+<span class="w">  </span><span class="nt">&quot;metadata&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="nt">&quot;prompt_version&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;ticket_triage.2.3.0&quot;</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">&quot;eval_profile&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;production&quot;</span>
 <span class="w">  </span><span class="p">}</span>
 <span class="p">}</span></code></pre></div>
 <p>
@@ -258,24 +258,24 @@ This isolates API churn.</p>
 <h2 id="s21-4"><span class="num">21.4</span> A Provider-Neutral Adapter Skeleton<a class="anchor" href="#s21-4" aria-label="Link to this section">#</a></h2>
 <p>
 Provider-neutral design should not mean code-free design. The durable pattern is to define an internal request contract, then map it through adapter classes. The following Python is intentionally centred on standard application concepts rather than SDK-specific method names.</p>
-<div class="code" data-lang="Python"><pre tabindex="0"><code><span class="kn">from</span><span class="w"> </span><span class="nn">__future__</span><span class="w"> </span><span class="kn">import</span> <span class="n">annotations</span>
+<div class="code" data-lang="Python"><pre tabindex="0"><code><span class="kn">from</span> <span class="nn">__future__</span> <span class="kn">import</span> <span class="n">annotations</span>
 
-<span class="kn">from</span><span class="w"> </span><span class="nn">dataclasses</span><span class="w"> </span><span class="kn">import</span> <span class="n">dataclass</span><span class="p">,</span> <span class="n">field</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">Any</span><span class="p">,</span> <span class="n">Callable</span><span class="p">,</span> <span class="n">Iterable</span><span class="p">,</span> <span class="n">Literal</span><span class="p">,</span> <span class="n">Protocol</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">html</span><span class="w"> </span><span class="kn">import</span> <span class="n">escape</span>
-<span class="kn">import</span><span class="w"> </span><span class="nn">json</span>
-<span class="kn">import</span><span class="w"> </span><span class="nn">time</span>
-<span class="kn">import</span><span class="w"> </span><span class="nn">random</span>
-<span class="kn">import</span><span class="w"> </span><span class="nn">re</span>
+<span class="kn">from</span> <span class="nn">dataclasses</span> <span class="kn">import</span> <span class="n">dataclass</span><span class="p">,</span> <span class="n">field</span>
+<span class="kn">from</span> <span class="nn">typing</span> <span class="kn">import</span> <span class="n">Any</span><span class="p">,</span> <span class="n">Callable</span><span class="p">,</span> <span class="n">Iterable</span><span class="p">,</span> <span class="n">Literal</span><span class="p">,</span> <span class="n">Protocol</span>
+<span class="kn">from</span> <span class="nn">html</span> <span class="kn">import</span> <span class="n">escape</span>
+<span class="kn">import</span> <span class="nn">json</span>
+<span class="kn">import</span> <span class="nn">time</span>
+<span class="kn">import</span> <span class="nn">random</span>
+<span class="kn">import</span> <span class="nn">re</span>
 
-<span class="n">Role</span> <span class="o">=</span> <span class="n">Literal</span><span class="p">[</span><span class="s2">"system"</span><span class="p">,</span> <span class="s2">"developer"</span><span class="p">,</span> <span class="s2">"user"</span><span class="p">,</span> <span class="s2">"assistant"</span><span class="p">,</span>
-               <span class="s2">"context"</span><span class="p">,</span> <span class="s2">"tool_result"</span><span class="p">]</span>
+<span class="n">Role</span> <span class="o">=</span> <span class="n">Literal</span><span class="p">[</span><span class="s2">&quot;system&quot;</span><span class="p">,</span> <span class="s2">&quot;developer&quot;</span><span class="p">,</span> <span class="s2">&quot;user&quot;</span><span class="p">,</span> <span class="s2">&quot;assistant&quot;</span><span class="p">,</span>
+               <span class="s2">&quot;context&quot;</span><span class="p">,</span> <span class="s2">&quot;tool_result&quot;</span><span class="p">]</span>
 
 <span class="nd">@dataclass</span>
-<span class="k">class</span><span class="w"> </span><span class="nc">Message</span><span class="p">:</span>
+<span class="k">class</span> <span class="nc">Message</span><span class="p">:</span>
     <span class="n">role</span><span class="p">:</span> <span class="n">Role</span>
     <span class="n">content</span><span class="p">:</span> <span class="nb">str</span>
-    <span class="n">trust</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">"unspecified"</span>
+    <span class="n">trust</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">&quot;unspecified&quot;</span>
     <span class="n">tool_call_id</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>
     <span class="c1"># An assistant turn exactly as one provider sent it, with its tool calls</span>
     <span class="c1"># and any opaque reasoning items. It goes back unchanged, and only there.</span>
@@ -283,27 +283,27 @@ Provider-neutral design should not mean code-free design. The durable pattern is
     <span class="n">native_to</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>
 
 <span class="nd">@dataclass</span>
-<span class="k">class</span><span class="w"> </span><span class="nc">ToolCall</span><span class="p">:</span>
+<span class="k">class</span> <span class="nc">ToolCall</span><span class="p">:</span>
     <span class="nb">id</span><span class="p">:</span> <span class="nb">str</span>
     <span class="n">name</span><span class="p">:</span> <span class="nb">str</span>
     <span class="n">arguments</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Any</span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span>    <span class="c1"># None: not a JSON object</span>
 
 <span class="nd">@dataclass</span>
-<span class="k">class</span><span class="w"> </span><span class="nc">OutputContract</span><span class="p">:</span>
-    <span class="n">kind</span><span class="p">:</span> <span class="n">Literal</span><span class="p">[</span><span class="s2">"text"</span><span class="p">,</span> <span class="s2">"json_schema"</span><span class="p">]</span>
+<span class="k">class</span> <span class="nc">OutputContract</span><span class="p">:</span>
+    <span class="n">kind</span><span class="p">:</span> <span class="n">Literal</span><span class="p">[</span><span class="s2">&quot;text&quot;</span><span class="p">,</span> <span class="s2">&quot;json_schema&quot;</span><span class="p">]</span>
     <span class="n">schema</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Any</span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>
     <span class="n">strict</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span>
 
 <span class="nd">@dataclass</span>
-<span class="k">class</span><span class="w"> </span><span class="nc">LLMRequest</span><span class="p">:</span>
+<span class="k">class</span> <span class="nc">LLMRequest</span><span class="p">:</span>
     <span class="n">model_profile</span><span class="p">:</span> <span class="nb">str</span>
     <span class="n">messages</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="n">Message</span><span class="p">]</span>
     <span class="n">output_contract</span><span class="p">:</span> <span class="n">OutputContract</span> <span class="o">=</span> <span class="n">field</span><span class="p">(</span>
-        <span class="n">default_factory</span><span class="o">=</span><span class="k">lambda</span><span class="p">:</span> <span class="n">OutputContract</span><span class="p">(</span><span class="s2">"text"</span><span class="p">))</span>
+        <span class="n">default_factory</span><span class="o">=</span><span class="k">lambda</span><span class="p">:</span> <span class="n">OutputContract</span><span class="p">(</span><span class="s2">&quot;text&quot;</span><span class="p">))</span>
     <span class="n">max_output_tokens</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">1200</span>
     <span class="c1"># A model that reasons first can be silent for minutes (section 24.9).</span>
     <span class="n">timeout_seconds</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mi">120</span>
-    <span class="c1"># Optional controls. None means "not requested". Several current model</span>
+    <span class="c1"># Optional controls. None means &quot;not requested&quot;. Several current model</span>
     <span class="c1"># families reject sampling settings outright, so there is no safe default.</span>
     <span class="n">temperature</span><span class="p">:</span> <span class="nb">float</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>
     <span class="n">reasoning_effort</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>
@@ -314,119 +314,119 @@ Provider-neutral design should not mean code-free design. The durable pattern is
     <span class="c1"># workflow makes explicitly, not one the adapter makes for it.</span>
     <span class="n">allow_degraded_schema</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span>
     <span class="c1"># None means nobody classified the payload. That is not the same as</span>
-    <span class="c1"># "contains nothing sensitive", and it is refused (section 21.6).</span>
+    <span class="c1"># &quot;contains nothing sensitive&quot;, and it is refused (section 21.6).</span>
     <span class="n">data_classes</span><span class="p">:</span> <span class="nb">frozenset</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>
 
 <span class="nd">@dataclass</span>
-<span class="k">class</span><span class="w"> </span><span class="nc">LLMResponse</span><span class="p">:</span>
+<span class="k">class</span> <span class="nc">LLMResponse</span><span class="p">:</span>
     <span class="n">text</span><span class="p">:</span> <span class="nb">str</span>
     <span class="n">provider</span><span class="p">:</span> <span class="nb">str</span>
     <span class="n">model</span><span class="p">:</span> <span class="nb">str</span>
-    <span class="n">finish_reason</span><span class="p">:</span> <span class="nb">str</span>              <span class="c1"># the provider's own word, for the trace</span>
+    <span class="n">finish_reason</span><span class="p">:</span> <span class="nb">str</span>              <span class="c1"># the provider&#39;s own word, for the trace</span>
     <span class="n">usage</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">int</span><span class="p">]</span>
     <span class="n">raw</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Any</span><span class="p">]</span>
-    <span class="c1"># The application branches on this one. "other" is never a success.</span>
-    <span class="n">status</span><span class="p">:</span> <span class="n">Literal</span><span class="p">[</span><span class="s2">"complete"</span><span class="p">,</span> <span class="s2">"tool_calls"</span><span class="p">,</span> <span class="s2">"truncated"</span><span class="p">,</span> <span class="s2">"refused"</span><span class="p">,</span>
-                    <span class="s2">"other"</span><span class="p">]</span> <span class="o">=</span> <span class="s2">"other"</span>
+    <span class="c1"># The application branches on this one. &quot;other&quot; is never a success.</span>
+    <span class="n">status</span><span class="p">:</span> <span class="n">Literal</span><span class="p">[</span><span class="s2">&quot;complete&quot;</span><span class="p">,</span> <span class="s2">&quot;tool_calls&quot;</span><span class="p">,</span> <span class="s2">&quot;truncated&quot;</span><span class="p">,</span> <span class="s2">&quot;refused&quot;</span><span class="p">,</span>
+                    <span class="s2">&quot;other&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="s2">&quot;other&quot;</span>
     <span class="n">tool_calls</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="n">ToolCall</span><span class="p">]</span> <span class="o">=</span> <span class="n">field</span><span class="p">(</span><span class="n">default_factory</span><span class="o">=</span><span class="nb">list</span><span class="p">)</span>
     <span class="c1"># Append this to the messages before the tool results.</span>
     <span class="n">turn</span><span class="p">:</span> <span class="n">Message</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>
 
-<span class="k">class</span><span class="w"> </span><span class="nc">ProviderError</span><span class="p">(</span><span class="ne">Exception</span><span class="p">):</span>
+<span class="k">class</span> <span class="nc">ProviderError</span><span class="p">(</span><span class="ne">Exception</span><span class="p">):</span>
     <span class="n">retryable</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span>
     <span class="n">retry_after</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">0.0</span>            <span class="c1"># seconds, when the server says so</span>
-    <span class="n">error_class</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">"provider_error"</span>
+    <span class="n">error_class</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">&quot;provider_error&quot;</span>
 
-<span class="k">class</span><span class="w"> </span><span class="nc">RateLimited</span><span class="p">(</span><span class="n">ProviderError</span><span class="p">):</span>
+<span class="k">class</span> <span class="nc">RateLimited</span><span class="p">(</span><span class="n">ProviderError</span><span class="p">):</span>
     <span class="n">retryable</span> <span class="o">=</span> <span class="kc">True</span>
-    <span class="n">error_class</span> <span class="o">=</span> <span class="s2">"rate_limit"</span>
+    <span class="n">error_class</span> <span class="o">=</span> <span class="s2">&quot;rate_limit&quot;</span>
 
-<span class="k">class</span><span class="w"> </span><span class="nc">ProviderUnavailable</span><span class="p">(</span><span class="n">ProviderError</span><span class="p">):</span>
+<span class="k">class</span> <span class="nc">ProviderUnavailable</span><span class="p">(</span><span class="n">ProviderError</span><span class="p">):</span>
     <span class="n">retryable</span> <span class="o">=</span> <span class="kc">True</span>
-    <span class="n">error_class</span> <span class="o">=</span> <span class="s2">"provider_unavailable"</span>
+    <span class="n">error_class</span> <span class="o">=</span> <span class="s2">&quot;provider_unavailable&quot;</span>
 
-<span class="k">class</span><span class="w"> </span><span class="nc">BadRequest</span><span class="p">(</span><span class="n">ProviderError</span><span class="p">):</span>
+<span class="k">class</span> <span class="nc">BadRequest</span><span class="p">(</span><span class="n">ProviderError</span><span class="p">):</span>
     <span class="n">retryable</span> <span class="o">=</span> <span class="kc">False</span>
-    <span class="n">error_class</span> <span class="o">=</span> <span class="s2">"bad_request"</span>
+    <span class="n">error_class</span> <span class="o">=</span> <span class="s2">&quot;bad_request&quot;</span>
 
-<span class="k">class</span><span class="w"> </span><span class="nc">ProviderMisconfigured</span><span class="p">(</span><span class="n">ProviderError</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">"""Key, address, model name or payment: our fault, at one provider."""</span>
+<span class="k">class</span> <span class="nc">ProviderMisconfigured</span><span class="p">(</span><span class="n">ProviderError</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Key, address, model name or payment: our fault, at one provider.&quot;&quot;&quot;</span>
     <span class="n">retryable</span> <span class="o">=</span> <span class="kc">False</span>
-    <span class="n">error_class</span> <span class="o">=</span> <span class="s2">"provider_misconfigured"</span>
+    <span class="n">error_class</span> <span class="o">=</span> <span class="s2">&quot;provider_misconfigured&quot;</span>
 
-<span class="k">class</span><span class="w"> </span><span class="nc">UnsupportedProviderFeature</span><span class="p">(</span><span class="n">ProviderError</span><span class="p">):</span>
+<span class="k">class</span> <span class="nc">UnsupportedProviderFeature</span><span class="p">(</span><span class="n">ProviderError</span><span class="p">):</span>
     <span class="n">retryable</span> <span class="o">=</span> <span class="kc">False</span>
-    <span class="n">error_class</span> <span class="o">=</span> <span class="s2">"unsupported_provider_feature"</span>
+    <span class="n">error_class</span> <span class="o">=</span> <span class="s2">&quot;unsupported_provider_feature&quot;</span>
 
-<span class="k">class</span><span class="w"> </span><span class="nc">DataBoundaryViolation</span><span class="p">(</span><span class="n">ProviderError</span><span class="p">):</span>
+<span class="k">class</span> <span class="nc">DataBoundaryViolation</span><span class="p">(</span><span class="n">ProviderError</span><span class="p">):</span>
     <span class="n">retryable</span> <span class="o">=</span> <span class="kc">False</span>
-    <span class="n">error_class</span> <span class="o">=</span> <span class="s2">"data_boundary_violation"</span>
+    <span class="n">error_class</span> <span class="o">=</span> <span class="s2">&quot;data_boundary_violation&quot;</span>
 
-<span class="k">class</span><span class="w"> </span><span class="nc">LLMProviderAdapter</span><span class="p">(</span><span class="n">Protocol</span><span class="p">):</span>
+<span class="k">class</span> <span class="nc">LLMProviderAdapter</span><span class="p">(</span><span class="n">Protocol</span><span class="p">):</span>
     <span class="n">provider_name</span><span class="p">:</span> <span class="nb">str</span>
     <span class="n">approved_data_classes</span><span class="p">:</span> <span class="nb">frozenset</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span>
 
-    <span class="k">def</span><span class="w"> </span><span class="nf">complete</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">request</span><span class="p">:</span> <span class="n">LLMRequest</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">LLMResponse</span><span class="p">:</span>
+    <span class="k">def</span> <span class="nf">complete</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">request</span><span class="p">:</span> <span class="n">LLMRequest</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">LLMResponse</span><span class="p">:</span>
         <span class="o">...</span>
 
-<span class="k">def</span><span class="w"> </span><span class="nf">resolve_model</span><span class="p">(</span><span class="n">model_map</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">str</span><span class="p">],</span> <span class="n">profile</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
+<span class="k">def</span> <span class="nf">resolve_model</span><span class="p">(</span><span class="n">model_map</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">str</span><span class="p">],</span> <span class="n">profile</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
                   <span class="n">provider_name</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
     <span class="k">if</span> <span class="n">profile</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">model_map</span><span class="p">:</span>
         <span class="k">raise</span> <span class="n">UnsupportedProviderFeature</span><span class="p">(</span>
-            <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">provider_name</span><span class="si">}</span><span class="s2"> has no model for profile </span><span class="si">{</span><span class="n">profile</span><span class="si">!r}</span><span class="s2">"</span><span class="p">)</span>
+            <span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">provider_name</span><span class="si">}</span><span class="s2"> has no model for profile </span><span class="si">{</span><span class="n">profile</span><span class="si">!r}</span><span class="s2">&quot;</span><span class="p">)</span>
     <span class="k">return</span> <span class="n">model_map</span><span class="p">[</span><span class="n">profile</span><span class="p">]</span>
 
-<span class="k">def</span><span class="w"> </span><span class="nf">optional_fields</span><span class="p">(</span><span class="n">request</span><span class="p">:</span> <span class="n">LLMRequest</span><span class="p">,</span> <span class="n">provider_name</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
+<span class="k">def</span> <span class="nf">optional_fields</span><span class="p">(</span><span class="n">request</span><span class="p">:</span> <span class="n">LLMRequest</span><span class="p">,</span> <span class="n">provider_name</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
                     <span class="n">supported</span><span class="p">:</span> <span class="nb">frozenset</span><span class="p">[</span><span class="nb">str</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Any</span><span class="p">]:</span>
-<span class="w">    </span><span class="sd">"""Return the optional controls to send, or refuse the ones we cannot."""</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Return the optional controls to send, or refuse the ones we cannot.&quot;&quot;&quot;</span>
     <span class="n">wanted</span> <span class="o">=</span> <span class="p">{</span>
         <span class="n">name</span><span class="p">:</span> <span class="n">value</span> <span class="k">for</span> <span class="n">name</span><span class="p">,</span> <span class="n">value</span> <span class="ow">in</span> <span class="p">(</span>
-            <span class="p">(</span><span class="s2">"temperature"</span><span class="p">,</span> <span class="n">request</span><span class="o">.</span><span class="n">temperature</span><span class="p">),</span>
-            <span class="p">(</span><span class="s2">"reasoning_effort"</span><span class="p">,</span> <span class="n">request</span><span class="o">.</span><span class="n">reasoning_effort</span><span class="p">),</span>
-            <span class="p">(</span><span class="s2">"tools"</span><span class="p">,</span> <span class="n">request</span><span class="o">.</span><span class="n">tools</span> <span class="ow">or</span> <span class="kc">None</span><span class="p">),</span>
+            <span class="p">(</span><span class="s2">&quot;temperature&quot;</span><span class="p">,</span> <span class="n">request</span><span class="o">.</span><span class="n">temperature</span><span class="p">),</span>
+            <span class="p">(</span><span class="s2">&quot;reasoning_effort&quot;</span><span class="p">,</span> <span class="n">request</span><span class="o">.</span><span class="n">reasoning_effort</span><span class="p">),</span>
+            <span class="p">(</span><span class="s2">&quot;tools&quot;</span><span class="p">,</span> <span class="n">request</span><span class="o">.</span><span class="n">tools</span> <span class="ow">or</span> <span class="kc">None</span><span class="p">),</span>
         <span class="p">)</span> <span class="k">if</span> <span class="n">value</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span>
     <span class="p">}</span>
     <span class="n">missing</span> <span class="o">=</span> <span class="nb">sorted</span><span class="p">(</span><span class="nb">set</span><span class="p">(</span><span class="n">wanted</span><span class="p">)</span> <span class="o">-</span> <span class="n">supported</span><span class="p">)</span>
     <span class="k">if</span> <span class="n">missing</span><span class="p">:</span>
         <span class="k">raise</span> <span class="n">UnsupportedProviderFeature</span><span class="p">(</span>
-            <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">provider_name</span><span class="si">}</span><span class="s2"> does not support </span><span class="si">{</span><span class="n">missing</span><span class="si">}</span><span class="s2"> for this model"</span><span class="p">)</span>
+            <span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">provider_name</span><span class="si">}</span><span class="s2"> does not support </span><span class="si">{</span><span class="n">missing</span><span class="si">}</span><span class="s2"> for this model&quot;</span><span class="p">)</span>
     <span class="k">return</span> <span class="n">wanted</span>
 
-<span class="k">def</span><span class="w"> </span><span class="nf">wrap_evidence</span><span class="p">(</span><span class="n">message</span><span class="p">:</span> <span class="n">Message</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
-<span class="w">    </span><span class="sd">"""Delimit untrusted content so that it cannot close its own wrapper.</span>
+<span class="k">def</span> <span class="nf">wrap_evidence</span><span class="p">(</span><span class="n">message</span><span class="p">:</span> <span class="n">Message</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Delimit untrusted content so that it cannot close its own wrapper.</span>
 
 <span class="sd">    Escaping is what makes the tag a boundary (section 37.7). Without it, a</span>
 <span class="sd">    document containing a closing tag writes its own structure.</span>
-<span class="sd">    """</span>
-    <span class="n">call</span> <span class="o">=</span> <span class="sa">f</span><span class="s1">' call="</span><span class="si">{</span><span class="n">message</span><span class="o">.</span><span class="n">tool_call_id</span><span class="si">}</span><span class="s1">"'</span> <span class="k">if</span> <span class="n">message</span><span class="o">.</span><span class="n">tool_call_id</span> <span class="k">else</span> <span class="s2">""</span>
-    <span class="k">return</span> <span class="p">(</span><span class="sa">f</span><span class="s1">'&lt;</span><span class="si">{</span><span class="n">message</span><span class="o">.</span><span class="n">role</span><span class="si">}</span><span class="s1"> trust="</span><span class="si">{</span><span class="n">message</span><span class="o">.</span><span class="n">trust</span><span class="si">}</span><span class="s1">"</span><span class="si">{</span><span class="n">call</span><span class="si">}</span><span class="s1">&gt;</span><span class="se">\n</span><span class="s1">'</span>
-            <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">escape</span><span class="p">(</span><span class="n">message</span><span class="o">.</span><span class="n">content</span><span class="p">,</span><span class="w"> </span><span class="n">quote</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span><span class="si">}</span><span class="se">\n</span><span class="s2">&lt;/</span><span class="si">{</span><span class="n">message</span><span class="o">.</span><span class="n">role</span><span class="si">}</span><span class="s2">&gt;"</span><span class="p">)</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="n">call</span> <span class="o">=</span> <span class="sa">f</span><span class="s1">&#39; call=&quot;</span><span class="si">{</span><span class="n">message</span><span class="o">.</span><span class="n">tool_call_id</span><span class="si">}</span><span class="s1">&quot;&#39;</span> <span class="k">if</span> <span class="n">message</span><span class="o">.</span><span class="n">tool_call_id</span> <span class="k">else</span> <span class="s2">&quot;&quot;</span>
+    <span class="k">return</span> <span class="p">(</span><span class="sa">f</span><span class="s1">&#39;&lt;</span><span class="si">{</span><span class="n">message</span><span class="o">.</span><span class="n">role</span><span class="si">}</span><span class="s1"> trust=&quot;</span><span class="si">{</span><span class="n">message</span><span class="o">.</span><span class="n">trust</span><span class="si">}</span><span class="s1">&quot;</span><span class="si">{</span><span class="n">call</span><span class="si">}</span><span class="s1">&gt;</span><span class="se">\n</span><span class="s1">&#39;</span>
+            <span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">escape</span><span class="p">(</span><span class="n">message</span><span class="o">.</span><span class="n">content</span><span class="p">,</span><span class="w"> </span><span class="n">quote</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span><span class="si">}</span><span class="se">\n</span><span class="s2">&lt;/</span><span class="si">{</span><span class="n">message</span><span class="o">.</span><span class="n">role</span><span class="si">}</span><span class="s2">&gt;&quot;</span><span class="p">)</span>
 
-<span class="k">def</span><span class="w"> </span><span class="nf">plain_text</span><span class="p">(</span><span class="n">message</span><span class="p">:</span> <span class="n">Message</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
-<span class="w">    </span><span class="sd">"""User text may contain anything except our own wrapper tags.</span>
+<span class="k">def</span> <span class="nf">plain_text</span><span class="p">(</span><span class="n">message</span><span class="p">:</span> <span class="n">Message</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;User text may contain anything except our own wrapper tags.</span>
 
 <span class="sd">    Otherwise a user could type a tool result and have it believed.</span>
-<span class="sd">    """</span>
-    <span class="k">if</span> <span class="n">message</span><span class="o">.</span><span class="n">role</span> <span class="o">!=</span> <span class="s2">"user"</span><span class="p">:</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="k">if</span> <span class="n">message</span><span class="o">.</span><span class="n">role</span> <span class="o">!=</span> <span class="s2">&quot;user&quot;</span><span class="p">:</span>
         <span class="k">return</span> <span class="n">message</span><span class="o">.</span><span class="n">content</span>
-    <span class="k">return</span> <span class="n">re</span><span class="o">.</span><span class="n">sub</span><span class="p">(</span><span class="sa">r</span><span class="s2">"&lt;(?=\s*/?\s*(context|tool_result)\b)"</span><span class="p">,</span> <span class="s2">"&amp;lt;"</span><span class="p">,</span>
+    <span class="k">return</span> <span class="n">re</span><span class="o">.</span><span class="n">sub</span><span class="p">(</span><span class="sa">r</span><span class="s2">&quot;&lt;(?=\s*/?\s*(context|tool_result)\b)&quot;</span><span class="p">,</span> <span class="s2">&quot;&amp;lt;&quot;</span><span class="p">,</span>
                   <span class="n">message</span><span class="o">.</span><span class="n">content</span><span class="p">,</span> <span class="n">flags</span><span class="o">=</span><span class="n">re</span><span class="o">.</span><span class="n">IGNORECASE</span><span class="p">)</span>
 
-<span class="k">def</span><span class="w"> </span><span class="nf">require_call_id</span><span class="p">(</span><span class="n">message</span><span class="p">:</span> <span class="n">Message</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-<span class="w">    </span><span class="sd">"""Turn a provider-side rejection into a local, named error."""</span>
-    <span class="k">if</span> <span class="n">message</span><span class="o">.</span><span class="n">role</span> <span class="o">==</span> <span class="s2">"tool_result"</span> <span class="ow">and</span> <span class="ow">not</span> <span class="n">message</span><span class="o">.</span><span class="n">tool_call_id</span><span class="p">:</span>
-        <span class="k">raise</span> <span class="n">BadRequest</span><span class="p">(</span><span class="s2">"tool_result message is missing tool_call_id; "</span>
-                         <span class="s2">"it cannot be matched to the call it answers"</span><span class="p">)</span>
+<span class="k">def</span> <span class="nf">require_call_id</span><span class="p">(</span><span class="n">message</span><span class="p">:</span> <span class="n">Message</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Turn a provider-side rejection into a local, named error.&quot;&quot;&quot;</span>
+    <span class="k">if</span> <span class="n">message</span><span class="o">.</span><span class="n">role</span> <span class="o">==</span> <span class="s2">&quot;tool_result&quot;</span> <span class="ow">and</span> <span class="ow">not</span> <span class="n">message</span><span class="o">.</span><span class="n">tool_call_id</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="n">BadRequest</span><span class="p">(</span><span class="s2">&quot;tool_result message is missing tool_call_id; &quot;</span>
+                         <span class="s2">&quot;it cannot be matched to the call it answers&quot;</span><span class="p">)</span>
 
-<span class="k">def</span><span class="w"> </span><span class="nf">require_same_provider</span><span class="p">(</span><span class="n">message</span><span class="p">:</span> <span class="n">Message</span><span class="p">,</span> <span class="n">provider_name</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-<span class="w">    </span><span class="sd">"""A provider's own items mean nothing to another provider."""</span>
+<span class="k">def</span> <span class="nf">require_same_provider</span><span class="p">(</span><span class="n">message</span><span class="p">:</span> <span class="n">Message</span><span class="p">,</span> <span class="n">provider_name</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;A provider&#39;s own items mean nothing to another provider.&quot;&quot;&quot;</span>
     <span class="k">if</span> <span class="n">message</span><span class="o">.</span><span class="n">native</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="ow">and</span> <span class="n">message</span><span class="o">.</span><span class="n">native_to</span> <span class="o">!=</span> <span class="n">provider_name</span><span class="p">:</span>
         <span class="k">raise</span> <span class="n">UnsupportedProviderFeature</span><span class="p">(</span>
-            <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">provider_name</span><span class="si">}</span><span class="s2"> cannot continue a turn that belongs to "</span>
-            <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">message</span><span class="o">.</span><span class="n">native_to</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+            <span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">provider_name</span><span class="si">}</span><span class="s2"> cannot continue a turn that belongs to &quot;</span>
+            <span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">message</span><span class="o">.</span><span class="n">native_to</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
 
-<span class="k">def</span><span class="w"> </span><span class="nf">parse_arguments</span><span class="p">(</span><span class="n">value</span><span class="p">:</span> <span class="n">Any</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Any</span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span><span class="p">:</span>
-<span class="w">    </span><span class="sd">"""Tool arguments arrive as an object or as text that may not parse."""</span>
+<span class="k">def</span> <span class="nf">parse_arguments</span><span class="p">(</span><span class="n">value</span><span class="p">:</span> <span class="n">Any</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Any</span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Tool arguments arrive as an object or as text that may not parse.&quot;&quot;&quot;</span>
     <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">value</span><span class="p">,</span> <span class="nb">str</span><span class="p">):</span>
         <span class="k">try</span><span class="p">:</span>
             <span class="n">value</span> <span class="o">=</span> <span class="n">json</span><span class="o">.</span><span class="n">loads</span><span class="p">(</span><span class="n">value</span><span class="p">)</span>
@@ -438,73 +438,73 @@ Provider-neutral design should not mean code-free design. The durable pattern is
 <span class="c1"># are OSErrors. Add the base class of your own client if it differs.</span>
 <span class="n">TRANSPORT_ERRORS</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">type</span><span class="p">[</span><span class="ne">Exception</span><span class="p">],</span> <span class="o">...</span><span class="p">]</span> <span class="o">=</span> <span class="p">(</span><span class="ne">OSError</span><span class="p">,)</span>
 
-<span class="k">def</span><span class="w"> </span><span class="nf">send</span><span class="p">(</span><span class="n">http_client</span><span class="p">,</span> <span class="n">url</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">headers</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">str</span><span class="p">],</span>
+<span class="k">def</span> <span class="nf">send</span><span class="p">(</span><span class="n">http_client</span><span class="p">,</span> <span class="n">url</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">headers</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">str</span><span class="p">],</span>
          <span class="n">payload</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Any</span><span class="p">],</span> <span class="n">timeout</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span>
          <span class="n">read</span><span class="p">:</span> <span class="n">Callable</span><span class="p">[[</span><span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Any</span><span class="p">]],</span> <span class="n">LLMResponse</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="n">LLMResponse</span><span class="p">:</span>
-<span class="w">    </span><span class="sd">"""Post, read the reply, and give every failure one of our classes."""</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Post, read the reply, and give every failure one of our classes.&quot;&quot;&quot;</span>
     <span class="k">try</span><span class="p">:</span>
         <span class="n">response</span> <span class="o">=</span> <span class="n">http_client</span><span class="o">.</span><span class="n">post</span><span class="p">(</span><span class="n">url</span><span class="p">,</span> <span class="n">headers</span><span class="o">=</span><span class="n">headers</span><span class="p">,</span> <span class="n">json</span><span class="o">=</span><span class="n">payload</span><span class="p">,</span>
                                     <span class="n">timeout</span><span class="o">=</span><span class="n">timeout</span><span class="p">)</span>
     <span class="k">except</span> <span class="n">TRANSPORT_ERRORS</span> <span class="k">as</span> <span class="n">exc</span><span class="p">:</span>
-        <span class="k">raise</span> <span class="n">ProviderUnavailable</span><span class="p">(</span><span class="sa">f</span><span class="s2">"no response: </span><span class="si">{</span><span class="n">exc</span><span class="si">!r}</span><span class="s2">"</span><span class="p">)</span> <span class="kn">from</span><span class="w"> </span><span class="nn">exc</span>
+        <span class="k">raise</span> <span class="n">ProviderUnavailable</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;no response: </span><span class="si">{</span><span class="n">exc</span><span class="si">!r}</span><span class="s2">&quot;</span><span class="p">)</span> <span class="kn">from</span> <span class="nn">exc</span>
 
     <span class="n">code</span> <span class="o">=</span> <span class="n">response</span><span class="o">.</span><span class="n">status_code</span>
     <span class="k">if</span> <span class="mi">200</span> <span class="o">&lt;=</span> <span class="n">code</span> <span class="o">&lt;</span> <span class="mi">300</span><span class="p">:</span>
         <span class="k">try</span><span class="p">:</span>
             <span class="k">return</span> <span class="n">read</span><span class="p">(</span><span class="n">response</span><span class="o">.</span><span class="n">json</span><span class="p">())</span>
         <span class="k">except</span> <span class="p">(</span><span class="ne">ValueError</span><span class="p">,</span> <span class="ne">LookupError</span><span class="p">,</span> <span class="ne">TypeError</span><span class="p">,</span> <span class="ne">AttributeError</span><span class="p">)</span> <span class="k">as</span> <span class="n">exc</span><span class="p">:</span>
-            <span class="c1"># A proxy's HTML page, or a body without the promised fields.</span>
-            <span class="k">raise</span> <span class="n">ProviderUnavailable</span><span class="p">(</span><span class="sa">f</span><span class="s2">"malformed reply: </span><span class="si">{</span><span class="n">exc</span><span class="si">!r}</span><span class="s2">"</span><span class="p">)</span> <span class="kn">from</span><span class="w"> </span><span class="nn">exc</span>
+            <span class="c1"># A proxy&#39;s HTML page, or a body without the promised fields.</span>
+            <span class="k">raise</span> <span class="n">ProviderUnavailable</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;malformed reply: </span><span class="si">{</span><span class="n">exc</span><span class="si">!r}</span><span class="s2">&quot;</span><span class="p">)</span> <span class="kn">from</span> <span class="nn">exc</span>
     <span class="k">if</span> <span class="n">code</span> <span class="o">==</span> <span class="mi">429</span><span class="p">:</span>
-        <span class="n">error</span><span class="p">:</span> <span class="n">ProviderError</span> <span class="o">=</span> <span class="n">RateLimited</span><span class="p">(</span><span class="s2">"provider rate limit"</span><span class="p">)</span>
+        <span class="n">error</span><span class="p">:</span> <span class="n">ProviderError</span> <span class="o">=</span> <span class="n">RateLimited</span><span class="p">(</span><span class="s2">&quot;provider rate limit&quot;</span><span class="p">)</span>
     <span class="k">elif</span> <span class="n">code</span> <span class="o">==</span> <span class="mi">408</span> <span class="ow">or</span> <span class="n">code</span> <span class="o">&gt;=</span> <span class="mi">500</span><span class="p">:</span>
         <span class="c1"># Not a list of known codes: providers add their own, such as 529.</span>
-        <span class="n">error</span> <span class="o">=</span> <span class="n">ProviderUnavailable</span><span class="p">(</span><span class="sa">f</span><span class="s2">"provider returned </span><span class="si">{</span><span class="n">code</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+        <span class="n">error</span> <span class="o">=</span> <span class="n">ProviderUnavailable</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;provider returned </span><span class="si">{</span><span class="n">code</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
     <span class="k">elif</span> <span class="n">code</span> <span class="o">&lt;</span> <span class="mi">400</span> <span class="ow">or</span> <span class="n">code</span> <span class="ow">in</span> <span class="p">(</span><span class="mi">401</span><span class="p">,</span> <span class="mi">402</span><span class="p">,</span> <span class="mi">403</span><span class="p">,</span> <span class="mi">404</span><span class="p">):</span>
-        <span class="n">error</span> <span class="o">=</span> <span class="n">ProviderMisconfigured</span><span class="p">(</span><span class="sa">f</span><span class="s2">"provider returned </span><span class="si">{</span><span class="n">code</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+        <span class="n">error</span> <span class="o">=</span> <span class="n">ProviderMisconfigured</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;provider returned </span><span class="si">{</span><span class="n">code</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
     <span class="k">else</span><span class="p">:</span>
-        <span class="n">error</span> <span class="o">=</span> <span class="n">BadRequest</span><span class="p">(</span><span class="sa">f</span><span class="s2">"provider rejected request: </span><span class="si">{</span><span class="n">response</span><span class="o">.</span><span class="n">text</span><span class="p">[:</span><span class="mi">500</span><span class="p">]</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+        <span class="n">error</span> <span class="o">=</span> <span class="n">BadRequest</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;provider rejected request: </span><span class="si">{</span><span class="n">response</span><span class="o">.</span><span class="n">text</span><span class="p">[:</span><span class="mi">500</span><span class="p">]</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
     <span class="k">try</span><span class="p">:</span>
-        <span class="n">wait</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">response</span><span class="o">.</span><span class="n">headers</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"retry-after"</span><span class="p">,</span> <span class="mi">0</span><span class="p">))</span>
-        <span class="k">if</span> <span class="mi">0</span> <span class="o">&lt;=</span> <span class="n">wait</span> <span class="o">&lt;</span> <span class="nb">float</span><span class="p">(</span><span class="s2">"inf"</span><span class="p">):</span>
+        <span class="n">wait</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">response</span><span class="o">.</span><span class="n">headers</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;retry-after&quot;</span><span class="p">,</span> <span class="mi">0</span><span class="p">))</span>
+        <span class="k">if</span> <span class="mi">0</span> <span class="o">&lt;=</span> <span class="n">wait</span> <span class="o">&lt;</span> <span class="nb">float</span><span class="p">(</span><span class="s2">&quot;inf&quot;</span><span class="p">):</span>
             <span class="n">error</span><span class="o">.</span><span class="n">retry_after</span> <span class="o">=</span> <span class="n">wait</span>
     <span class="k">except</span> <span class="ne">ValueError</span><span class="p">:</span>
         <span class="k">pass</span>                            <span class="c1"># the header may also hold a date</span>
     <span class="k">raise</span> <span class="n">error</span></code></pre></div>
 <p>
 The adapters translate this internal shape into provider payloads:</p>
-<div class="code" data-lang="Python"><pre tabindex="0"><code><span class="k">class</span><span class="w"> </span><span class="nc">ChatMessagesAdapter</span><span class="p">:</span>
-<span class="w">    </span><span class="sd">"""Maps the internal contract onto a chat-completions-shaped API.</span>
+<div class="code" data-lang="Python"><pre tabindex="0"><code><span class="k">class</span> <span class="nc">ChatMessagesAdapter</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Maps the internal contract onto a chat-completions-shaped API.</span>
 
 <span class="sd">    Field names differ per provider - one calls the output cap `max_tokens`,</span>
 <span class="sd">    another `max_output_tokens`, another something else again. Translating</span>
-<span class="sd">    those names is precisely the adapter's job, so they are kept in one</span>
+<span class="sd">    those names is precisely the adapter&#39;s job, so they are kept in one</span>
 <span class="sd">    table rather than scattered through the request builder.</span>
-<span class="sd">    """</span>
+<span class="sd">    &quot;&quot;&quot;</span>
 
-    <span class="n">provider_name</span> <span class="o">=</span> <span class="s2">"chat_messages"</span>
+    <span class="n">provider_name</span> <span class="o">=</span> <span class="s2">&quot;chat_messages&quot;</span>
 
-    <span class="n">STATUS</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"stop"</span><span class="p">:</span> <span class="s2">"complete"</span><span class="p">,</span> <span class="s2">"tool_calls"</span><span class="p">:</span> <span class="s2">"tool_calls"</span><span class="p">,</span>
-              <span class="s2">"length"</span><span class="p">:</span> <span class="s2">"truncated"</span><span class="p">,</span> <span class="s2">"content_filter"</span><span class="p">:</span> <span class="s2">"refused"</span><span class="p">}</span>
+    <span class="n">STATUS</span> <span class="o">=</span> <span class="p">{</span><span class="s2">&quot;stop&quot;</span><span class="p">:</span> <span class="s2">&quot;complete&quot;</span><span class="p">,</span> <span class="s2">&quot;tool_calls&quot;</span><span class="p">:</span> <span class="s2">&quot;tool_calls&quot;</span><span class="p">,</span>
+              <span class="s2">&quot;length&quot;</span><span class="p">:</span> <span class="s2">&quot;truncated&quot;</span><span class="p">,</span> <span class="s2">&quot;content_filter&quot;</span><span class="p">:</span> <span class="s2">&quot;refused&quot;</span><span class="p">}</span>
 
     <span class="c1"># Field names move. What does not move is that an output cap is a budget,</span>
     <span class="c1"># and on model families that reason before answering it also covers tokens</span>
     <span class="c1"># the user never sees - so a cap sized to the visible answer truncates.</span>
     <span class="n">FIELD_NAMES</span> <span class="o">=</span> <span class="p">{</span>
-        <span class="s2">"messages"</span><span class="p">:</span> <span class="s2">"messages"</span><span class="p">,</span>
-        <span class="s2">"output_cap"</span><span class="p">:</span> <span class="s2">"max_tokens"</span><span class="p">,</span>
+        <span class="s2">&quot;messages&quot;</span><span class="p">:</span> <span class="s2">&quot;messages&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;output_cap&quot;</span><span class="p">:</span> <span class="s2">&quot;max_tokens&quot;</span><span class="p">,</span>
     <span class="p">}</span>
 
     <span class="n">ROLE_MAP</span> <span class="o">=</span> <span class="p">{</span>
-        <span class="s2">"system"</span><span class="p">:</span> <span class="s2">"system"</span><span class="p">,</span>
-        <span class="s2">"developer"</span><span class="p">:</span> <span class="s2">"system"</span><span class="p">,</span>
-        <span class="s2">"user"</span><span class="p">:</span> <span class="s2">"user"</span><span class="p">,</span>
-        <span class="s2">"assistant"</span><span class="p">:</span> <span class="s2">"assistant"</span><span class="p">,</span>
-        <span class="s2">"context"</span><span class="p">:</span> <span class="s2">"user"</span><span class="p">,</span>  <span class="c1"># lossy: _render keeps the trust label</span>
-        <span class="s2">"tool_result"</span><span class="p">:</span> <span class="s2">"tool"</span><span class="p">,</span>
+        <span class="s2">&quot;system&quot;</span><span class="p">:</span> <span class="s2">&quot;system&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;developer&quot;</span><span class="p">:</span> <span class="s2">&quot;system&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;user&quot;</span><span class="p">:</span> <span class="s2">&quot;user&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;assistant&quot;</span><span class="p">:</span> <span class="s2">&quot;assistant&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;context&quot;</span><span class="p">:</span> <span class="s2">&quot;user&quot;</span><span class="p">,</span>  <span class="c1"># lossy: _render keeps the trust label</span>
+        <span class="s2">&quot;tool_result&quot;</span><span class="p">:</span> <span class="s2">&quot;tool&quot;</span><span class="p">,</span>
     <span class="p">}</span>
 
-    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">http_client</span><span class="p">,</span> <span class="n">endpoint</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">api_key</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
+    <span class="k">def</span> <span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">http_client</span><span class="p">,</span> <span class="n">endpoint</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">api_key</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
                  <span class="n">model_map</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">str</span><span class="p">],</span>
                  <span class="n">supports</span><span class="p">:</span> <span class="nb">frozenset</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="nb">frozenset</span><span class="p">(),</span>
                  <span class="n">approved_data_classes</span><span class="p">:</span> <span class="nb">frozenset</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="nb">frozenset</span><span class="p">()):</span>
@@ -515,79 +515,79 @@ The adapters translate this internal shape into provider payloads:</p>
         <span class="bp">self</span><span class="o">.</span><span class="n">model_map</span> <span class="o">=</span> <span class="n">model_map</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">approved_data_classes</span> <span class="o">=</span> <span class="n">approved_data_classes</span>
 
-    <span class="k">def</span><span class="w"> </span><span class="nf">complete</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">request</span><span class="p">:</span> <span class="n">LLMRequest</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">LLMResponse</span><span class="p">:</span>
+    <span class="k">def</span> <span class="nf">complete</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">request</span><span class="p">:</span> <span class="n">LLMRequest</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">LLMResponse</span><span class="p">:</span>
         <span class="n">f</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">FIELD_NAMES</span>
         <span class="n">payload</span> <span class="o">=</span> <span class="p">{</span>
-            <span class="s2">"model"</span><span class="p">:</span> <span class="n">resolve_model</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">model_map</span><span class="p">,</span> <span class="n">request</span><span class="o">.</span><span class="n">model_profile</span><span class="p">,</span>
+            <span class="s2">&quot;model&quot;</span><span class="p">:</span> <span class="n">resolve_model</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">model_map</span><span class="p">,</span> <span class="n">request</span><span class="o">.</span><span class="n">model_profile</span><span class="p">,</span>
                                    <span class="bp">self</span><span class="o">.</span><span class="n">provider_name</span><span class="p">),</span>
-            <span class="n">f</span><span class="p">[</span><span class="s2">"messages"</span><span class="p">]:</span> <span class="p">[</span><span class="bp">self</span><span class="o">.</span><span class="n">_render</span><span class="p">(</span><span class="n">m</span><span class="p">)</span> <span class="k">for</span> <span class="n">m</span> <span class="ow">in</span> <span class="n">request</span><span class="o">.</span><span class="n">messages</span><span class="p">],</span>
-            <span class="n">f</span><span class="p">[</span><span class="s2">"output_cap"</span><span class="p">]:</span> <span class="n">request</span><span class="o">.</span><span class="n">max_output_tokens</span><span class="p">,</span>
-            <span class="s2">"metadata"</span><span class="p">:</span> <span class="n">request</span><span class="o">.</span><span class="n">metadata</span><span class="p">,</span>
+            <span class="n">f</span><span class="p">[</span><span class="s2">&quot;messages&quot;</span><span class="p">]:</span> <span class="p">[</span><span class="bp">self</span><span class="o">.</span><span class="n">_render</span><span class="p">(</span><span class="n">m</span><span class="p">)</span> <span class="k">for</span> <span class="n">m</span> <span class="ow">in</span> <span class="n">request</span><span class="o">.</span><span class="n">messages</span><span class="p">],</span>
+            <span class="n">f</span><span class="p">[</span><span class="s2">&quot;output_cap&quot;</span><span class="p">]:</span> <span class="n">request</span><span class="o">.</span><span class="n">max_output_tokens</span><span class="p">,</span>
+            <span class="s2">&quot;metadata&quot;</span><span class="p">:</span> <span class="n">request</span><span class="o">.</span><span class="n">metadata</span><span class="p">,</span>
             <span class="o">**</span><span class="n">optional_fields</span><span class="p">(</span><span class="n">request</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">provider_name</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">supports</span><span class="p">),</span>
         <span class="p">}</span>
 
-        <span class="k">if</span> <span class="n">request</span><span class="o">.</span><span class="n">output_contract</span><span class="o">.</span><span class="n">kind</span> <span class="o">==</span> <span class="s2">"json_schema"</span><span class="p">:</span>
-            <span class="n">payload</span><span class="p">[</span><span class="s2">"response_format"</span><span class="p">]</span> <span class="o">=</span> <span class="p">{</span>
-                <span class="s2">"type"</span><span class="p">:</span> <span class="s2">"json_schema"</span><span class="p">,</span>
-                <span class="s2">"json_schema"</span><span class="p">:</span> <span class="p">{</span>
-                    <span class="s2">"name"</span><span class="p">:</span> <span class="n">request</span><span class="o">.</span><span class="n">metadata</span><span class="o">.</span><span class="n">get</span><span class="p">(</span>
-                        <span class="s2">"schema_name"</span><span class="p">,</span> <span class="s2">"response_schema"</span><span class="p">),</span>
-                    <span class="s2">"strict"</span><span class="p">:</span> <span class="n">request</span><span class="o">.</span><span class="n">output_contract</span><span class="o">.</span><span class="n">strict</span><span class="p">,</span>
-                    <span class="s2">"schema"</span><span class="p">:</span> <span class="n">request</span><span class="o">.</span><span class="n">output_contract</span><span class="o">.</span><span class="n">schema</span><span class="p">,</span>
+        <span class="k">if</span> <span class="n">request</span><span class="o">.</span><span class="n">output_contract</span><span class="o">.</span><span class="n">kind</span> <span class="o">==</span> <span class="s2">&quot;json_schema&quot;</span><span class="p">:</span>
+            <span class="n">payload</span><span class="p">[</span><span class="s2">&quot;response_format&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="p">{</span>
+                <span class="s2">&quot;type&quot;</span><span class="p">:</span> <span class="s2">&quot;json_schema&quot;</span><span class="p">,</span>
+                <span class="s2">&quot;json_schema&quot;</span><span class="p">:</span> <span class="p">{</span>
+                    <span class="s2">&quot;name&quot;</span><span class="p">:</span> <span class="n">request</span><span class="o">.</span><span class="n">metadata</span><span class="o">.</span><span class="n">get</span><span class="p">(</span>
+                        <span class="s2">&quot;schema_name&quot;</span><span class="p">,</span> <span class="s2">&quot;response_schema&quot;</span><span class="p">),</span>
+                    <span class="s2">&quot;strict&quot;</span><span class="p">:</span> <span class="n">request</span><span class="o">.</span><span class="n">output_contract</span><span class="o">.</span><span class="n">strict</span><span class="p">,</span>
+                    <span class="s2">&quot;schema&quot;</span><span class="p">:</span> <span class="n">request</span><span class="o">.</span><span class="n">output_contract</span><span class="o">.</span><span class="n">schema</span><span class="p">,</span>
                 <span class="p">},</span>
             <span class="p">}</span>
 
         <span class="k">return</span> <span class="n">send</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">http</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">endpoint</span><span class="p">,</span>
-                    <span class="p">{</span><span class="s2">"Authorization"</span><span class="p">:</span> <span class="sa">f</span><span class="s2">"Bearer </span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">api_key</span><span class="si">}</span><span class="s2">"</span><span class="p">},</span>
+                    <span class="p">{</span><span class="s2">&quot;Authorization&quot;</span><span class="p">:</span> <span class="sa">f</span><span class="s2">&quot;Bearer </span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">api_key</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">},</span>
                     <span class="n">payload</span><span class="p">,</span> <span class="n">request</span><span class="o">.</span><span class="n">timeout_seconds</span><span class="p">,</span>
                     <span class="k">lambda</span> <span class="n">data</span><span class="p">:</span> <span class="bp">self</span><span class="o">.</span><span class="n">_normalize</span><span class="p">(</span><span class="n">data</span><span class="p">,</span> <span class="n">request</span><span class="p">))</span>
 
-    <span class="k">def</span><span class="w"> </span><span class="nf">_render</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">message</span><span class="p">:</span> <span class="n">Message</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Any</span><span class="p">]:</span>
-<span class="w">        </span><span class="sd">"""Render one internal message, preserving its trust label.</span>
+    <span class="k">def</span> <span class="nf">_render</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">message</span><span class="p">:</span> <span class="n">Message</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Any</span><span class="p">]:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Render one internal message, preserving its trust label.</span>
 
 <span class="sd">        Roles that collapse onto `user` would otherwise lose the distinction</span>
 <span class="sd">        between an instruction and a block of retrieved evidence. The label</span>
 <span class="sd">        survives as an explicit delimiter so the boundary stays inspectable</span>
 <span class="sd">        in logs and in the prompt itself.</span>
-<span class="sd">        """</span>
+<span class="sd">        &quot;&quot;&quot;</span>
         <span class="n">require_call_id</span><span class="p">(</span><span class="n">message</span><span class="p">)</span>
         <span class="n">require_same_provider</span><span class="p">(</span><span class="n">message</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">provider_name</span><span class="p">)</span>
         <span class="k">if</span> <span class="n">message</span><span class="o">.</span><span class="n">native</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
             <span class="k">return</span> <span class="n">message</span><span class="o">.</span><span class="n">native</span>
         <span class="n">content</span> <span class="o">=</span> <span class="n">plain_text</span><span class="p">(</span><span class="n">message</span><span class="p">)</span>
-        <span class="k">if</span> <span class="n">message</span><span class="o">.</span><span class="n">role</span> <span class="ow">in</span> <span class="p">(</span><span class="s2">"context"</span><span class="p">,</span> <span class="s2">"tool_result"</span><span class="p">):</span>
+        <span class="k">if</span> <span class="n">message</span><span class="o">.</span><span class="n">role</span> <span class="ow">in</span> <span class="p">(</span><span class="s2">&quot;context&quot;</span><span class="p">,</span> <span class="s2">&quot;tool_result&quot;</span><span class="p">):</span>
             <span class="n">content</span> <span class="o">=</span> <span class="n">wrap_evidence</span><span class="p">(</span><span class="n">message</span><span class="p">)</span>
-        <span class="n">rendered</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"role"</span><span class="p">:</span> <span class="bp">self</span><span class="o">.</span><span class="n">ROLE_MAP</span><span class="p">[</span><span class="n">message</span><span class="o">.</span><span class="n">role</span><span class="p">],</span> <span class="s2">"content"</span><span class="p">:</span> <span class="n">content</span><span class="p">}</span>
-        <span class="k">if</span> <span class="n">message</span><span class="o">.</span><span class="n">role</span> <span class="o">==</span> <span class="s2">"tool_result"</span><span class="p">:</span>
-            <span class="n">rendered</span><span class="p">[</span><span class="s2">"tool_call_id"</span><span class="p">]</span> <span class="o">=</span> <span class="n">message</span><span class="o">.</span><span class="n">tool_call_id</span>
+        <span class="n">rendered</span> <span class="o">=</span> <span class="p">{</span><span class="s2">&quot;role&quot;</span><span class="p">:</span> <span class="bp">self</span><span class="o">.</span><span class="n">ROLE_MAP</span><span class="p">[</span><span class="n">message</span><span class="o">.</span><span class="n">role</span><span class="p">],</span> <span class="s2">&quot;content&quot;</span><span class="p">:</span> <span class="n">content</span><span class="p">}</span>
+        <span class="k">if</span> <span class="n">message</span><span class="o">.</span><span class="n">role</span> <span class="o">==</span> <span class="s2">&quot;tool_result&quot;</span><span class="p">:</span>
+            <span class="n">rendered</span><span class="p">[</span><span class="s2">&quot;tool_call_id&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="n">message</span><span class="o">.</span><span class="n">tool_call_id</span>
         <span class="k">return</span> <span class="n">rendered</span>
 
-    <span class="k">def</span><span class="w"> </span><span class="nf">_normalize</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">data</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Any</span><span class="p">],</span>
+    <span class="k">def</span> <span class="nf">_normalize</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">data</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Any</span><span class="p">],</span>
                    <span class="n">request</span><span class="p">:</span> <span class="n">LLMRequest</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">LLMResponse</span><span class="p">:</span>
-        <span class="n">choice</span> <span class="o">=</span> <span class="n">data</span><span class="p">[</span><span class="s2">"choices"</span><span class="p">][</span><span class="mi">0</span><span class="p">]</span>
-        <span class="n">message</span><span class="p">,</span> <span class="n">reason</span> <span class="o">=</span> <span class="n">choice</span><span class="p">[</span><span class="s2">"message"</span><span class="p">],</span> <span class="n">choice</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"finish_reason"</span><span class="p">)</span>
-        <span class="n">status</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">STATUS</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">reason</span><span class="p">,</span> <span class="s2">"other"</span><span class="p">)</span>
-        <span class="k">if</span> <span class="n">message</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"refusal"</span><span class="p">):</span>
-            <span class="n">status</span> <span class="o">=</span> <span class="s2">"refused"</span>
+        <span class="n">choice</span> <span class="o">=</span> <span class="n">data</span><span class="p">[</span><span class="s2">&quot;choices&quot;</span><span class="p">][</span><span class="mi">0</span><span class="p">]</span>
+        <span class="n">message</span><span class="p">,</span> <span class="n">reason</span> <span class="o">=</span> <span class="n">choice</span><span class="p">[</span><span class="s2">&quot;message&quot;</span><span class="p">],</span> <span class="n">choice</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;finish_reason&quot;</span><span class="p">)</span>
+        <span class="n">status</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">STATUS</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">reason</span><span class="p">,</span> <span class="s2">&quot;other&quot;</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">message</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;refusal&quot;</span><span class="p">):</span>
+            <span class="n">status</span> <span class="o">=</span> <span class="s2">&quot;refused&quot;</span>
         <span class="k">return</span> <span class="n">LLMResponse</span><span class="p">(</span>
-            <span class="n">text</span><span class="o">=</span><span class="n">message</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"content"</span><span class="p">)</span> <span class="ow">or</span> <span class="s2">""</span><span class="p">,</span>
+            <span class="n">text</span><span class="o">=</span><span class="n">message</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;content&quot;</span><span class="p">)</span> <span class="ow">or</span> <span class="s2">&quot;&quot;</span><span class="p">,</span>
             <span class="n">status</span><span class="o">=</span><span class="n">status</span><span class="p">,</span>
             <span class="n">provider</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">provider_name</span><span class="p">,</span>
-            <span class="n">model</span><span class="o">=</span><span class="n">data</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"model"</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">model_map</span><span class="p">[</span><span class="n">request</span><span class="o">.</span><span class="n">model_profile</span><span class="p">]),</span>
-            <span class="n">finish_reason</span><span class="o">=</span><span class="n">reason</span> <span class="ow">or</span> <span class="s2">"unknown"</span><span class="p">,</span>
-            <span class="n">usage</span><span class="o">=</span><span class="n">data</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"usage"</span><span class="p">,</span> <span class="p">{}),</span>
+            <span class="n">model</span><span class="o">=</span><span class="n">data</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;model&quot;</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">model_map</span><span class="p">[</span><span class="n">request</span><span class="o">.</span><span class="n">model_profile</span><span class="p">]),</span>
+            <span class="n">finish_reason</span><span class="o">=</span><span class="n">reason</span> <span class="ow">or</span> <span class="s2">&quot;unknown&quot;</span><span class="p">,</span>
+            <span class="n">usage</span><span class="o">=</span><span class="n">data</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;usage&quot;</span><span class="p">,</span> <span class="p">{}),</span>
             <span class="n">raw</span><span class="o">=</span><span class="n">data</span><span class="p">,</span>
             <span class="n">tool_calls</span><span class="o">=</span><span class="p">[</span>
-                <span class="n">ToolCall</span><span class="p">(</span><span class="n">c</span><span class="p">[</span><span class="s2">"id"</span><span class="p">],</span> <span class="n">c</span><span class="p">[</span><span class="s2">"function"</span><span class="p">][</span><span class="s2">"name"</span><span class="p">],</span>
-                         <span class="n">parse_arguments</span><span class="p">(</span><span class="n">c</span><span class="p">[</span><span class="s2">"function"</span><span class="p">][</span><span class="s2">"arguments"</span><span class="p">]))</span>
-                <span class="k">for</span> <span class="n">c</span> <span class="ow">in</span> <span class="n">message</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"tool_calls"</span><span class="p">)</span> <span class="ow">or</span> <span class="p">[]],</span>
-            <span class="n">turn</span><span class="o">=</span><span class="n">Message</span><span class="p">(</span><span class="s2">"assistant"</span><span class="p">,</span> <span class="n">message</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"content"</span><span class="p">)</span> <span class="ow">or</span> <span class="s2">""</span><span class="p">,</span>
+                <span class="n">ToolCall</span><span class="p">(</span><span class="n">c</span><span class="p">[</span><span class="s2">&quot;id&quot;</span><span class="p">],</span> <span class="n">c</span><span class="p">[</span><span class="s2">&quot;function&quot;</span><span class="p">][</span><span class="s2">&quot;name&quot;</span><span class="p">],</span>
+                         <span class="n">parse_arguments</span><span class="p">(</span><span class="n">c</span><span class="p">[</span><span class="s2">&quot;function&quot;</span><span class="p">][</span><span class="s2">&quot;arguments&quot;</span><span class="p">]))</span>
+                <span class="k">for</span> <span class="n">c</span> <span class="ow">in</span> <span class="n">message</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;tool_calls&quot;</span><span class="p">)</span> <span class="ow">or</span> <span class="p">[]],</span>
+            <span class="n">turn</span><span class="o">=</span><span class="n">Message</span><span class="p">(</span><span class="s2">&quot;assistant&quot;</span><span class="p">,</span> <span class="n">message</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;content&quot;</span><span class="p">)</span> <span class="ow">or</span> <span class="s2">&quot;&quot;</span><span class="p">,</span>
                          <span class="n">native</span><span class="o">=</span><span class="n">message</span><span class="p">,</span> <span class="n">native_to</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">provider_name</span><span class="p">),</span>
         <span class="p">)</span></code></pre></div>
 <p>
 A second provider can have a different payload shape while preserving the same application contract. Note where it refuses to proceed: when the workflow asks for a strict schema the provider cannot enforce, the adapter raises rather than quietly substituting a prompt instruction. Degrading is a decision the caller makes, and it is visible in the request.</p>
-<div class="code" data-lang="Python"><pre tabindex="0"><code><span class="k">class</span><span class="w"> </span><span class="nc">SystemFieldAdapter</span><span class="p">:</span>
-<span class="w">    </span><span class="sd">"""Maps the internal contract onto an API with a separate system field.</span>
+<div class="code" data-lang="Python"><pre tabindex="0"><code><span class="k">class</span> <span class="nc">SystemFieldAdapter</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Maps the internal contract onto an API with a separate system field.</span>
 
 <span class="sd">    Two differences from the adapter above matter architecturally. Trusted</span>
 <span class="sd">    instruction layers are hoisted out of the conversation into a dedicated</span>
@@ -595,14 +595,14 @@ A second provider can have a different payload shape while preserving the same a
 <span class="sd">    is a reason to flatten every message into one user turn: doing that</span>
 <span class="sd">    destroys assistant history and tool results, and makes the authority</span>
 <span class="sd">    boundary unrecoverable from the payload.</span>
-<span class="sd">    """</span>
+<span class="sd">    &quot;&quot;&quot;</span>
 
-    <span class="n">provider_name</span> <span class="o">=</span> <span class="s2">"system_field"</span>
+    <span class="n">provider_name</span> <span class="o">=</span> <span class="s2">&quot;system_field&quot;</span>
 
-    <span class="n">STATUS</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"end_turn"</span><span class="p">:</span> <span class="s2">"complete"</span><span class="p">,</span> <span class="s2">"tool_use"</span><span class="p">:</span> <span class="s2">"tool_calls"</span><span class="p">,</span>
-              <span class="s2">"max_tokens"</span><span class="p">:</span> <span class="s2">"truncated"</span><span class="p">,</span> <span class="s2">"refusal"</span><span class="p">:</span> <span class="s2">"refused"</span><span class="p">}</span>
+    <span class="n">STATUS</span> <span class="o">=</span> <span class="p">{</span><span class="s2">&quot;end_turn&quot;</span><span class="p">:</span> <span class="s2">&quot;complete&quot;</span><span class="p">,</span> <span class="s2">&quot;tool_use&quot;</span><span class="p">:</span> <span class="s2">&quot;tool_calls&quot;</span><span class="p">,</span>
+              <span class="s2">&quot;max_tokens&quot;</span><span class="p">:</span> <span class="s2">&quot;truncated&quot;</span><span class="p">,</span> <span class="s2">&quot;refusal&quot;</span><span class="p">:</span> <span class="s2">&quot;refused&quot;</span><span class="p">}</span>
 
-    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">http_client</span><span class="p">,</span> <span class="n">endpoint</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">api_key</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
+    <span class="k">def</span> <span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">http_client</span><span class="p">,</span> <span class="n">endpoint</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">api_key</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
                  <span class="n">model_map</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">str</span><span class="p">],</span>
                  <span class="n">supports_native_schema</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span><span class="p">,</span>
                  <span class="n">supports</span><span class="p">:</span> <span class="nb">frozenset</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="nb">frozenset</span><span class="p">(),</span>
@@ -615,78 +615,78 @@ A second provider can have a different payload shape while preserving the same a
         <span class="bp">self</span><span class="o">.</span><span class="n">supports_native_schema</span> <span class="o">=</span> <span class="n">supports_native_schema</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">approved_data_classes</span> <span class="o">=</span> <span class="n">approved_data_classes</span>
 
-    <span class="k">def</span><span class="w"> </span><span class="nf">complete</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">request</span><span class="p">:</span> <span class="n">LLMRequest</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">LLMResponse</span><span class="p">:</span>
+    <span class="k">def</span> <span class="nf">complete</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">request</span><span class="p">:</span> <span class="n">LLMRequest</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">LLMResponse</span><span class="p">:</span>
         <span class="n">system_parts</span> <span class="o">=</span> <span class="p">[</span><span class="n">m</span><span class="o">.</span><span class="n">content</span> <span class="k">for</span> <span class="n">m</span> <span class="ow">in</span> <span class="n">request</span><span class="o">.</span><span class="n">messages</span>
-                        <span class="k">if</span> <span class="n">m</span><span class="o">.</span><span class="n">role</span> <span class="ow">in</span> <span class="p">(</span><span class="s2">"system"</span><span class="p">,</span> <span class="s2">"developer"</span><span class="p">)]</span>
+                        <span class="k">if</span> <span class="n">m</span><span class="o">.</span><span class="n">role</span> <span class="ow">in</span> <span class="p">(</span><span class="s2">&quot;system&quot;</span><span class="p">,</span> <span class="s2">&quot;developer&quot;</span><span class="p">)]</span>
 
         <span class="n">payload</span> <span class="o">=</span> <span class="p">{</span>
-            <span class="s2">"model"</span><span class="p">:</span> <span class="n">resolve_model</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">model_map</span><span class="p">,</span> <span class="n">request</span><span class="o">.</span><span class="n">model_profile</span><span class="p">,</span>
+            <span class="s2">&quot;model&quot;</span><span class="p">:</span> <span class="n">resolve_model</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">model_map</span><span class="p">,</span> <span class="n">request</span><span class="o">.</span><span class="n">model_profile</span><span class="p">,</span>
                                    <span class="bp">self</span><span class="o">.</span><span class="n">provider_name</span><span class="p">),</span>
-            <span class="s2">"system"</span><span class="p">:</span> <span class="s2">"</span><span class="se">\n\n</span><span class="s2">"</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">system_parts</span><span class="p">),</span>
-            <span class="s2">"messages"</span><span class="p">:</span> <span class="bp">self</span><span class="o">.</span><span class="n">_conversation</span><span class="p">(</span><span class="n">request</span><span class="o">.</span><span class="n">messages</span><span class="p">),</span>
-            <span class="s2">"max_tokens"</span><span class="p">:</span> <span class="n">request</span><span class="o">.</span><span class="n">max_output_tokens</span><span class="p">,</span>
+            <span class="s2">&quot;system&quot;</span><span class="p">:</span> <span class="s2">&quot;</span><span class="se">\n\n</span><span class="s2">&quot;</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">system_parts</span><span class="p">),</span>
+            <span class="s2">&quot;messages&quot;</span><span class="p">:</span> <span class="bp">self</span><span class="o">.</span><span class="n">_conversation</span><span class="p">(</span><span class="n">request</span><span class="o">.</span><span class="n">messages</span><span class="p">),</span>
+            <span class="s2">&quot;max_tokens&quot;</span><span class="p">:</span> <span class="n">request</span><span class="o">.</span><span class="n">max_output_tokens</span><span class="p">,</span>
             <span class="o">**</span><span class="n">optional_fields</span><span class="p">(</span><span class="n">request</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">provider_name</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">supports</span><span class="p">),</span>
         <span class="p">}</span>
 
-        <span class="k">if</span> <span class="n">request</span><span class="o">.</span><span class="n">output_contract</span><span class="o">.</span><span class="n">kind</span> <span class="o">==</span> <span class="s2">"json_schema"</span><span class="p">:</span>
+        <span class="k">if</span> <span class="n">request</span><span class="o">.</span><span class="n">output_contract</span><span class="o">.</span><span class="n">kind</span> <span class="o">==</span> <span class="s2">&quot;json_schema&quot;</span><span class="p">:</span>
             <span class="bp">self</span><span class="o">.</span><span class="n">_apply_output_contract</span><span class="p">(</span><span class="n">payload</span><span class="p">,</span> <span class="n">request</span><span class="p">)</span>
 
-        <span class="k">return</span> <span class="n">send</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">http</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">endpoint</span><span class="p">,</span> <span class="p">{</span><span class="s2">"x-api-key"</span><span class="p">:</span> <span class="bp">self</span><span class="o">.</span><span class="n">api_key</span><span class="p">},</span>
+        <span class="k">return</span> <span class="n">send</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">http</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">endpoint</span><span class="p">,</span> <span class="p">{</span><span class="s2">&quot;x-api-key&quot;</span><span class="p">:</span> <span class="bp">self</span><span class="o">.</span><span class="n">api_key</span><span class="p">},</span>
                     <span class="n">payload</span><span class="p">,</span> <span class="n">request</span><span class="o">.</span><span class="n">timeout_seconds</span><span class="p">,</span>
                     <span class="k">lambda</span> <span class="n">data</span><span class="p">:</span> <span class="bp">self</span><span class="o">.</span><span class="n">_normalize</span><span class="p">(</span><span class="n">data</span><span class="p">,</span> <span class="n">request</span><span class="p">))</span>
 
-    <span class="k">def</span><span class="w"> </span><span class="nf">_conversation</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">messages</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="n">Message</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="nb">list</span><span class="p">[</span><span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Any</span><span class="p">]]:</span>
-<span class="w">        </span><span class="sd">"""Preserve turn structure; merge only same-role neighbours.</span>
+    <span class="k">def</span> <span class="nf">_conversation</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">messages</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="n">Message</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="nb">list</span><span class="p">[</span><span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Any</span><span class="p">]]:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Preserve turn structure; merge only same-role neighbours.</span>
 
 <span class="sd">        Assistant turns stay assistant turns. Retrieved context keeps its</span>
 <span class="sd">        trust label. Each tool result is a typed block with the id of the</span>
 <span class="sd">        call it answers, and results from parallel calls land together in one</span>
 <span class="sd">        user turn, which is what this kind of API expects.</span>
-<span class="sd">        """</span>
+<span class="sd">        &quot;&quot;&quot;</span>
         <span class="n">turns</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Any</span><span class="p">]]</span> <span class="o">=</span> <span class="p">[]</span>
         <span class="k">for</span> <span class="n">m</span> <span class="ow">in</span> <span class="n">messages</span><span class="p">:</span>
-            <span class="k">if</span> <span class="n">m</span><span class="o">.</span><span class="n">role</span> <span class="ow">in</span> <span class="p">(</span><span class="s2">"system"</span><span class="p">,</span> <span class="s2">"developer"</span><span class="p">):</span>
+            <span class="k">if</span> <span class="n">m</span><span class="o">.</span><span class="n">role</span> <span class="ow">in</span> <span class="p">(</span><span class="s2">&quot;system&quot;</span><span class="p">,</span> <span class="s2">&quot;developer&quot;</span><span class="p">):</span>
                 <span class="k">continue</span>
             <span class="n">require_call_id</span><span class="p">(</span><span class="n">m</span><span class="p">)</span>
             <span class="n">require_same_provider</span><span class="p">(</span><span class="n">m</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">provider_name</span><span class="p">)</span>
-            <span class="n">role</span> <span class="o">=</span> <span class="s2">"assistant"</span> <span class="k">if</span> <span class="n">m</span><span class="o">.</span><span class="n">role</span> <span class="o">==</span> <span class="s2">"assistant"</span> <span class="k">else</span> <span class="s2">"user"</span>
+            <span class="n">role</span> <span class="o">=</span> <span class="s2">&quot;assistant&quot;</span> <span class="k">if</span> <span class="n">m</span><span class="o">.</span><span class="n">role</span> <span class="o">==</span> <span class="s2">&quot;assistant&quot;</span> <span class="k">else</span> <span class="s2">&quot;user&quot;</span>
             <span class="k">if</span> <span class="n">m</span><span class="o">.</span><span class="n">native</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
                 <span class="n">blocks</span> <span class="o">=</span> <span class="nb">list</span><span class="p">(</span><span class="n">m</span><span class="o">.</span><span class="n">native</span><span class="p">)</span>
-            <span class="k">elif</span> <span class="n">m</span><span class="o">.</span><span class="n">role</span> <span class="o">==</span> <span class="s2">"tool_result"</span><span class="p">:</span>
-                <span class="n">blocks</span> <span class="o">=</span> <span class="p">[{</span><span class="s2">"type"</span><span class="p">:</span> <span class="s2">"tool_result"</span><span class="p">,</span>
-                           <span class="s2">"tool_use_id"</span><span class="p">:</span> <span class="n">m</span><span class="o">.</span><span class="n">tool_call_id</span><span class="p">,</span>
-                           <span class="s2">"content"</span><span class="p">:</span> <span class="n">wrap_evidence</span><span class="p">(</span><span class="n">m</span><span class="p">)}]</span>
+            <span class="k">elif</span> <span class="n">m</span><span class="o">.</span><span class="n">role</span> <span class="o">==</span> <span class="s2">&quot;tool_result&quot;</span><span class="p">:</span>
+                <span class="n">blocks</span> <span class="o">=</span> <span class="p">[{</span><span class="s2">&quot;type&quot;</span><span class="p">:</span> <span class="s2">&quot;tool_result&quot;</span><span class="p">,</span>
+                           <span class="s2">&quot;tool_use_id&quot;</span><span class="p">:</span> <span class="n">m</span><span class="o">.</span><span class="n">tool_call_id</span><span class="p">,</span>
+                           <span class="s2">&quot;content&quot;</span><span class="p">:</span> <span class="n">wrap_evidence</span><span class="p">(</span><span class="n">m</span><span class="p">)}]</span>
             <span class="k">else</span><span class="p">:</span>
-                <span class="n">text</span> <span class="o">=</span> <span class="p">(</span><span class="n">wrap_evidence</span><span class="p">(</span><span class="n">m</span><span class="p">)</span> <span class="k">if</span> <span class="n">m</span><span class="o">.</span><span class="n">role</span> <span class="o">==</span> <span class="s2">"context"</span>
+                <span class="n">text</span> <span class="o">=</span> <span class="p">(</span><span class="n">wrap_evidence</span><span class="p">(</span><span class="n">m</span><span class="p">)</span> <span class="k">if</span> <span class="n">m</span><span class="o">.</span><span class="n">role</span> <span class="o">==</span> <span class="s2">&quot;context&quot;</span>
                         <span class="k">else</span> <span class="n">plain_text</span><span class="p">(</span><span class="n">m</span><span class="p">))</span>
-                <span class="n">blocks</span> <span class="o">=</span> <span class="p">[{</span><span class="s2">"type"</span><span class="p">:</span> <span class="s2">"text"</span><span class="p">,</span> <span class="s2">"text"</span><span class="p">:</span> <span class="n">text</span><span class="p">}]</span>
+                <span class="n">blocks</span> <span class="o">=</span> <span class="p">[{</span><span class="s2">&quot;type&quot;</span><span class="p">:</span> <span class="s2">&quot;text&quot;</span><span class="p">,</span> <span class="s2">&quot;text&quot;</span><span class="p">:</span> <span class="n">text</span><span class="p">}]</span>
             <span class="bp">self</span><span class="o">.</span><span class="n">_append</span><span class="p">(</span><span class="n">turns</span><span class="p">,</span> <span class="n">role</span><span class="p">,</span> <span class="n">blocks</span><span class="p">)</span>
         <span class="k">return</span> <span class="n">turns</span>
 
     <span class="nd">@staticmethod</span>
-    <span class="k">def</span><span class="w"> </span><span class="nf">_append</span><span class="p">(</span><span class="n">turns</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Any</span><span class="p">]],</span> <span class="n">role</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
+    <span class="k">def</span> <span class="nf">_append</span><span class="p">(</span><span class="n">turns</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Any</span><span class="p">]],</span> <span class="n">role</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
                 <span class="n">blocks</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Any</span><span class="p">]])</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-        <span class="k">if</span> <span class="n">turns</span> <span class="ow">and</span> <span class="n">turns</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">][</span><span class="s2">"role"</span><span class="p">]</span> <span class="o">==</span> <span class="n">role</span><span class="p">:</span>
-            <span class="n">turns</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">][</span><span class="s2">"content"</span><span class="p">]</span> <span class="o">+=</span> <span class="n">blocks</span>
+        <span class="k">if</span> <span class="n">turns</span> <span class="ow">and</span> <span class="n">turns</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">][</span><span class="s2">&quot;role&quot;</span><span class="p">]</span> <span class="o">==</span> <span class="n">role</span><span class="p">:</span>
+            <span class="n">turns</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">][</span><span class="s2">&quot;content&quot;</span><span class="p">]</span> <span class="o">+=</span> <span class="n">blocks</span>
         <span class="k">else</span><span class="p">:</span>
-            <span class="n">turns</span><span class="o">.</span><span class="n">append</span><span class="p">({</span><span class="s2">"role"</span><span class="p">:</span> <span class="n">role</span><span class="p">,</span> <span class="s2">"content"</span><span class="p">:</span> <span class="n">blocks</span><span class="p">})</span>
+            <span class="n">turns</span><span class="o">.</span><span class="n">append</span><span class="p">({</span><span class="s2">&quot;role&quot;</span><span class="p">:</span> <span class="n">role</span><span class="p">,</span> <span class="s2">&quot;content&quot;</span><span class="p">:</span> <span class="n">blocks</span><span class="p">})</span>
 
-    <span class="k">def</span><span class="w"> </span><span class="nf">_apply_output_contract</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">payload</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Any</span><span class="p">],</span>
+    <span class="k">def</span> <span class="nf">_apply_output_contract</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">payload</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Any</span><span class="p">],</span>
                                <span class="n">request</span><span class="p">:</span> <span class="n">LLMRequest</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">"""Enforce section 21.9: no silent downgrade of a strict contract."""</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Enforce section 21.9: no silent downgrade of a strict contract.&quot;&quot;&quot;</span>
         <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">supports_native_schema</span><span class="p">:</span>
-            <span class="n">payload</span><span class="p">[</span><span class="s2">"response_format"</span><span class="p">]</span> <span class="o">=</span> <span class="p">{</span>
-                <span class="s2">"type"</span><span class="p">:</span> <span class="s2">"json_schema"</span><span class="p">,</span>
-                <span class="s2">"schema"</span><span class="p">:</span> <span class="n">request</span><span class="o">.</span><span class="n">output_contract</span><span class="o">.</span><span class="n">schema</span><span class="p">,</span>
+            <span class="n">payload</span><span class="p">[</span><span class="s2">&quot;response_format&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="p">{</span>
+                <span class="s2">&quot;type&quot;</span><span class="p">:</span> <span class="s2">&quot;json_schema&quot;</span><span class="p">,</span>
+                <span class="s2">&quot;schema&quot;</span><span class="p">:</span> <span class="n">request</span><span class="o">.</span><span class="n">output_contract</span><span class="o">.</span><span class="n">schema</span><span class="p">,</span>
             <span class="p">}</span>
             <span class="k">return</span>
 
         <span class="k">if</span> <span class="p">(</span><span class="n">request</span><span class="o">.</span><span class="n">output_contract</span><span class="o">.</span><span class="n">strict</span>
                 <span class="ow">and</span> <span class="ow">not</span> <span class="n">request</span><span class="o">.</span><span class="n">allow_degraded_schema</span><span class="p">):</span>
             <span class="k">raise</span> <span class="n">UnsupportedProviderFeature</span><span class="p">(</span>
-                <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">provider_name</span><span class="si">}</span><span class="s2"> cannot enforce a strict output schema; "</span>
-                <span class="sa">f</span><span class="s2">"set allow_degraded_schema=True to accept prompt-level "</span>
-                <span class="sa">f</span><span class="s2">"guidance plus application-side validation"</span>
+                <span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">provider_name</span><span class="si">}</span><span class="s2"> cannot enforce a strict output schema; &quot;</span>
+                <span class="sa">f</span><span class="s2">&quot;set allow_degraded_schema=True to accept prompt-level &quot;</span>
+                <span class="sa">f</span><span class="s2">&quot;guidance plus application-side validation&quot;</span>
             <span class="p">)</span>
 
         <span class="c1"># Degraded mode, explicitly requested. The schema becomes guidance,</span>
@@ -695,39 +695,39 @@ A second provider can have a different payload shape while preserving the same a
         <span class="c1"># Append through the same merge rule the conversation builder uses.</span>
         <span class="c1"># A provider that requires alternating turns rejects two user turns in</span>
         <span class="c1"># a row, and appending directly to the payload would produce exactly</span>
-        <span class="c1"># that whenever the conversation already ends with the user's request.</span>
-        <span class="n">guidance</span> <span class="o">=</span> <span class="p">(</span><span class="s2">"Return only JSON matching this schema:</span><span class="se">\n</span><span class="s2">"</span>
-                    <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">json</span><span class="o">.</span><span class="n">dumps</span><span class="p">(</span><span class="n">request</span><span class="o">.</span><span class="n">output_contract</span><span class="o">.</span><span class="n">schema</span><span class="p">)</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">_append</span><span class="p">(</span><span class="n">payload</span><span class="p">[</span><span class="s2">"messages"</span><span class="p">],</span> <span class="s2">"user"</span><span class="p">,</span>
-                     <span class="p">[{</span><span class="s2">"type"</span><span class="p">:</span> <span class="s2">"text"</span><span class="p">,</span> <span class="s2">"text"</span><span class="p">:</span> <span class="n">guidance</span><span class="p">}])</span>
+        <span class="c1"># that whenever the conversation already ends with the user&#39;s request.</span>
+        <span class="n">guidance</span> <span class="o">=</span> <span class="p">(</span><span class="s2">&quot;Return only JSON matching this schema:</span><span class="se">\n</span><span class="s2">&quot;</span>
+                    <span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">json</span><span class="o">.</span><span class="n">dumps</span><span class="p">(</span><span class="n">request</span><span class="o">.</span><span class="n">output_contract</span><span class="o">.</span><span class="n">schema</span><span class="p">)</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_append</span><span class="p">(</span><span class="n">payload</span><span class="p">[</span><span class="s2">&quot;messages&quot;</span><span class="p">],</span> <span class="s2">&quot;user&quot;</span><span class="p">,</span>
+                     <span class="p">[{</span><span class="s2">&quot;type&quot;</span><span class="p">:</span> <span class="s2">&quot;text&quot;</span><span class="p">,</span> <span class="s2">&quot;text&quot;</span><span class="p">:</span> <span class="n">guidance</span><span class="p">}])</span>
 
-    <span class="k">def</span><span class="w"> </span><span class="nf">_normalize</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">data</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Any</span><span class="p">],</span>
+    <span class="k">def</span> <span class="nf">_normalize</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">data</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Any</span><span class="p">],</span>
                    <span class="n">request</span><span class="p">:</span> <span class="n">LLMRequest</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">LLMResponse</span><span class="p">:</span>
-        <span class="n">blocks</span> <span class="o">=</span> <span class="n">data</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"content"</span><span class="p">,</span> <span class="p">[])</span>
-        <span class="n">text</span> <span class="o">=</span> <span class="s2">""</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">block</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"text"</span><span class="p">,</span> <span class="s2">""</span><span class="p">)</span> <span class="k">for</span> <span class="n">block</span> <span class="ow">in</span> <span class="n">blocks</span><span class="p">)</span>
+        <span class="n">blocks</span> <span class="o">=</span> <span class="n">data</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;content&quot;</span><span class="p">,</span> <span class="p">[])</span>
+        <span class="n">text</span> <span class="o">=</span> <span class="s2">&quot;&quot;</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">block</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;text&quot;</span><span class="p">,</span> <span class="s2">&quot;&quot;</span><span class="p">)</span> <span class="k">for</span> <span class="n">block</span> <span class="ow">in</span> <span class="n">blocks</span><span class="p">)</span>
         <span class="k">return</span> <span class="n">LLMResponse</span><span class="p">(</span>
             <span class="n">text</span><span class="o">=</span><span class="n">text</span><span class="p">,</span>
-            <span class="n">status</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">STATUS</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">data</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"stop_reason"</span><span class="p">),</span> <span class="s2">"other"</span><span class="p">),</span>
+            <span class="n">status</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">STATUS</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">data</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;stop_reason&quot;</span><span class="p">),</span> <span class="s2">&quot;other&quot;</span><span class="p">),</span>
             <span class="n">provider</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">provider_name</span><span class="p">,</span>
-            <span class="n">model</span><span class="o">=</span><span class="n">data</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"model"</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">model_map</span><span class="p">[</span><span class="n">request</span><span class="o">.</span><span class="n">model_profile</span><span class="p">]),</span>
-            <span class="n">finish_reason</span><span class="o">=</span><span class="n">data</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"stop_reason"</span><span class="p">)</span> <span class="ow">or</span> <span class="s2">"unknown"</span><span class="p">,</span>
-            <span class="n">usage</span><span class="o">=</span><span class="n">data</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"usage"</span><span class="p">,</span> <span class="p">{}),</span>
+            <span class="n">model</span><span class="o">=</span><span class="n">data</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;model&quot;</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">model_map</span><span class="p">[</span><span class="n">request</span><span class="o">.</span><span class="n">model_profile</span><span class="p">]),</span>
+            <span class="n">finish_reason</span><span class="o">=</span><span class="n">data</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;stop_reason&quot;</span><span class="p">)</span> <span class="ow">or</span> <span class="s2">&quot;unknown&quot;</span><span class="p">,</span>
+            <span class="n">usage</span><span class="o">=</span><span class="n">data</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;usage&quot;</span><span class="p">,</span> <span class="p">{}),</span>
             <span class="n">raw</span><span class="o">=</span><span class="n">data</span><span class="p">,</span>
             <span class="n">tool_calls</span><span class="o">=</span><span class="p">[</span>
-                <span class="n">ToolCall</span><span class="p">(</span><span class="n">b</span><span class="p">[</span><span class="s2">"id"</span><span class="p">],</span> <span class="n">b</span><span class="p">[</span><span class="s2">"name"</span><span class="p">],</span> <span class="n">parse_arguments</span><span class="p">(</span><span class="n">b</span><span class="p">[</span><span class="s2">"input"</span><span class="p">]))</span>
-                <span class="k">for</span> <span class="n">b</span> <span class="ow">in</span> <span class="n">blocks</span> <span class="k">if</span> <span class="n">b</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"type"</span><span class="p">)</span> <span class="o">==</span> <span class="s2">"tool_use"</span><span class="p">],</span>
-            <span class="n">turn</span><span class="o">=</span><span class="n">Message</span><span class="p">(</span><span class="s2">"assistant"</span><span class="p">,</span> <span class="n">text</span><span class="p">,</span> <span class="n">native</span><span class="o">=</span><span class="n">blocks</span><span class="p">,</span>
+                <span class="n">ToolCall</span><span class="p">(</span><span class="n">b</span><span class="p">[</span><span class="s2">&quot;id&quot;</span><span class="p">],</span> <span class="n">b</span><span class="p">[</span><span class="s2">&quot;name&quot;</span><span class="p">],</span> <span class="n">parse_arguments</span><span class="p">(</span><span class="n">b</span><span class="p">[</span><span class="s2">&quot;input&quot;</span><span class="p">]))</span>
+                <span class="k">for</span> <span class="n">b</span> <span class="ow">in</span> <span class="n">blocks</span> <span class="k">if</span> <span class="n">b</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;type&quot;</span><span class="p">)</span> <span class="o">==</span> <span class="s2">&quot;tool_use&quot;</span><span class="p">],</span>
+            <span class="n">turn</span><span class="o">=</span><span class="n">Message</span><span class="p">(</span><span class="s2">&quot;assistant&quot;</span><span class="p">,</span> <span class="n">text</span><span class="p">,</span> <span class="n">native</span><span class="o">=</span><span class="n">blocks</span><span class="p">,</span>
                          <span class="n">native_to</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">provider_name</span><span class="p">),</span>
         <span class="p">)</span></code></pre></div>
 <p>
 The application should call adapters through retry and fallback policy:</p>
-<div class="code" data-lang="Python"><pre tabindex="0"><code><span class="k">def</span><span class="w"> </span><span class="nf">complete_with_retry</span><span class="p">(</span>
+<div class="code" data-lang="Python"><pre tabindex="0"><code><span class="k">def</span> <span class="nf">complete_with_retry</span><span class="p">(</span>
     <span class="n">adapters</span><span class="p">:</span> <span class="n">Iterable</span><span class="p">[</span><span class="n">LLMProviderAdapter</span><span class="p">],</span>
     <span class="n">request</span><span class="p">:</span> <span class="n">LLMRequest</span><span class="p">,</span>
     <span class="n">max_attempts_per_provider</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">3</span><span class="p">,</span>
     <span class="n">max_wait_seconds</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mi">30</span><span class="p">,</span>
 <span class="p">)</span> <span class="o">-&gt;</span> <span class="n">LLMResponse</span><span class="p">:</span>
-<span class="w">    </span><span class="sd">"""Retry transient failures; fall back across providers.</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Retry transient failures; fall back across providers.</span>
 
 <span class="sd">    Four rules keep this honest:</span>
 
@@ -741,10 +741,10 @@ The application should call adapters through retry and fallback policy:</p>
 <span class="sd">       and an unclassified payload is eligible for nobody.</span>
 <span class="sd">    4. The last attempt does not sleep. Backoff buys a better next attempt;</span>
 <span class="sd">       there is no next attempt to buy.</span>
-<span class="sd">    """</span>
+<span class="sd">    &quot;&quot;&quot;</span>
     <span class="k">if</span> <span class="n">request</span><span class="o">.</span><span class="n">data_classes</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
         <span class="k">raise</span> <span class="n">DataBoundaryViolation</span><span class="p">(</span>
-            <span class="s2">"request has no data classification; classify it before sending"</span><span class="p">)</span>
+            <span class="s2">&quot;request has no data classification; classify it before sending&quot;</span><span class="p">)</span>
 
     <span class="n">last_error</span><span class="p">:</span> <span class="n">ProviderError</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>
 
@@ -752,9 +752,9 @@ The application should call adapters through retry and fallback policy:</p>
         <span class="k">if</span> <span class="ow">not</span> <span class="n">request</span><span class="o">.</span><span class="n">data_classes</span> <span class="o">&lt;=</span> <span class="n">adapter</span><span class="o">.</span><span class="n">approved_data_classes</span><span class="p">:</span>
             <span class="n">forbidden</span> <span class="o">=</span> <span class="nb">sorted</span><span class="p">(</span>
                 <span class="n">request</span><span class="o">.</span><span class="n">data_classes</span> <span class="o">-</span> <span class="n">adapter</span><span class="o">.</span><span class="n">approved_data_classes</span><span class="p">)</span>
-            <span class="c1"># Keep an earlier outage: it says more than "not approved".</span>
+            <span class="c1"># Keep an earlier outage: it says more than &quot;not approved&quot;.</span>
             <span class="n">last_error</span> <span class="o">=</span> <span class="n">last_error</span> <span class="ow">or</span> <span class="n">DataBoundaryViolation</span><span class="p">(</span>
-                <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">adapter</span><span class="o">.</span><span class="n">provider_name</span><span class="si">}</span><span class="s2"> is not approved for </span><span class="si">{</span><span class="n">forbidden</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+                <span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">adapter</span><span class="o">.</span><span class="n">provider_name</span><span class="si">}</span><span class="s2"> is not approved for </span><span class="si">{</span><span class="n">forbidden</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
             <span class="k">continue</span>
 
         <span class="k">for</span> <span class="n">attempt</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">max_attempts_per_provider</span><span class="p">):</span>
@@ -775,7 +775,7 @@ The application should call adapters through retry and fallback policy:</p>
                     <span class="n">backoff</span> <span class="o">=</span> <span class="nb">min</span><span class="p">(</span><span class="mf">8.0</span><span class="p">,</span> <span class="mi">2</span> <span class="o">**</span> <span class="n">attempt</span><span class="p">)</span> <span class="o">*</span> <span class="n">random</span><span class="o">.</span><span class="n">uniform</span><span class="p">(</span><span class="mf">0.5</span><span class="p">,</span> <span class="mi">1</span><span class="p">)</span>
                     <span class="n">time</span><span class="o">.</span><span class="n">sleep</span><span class="p">(</span><span class="nb">max</span><span class="p">(</span><span class="n">backoff</span><span class="p">,</span> <span class="n">exc</span><span class="o">.</span><span class="n">retry_after</span><span class="p">))</span>
 
-    <span class="k">raise</span> <span class="n">last_error</span> <span class="ow">or</span> <span class="n">ProviderUnavailable</span><span class="p">(</span><span class="s2">"all providers failed"</span><span class="p">)</span></code></pre></div>
+    <span class="k">raise</span> <span class="n">last_error</span> <span class="ow">or</span> <span class="n">ProviderUnavailable</span><span class="p">(</span><span class="s2">&quot;all providers failed&quot;</span><span class="p">)</span></code></pre></div>
 <p>
 This example deliberately leaves provider-specific details inside adapters. Product workflows speak in terms of <code>LLMRequest</code>, <code>LLMResponse</code>, model profiles, Output Contracts, and normalised error classes. That is the portability boundary.</p>
 <p>

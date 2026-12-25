@@ -335,8 +335,8 @@ Document preparation should produce source records:</p>
 <div class="code" data-lang="YAML"><pre tabindex="0"><code><span class="nt">source</span><span class="p">:</span>
 <span class="w">  </span><span class="nt">id</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">refund_policy_v4_section_3</span>
 <span class="w">  </span><span class="nt">title</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Refund Policy</span>
-<span class="w">  </span><span class="nt">section</span><span class="p">:</span><span class="w"> </span><span class="s">"Duplicate</span><span class="nv"> </span><span class="s">Charges"</span>
-<span class="w">  </span><span class="nt">text</span><span class="p">:</span><span class="w"> </span><span class="s">"Duplicate</span><span class="nv"> </span><span class="s">charges</span><span class="nv"> </span><span class="s">may</span><span class="nv"> </span><span class="s">be</span><span class="nv"> </span><span class="s">refunded</span><span class="nv"> </span><span class="s">after</span><span class="nv"> </span><span class="s">processor</span><span class="nv"> </span><span class="s">confirmation."</span>
+<span class="w">  </span><span class="nt">section</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;Duplicate</span><span class="nv"> </span><span class="s">Charges&quot;</span>
+<span class="w">  </span><span class="nt">text</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;Duplicate</span><span class="nv"> </span><span class="s">charges</span><span class="nv"> </span><span class="s">may</span><span class="nv"> </span><span class="s">be</span><span class="nv"> </span><span class="s">refunded</span><span class="nv"> </span><span class="s">after</span><span class="nv"> </span><span class="s">processor</span><span class="nv"> </span><span class="s">confirmation.&quot;</span>
 <span class="w">  </span><span class="nt">document_status</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">active</span>
 <span class="w">  </span><span class="nt">effective_date</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">2026-05-01</span>
 <span class="w">  </span><span class="nt">owner</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">support_ops</span>
@@ -694,16 +694,16 @@ Return:
 <p>
 Example output:</p>
 <div class="code" data-lang="JSON"><pre tabindex="0"><code><span class="p">{</span>
-<span class="w">  </span><span class="nt">"rewritten_query"</span><span class="p">:</span><span class="w"> </span><span class="s2">"remote employment abroad work authorisation tax residency policy"</span><span class="p">,</span>
-<span class="w">  </span><span class="nt">"synonyms"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
-<span class="w">    </span><span class="s2">"work remotely abroad"</span><span class="p">,</span><span class="w"> </span><span class="s2">"foreign remote work"</span><span class="p">,</span><span class="w"> </span><span class="s2">"international telework"</span>
+<span class="w">  </span><span class="nt">&quot;rewritten_query&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;remote employment abroad work authorisation tax residency policy&quot;</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">&quot;synonyms&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">    </span><span class="s2">&quot;work remotely abroad&quot;</span><span class="p">,</span><span class="w"> </span><span class="s2">&quot;foreign remote work&quot;</span><span class="p">,</span><span class="w"> </span><span class="s2">&quot;international telework&quot;</span>
 <span class="w">  </span><span class="p">],</span>
-<span class="w">  </span><span class="nt">"required_entities"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
-<span class="w">    </span><span class="s2">"employee location"</span><span class="p">,</span><span class="w"> </span><span class="s2">"destination country"</span><span class="p">,</span><span class="w"> </span><span class="s2">"duration"</span>
+<span class="w">  </span><span class="nt">&quot;required_entities&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">    </span><span class="s2">&quot;employee location&quot;</span><span class="p">,</span><span class="w"> </span><span class="s2">&quot;destination country&quot;</span><span class="p">,</span><span class="w"> </span><span class="s2">&quot;duration&quot;</span>
 <span class="w">  </span><span class="p">],</span>
-<span class="w">  </span><span class="nt">"filters"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
-<span class="w">    </span><span class="nt">"document_type"</span><span class="p">:</span><span class="w"> </span><span class="s2">"hr_policy"</span><span class="p">,</span>
-<span class="w">    </span><span class="nt">"status"</span><span class="p">:</span><span class="w"> </span><span class="s2">"active"</span>
+<span class="w">  </span><span class="nt">&quot;filters&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="nt">&quot;document_type&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;hr_policy&quot;</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">&quot;status&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;active&quot;</span>
 <span class="w">  </span><span class="p">}</span>
 <span class="p">}</span></code></pre></div>
 <p>

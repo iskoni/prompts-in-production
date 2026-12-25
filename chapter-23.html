@@ -222,14 +222,14 @@ For important workflows, do not let the UI stream be the only record of what hap
 <p>
 Maintain an event ledger:</p>
 <div class="code" data-lang="JSON"><pre tabindex="0"><code><span class="p">{</span>
-<span class="w">  </span><span class="nt">"event_id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"evt_0084"</span><span class="p">,</span>
-<span class="w">  </span><span class="nt">"request_id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"req_2391"</span><span class="p">,</span>
-<span class="w">  </span><span class="nt">"session_id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"support_CASE-1931"</span><span class="p">,</span>
-<span class="w">  </span><span class="nt">"type"</span><span class="p">:</span><span class="w"> </span><span class="s2">"tool_call_assembled"</span><span class="p">,</span>
-<span class="w">  </span><span class="nt">"timestamp"</span><span class="p">:</span><span class="w"> </span><span class="s2">"2026-06-17T10:42:31Z"</span><span class="p">,</span>
-<span class="w">  </span><span class="nt">"payload_hash"</span><span class="p">:</span><span class="w"> </span><span class="s2">"sha256:..."</span><span class="p">,</span>
-<span class="w">  </span><span class="nt">"state_before"</span><span class="p">:</span><span class="w"> </span><span class="s2">"receiving_tool_call"</span><span class="p">,</span>
-<span class="w">  </span><span class="nt">"state_after"</span><span class="p">:</span><span class="w"> </span><span class="s2">"tool_ready"</span>
+<span class="w">  </span><span class="nt">&quot;event_id&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;evt_0084&quot;</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">&quot;request_id&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;req_2391&quot;</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">&quot;session_id&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;support_CASE-1931&quot;</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">&quot;type&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;tool_call_assembled&quot;</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">&quot;timestamp&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;2026-06-17T10:42:31Z&quot;</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">&quot;payload_hash&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;sha256:...&quot;</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">&quot;state_before&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;receiving_tool_call&quot;</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">&quot;state_after&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;tool_ready&quot;</span>
 <span class="p">}</span></code></pre></div>
 <p>
 The ledger should record normalised application events, not necessarily raw provider chunks. Raw chunks may be useful for debugging, but durable business logic should depend on your own event vocabulary.</p>
@@ -475,20 +475,20 @@ Use curated memory.</p>
 <p>
 Example:</p>
 <div class="code" data-lang="JSON"><pre tabindex="0"><code><span class="p">{</span>
-<span class="w">  </span><span class="nt">"session_goal"</span><span class="p">:</span><span class="w"> </span><span class="s2">"prepare Q2 SOC 2 evidence summary"</span><span class="p">,</span>
-<span class="w">  </span><span class="nt">"current_phase"</span><span class="p">:</span><span class="w"> </span><span class="s2">"drafting_control_descriptions"</span><span class="p">,</span>
-<span class="w">  </span><span class="nt">"confirmed_facts"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
-<span class="w">    </span><span class="s2">"audit period is 2026-Q2"</span><span class="p">,</span>
-<span class="w">    </span><span class="s2">"billing service is in scope"</span>
+<span class="w">  </span><span class="nt">&quot;session_goal&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;prepare Q2 SOC 2 evidence summary&quot;</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">&quot;current_phase&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;drafting_control_descriptions&quot;</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">&quot;confirmed_facts&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">    </span><span class="s2">&quot;audit period is 2026-Q2&quot;</span><span class="p">,</span>
+<span class="w">    </span><span class="s2">&quot;billing service is in scope&quot;</span>
 <span class="w">  </span><span class="p">],</span>
-<span class="w">  </span><span class="nt">"open_questions"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
-<span class="w">    </span><span class="s2">"whether staging logs are in scope"</span>
+<span class="w">  </span><span class="nt">&quot;open_questions&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">    </span><span class="s2">&quot;whether staging logs are in scope&quot;</span>
 <span class="w">  </span><span class="p">],</span>
-<span class="w">  </span><span class="nt">"user_preferences"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
-<span class="w">    </span><span class="nt">"style"</span><span class="p">:</span><span class="w"> </span><span class="s2">"concise engineering prose"</span>
+<span class="w">  </span><span class="nt">&quot;user_preferences&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="nt">&quot;style&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;concise engineering prose&quot;</span>
 <span class="w">  </span><span class="p">},</span>
-<span class="w">  </span><span class="nt">"obsolete_context"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
-<span class="w">    </span><span class="s2">"earlier plan to write a blog post"</span>
+<span class="w">  </span><span class="nt">&quot;obsolete_context&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">    </span><span class="s2">&quot;earlier plan to write a blog post&quot;</span>
 <span class="w">  </span><span class="p">]</span>
 <span class="p">}</span></code></pre></div>
 <p>
@@ -560,11 +560,11 @@ Memory can be wrong. It can be stale, inferred, maliciously inserted, or overgen
 <p>
 Memory fields should record provenance:</p>
 <div class="code" data-lang="JSON"><pre tabindex="0"><code><span class="p">{</span>
-<span class="w">  </span><span class="nt">"fact"</span><span class="p">:</span><span class="w"> </span><span class="s2">"billing service is in scope"</span><span class="p">,</span>
-<span class="w">  </span><span class="nt">"source"</span><span class="p">:</span><span class="w"> </span><span class="s2">"user_confirmation"</span><span class="p">,</span>
-<span class="w">  </span><span class="nt">"timestamp"</span><span class="p">:</span><span class="w"> </span><span class="s2">"2026-06-16T14:05:00Z"</span><span class="p">,</span>
-<span class="w">  </span><span class="nt">"confidence"</span><span class="p">:</span><span class="w"> </span><span class="s2">"confirmed"</span><span class="p">,</span>
-<span class="w">  </span><span class="nt">"scope"</span><span class="p">:</span><span class="w"> </span><span class="s2">"current_session"</span>
+<span class="w">  </span><span class="nt">&quot;fact&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;billing service is in scope&quot;</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">&quot;source&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;user_confirmation&quot;</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">&quot;timestamp&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;2026-06-16T14:05:00Z&quot;</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">&quot;confidence&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;confirmed&quot;</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">&quot;scope&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;current_session&quot;</span>
 <span class="p">}</span></code></pre></div>
 <p>
 Avoid storing:</p>

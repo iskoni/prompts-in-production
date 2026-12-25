@@ -292,9 +292,9 @@ If no source directly supports a claim, do not include the claim.</code></pre></
 <p>
 Require evidence spans:</p>
 <div class="code" data-lang="JSON"><pre tabindex="0"><code><span class="p">{</span>
-<span class="w">  </span><span class="nt">"claim"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Duplicate charges may be refunded after processor confirmation."</span><span class="p">,</span>
-<span class="w">  </span><span class="nt">"source_id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Source B"</span><span class="p">,</span>
-<span class="w">  </span><span class="nt">"supporting_quote"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Duplicate charges may be refunded after processor confirmation."</span>
+<span class="w">  </span><span class="nt">&quot;claim&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;Duplicate charges may be refunded after processor confirmation.&quot;</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">&quot;source_id&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;Source B&quot;</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">&quot;supporting_quote&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;Duplicate charges may be refunded after processor confirmation.&quot;</span>
 <span class="p">}</span></code></pre></div>
 <p>
 Then validate citation/source alignment with automated or human review for high-risk workflows.</p>
@@ -478,10 +478,10 @@ Do not label cause as confirmed unless evidence directly establishes causality.<
 <p>
 Add uncertainty fields to schemas:</p>
 <div class="code" data-lang="JSON"><pre tabindex="0"><code><span class="p">{</span>
-<span class="w">  </span><span class="nt">"confirmed_facts"</span><span class="p">:</span><span class="w"> </span><span class="p">[],</span>
-<span class="w">  </span><span class="nt">"hypotheses"</span><span class="p">:</span><span class="w"> </span><span class="p">[],</span>
-<span class="w">  </span><span class="nt">"missing_evidence"</span><span class="p">:</span><span class="w"> </span><span class="p">[],</span>
-<span class="w">  </span><span class="nt">"answer_status"</span><span class="p">:</span><span class="w"> </span><span class="s2">"confirmed | likely | possible | unknown"</span>
+<span class="w">  </span><span class="nt">&quot;confirmed_facts&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[],</span>
+<span class="w">  </span><span class="nt">&quot;hypotheses&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[],</span>
+<span class="w">  </span><span class="nt">&quot;missing_evidence&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[],</span>
+<span class="w">  </span><span class="nt">&quot;answer_status&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;confirmed | likely | possible | unknown&quot;</span>
 <span class="p">}</span></code></pre></div>
 <p>
 <strong>Regression eval</strong></p>

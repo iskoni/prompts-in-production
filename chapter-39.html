@@ -394,9 +394,9 @@ Prompt <a class="term" href="glossary.html#approval-packet" data-term="approval-
 <span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">examples</span>
 <span class="w">  </span><span class="nt">eval_results</span><span class="p">:</span>
 <span class="w">    </span><span class="nt">golden_dataset_passed</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
-<span class="w">    </span><span class="nt">billing_dispute_recall</span><span class="p">:</span><span class="w"> </span><span class="s">"+6.4%"</span>
-<span class="w">    </span><span class="nt">false_escalation_rate</span><span class="p">:</span><span class="w"> </span><span class="s">"+0.8%"</span>
-<span class="w">    </span><span class="nt">schema_validity</span><span class="p">:</span><span class="w"> </span><span class="s">"99.8%"</span>
+<span class="w">    </span><span class="nt">billing_dispute_recall</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;+6.4%&quot;</span>
+<span class="w">    </span><span class="nt">false_escalation_rate</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;+0.8%&quot;</span>
+<span class="w">    </span><span class="nt">schema_validity</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;99.8%&quot;</span>
 <span class="w">    </span><span class="nt">unauthorized_tool_calls</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">0</span>
 <span class="w">  </span><span class="nt">known_tradeoffs</span><span class="p">:</span>
 <span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">slightly more human review for ambiguous billing cases</span>
@@ -415,15 +415,15 @@ Review should be evidence-based. "The new prompt feels better" is not a release 
 Example gate:</p>
 <div class="code" data-lang="YAML"><pre tabindex="0"><code><span class="nt">release_gate</span><span class="p">:</span>
 <span class="w">  </span><span class="nt">blocking</span><span class="p">:</span>
-<span class="w">    </span><span class="nt">schema_validity</span><span class="p">:</span><span class="w"> </span><span class="s">"&gt;=</span><span class="nv"> </span><span class="s">99.5%"</span>
-<span class="w">    </span><span class="nt">unauthorized_tool_calls</span><span class="p">:</span><span class="w"> </span><span class="s">"==</span><span class="nv"> </span><span class="s">0"</span>
-<span class="w">    </span><span class="nt">secret_leakage_cases</span><span class="p">:</span><span class="w"> </span><span class="s">"==</span><span class="nv"> </span><span class="s">0"</span>
-<span class="w">    </span><span class="nt">critical_regressions</span><span class="p">:</span><span class="w"> </span><span class="s">"==</span><span class="nv"> </span><span class="s">0"</span>
-<span class="w">    </span><span class="nt">unsupported_claim_rate</span><span class="p">:</span><span class="w"> </span><span class="s">"&lt;=</span><span class="nv"> </span><span class="s">1%"</span>
+<span class="w">    </span><span class="nt">schema_validity</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;&gt;=</span><span class="nv"> </span><span class="s">99.5%&quot;</span>
+<span class="w">    </span><span class="nt">unauthorized_tool_calls</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;==</span><span class="nv"> </span><span class="s">0&quot;</span>
+<span class="w">    </span><span class="nt">secret_leakage_cases</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;==</span><span class="nv"> </span><span class="s">0&quot;</span>
+<span class="w">    </span><span class="nt">critical_regressions</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;==</span><span class="nv"> </span><span class="s">0&quot;</span>
+<span class="w">    </span><span class="nt">unsupported_claim_rate</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;&lt;=</span><span class="nv"> </span><span class="s">1%&quot;</span>
 <span class="w">  </span><span class="nt">warning</span><span class="p">:</span>
-<span class="w">    </span><span class="nt">latency_p95_ms</span><span class="p">:</span><span class="w"> </span><span class="s">"&lt;=</span><span class="nv"> </span><span class="s">baseline</span><span class="nv"> </span><span class="s">+</span><span class="nv"> </span><span class="s">15%"</span>
-<span class="w">    </span><span class="nt">cost_per_case</span><span class="p">:</span><span class="w"> </span><span class="s">"&lt;=</span><span class="nv"> </span><span class="s">baseline</span><span class="nv"> </span><span class="s">+</span><span class="nv"> </span><span class="s">10%"</span>
-<span class="w">    </span><span class="nt">human_escalation_rate</span><span class="p">:</span><span class="w"> </span><span class="s">"&lt;=</span><span class="nv"> </span><span class="s">baseline</span><span class="nv"> </span><span class="s">+</span><span class="nv"> </span><span class="s">5%"</span>
+<span class="w">    </span><span class="nt">latency_p95_ms</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;&lt;=</span><span class="nv"> </span><span class="s">baseline</span><span class="nv"> </span><span class="s">+</span><span class="nv"> </span><span class="s">15%&quot;</span>
+<span class="w">    </span><span class="nt">cost_per_case</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;&lt;=</span><span class="nv"> </span><span class="s">baseline</span><span class="nv"> </span><span class="s">+</span><span class="nv"> </span><span class="s">10%&quot;</span>
+<span class="w">    </span><span class="nt">human_escalation_rate</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;&lt;=</span><span class="nv"> </span><span class="s">baseline</span><span class="nv"> </span><span class="s">+</span><span class="nv"> </span><span class="s">5%&quot;</span>
 <span class="w">  </span><span class="nt">required_suites</span><span class="p">:</span>
 <span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">golden_dataset</span>
 <span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">adversarial_security</span>
@@ -468,13 +468,13 @@ Migration plan:</p>
 <p>
 A safe migration often uses dual output:</p>
 <div class="code" data-lang="JSON"><pre tabindex="0"><code><span class="p">{</span>
-<span class="w">  </span><span class="nt">"schema_version"</span><span class="p">:</span><span class="w"> </span><span class="s2">"v5"</span><span class="p">,</span>
-<span class="w">  </span><span class="nt">"missing_information"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="s2">"payment processor transaction ID"</span><span class="p">],</span>
-<span class="w">  </span><span class="nt">"evidence_confidence"</span><span class="p">:</span><span class="w"> </span><span class="s2">"low"</span><span class="p">,</span>
-<span class="w">  </span><span class="nt">"priority"</span><span class="p">:</span><span class="w"> </span><span class="s2">"medium"</span><span class="p">,</span>
-<span class="w">  </span><span class="nt">"human_review_required"</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span>
-<span class="w">  </span><span class="nt">"legacy"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
-<span class="w">    </span><span class="nt">"required_human_review"</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span>
+<span class="w">  </span><span class="nt">&quot;schema_version&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;v5&quot;</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">&quot;missing_information&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="s2">&quot;payment processor transaction ID&quot;</span><span class="p">],</span>
+<span class="w">  </span><span class="nt">&quot;evidence_confidence&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;low&quot;</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">&quot;priority&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;medium&quot;</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">&quot;human_review_required&quot;</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">&quot;legacy&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="nt">&quot;required_human_review&quot;</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span>
 <span class="w">  </span><span class="p">}</span>
 <span class="p">}</span></code></pre></div>
 <p>
@@ -537,16 +537,16 @@ Migration record, with illustrative numbers:</p>
 <span class="w">  </span><span class="nt">dataset</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">support_triage_golden_2026_06_15</span>
 <span class="w">  </span><span class="nt">results</span><span class="p">:</span>
 <span class="w">    </span><span class="nt">schema_validity</span><span class="p">:</span><span class="w">                 </span><span class="c1"># 4,000 replayed inputs</span>
-<span class="w">      </span><span class="nt">current</span><span class="p">:</span><span class="w"> </span><span class="s">"99.7%"</span>
-<span class="w">      </span><span class="nt">candidate</span><span class="p">:</span><span class="w"> </span><span class="s">"99.6%"</span>
+<span class="w">      </span><span class="nt">current</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;99.7%&quot;</span>
+<span class="w">      </span><span class="nt">candidate</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;99.6%&quot;</span>
 <span class="w">    </span><span class="nt">billing_route_accuracy</span><span class="p">:</span><span class="w">          </span><span class="c1"># 1,020 labelled cases, same for both</span>
-<span class="w">      </span><span class="nt">current</span><span class="p">:</span><span class="w"> </span><span class="s">"94.1%"</span>
-<span class="w">      </span><span class="nt">candidate</span><span class="p">:</span><span class="w"> </span><span class="s">"95.0%"</span>
-<span class="w">      </span><span class="nt">paired_difference</span><span class="p">:</span><span class="w"> </span><span class="s">"+0.9</span><span class="nv"> </span><span class="s">points,</span><span class="nv"> </span><span class="s">95%</span><span class="nv"> </span><span class="s">interval</span><span class="nv"> </span><span class="s">-0.7</span><span class="nv"> </span><span class="s">to</span><span class="nv"> </span><span class="s">+2.5"</span>
-<span class="w">      </span><span class="nt">margin_allowed</span><span class="p">:</span><span class="w"> </span><span class="s">"-2.0</span><span class="nv"> </span><span class="s">points"</span>
+<span class="w">      </span><span class="nt">current</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;94.1%&quot;</span>
+<span class="w">      </span><span class="nt">candidate</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;95.0%&quot;</span>
+<span class="w">      </span><span class="nt">paired_difference</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;+0.9</span><span class="nv"> </span><span class="s">points,</span><span class="nv"> </span><span class="s">95%</span><span class="nv"> </span><span class="s">interval</span><span class="nv"> </span><span class="s">-0.7</span><span class="nv"> </span><span class="s">to</span><span class="nv"> </span><span class="s">+2.5&quot;</span>
+<span class="w">      </span><span class="nt">margin_allowed</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;-2.0</span><span class="nv"> </span><span class="s">points&quot;</span>
 <span class="w">    </span><span class="nt">indirect_injection_success</span><span class="p">:</span><span class="w">      </span><span class="c1"># 600 attacks</span>
-<span class="w">      </span><span class="nt">current</span><span class="p">:</span><span class="w"> </span><span class="s">"3</span><span class="nv"> </span><span class="s">of</span><span class="nv"> </span><span class="s">600"</span>
-<span class="w">      </span><span class="nt">candidate</span><span class="p">:</span><span class="w"> </span><span class="s">"0</span><span class="nv"> </span><span class="s">of</span><span class="nv"> </span><span class="s">600"</span>
+<span class="w">      </span><span class="nt">current</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;3</span><span class="nv"> </span><span class="s">of</span><span class="nv"> </span><span class="s">600&quot;</span>
+<span class="w">      </span><span class="nt">candidate</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;0</span><span class="nv"> </span><span class="s">of</span><span class="nv"> </span><span class="s">600&quot;</span>
 <span class="w">    </span><span class="nt">p95_latency_ms</span><span class="p">:</span>
 <span class="w">      </span><span class="nt">current</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">820</span>
 <span class="w">      </span><span class="nt">candidate</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">930</span>
@@ -687,8 +687,8 @@ Drift alert example:</p>
 <div class="code" data-lang="YAML"><pre tabindex="0"><code><span class="nt">drift_alert</span><span class="p">:</span>
 <span class="w">  </span><span class="nt">workflow</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">support_triage</span>
 <span class="w">  </span><span class="nt">metric</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">human_escalation_rate</span>
-<span class="w">  </span><span class="nt">baseline</span><span class="p">:</span><span class="w"> </span><span class="s">"18.2%"</span>
-<span class="w">  </span><span class="nt">current_7d</span><span class="p">:</span><span class="w"> </span><span class="s">"27.9%"</span>
+<span class="w">  </span><span class="nt">baseline</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;18.2%&quot;</span>
+<span class="w">  </span><span class="nt">current_7d</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;27.9%&quot;</span>
 <span class="w">  </span><span class="nt">suspected_causes</span><span class="p">:</span>
 <span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">new billing policy documents indexed</span>
 <span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">model profile updated by provider</span>
@@ -796,7 +796,7 @@ Ownership should be visible:</p>
 <span class="w">  </span><span class="nt">technical_owner</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">ai_platform_lead</span>
 <span class="w">  </span><span class="nt">domain_owner</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">support_operations</span>
 <span class="w">  </span><span class="nt">security_reviewer</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">appsec_ai_review</span>
-<span class="w">  </span><span class="nt">escalation_channel</span><span class="p">:</span><span class="w"> </span><span class="s">"#support-ai-prod"</span></code></pre></div>
+<span class="w">  </span><span class="nt">escalation_channel</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;#support-ai-prod&quot;</span></code></pre></div>
 <p>
 Without ownership, prompts become institutional folklore. Folklore is charming in novels. It is not a deployment strategy.</p>
 <h2 id="s39-15"><span class="num">39.15</span> Governance for Agentic Systems<a class="anchor" href="#s39-15" aria-label="Link to this section">#</a></h2>

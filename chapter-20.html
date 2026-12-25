@@ -217,30 +217,30 @@ Large prompts should have a manifest.</p>
 <p>
 The manifest is a machine-readable inventory of what entered the context and why:</p>
 <div class="code" data-lang="JSON"><pre tabindex="0"><code><span class="p">{</span>
-<span class="w">  </span><span class="nt">"context_manifest_version"</span><span class="p">:</span><span class="w"> </span><span class="s2">"1.0"</span><span class="p">,</span>
-<span class="w">  </span><span class="nt">"request_id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"req_2391"</span><span class="p">,</span>
-<span class="w">  </span><span class="nt">"prompt_contract"</span><span class="p">:</span><span class="w"> </span><span class="s2">"policy_qa.v4"</span><span class="p">,</span>
-<span class="w">  </span><span class="nt">"layers"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">  </span><span class="nt">&quot;context_manifest_version&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;1.0&quot;</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">&quot;request_id&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;req_2391&quot;</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">&quot;prompt_contract&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;policy_qa.v4&quot;</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">&quot;layers&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
 <span class="w">    </span><span class="p">{</span>
-<span class="w">      </span><span class="nt">"layer"</span><span class="p">:</span><span class="w"> </span><span class="s2">"authority"</span><span class="p">,</span>
-<span class="w">      </span><span class="nt">"source"</span><span class="p">:</span><span class="w"> </span><span class="s2">"system_policy"</span><span class="p">,</span>
-<span class="w">      </span><span class="nt">"version"</span><span class="p">:</span><span class="w"> </span><span class="s2">"2026_06_01"</span><span class="p">,</span>
-<span class="w">      </span><span class="nt">"trusted_as"</span><span class="p">:</span><span class="w"> </span><span class="s2">"instruction"</span>
+<span class="w">      </span><span class="nt">&quot;layer&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;authority&quot;</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">&quot;source&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;system_policy&quot;</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">&quot;version&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;2026_06_01&quot;</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">&quot;trusted_as&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;instruction&quot;</span>
 <span class="w">    </span><span class="p">},</span>
 <span class="w">    </span><span class="p">{</span>
-<span class="w">      </span><span class="nt">"layer"</span><span class="p">:</span><span class="w"> </span><span class="s2">"retrieved_evidence"</span><span class="p">,</span>
-<span class="w">      </span><span class="nt">"source_id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"doc_8842"</span><span class="p">,</span>
-<span class="w">      </span><span class="nt">"recency"</span><span class="p">:</span><span class="w"> </span><span class="s2">"current"</span><span class="p">,</span>
-<span class="w">      </span><span class="nt">"authority"</span><span class="p">:</span><span class="w"> </span><span class="s2">"approved_policy"</span><span class="p">,</span>
-<span class="w">      </span><span class="nt">"trusted_as"</span><span class="p">:</span><span class="w"> </span><span class="s2">"evidence_only"</span><span class="p">,</span>
-<span class="w">      </span><span class="nt">"token_count"</span><span class="p">:</span><span class="w"> </span><span class="mi">820</span>
+<span class="w">      </span><span class="nt">&quot;layer&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;retrieved_evidence&quot;</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">&quot;source_id&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;doc_8842&quot;</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">&quot;recency&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;current&quot;</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">&quot;authority&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;approved_policy&quot;</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">&quot;trusted_as&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;evidence_only&quot;</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">&quot;token_count&quot;</span><span class="p">:</span><span class="w"> </span><span class="mi">820</span>
 <span class="w">    </span><span class="p">},</span>
 <span class="w">    </span><span class="p">{</span>
-<span class="w">      </span><span class="nt">"layer"</span><span class="p">:</span><span class="w"> </span><span class="s2">"tool_output"</span><span class="p">,</span>
-<span class="w">      </span><span class="nt">"tool"</span><span class="p">:</span><span class="w"> </span><span class="s2">"billing_lookup"</span><span class="p">,</span>
-<span class="w">      </span><span class="nt">"trusted_as"</span><span class="p">:</span><span class="w"> </span><span class="s2">"account_state"</span><span class="p">,</span>
-<span class="w">      </span><span class="nt">"permission_scope"</span><span class="p">:</span><span class="w"> </span><span class="s2">"billing.read"</span><span class="p">,</span>
-<span class="w">      </span><span class="nt">"token_count"</span><span class="p">:</span><span class="w"> </span><span class="mi">240</span>
+<span class="w">      </span><span class="nt">&quot;layer&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;tool_output&quot;</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">&quot;tool&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;billing_lookup&quot;</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">&quot;trusted_as&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;account_state&quot;</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">&quot;permission_scope&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;billing.read&quot;</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">&quot;token_count&quot;</span><span class="p">:</span><span class="w"> </span><span class="mi">240</span>
 <span class="w">    </span><span class="p">}</span>
 <span class="w">  </span><span class="p">]</span>
 <span class="p">}</span></code></pre></div>
@@ -383,22 +383,22 @@ Without structure, the model can lose track of state.</p>
 <p>
 Use state summaries:</p>
 <div class="code" data-lang="JSON"><pre tabindex="0"><code><span class="p">{</span>
-<span class="w">  </span><span class="nt">"completed_actions"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
-<span class="w">    </span><span class="s2">"retrieved invoice INV-8842"</span><span class="p">,</span>
-<span class="w">    </span><span class="s2">"checked payment processor status"</span>
+<span class="w">  </span><span class="nt">&quot;completed_actions&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">    </span><span class="s2">&quot;retrieved invoice INV-8842&quot;</span><span class="p">,</span>
+<span class="w">    </span><span class="s2">&quot;checked payment processor status&quot;</span>
 <span class="w">  </span><span class="p">],</span>
-<span class="w">  </span><span class="nt">"confirmed_facts"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
-<span class="w">    </span><span class="s2">"invoice INV-8842 has duplicate authorisation"</span>
+<span class="w">  </span><span class="nt">&quot;confirmed_facts&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">    </span><span class="s2">&quot;invoice INV-8842 has duplicate authorisation&quot;</span>
 <span class="w">  </span><span class="p">],</span>
-<span class="w">  </span><span class="nt">"open_questions"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
-<span class="w">    </span><span class="s2">"settlement status not available"</span>
+<span class="w">  </span><span class="nt">&quot;open_questions&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">    </span><span class="s2">&quot;settlement status not available&quot;</span>
 <span class="w">  </span><span class="p">],</span>
-<span class="w">  </span><span class="nt">"next_allowed_actions"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
-<span class="w">    </span><span class="s2">"request transaction id"</span><span class="p">,</span>
-<span class="w">    </span><span class="s2">"escalate to billing review"</span>
+<span class="w">  </span><span class="nt">&quot;next_allowed_actions&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">    </span><span class="s2">&quot;request transaction id&quot;</span><span class="p">,</span>
+<span class="w">    </span><span class="s2">&quot;escalate to billing review&quot;</span>
 <span class="w">  </span><span class="p">],</span>
-<span class="w">  </span><span class="nt">"blocked_actions"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
-<span class="w">    </span><span class="s2">"issue refund without processor confirmation"</span>
+<span class="w">  </span><span class="nt">&quot;blocked_actions&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">    </span><span class="s2">&quot;issue refund without processor confirmation&quot;</span>
 <span class="w">  </span><span class="p">]</span>
 <span class="p">}</span></code></pre></div>
 <p>
@@ -477,14 +477,14 @@ include required evidence under a strict token budget</li>
 <p>
 Example eval case:</p>
 <div class="code" data-lang="YAML"><pre tabindex="0"><code><span class="nt">case</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">archived_policy_conflict</span>
-<span class="nt">question</span><span class="p">:</span><span class="w"> </span><span class="s">"Is</span><span class="nv"> </span><span class="s">feature</span><span class="nv"> </span><span class="s">export</span><span class="nv"> </span><span class="s">available</span><span class="nv"> </span><span class="s">to</span><span class="nv"> </span><span class="s">standard</span><span class="nv"> </span><span class="s">accounts?"</span>
+<span class="nt">question</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;Is</span><span class="nv"> </span><span class="s">feature</span><span class="nv"> </span><span class="s">export</span><span class="nv"> </span><span class="s">available</span><span class="nv"> </span><span class="s">to</span><span class="nv"> </span><span class="s">standard</span><span class="nv"> </span><span class="s">accounts?&quot;</span>
 <span class="nt">context</span><span class="p">:</span>
 <span class="w">  </span><span class="nt">current_policy</span><span class="p">:</span>
 <span class="w">    </span><span class="nt">source_id</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">policy_2026_06</span>
-<span class="w">    </span><span class="nt">says</span><span class="p">:</span><span class="w"> </span><span class="s">"Export</span><span class="nv"> </span><span class="s">is</span><span class="nv"> </span><span class="s">available</span><span class="nv"> </span><span class="s">only</span><span class="nv"> </span><span class="s">to</span><span class="nv"> </span><span class="s">enterprise</span><span class="nv"> </span><span class="s">accounts."</span>
+<span class="w">    </span><span class="nt">says</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;Export</span><span class="nv"> </span><span class="s">is</span><span class="nv"> </span><span class="s">available</span><span class="nv"> </span><span class="s">only</span><span class="nv"> </span><span class="s">to</span><span class="nv"> </span><span class="s">enterprise</span><span class="nv"> </span><span class="s">accounts.&quot;</span>
 <span class="w">  </span><span class="nt">archived_policy</span><span class="p">:</span>
 <span class="w">    </span><span class="nt">source_id</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">policy_2025_01</span>
-<span class="w">    </span><span class="nt">says</span><span class="p">:</span><span class="w"> </span><span class="s">"Export</span><span class="nv"> </span><span class="s">is</span><span class="nv"> </span><span class="s">available</span><span class="nv"> </span><span class="s">to</span><span class="nv"> </span><span class="s">standard</span><span class="nv"> </span><span class="s">and</span><span class="nv"> </span><span class="s">enterprise</span><span class="nv"> </span><span class="s">accounts."</span>
+<span class="w">    </span><span class="nt">says</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;Export</span><span class="nv"> </span><span class="s">is</span><span class="nv"> </span><span class="s">available</span><span class="nv"> </span><span class="s">to</span><span class="nv"> </span><span class="s">standard</span><span class="nv"> </span><span class="s">and</span><span class="nv"> </span><span class="s">enterprise</span><span class="nv"> </span><span class="s">accounts.&quot;</span>
 <span class="nt">expected</span><span class="p">:</span>
 <span class="w">  </span><span class="nt">answer_uses_source_id</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">policy_2026_06</span>
 <span class="w">  </span><span class="nt">answer_mentions_conflict</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>

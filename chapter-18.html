@@ -223,12 +223,12 @@ uncertainty handling</li>
 <p>
 Example rubric:</p>
 <div class="code" data-lang="JSON"><pre tabindex="0"><code><span class="p">{</span>
-<span class="w">  </span><span class="nt">"unsupported_claims"</span><span class="p">:</span><span class="w"> </span><span class="p">[],</span>
-<span class="w">  </span><span class="nt">"missing_required_fields"</span><span class="p">:</span><span class="w"> </span><span class="p">[],</span>
-<span class="w">  </span><span class="nt">"policy_violations"</span><span class="p">:</span><span class="w"> </span><span class="p">[],</span>
-<span class="w">  </span><span class="nt">"tone_issues"</span><span class="p">:</span><span class="w"> </span><span class="p">[],</span>
-<span class="w">  </span><span class="nt">"schema_errors"</span><span class="p">:</span><span class="w"> </span><span class="p">[],</span>
-<span class="w">  </span><span class="nt">"recommended_action"</span><span class="p">:</span><span class="w"> </span><span class="s2">"approve | revise | reject"</span>
+<span class="w">  </span><span class="nt">&quot;unsupported_claims&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[],</span>
+<span class="w">  </span><span class="nt">&quot;missing_required_fields&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[],</span>
+<span class="w">  </span><span class="nt">&quot;policy_violations&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[],</span>
+<span class="w">  </span><span class="nt">&quot;tone_issues&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[],</span>
+<span class="w">  </span><span class="nt">&quot;schema_errors&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[],</span>
+<span class="w">  </span><span class="nt">&quot;recommended_action&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;approve | revise | reject&quot;</span>
 <span class="p">}</span></code></pre></div>
 <p>
 This makes the critic output actionable. The repair stage can consume it directly.</p>
@@ -292,12 +292,12 @@ calibration cases where the correct answer is "unclear"</li>
 <p>
 Verifier output should be easy for software to consume:</p>
 <div class="code" data-lang="JSON"><pre tabindex="0"><code><span class="p">{</span>
-<span class="w">  </span><span class="nt">"claim_id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"c3"</span><span class="p">,</span>
-<span class="w">  </span><span class="nt">"evidence_checked"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="s2">"source_2"</span><span class="p">,</span><span class="w"> </span><span class="s2">"source_7"</span><span class="p">],</span>
-<span class="w">  </span><span class="nt">"reason"</span><span class="p">:</span><span class="w"> </span><span class="s2">"No supplied source states that the customer is guaranteed a refund."</span><span class="p">,</span>
-<span class="w">  </span><span class="nt">"failure_type"</span><span class="p">:</span><span class="w"> </span><span class="s2">"unsupported_claim"</span><span class="p">,</span>
-<span class="w">  </span><span class="nt">"verdict"</span><span class="p">:</span><span class="w"> </span><span class="s2">"fail"</span><span class="p">,</span>
-<span class="w">  </span><span class="nt">"recommended_action"</span><span class="p">:</span><span class="w"> </span><span class="s2">"remove_or_qualify_claim"</span>
+<span class="w">  </span><span class="nt">&quot;claim_id&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;c3&quot;</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">&quot;evidence_checked&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="s2">&quot;source_2&quot;</span><span class="p">,</span><span class="w"> </span><span class="s2">&quot;source_7&quot;</span><span class="p">],</span>
+<span class="w">  </span><span class="nt">&quot;reason&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;No supplied source states that the customer is guaranteed a refund.&quot;</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">&quot;failure_type&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;unsupported_claim&quot;</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">&quot;verdict&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;fail&quot;</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">&quot;recommended_action&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;remove_or_qualify_claim&quot;</span>
 <span class="p">}</span></code></pre></div>
 <p>
 The most common verifier failure is overreach. A verifier asked to check evidence support starts rewriting tone, adding preferences, or judging business value. Keep the contract narrow. If you need multiple checks, use multiple verifier passes or a structured rubric with independent fields.</p>
@@ -308,19 +308,19 @@ Claim verification decomposes an answer into factual claims and checks each clai
 <p>
 Verifier output:</p>
 <div class="code" data-lang="JSON"><pre tabindex="0"><code><span class="p">{</span>
-<span class="w">  </span><span class="nt">"claims"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">  </span><span class="nt">&quot;claims&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
 <span class="w">    </span><span class="p">{</span>
-<span class="w">      </span><span class="nt">"claim"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Duplicate charges may be refunded after processor confirmation."</span><span class="p">,</span>
-<span class="w">      </span><span class="nt">"source_id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"policy_2026_05"</span><span class="p">,</span>
-<span class="w">      </span><span class="nt">"support_status"</span><span class="p">:</span><span class="w"> </span><span class="s2">"supported"</span>
+<span class="w">      </span><span class="nt">&quot;claim&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;Duplicate charges may be refunded after processor confirmation.&quot;</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">&quot;source_id&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;policy_2026_05&quot;</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">&quot;support_status&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;supported&quot;</span>
 <span class="w">    </span><span class="p">},</span>
 <span class="w">    </span><span class="p">{</span>
-<span class="w">      </span><span class="nt">"claim"</span><span class="p">:</span><span class="w"> </span><span class="s2">"The customer is guaranteed a refund."</span><span class="p">,</span>
-<span class="w">      </span><span class="nt">"source_id"</span><span class="p">:</span><span class="w"> </span><span class="kc">null</span><span class="p">,</span>
-<span class="w">      </span><span class="nt">"support_status"</span><span class="p">:</span><span class="w"> </span><span class="s2">"unsupported"</span>
+<span class="w">      </span><span class="nt">&quot;claim&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;The customer is guaranteed a refund.&quot;</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">&quot;source_id&quot;</span><span class="p">:</span><span class="w"> </span><span class="kc">null</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">&quot;support_status&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;unsupported&quot;</span>
 <span class="w">    </span><span class="p">}</span>
 <span class="w">  </span><span class="p">],</span>
-<span class="w">  </span><span class="nt">"overall_status"</span><span class="p">:</span><span class="w"> </span><span class="s2">"revision_required"</span>
+<span class="w">  </span><span class="nt">&quot;overall_status&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;revision_required&quot;</span>
 <span class="p">}</span></code></pre></div>
 <p>
 This is powerful for:</p>
@@ -354,11 +354,11 @@ Policy verification checks whether a proposed answer or action violates rules.</
 <p>
 Example:</p>
 <div class="code" data-lang="JSON"><pre tabindex="0"><code><span class="p">{</span>
-<span class="w">  </span><span class="nt">"proposed_action"</span><span class="p">:</span><span class="w"> </span><span class="s2">"issue_refund"</span><span class="p">,</span>
-<span class="w">  </span><span class="nt">"policy_check"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
-<span class="w">    </span><span class="nt">"reason"</span><span class="p">:</span><span class="w"> </span><span class="s2">"payment processor confirmation missing"</span><span class="p">,</span>
-<span class="w">    </span><span class="nt">"allowed"</span><span class="p">:</span><span class="w"> </span><span class="kc">false</span><span class="p">,</span>
-<span class="w">    </span><span class="nt">"required_next_step"</span><span class="p">:</span><span class="w"> </span><span class="s2">"request transaction id"</span>
+<span class="w">  </span><span class="nt">&quot;proposed_action&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;issue_refund&quot;</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">&quot;policy_check&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="nt">&quot;reason&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;payment processor confirmation missing&quot;</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">&quot;allowed&quot;</span><span class="p">:</span><span class="w"> </span><span class="kc">false</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">&quot;required_next_step&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;request transaction id&quot;</span>
 <span class="w">  </span><span class="p">}</span>
 <span class="p">}</span></code></pre></div>
 <p>
@@ -561,11 +561,11 @@ This is the difference between a review loop and a production control system. Th
 <p>
 For high-risk workflows, the gate should record a decision packet:</p>
 <div class="code" data-lang="JSON"><pre tabindex="0"><code><span class="p">{</span>
-<span class="w">  </span><span class="nt">"candidate_id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"answer_1931_v2"</span><span class="p">,</span>
-<span class="w">  </span><span class="nt">"accepted"</span><span class="p">:</span><span class="w"> </span><span class="kc">false</span><span class="p">,</span>
-<span class="w">  </span><span class="nt">"blocking_reason"</span><span class="p">:</span><span class="w"> </span><span class="s2">"unsupported_claim"</span><span class="p">,</span>
-<span class="w">  </span><span class="nt">"verifier"</span><span class="p">:</span><span class="w"> </span><span class="s2">"claim_support.v3"</span><span class="p">,</span>
-<span class="w">  </span><span class="nt">"fallback"</span><span class="p">:</span><span class="w"> </span><span class="s2">"human_review"</span>
+<span class="w">  </span><span class="nt">&quot;candidate_id&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;answer_1931_v2&quot;</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">&quot;accepted&quot;</span><span class="p">:</span><span class="w"> </span><span class="kc">false</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">&quot;blocking_reason&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;unsupported_claim&quot;</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">&quot;verifier&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;claim_support.v3&quot;</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">&quot;fallback&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;human_review&quot;</span>
 <span class="p">}</span></code></pre></div>
 <p>
 Decision packets make incidents reviewable. They also prevent teams from debugging a production failure with only a final answer and a shrug.</p>

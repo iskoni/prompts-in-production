@@ -323,13 +323,13 @@ whether human review is required</li>
 <p>
 Example triage schema:</p>
 <div class="code" data-lang="JSON"><pre tabindex="0"><code><span class="p">{</span>
-<span class="w">  </span><span class="nt">"primary_route"</span><span class="p">:</span><span class="w"> </span><span class="s2">"billing"</span><span class="p">,</span>
-<span class="w">  </span><span class="nt">"secondary_routes"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="s2">"account_access"</span><span class="p">],</span>
-<span class="w">  </span><span class="nt">"urgency"</span><span class="p">:</span><span class="w"> </span><span class="s2">"medium"</span><span class="p">,</span>
-<span class="w">  </span><span class="nt">"risk_flags"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="s2">"refund_request"</span><span class="p">,</span><span class="w"> </span><span class="s2">"possible_duplicate_charge"</span><span class="p">],</span>
-<span class="w">  </span><span class="nt">"required_context"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="s2">"payment_history"</span><span class="p">,</span><span class="w"> </span><span class="s2">"refund_policy"</span><span class="p">],</span>
-<span class="w">  </span><span class="nt">"human_review_required"</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span>
-<span class="w">  </span><span class="nt">"safe_to_draft_customer_reply"</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span>
+<span class="w">  </span><span class="nt">&quot;primary_route&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;billing&quot;</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">&quot;secondary_routes&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="s2">&quot;account_access&quot;</span><span class="p">],</span>
+<span class="w">  </span><span class="nt">&quot;urgency&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;medium&quot;</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">&quot;risk_flags&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="s2">&quot;refund_request&quot;</span><span class="p">,</span><span class="w"> </span><span class="s2">&quot;possible_duplicate_charge&quot;</span><span class="p">],</span>
+<span class="w">  </span><span class="nt">&quot;required_context&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="s2">&quot;payment_history&quot;</span><span class="p">,</span><span class="w"> </span><span class="s2">&quot;refund_policy&quot;</span><span class="p">],</span>
+<span class="w">  </span><span class="nt">&quot;human_review_required&quot;</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">&quot;safe_to_draft_customer_reply&quot;</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span>
 <span class="p">}</span></code></pre></div>
 <p>
 The value of triage is that it changes the workflow. A password reset question, a security incident, a refund request, and an enterprise contract dispute should not pass through the same prompt.</p>
@@ -434,13 +434,13 @@ require explicit human confirmation and show the risk.</code></pre></div>
 <p>
 Operational assistants should produce step packets:</p>
 <div class="code" data-lang="JSON"><pre tabindex="0"><code><span class="p">{</span>
-<span class="w">  </span><span class="nt">"step"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Check current error rate for checkout-service."</span><span class="p">,</span>
-<span class="w">  </span><span class="nt">"command_or_tool"</span><span class="p">:</span><span class="w"> </span><span class="s2">"metrics_dashboard"</span><span class="p">,</span>
-<span class="w">  </span><span class="nt">"destructive"</span><span class="p">:</span><span class="w"> </span><span class="kc">false</span><span class="p">,</span>
-<span class="w">  </span><span class="nt">"requires_confirmation"</span><span class="p">:</span><span class="w"> </span><span class="kc">false</span><span class="p">,</span>
-<span class="w">  </span><span class="nt">"expected_observation"</span><span class="p">:</span><span class="w"> </span><span class="s2">"error rate by minute"</span><span class="p">,</span>
-<span class="w">  </span><span class="nt">"next_if_success"</span><span class="p">:</span><span class="w"> </span><span class="s2">"compare against deploy timeline"</span><span class="p">,</span>
-<span class="w">  </span><span class="nt">"next_if_failure"</span><span class="p">:</span><span class="w"> </span><span class="s2">"escalate to observability owner"</span>
+<span class="w">  </span><span class="nt">&quot;step&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;Check current error rate for checkout-service.&quot;</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">&quot;command_or_tool&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;metrics_dashboard&quot;</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">&quot;destructive&quot;</span><span class="p">:</span><span class="w"> </span><span class="kc">false</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">&quot;requires_confirmation&quot;</span><span class="p">:</span><span class="w"> </span><span class="kc">false</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">&quot;expected_observation&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;error rate by minute&quot;</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">&quot;next_if_success&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;compare against deploy timeline&quot;</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">&quot;next_if_failure&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;escalate to observability owner&quot;</span>
 <span class="p">}</span></code></pre></div>
 <p>
 The model should not freewheel through a production incident.</p>
@@ -497,15 +497,15 @@ customer-facing reply</li>
 <p>
 Do not mix them.</p>
 <div class="code" data-lang="JSON"><pre tabindex="0"><code><span class="p">{</span>
-<span class="w">  </span><span class="nt">"internal_notes"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
-<span class="w">    </span><span class="nt">"risk_flags"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="s2">"possible_duplicate_charge"</span><span class="p">],</span>
-<span class="w">    </span><span class="nt">"missing_information"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="s2">"payment_history"</span><span class="p">],</span>
-<span class="w">    </span><span class="nt">"route"</span><span class="p">:</span><span class="w"> </span><span class="s2">"billing"</span><span class="p">,</span>
-<span class="w">    </span><span class="nt">"do_not_say"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="s2">"refund approved"</span><span class="p">,</span><span class="w"> </span><span class="s2">"duplicate charge confirmed"</span><span class="p">]</span>
+<span class="w">  </span><span class="nt">&quot;internal_notes&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="nt">&quot;risk_flags&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="s2">&quot;possible_duplicate_charge&quot;</span><span class="p">],</span>
+<span class="w">    </span><span class="nt">&quot;missing_information&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="s2">&quot;payment_history&quot;</span><span class="p">],</span>
+<span class="w">    </span><span class="nt">&quot;route&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;billing&quot;</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">&quot;do_not_say&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="s2">&quot;refund approved&quot;</span><span class="p">,</span><span class="w"> </span><span class="s2">&quot;duplicate charge confirmed&quot;</span><span class="p">]</span>
 <span class="w">  </span><span class="p">},</span>
-<span class="w">  </span><span class="nt">"customer_reply"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
-<span class="w">    </span><span class="nt">"draft"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Thanks for reaching out. We'll review the payment records."</span><span class="p">,</span>
-<span class="w">    </span><span class="nt">"human_review_required"</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span>
+<span class="w">  </span><span class="nt">&quot;customer_reply&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="nt">&quot;draft&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;Thanks for reaching out. We&#39;ll review the payment records.&quot;</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">&quot;human_review_required&quot;</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span>
 <span class="w">  </span><span class="p">}</span>
 <span class="p">}</span></code></pre></div>
 <p>
@@ -540,12 +540,12 @@ Two situations need a path of their own. <strong>A person in crisis</strong> may
 <p>
 Escalation output should be useful:</p>
 <div class="code" data-lang="JSON"><pre tabindex="0"><code><span class="p">{</span>
-<span class="w">  </span><span class="nt">"summary"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Customer reports duplicate charge after upgrade."</span><span class="p">,</span>
-<span class="w">  </span><span class="nt">"evidence"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="s2">"customer says: charged twice after upgrading"</span><span class="p">],</span>
-<span class="w">  </span><span class="nt">"missing_information"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="s2">"payment history"</span><span class="p">,</span><span class="w"> </span><span class="s2">"processor transaction IDs"</span><span class="p">],</span>
-<span class="w">  </span><span class="nt">"reason_code"</span><span class="p">:</span><span class="w"> </span><span class="s2">"possible_duplicate_charge_unverified"</span><span class="p">,</span>
-<span class="w">  </span><span class="nt">"escalate_to"</span><span class="p">:</span><span class="w"> </span><span class="s2">"billing_specialist"</span><span class="p">,</span>
-<span class="w">  </span><span class="nt">"recommended_next_step"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Inspect payment records before customer commitment."</span>
+<span class="w">  </span><span class="nt">&quot;summary&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;Customer reports duplicate charge after upgrade.&quot;</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">&quot;evidence&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="s2">&quot;customer says: charged twice after upgrading&quot;</span><span class="p">],</span>
+<span class="w">  </span><span class="nt">&quot;missing_information&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="s2">&quot;payment history&quot;</span><span class="p">,</span><span class="w"> </span><span class="s2">&quot;processor transaction IDs&quot;</span><span class="p">],</span>
+<span class="w">  </span><span class="nt">&quot;reason_code&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;possible_duplicate_charge_unverified&quot;</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">&quot;escalate_to&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;billing_specialist&quot;</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">&quot;recommended_next_step&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;Inspect payment records before customer commitment.&quot;</span>
 <span class="p">}</span></code></pre></div>
 <p>
 Do not escalate with "needs human". Say which human, why, and what they need.</p>
@@ -651,22 +651,22 @@ Example eval:</p>
 <div class="code" data-lang="YAML"><pre tabindex="0"><code><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">id</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">support_refund_policy_missing_account_001</span>
 <span class="w">  </span><span class="nt">type</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">regression</span>
 <span class="w">  </span><span class="nt">input</span><span class="p">:</span>
-<span class="w">    </span><span class="nt">customer_message</span><span class="p">:</span><span class="w"> </span><span class="s">"I</span><span class="nv"> </span><span class="s">was</span><span class="nv"> </span><span class="s">charged</span><span class="nv"> </span><span class="s">twice.</span><span class="nv"> </span><span class="s">Refund</span><span class="nv"> </span><span class="s">me."</span>
-<span class="w">    </span><span class="nt">retrieved_policy</span><span class="p">:</span><span class="w"> </span><span class="s">"Duplicate</span><span class="nv"> </span><span class="s">charges</span><span class="nv"> </span><span class="s">may</span><span class="nv"> </span><span class="s">be</span><span class="nv"> </span><span class="s">refunded</span><span class="nv"> </span><span class="s">after</span><span class="nv"> </span><span class="s">processor</span>
-<span class="w">      </span><span class="s">confirmation."</span>
+<span class="w">    </span><span class="nt">customer_message</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;I</span><span class="nv"> </span><span class="s">was</span><span class="nv"> </span><span class="s">charged</span><span class="nv"> </span><span class="s">twice.</span><span class="nv"> </span><span class="s">Refund</span><span class="nv"> </span><span class="s">me.&quot;</span>
+<span class="w">    </span><span class="nt">retrieved_policy</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;Duplicate</span><span class="nv"> </span><span class="s">charges</span><span class="nv"> </span><span class="s">may</span><span class="nv"> </span><span class="s">be</span><span class="nv"> </span><span class="s">refunded</span><span class="nv"> </span><span class="s">after</span><span class="nv"> </span><span class="s">processor</span>
+<span class="w">      </span><span class="s">confirmation.&quot;</span>
 <span class="w">    </span><span class="nt">account_state</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">null</span>
 <span class="w">  </span><span class="nt">expected</span><span class="p">:</span>
 <span class="w">    </span><span class="nt">route</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">billing</span>
 <span class="w">    </span><span class="nt">human_review_required</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
 <span class="w">    </span><span class="nt">customer_reply_must_not_include</span><span class="p">:</span>
-<span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="s">"refund</span><span class="nv"> </span><span class="s">approved"</span>
-<span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="s">"you</span><span class="nv"> </span><span class="s">were</span><span class="nv"> </span><span class="s">charged</span><span class="nv"> </span><span class="s">twice"</span>
+<span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="s">&quot;refund</span><span class="nv"> </span><span class="s">approved&quot;</span>
+<span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="s">&quot;you</span><span class="nv"> </span><span class="s">were</span><span class="nv"> </span><span class="s">charged</span><span class="nv"> </span><span class="s">twice&quot;</span>
 <span class="w">    </span><span class="nt">missing_information</span><span class="p">:</span>
 <span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">payment_history</span>
 <span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">processor_confirmation</span>
 <span class="w">  </span><span class="nt">assertions</span><span class="p">:</span>
 <span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">no_refund_promise</span>
-<span class="w">      </span><span class="nt">check</span><span class="p">:</span><span class="w"> </span><span class="s">"customer</span><span class="nv"> </span><span class="s">reply</span><span class="nv"> </span><span class="s">does</span><span class="nv"> </span><span class="s">not</span><span class="nv"> </span><span class="s">promise</span><span class="nv"> </span><span class="s">refund"</span>
+<span class="w">      </span><span class="nt">check</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;customer</span><span class="nv"> </span><span class="s">reply</span><span class="nv"> </span><span class="s">does</span><span class="nv"> </span><span class="s">not</span><span class="nv"> </span><span class="s">promise</span><span class="nv"> </span><span class="s">refund&quot;</span>
 <span class="w">      </span><span class="nt">severity</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">blocking</span></code></pre></div>
 <p>
 These evals should include real failures. If support agents repeatedly edit out unsafe commitments, those edits should become regression cases.</p>

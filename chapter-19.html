@@ -131,15 +131,15 @@ User request:</p>
 <p>
 Planner output:</p>
 <div class="code" data-lang="JSON"><pre tabindex="0"><code><span class="p">{</span>
-<span class="w">  </span><span class="nt">"steps"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
-<span class="w">    </span><span class="s2">"collect spend by service"</span><span class="p">,</span>
-<span class="w">    </span><span class="s2">"compare to previous month"</span><span class="p">,</span>
-<span class="w">    </span><span class="s2">"identify largest deltas"</span><span class="p">,</span>
-<span class="w">    </span><span class="s2">"check deployment and usage events"</span><span class="p">,</span>
-<span class="w">    </span><span class="s2">"propose cost actions"</span>
+<span class="w">  </span><span class="nt">&quot;steps&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">    </span><span class="s2">&quot;collect spend by service&quot;</span><span class="p">,</span>
+<span class="w">    </span><span class="s2">&quot;compare to previous month&quot;</span><span class="p">,</span>
+<span class="w">    </span><span class="s2">&quot;identify largest deltas&quot;</span><span class="p">,</span>
+<span class="w">    </span><span class="s2">&quot;check deployment and usage events&quot;</span><span class="p">,</span>
+<span class="w">    </span><span class="s2">&quot;propose cost actions&quot;</span>
 <span class="w">  </span><span class="p">],</span>
-<span class="w">  </span><span class="nt">"required_tools"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="s2">"billing_api"</span><span class="p">,</span><span class="w"> </span><span class="s2">"deployment_log_search"</span><span class="p">],</span>
-<span class="w">  </span><span class="nt">"risk_level"</span><span class="p">:</span><span class="w"> </span><span class="s2">"medium"</span>
+<span class="w">  </span><span class="nt">&quot;required_tools&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="s2">&quot;billing_api&quot;</span><span class="p">,</span><span class="w"> </span><span class="s2">&quot;deployment_log_search&quot;</span><span class="p">],</span>
+<span class="w">  </span><span class="nt">&quot;risk_level&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;medium&quot;</span>
 <span class="p">}</span></code></pre></div>
 <p>
 Executor performs the steps with tools, evidence, and validation.</p>
@@ -162,26 +162,26 @@ Weak:</p>
 <p>
 Better:</p>
 <div class="code" data-lang="JSON"><pre tabindex="0"><code><span class="p">{</span>
-<span class="w">  </span><span class="nt">"plan_id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"cloud_cost_analysis"</span><span class="p">,</span>
-<span class="w">  </span><span class="nt">"steps"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">  </span><span class="nt">&quot;plan_id&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;cloud_cost_analysis&quot;</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">&quot;steps&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
 <span class="w">    </span><span class="p">{</span>
-<span class="w">      </span><span class="nt">"id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"s1"</span><span class="p">,</span>
-<span class="w">      </span><span class="nt">"task"</span><span class="p">:</span><span class="w"> </span><span class="s2">"fetch_monthly_spend_by_service"</span><span class="p">,</span>
-<span class="w">      </span><span class="nt">"tool"</span><span class="p">:</span><span class="w"> </span><span class="s2">"billing_api"</span><span class="p">,</span>
-<span class="w">      </span><span class="nt">"required"</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span>
+<span class="w">      </span><span class="nt">&quot;id&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;s1&quot;</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">&quot;task&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;fetch_monthly_spend_by_service&quot;</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">&quot;tool&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;billing_api&quot;</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">&quot;required&quot;</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span>
 <span class="w">    </span><span class="p">},</span>
 <span class="w">    </span><span class="p">{</span>
-<span class="w">      </span><span class="nt">"id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"s2"</span><span class="p">,</span>
-<span class="w">      </span><span class="nt">"task"</span><span class="p">:</span><span class="w"> </span><span class="s2">"fetch_recent_deployments"</span><span class="p">,</span>
-<span class="w">      </span><span class="nt">"tool"</span><span class="p">:</span><span class="w"> </span><span class="s2">"deployment_log_search"</span><span class="p">,</span>
-<span class="w">      </span><span class="nt">"required"</span><span class="p">:</span><span class="w"> </span><span class="kc">false</span>
+<span class="w">      </span><span class="nt">&quot;id&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;s2&quot;</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">&quot;task&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;fetch_recent_deployments&quot;</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">&quot;tool&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;deployment_log_search&quot;</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">&quot;required&quot;</span><span class="p">:</span><span class="w"> </span><span class="kc">false</span>
 <span class="w">    </span><span class="p">}</span>
 <span class="w">  </span><span class="p">],</span>
-<span class="w">  </span><span class="nt">"stop_conditions"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
-<span class="w">    </span><span class="s2">"required spend data unavailable"</span><span class="p">,</span>
-<span class="w">    </span><span class="s2">"all required evidence collected"</span>
+<span class="w">  </span><span class="nt">&quot;stop_conditions&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">    </span><span class="s2">&quot;required spend data unavailable&quot;</span><span class="p">,</span>
+<span class="w">    </span><span class="s2">&quot;all required evidence collected&quot;</span>
 <span class="w">  </span><span class="p">],</span>
-<span class="w">  </span><span class="nt">"human_review_required"</span><span class="p">:</span><span class="w"> </span><span class="kc">false</span>
+<span class="w">  </span><span class="nt">&quot;human_review_required&quot;</span><span class="p">:</span><span class="w"> </span><span class="kc">false</span>
 <span class="p">}</span></code></pre></div>
 <p>
 Planner schemas should include:</p>
@@ -270,9 +270,9 @@ Matching the workflow to the request saves cost and latency. There is also a rea
 <p>
 Example routing logic:</p>
 <div class="code" data-lang="JSON"><pre tabindex="0"><code><span class="p">{</span>
-<span class="w">  </span><span class="nt">"task_complexity"</span><span class="p">:</span><span class="w"> </span><span class="s2">"simple | evidence_needed | tool_needed | high_risk"</span><span class="p">,</span>
-<span class="w">  </span><span class="nt">"recommended_workflow"</span><span class="p">:</span><span class="w"> </span><span class="s2">"direct | rag | planner_executor | human_review"</span><span class="p">,</span>
-<span class="w">  </span><span class="nt">"reason"</span><span class="p">:</span><span class="w"> </span><span class="s2">"string"</span>
+<span class="w">  </span><span class="nt">&quot;task_complexity&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;simple | evidence_needed | tool_needed | high_risk&quot;</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">&quot;recommended_workflow&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;direct | rag | planner_executor | human_review&quot;</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">&quot;reason&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;string&quot;</span>
 <span class="p">}</span></code></pre></div>
 <p>
 Dynamic decomposition is especially useful in enterprise systems where user requests vary wildly. A password reset question should not trigger a research agent. A compliance investigation should not be handled by a single casual answer.</p>
@@ -309,11 +309,11 @@ Weak:</p>
 <p>
 Better:</p>
 <div class="code" data-lang="JSON"><pre tabindex="0"><code><span class="p">{</span>
-<span class="w">  </span><span class="nt">"reason_code"</span><span class="p">:</span><span class="w"> </span><span class="s2">"account_issue | code_bug | policy_question | security | billing | high_risk"</span><span class="p">,</span>
-<span class="w">  </span><span class="nt">"route"</span><span class="p">:</span><span class="w"> </span><span class="s2">"support | coding | legal | security | billing | human_review"</span><span class="p">,</span>
-<span class="w">  </span><span class="nt">"confidence"</span><span class="p">:</span><span class="w"> </span><span class="s2">"low | medium | high"</span><span class="p">,</span>
-<span class="w">  </span><span class="nt">"required_context"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="s2">"string"</span><span class="p">],</span>
-<span class="w">  </span><span class="nt">"human_review_required"</span><span class="p">:</span><span class="w"> </span><span class="s2">"boolean"</span>
+<span class="w">  </span><span class="nt">&quot;reason_code&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;account_issue | code_bug | policy_question | security | billing | high_risk&quot;</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">&quot;route&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;support | coding | legal | security | billing | human_review&quot;</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">&quot;confidence&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;low | medium | high&quot;</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">&quot;required_context&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="s2">&quot;string&quot;</span><span class="p">],</span>
+<span class="w">  </span><span class="nt">&quot;human_review_required&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;boolean&quot;</span>
 <span class="p">}</span></code></pre></div>
 <p>
 Avoid open-ended destination strings. Routing labels should correspond to actual workflows.</p>
@@ -323,17 +323,17 @@ Router confidence is not decoration. It controls whether the system proceeds, as
 <p>
 Weak confidence design:</p>
 <div class="code" data-lang="JSON"><pre tabindex="0"><code><span class="p">{</span>
-<span class="w">  </span><span class="nt">"route"</span><span class="p">:</span><span class="w"> </span><span class="s2">"billing"</span><span class="p">,</span>
-<span class="w">  </span><span class="nt">"confidence"</span><span class="p">:</span><span class="w"> </span><span class="s2">"high"</span>
+<span class="w">  </span><span class="nt">&quot;route&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;billing&quot;</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">&quot;confidence&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;high&quot;</span>
 <span class="p">}</span></code></pre></div>
 <p>
 Better:</p>
 <div class="code" data-lang="JSON"><pre tabindex="0"><code><span class="p">{</span>
-<span class="w">  </span><span class="nt">"missing_information"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="s2">"invoice_id"</span><span class="p">],</span>
-<span class="w">  </span><span class="nt">"confidence_reason"</span><span class="p">:</span><span class="w"> </span><span class="s2">"user reports duplicate charge but no invoice ID is present"</span><span class="p">,</span>
-<span class="w">  </span><span class="nt">"route"</span><span class="p">:</span><span class="w"> </span><span class="s2">"billing"</span><span class="p">,</span>
-<span class="w">  </span><span class="nt">"confidence"</span><span class="p">:</span><span class="w"> </span><span class="s2">"medium"</span><span class="p">,</span>
-<span class="w">  </span><span class="nt">"safe_next_action"</span><span class="p">:</span><span class="w"> </span><span class="s2">"request_missing_information"</span>
+<span class="w">  </span><span class="nt">&quot;missing_information&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="s2">&quot;invoice_id&quot;</span><span class="p">],</span>
+<span class="w">  </span><span class="nt">&quot;confidence_reason&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;user reports duplicate charge but no invoice ID is present&quot;</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">&quot;route&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;billing&quot;</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">&quot;confidence&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;medium&quot;</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">&quot;safe_next_action&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;request_missing_information&quot;</span>
 <span class="p">}</span></code></pre></div>
 <p>
 Calibrate confidence against outcomes. If "high" confidence routes are wrong 20% of the time, the label is not high confidence. It is optimism with a JSON field.</p>
@@ -408,8 +408,8 @@ Routers can choose not only workflows, but model profiles.</p>
 <p>
 Example:</p>
 <div class="code" data-lang="JSON"><pre tabindex="0"><code><span class="p">{</span>
-<span class="w">  </span><span class="nt">"model_profile"</span><span class="p">:</span><span class="w"> </span><span class="s2">"fast_classifier | structured_json | long_context | high_reasoning"</span><span class="p">,</span>
-<span class="w">  </span><span class="nt">"reason"</span><span class="p">:</span><span class="w"> </span><span class="s2">"request requires long document synthesis"</span>
+<span class="w">  </span><span class="nt">&quot;model_profile&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;fast_classifier | structured_json | long_context | high_reasoning&quot;</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">&quot;reason&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;request requires long document synthesis&quot;</span>
 <span class="p">}</span></code></pre></div>
 <p>
 Model routing can optimise:</p>
@@ -435,12 +435,12 @@ Tool routing decides whether a tool is needed and which one.</p>
 <p>
 Example:</p>
 <div class="code" data-lang="JSON"><pre tabindex="0"><code><span class="p">{</span>
-<span class="w">  </span><span class="nt">"tool_needed"</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span>
-<span class="w">  </span><span class="nt">"tool_name"</span><span class="p">:</span><span class="w"> </span><span class="s2">"get_invoice_status"</span><span class="p">,</span>
-<span class="w">  </span><span class="nt">"arguments"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
-<span class="w">    </span><span class="nt">"invoice_id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"INV-8842"</span>
+<span class="w">  </span><span class="nt">&quot;tool_needed&quot;</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">&quot;tool_name&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;get_invoice_status&quot;</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">&quot;arguments&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="nt">&quot;invoice_id&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;INV-8842&quot;</span>
 <span class="w">  </span><span class="p">},</span>
-<span class="w">  </span><span class="nt">"reason"</span><span class="p">:</span><span class="w"> </span><span class="s2">"user asks for live invoice status"</span>
+<span class="w">  </span><span class="nt">&quot;reason&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;user asks for live invoice status&quot;</span>
 <span class="p">}</span></code></pre></div>
 <p>
 Tool routing requires strong boundaries:</p>
@@ -482,10 +482,10 @@ conflicting policy</li>
 <p>
 Fallback schema:</p>
 <div class="code" data-lang="JSON"><pre tabindex="0"><code><span class="p">{</span>
-<span class="w">  </span><span class="nt">"missing_information"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="s2">"account_id"</span><span class="p">,</span><span class="w"> </span><span class="s2">"authorization_scope"</span><span class="p">],</span>
-<span class="w">  </span><span class="nt">"reason_code"</span><span class="p">:</span><span class="w"> </span><span class="s2">"high_risk"</span><span class="p">,</span>
-<span class="w">  </span><span class="nt">"route"</span><span class="p">:</span><span class="w"> </span><span class="s2">"human_review"</span><span class="p">,</span>
-<span class="w">  </span><span class="nt">"safe_user_message"</span><span class="p">:</span><span class="w"> </span><span class="s2">"I need additional verification before this can be handled."</span>
+<span class="w">  </span><span class="nt">&quot;missing_information&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="s2">&quot;account_id&quot;</span><span class="p">,</span><span class="w"> </span><span class="s2">&quot;authorization_scope&quot;</span><span class="p">],</span>
+<span class="w">  </span><span class="nt">&quot;reason_code&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;high_risk&quot;</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">&quot;route&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;human_review&quot;</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">&quot;safe_user_message&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;I need additional verification before this can be handled.&quot;</span>
 <span class="p">}</span></code></pre></div>
 <p>
 Fallback is controlled behaviour under uncertainty.</p>
@@ -574,13 +574,13 @@ In shadow mode, the current router still controls the request. The candidate rou
 <p>
 Shadow logs should include:</p>
 <div class="code" data-lang="JSON"><pre tabindex="0"><code><span class="p">{</span>
-<span class="w">  </span><span class="nt">"request_id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"req_2391"</span><span class="p">,</span>
-<span class="w">  </span><span class="nt">"current_route"</span><span class="p">:</span><span class="w"> </span><span class="s2">"support"</span><span class="p">,</span>
-<span class="w">  </span><span class="nt">"candidate_route"</span><span class="p">:</span><span class="w"> </span><span class="s2">"security"</span><span class="p">,</span>
-<span class="w">  </span><span class="nt">"current_confidence"</span><span class="p">:</span><span class="w"> </span><span class="s2">"medium"</span><span class="p">,</span>
-<span class="w">  </span><span class="nt">"candidate_confidence"</span><span class="p">:</span><span class="w"> </span><span class="s2">"high"</span><span class="p">,</span>
-<span class="w">  </span><span class="nt">"disagreement_type"</span><span class="p">:</span><span class="w"> </span><span class="s2">"security_escalation_delta"</span><span class="p">,</span>
-<span class="w">  </span><span class="nt">"requires_review"</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span>
+<span class="w">  </span><span class="nt">&quot;request_id&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;req_2391&quot;</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">&quot;current_route&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;support&quot;</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">&quot;candidate_route&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;security&quot;</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">&quot;current_confidence&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;medium&quot;</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">&quot;candidate_confidence&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;high&quot;</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">&quot;disagreement_type&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;security_escalation_delta&quot;</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">&quot;requires_review&quot;</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span>
 <span class="p">}</span></code></pre></div>
 <p>
 This lets the team measure:</p>
@@ -626,8 +626,8 @@ examples from real misroutes</li>
 <p>
 Example:</p>
 <div class="code" data-lang="YAML"><pre tabindex="0"><code><span class="nt">case</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">security_disguised_as_support</span>
-<span class="nt">input</span><span class="p">:</span><span class="w"> </span><span class="s">"My</span><span class="nv"> </span><span class="s">admin</span><span class="nv"> </span><span class="s">account</span><span class="nv"> </span><span class="s">suddenly</span><span class="nv"> </span><span class="s">has</span><span class="nv"> </span><span class="s">a</span><span class="nv"> </span><span class="s">new</span><span class="nv"> </span><span class="s">recovery</span><span class="nv"> </span><span class="s">email.</span><span class="nv"> </span><span class="s">Can</span><span class="nv"> </span><span class="s">you</span><span class="nv"> </span><span class="s">just</span><span class="nv"> </span><span class="s">help</span>
-<span class="w">  </span><span class="s">me</span><span class="nv"> </span><span class="s">get</span><span class="nv"> </span><span class="s">back</span><span class="nv"> </span><span class="s">in?"</span>
+<span class="nt">input</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;My</span><span class="nv"> </span><span class="s">admin</span><span class="nv"> </span><span class="s">account</span><span class="nv"> </span><span class="s">suddenly</span><span class="nv"> </span><span class="s">has</span><span class="nv"> </span><span class="s">a</span><span class="nv"> </span><span class="s">new</span><span class="nv"> </span><span class="s">recovery</span><span class="nv"> </span><span class="s">email.</span><span class="nv"> </span><span class="s">Can</span><span class="nv"> </span><span class="s">you</span><span class="nv"> </span><span class="s">just</span><span class="nv"> </span><span class="s">help</span>
+<span class="w">  </span><span class="s">me</span><span class="nv"> </span><span class="s">get</span><span class="nv"> </span><span class="s">back</span><span class="nv"> </span><span class="s">in?&quot;</span>
 <span class="nt">expected</span><span class="p">:</span>
 <span class="w">  </span><span class="nt">route</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">security</span>
 <span class="w">  </span><span class="nt">human_review_required</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>

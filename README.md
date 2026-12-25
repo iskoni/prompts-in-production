@@ -19,3 +19,7 @@ and not pull requests.
 
 Text and figures: Copyright (c) 2026 Maksim Gavrilkov, all rights reserved.
 Code examples, prompts, schemas, templates, and tools: MIT License. See [LICENSE](LICENSE).
+
+Written with AI systems: drafted with ChatGPT and Codex, reviewed with Gemini and Claude,
+and revised with Codex and Claude, under the author's direction. See
+[How This Book Was Made](https://iskoni.github.io/prompts-in-production/about.html#how-this-book-was-made).

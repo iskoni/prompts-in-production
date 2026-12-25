@@ -278,69 +278,69 @@ This is how behaviour becomes inspectable.</p>
 <h3 id="s35-2-1"><span class="num">35.2.1</span> The Loop in Code<a class="anchor" href="#s35-2-1" aria-label="Link to this section">#</a></h3>
 <p>
 The contract becomes real in a short piece of code. The loop below uses the message and response classes of Section 21.4. It is small on purpose: what it refuses to do matters more than what it does.</p>
-<div class="code" data-lang="Python"><pre tabindex="0"><code><span class="kn">from</span><span class="w"> </span><span class="nn">dataclasses</span><span class="w"> </span><span class="kn">import</span> <span class="n">dataclass</span><span class="p">,</span> <span class="n">field</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">Any</span><span class="p">,</span> <span class="n">Callable</span>
-<span class="kn">import</span><span class="w"> </span><span class="nn">json</span>
+<div class="code" data-lang="Python"><pre tabindex="0"><code><span class="kn">from</span> <span class="nn">dataclasses</span> <span class="kn">import</span> <span class="n">dataclass</span><span class="p">,</span> <span class="n">field</span>
+<span class="kn">from</span> <span class="nn">typing</span> <span class="kn">import</span> <span class="n">Any</span><span class="p">,</span> <span class="n">Callable</span>
+<span class="kn">import</span> <span class="nn">json</span>
 
 <span class="c1"># Message, ToolCall and LLMResponse are the classes of section 21.4.</span>
 
-<span class="k">class</span><span class="w"> </span><span class="nc">ToolFailure</span><span class="p">(</span><span class="ne">Exception</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">"""An expected failure, with a code the model can act on."""</span>
+<span class="k">class</span> <span class="nc">ToolFailure</span><span class="p">(</span><span class="ne">Exception</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;An expected failure, with a code the model can act on.&quot;&quot;&quot;</span>
 
 <span class="nd">@dataclass</span>
-<span class="k">class</span><span class="w"> </span><span class="nc">Tool</span><span class="p">:</span>
+<span class="k">class</span> <span class="nc">Tool</span><span class="p">:</span>
     <span class="n">problem</span><span class="p">:</span> <span class="n">Callable</span><span class="p">[[</span><span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Any</span><span class="p">]],</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span><span class="p">]</span>   <span class="c1"># None: arguments valid</span>
     <span class="n">execute</span><span class="p">:</span> <span class="n">Callable</span><span class="p">[[</span><span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Any</span><span class="p">]],</span> <span class="n">Any</span><span class="p">]</span>
 
 <span class="nd">@dataclass</span>
-<span class="k">class</span><span class="w"> </span><span class="nc">AgentResult</span><span class="p">:</span>
+<span class="k">class</span> <span class="nc">AgentResult</span><span class="p">:</span>
     <span class="n">stop_reason</span><span class="p">:</span> <span class="nb">str</span>
     <span class="n">text</span><span class="p">:</span> <span class="nb">str</span>
-    <span class="n">messages</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="s2">"Message"</span><span class="p">]</span>
+    <span class="n">messages</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="s2">&quot;Message&quot;</span><span class="p">]</span>
     <span class="n">steps_used</span><span class="p">:</span> <span class="nb">int</span>
     <span class="n">calls_used</span><span class="p">:</span> <span class="nb">int</span>
-    <span class="n">pending</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="s2">"ToolCall"</span><span class="p">]</span> <span class="o">=</span> <span class="n">field</span><span class="p">(</span><span class="n">default_factory</span><span class="o">=</span><span class="nb">list</span><span class="p">)</span>
+    <span class="n">pending</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="s2">&quot;ToolCall&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="n">field</span><span class="p">(</span><span class="n">default_factory</span><span class="o">=</span><span class="nb">list</span><span class="p">)</span>
 
-<span class="k">def</span><span class="w"> </span><span class="nf">triage</span><span class="p">(</span><span class="n">call</span><span class="p">:</span> <span class="s2">"ToolCall"</span><span class="p">,</span> <span class="n">tools</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Tool</span><span class="p">],</span>
-           <span class="n">decide</span><span class="p">:</span> <span class="n">Callable</span><span class="p">[[</span><span class="s2">"ToolCall"</span><span class="p">],</span> <span class="nb">str</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
-<span class="w">    </span><span class="sd">"""Return "allow", "ask", or the reason the call will not run."""</span>
+<span class="k">def</span> <span class="nf">triage</span><span class="p">(</span><span class="n">call</span><span class="p">:</span> <span class="s2">&quot;ToolCall&quot;</span><span class="p">,</span> <span class="n">tools</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Tool</span><span class="p">],</span>
+           <span class="n">decide</span><span class="p">:</span> <span class="n">Callable</span><span class="p">[[</span><span class="s2">&quot;ToolCall&quot;</span><span class="p">],</span> <span class="nb">str</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Return &quot;allow&quot;, &quot;ask&quot;, or the reason the call will not run.&quot;&quot;&quot;</span>
     <span class="k">if</span> <span class="n">call</span><span class="o">.</span><span class="n">name</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">tools</span><span class="p">:</span>
-        <span class="k">return</span> <span class="s2">"unknown_tool"</span>
+        <span class="k">return</span> <span class="s2">&quot;unknown_tool&quot;</span>
     <span class="k">if</span> <span class="n">call</span><span class="o">.</span><span class="n">arguments</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
-        <span class="k">return</span> <span class="s2">"invalid_arguments: not a JSON object"</span>
+        <span class="k">return</span> <span class="s2">&quot;invalid_arguments: not a JSON object&quot;</span>
     <span class="n">problem</span> <span class="o">=</span> <span class="n">tools</span><span class="p">[</span><span class="n">call</span><span class="o">.</span><span class="n">name</span><span class="p">]</span><span class="o">.</span><span class="n">problem</span><span class="p">(</span><span class="n">call</span><span class="o">.</span><span class="n">arguments</span><span class="p">)</span>
     <span class="k">if</span> <span class="n">problem</span><span class="p">:</span>
-        <span class="k">return</span> <span class="sa">f</span><span class="s2">"invalid_arguments: </span><span class="si">{</span><span class="n">problem</span><span class="si">}</span><span class="s2">"</span>
+        <span class="k">return</span> <span class="sa">f</span><span class="s2">&quot;invalid_arguments: </span><span class="si">{</span><span class="n">problem</span><span class="si">}</span><span class="s2">&quot;</span>
     <span class="k">return</span> <span class="n">decide</span><span class="p">(</span><span class="n">call</span><span class="p">)</span>
 
-<span class="k">def</span><span class="w"> </span><span class="nf">observe</span><span class="p">(</span><span class="n">call</span><span class="p">:</span> <span class="s2">"ToolCall"</span><span class="p">,</span> <span class="n">verdict</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
-            <span class="n">tools</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Tool</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="s2">"Message"</span><span class="p">:</span>
-<span class="w">    </span><span class="sd">"""Produce exactly one result for a call, whatever happened to it."""</span>
-    <span class="k">if</span> <span class="n">verdict</span> <span class="o">!=</span> <span class="s2">"allow"</span><span class="p">:</span>
-        <span class="n">outcome</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"error"</span><span class="p">:</span> <span class="n">verdict</span><span class="p">}</span>
+<span class="k">def</span> <span class="nf">observe</span><span class="p">(</span><span class="n">call</span><span class="p">:</span> <span class="s2">&quot;ToolCall&quot;</span><span class="p">,</span> <span class="n">verdict</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
+            <span class="n">tools</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Tool</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="s2">&quot;Message&quot;</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Produce exactly one result for a call, whatever happened to it.&quot;&quot;&quot;</span>
+    <span class="k">if</span> <span class="n">verdict</span> <span class="o">!=</span> <span class="s2">&quot;allow&quot;</span><span class="p">:</span>
+        <span class="n">outcome</span> <span class="o">=</span> <span class="p">{</span><span class="s2">&quot;error&quot;</span><span class="p">:</span> <span class="n">verdict</span><span class="p">}</span>
     <span class="k">else</span><span class="p">:</span>
         <span class="k">try</span><span class="p">:</span>
-            <span class="n">outcome</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"result"</span><span class="p">:</span> <span class="n">tools</span><span class="p">[</span><span class="n">call</span><span class="o">.</span><span class="n">name</span><span class="p">]</span><span class="o">.</span><span class="n">execute</span><span class="p">(</span><span class="n">call</span><span class="o">.</span><span class="n">arguments</span><span class="p">)}</span>
+            <span class="n">outcome</span> <span class="o">=</span> <span class="p">{</span><span class="s2">&quot;result&quot;</span><span class="p">:</span> <span class="n">tools</span><span class="p">[</span><span class="n">call</span><span class="o">.</span><span class="n">name</span><span class="p">]</span><span class="o">.</span><span class="n">execute</span><span class="p">(</span><span class="n">call</span><span class="o">.</span><span class="n">arguments</span><span class="p">)}</span>
         <span class="k">except</span> <span class="n">ToolFailure</span> <span class="k">as</span> <span class="n">exc</span><span class="p">:</span>
-            <span class="n">outcome</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"error"</span><span class="p">:</span> <span class="nb">str</span><span class="p">(</span><span class="n">exc</span><span class="p">)}</span>
+            <span class="n">outcome</span> <span class="o">=</span> <span class="p">{</span><span class="s2">&quot;error&quot;</span><span class="p">:</span> <span class="nb">str</span><span class="p">(</span><span class="n">exc</span><span class="p">)}</span>
         <span class="k">except</span> <span class="ne">Exception</span><span class="p">:</span>
             <span class="c1"># A bug or a dropped connection. Log it. The effect may have</span>
             <span class="c1"># happened, so the model must not be told that it did not.</span>
-            <span class="n">outcome</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"error"</span><span class="p">:</span> <span class="s2">"internal_error: outcome unknown"</span><span class="p">}</span>
-    <span class="k">return</span> <span class="n">Message</span><span class="p">(</span><span class="s2">"tool_result"</span><span class="p">,</span> <span class="n">json</span><span class="o">.</span><span class="n">dumps</span><span class="p">(</span><span class="n">outcome</span><span class="p">,</span> <span class="n">default</span><span class="o">=</span><span class="nb">str</span><span class="p">),</span>
-                   <span class="n">trust</span><span class="o">=</span><span class="s2">"tool_output"</span><span class="p">,</span> <span class="n">tool_call_id</span><span class="o">=</span><span class="n">call</span><span class="o">.</span><span class="n">id</span><span class="p">)</span>
+            <span class="n">outcome</span> <span class="o">=</span> <span class="p">{</span><span class="s2">&quot;error&quot;</span><span class="p">:</span> <span class="s2">&quot;internal_error: outcome unknown&quot;</span><span class="p">}</span>
+    <span class="k">return</span> <span class="n">Message</span><span class="p">(</span><span class="s2">&quot;tool_result&quot;</span><span class="p">,</span> <span class="n">json</span><span class="o">.</span><span class="n">dumps</span><span class="p">(</span><span class="n">outcome</span><span class="p">,</span> <span class="n">default</span><span class="o">=</span><span class="nb">str</span><span class="p">),</span>
+                   <span class="n">trust</span><span class="o">=</span><span class="s2">&quot;tool_output&quot;</span><span class="p">,</span> <span class="n">tool_call_id</span><span class="o">=</span><span class="n">call</span><span class="o">.</span><span class="n">id</span><span class="p">)</span>
 
-<span class="k">def</span><span class="w"> </span><span class="nf">run_agent</span><span class="p">(</span><span class="n">messages</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="s2">"Message"</span><span class="p">],</span>
-              <span class="n">call_model</span><span class="p">:</span> <span class="n">Callable</span><span class="p">[[</span><span class="nb">list</span><span class="p">[</span><span class="s2">"Message"</span><span class="p">]],</span> <span class="s2">"LLMResponse"</span><span class="p">],</span>
+<span class="k">def</span> <span class="nf">run_agent</span><span class="p">(</span><span class="n">messages</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="s2">&quot;Message&quot;</span><span class="p">],</span>
+              <span class="n">call_model</span><span class="p">:</span> <span class="n">Callable</span><span class="p">[[</span><span class="nb">list</span><span class="p">[</span><span class="s2">&quot;Message&quot;</span><span class="p">]],</span> <span class="s2">&quot;LLMResponse&quot;</span><span class="p">],</span>
               <span class="n">tools</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Tool</span><span class="p">],</span>
-              <span class="n">decide</span><span class="p">:</span> <span class="n">Callable</span><span class="p">[[</span><span class="s2">"ToolCall"</span><span class="p">],</span> <span class="nb">str</span><span class="p">],</span>
+              <span class="n">decide</span><span class="p">:</span> <span class="n">Callable</span><span class="p">[[</span><span class="s2">&quot;ToolCall&quot;</span><span class="p">],</span> <span class="nb">str</span><span class="p">],</span>
               <span class="n">max_steps</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">8</span><span class="p">,</span> <span class="n">max_tool_calls</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">6</span><span class="p">,</span>
               <span class="n">steps_used</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">0</span><span class="p">,</span> <span class="n">calls_used</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">0</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">AgentResult</span><span class="p">:</span>
     <span class="k">while</span> <span class="n">steps_used</span> <span class="o">&lt;</span> <span class="n">max_steps</span><span class="p">:</span>
         <span class="n">steps_used</span> <span class="o">+=</span> <span class="mi">1</span>
         <span class="n">reply</span> <span class="o">=</span> <span class="n">call_model</span><span class="p">(</span><span class="n">messages</span><span class="p">)</span>
-        <span class="k">if</span> <span class="n">reply</span><span class="o">.</span><span class="n">status</span> <span class="o">!=</span> <span class="s2">"tool_calls"</span><span class="p">:</span>
-            <span class="c1"># "complete" is success. "truncated", "refused" and "other" are</span>
+        <span class="k">if</span> <span class="n">reply</span><span class="o">.</span><span class="n">status</span> <span class="o">!=</span> <span class="s2">&quot;tool_calls&quot;</span><span class="p">:</span>
+            <span class="c1"># &quot;complete&quot; is success. &quot;truncated&quot;, &quot;refused&quot; and &quot;other&quot; are</span>
             <span class="c1"># not, and the caller must be able to tell them apart. Do not</span>
             <span class="c1"># resume from those three: the turn may hold unanswered calls.</span>
             <span class="k">return</span> <span class="n">AgentResult</span><span class="p">(</span><span class="n">reply</span><span class="o">.</span><span class="n">status</span><span class="p">,</span> <span class="n">reply</span><span class="o">.</span><span class="n">text</span><span class="p">,</span>
@@ -348,21 +348,21 @@ The contract becomes real in a short piece of code. The loop below uses the mess
                                <span class="n">steps_used</span><span class="p">,</span> <span class="n">calls_used</span><span class="p">)</span>
 
         <span class="k">if</span> <span class="n">calls_used</span> <span class="o">+</span> <span class="nb">len</span><span class="p">(</span><span class="n">reply</span><span class="o">.</span><span class="n">tool_calls</span><span class="p">)</span> <span class="o">&gt;</span> <span class="n">max_tool_calls</span><span class="p">:</span>
-            <span class="k">return</span> <span class="n">AgentResult</span><span class="p">(</span><span class="s2">"max_tool_calls_reached"</span><span class="p">,</span> <span class="s2">""</span><span class="p">,</span> <span class="n">messages</span><span class="p">,</span>
+            <span class="k">return</span> <span class="n">AgentResult</span><span class="p">(</span><span class="s2">&quot;max_tool_calls_reached&quot;</span><span class="p">,</span> <span class="s2">&quot;&quot;</span><span class="p">,</span> <span class="n">messages</span><span class="p">,</span>
                                <span class="n">steps_used</span><span class="p">,</span> <span class="n">calls_used</span><span class="p">)</span>
         <span class="n">calls_used</span> <span class="o">+=</span> <span class="nb">len</span><span class="p">(</span><span class="n">reply</span><span class="o">.</span><span class="n">tool_calls</span><span class="p">)</span>
 
         <span class="n">verdicts</span> <span class="o">=</span> <span class="p">[</span><span class="n">triage</span><span class="p">(</span><span class="n">c</span><span class="p">,</span> <span class="n">tools</span><span class="p">,</span> <span class="n">decide</span><span class="p">)</span> <span class="k">for</span> <span class="n">c</span> <span class="ow">in</span> <span class="n">reply</span><span class="o">.</span><span class="n">tool_calls</span><span class="p">]</span>
         <span class="n">messages</span> <span class="o">=</span> <span class="n">messages</span> <span class="o">+</span> <span class="p">[</span><span class="n">reply</span><span class="o">.</span><span class="n">turn</span><span class="p">]</span>
-        <span class="k">if</span> <span class="s2">"ask"</span> <span class="ow">in</span> <span class="n">verdicts</span><span class="p">:</span>
+        <span class="k">if</span> <span class="s2">&quot;ask&quot;</span> <span class="ow">in</span> <span class="n">verdicts</span><span class="p">:</span>
             <span class="c1"># Nothing runs until a person has decided. The whole state is in</span>
             <span class="c1"># the result, so it can be stored and resumed days later.</span>
-            <span class="k">return</span> <span class="n">AgentResult</span><span class="p">(</span><span class="s2">"human_approval_required"</span><span class="p">,</span> <span class="s2">""</span><span class="p">,</span> <span class="n">messages</span><span class="p">,</span>
+            <span class="k">return</span> <span class="n">AgentResult</span><span class="p">(</span><span class="s2">&quot;human_approval_required&quot;</span><span class="p">,</span> <span class="s2">&quot;&quot;</span><span class="p">,</span> <span class="n">messages</span><span class="p">,</span>
                                <span class="n">steps_used</span><span class="p">,</span> <span class="n">calls_used</span><span class="p">,</span>
                                <span class="n">pending</span><span class="o">=</span><span class="n">reply</span><span class="o">.</span><span class="n">tool_calls</span><span class="p">)</span>
         <span class="n">messages</span> <span class="o">=</span> <span class="n">messages</span> <span class="o">+</span> <span class="p">[</span><span class="n">observe</span><span class="p">(</span><span class="n">c</span><span class="p">,</span> <span class="n">v</span><span class="p">,</span> <span class="n">tools</span><span class="p">)</span> <span class="k">for</span> <span class="n">c</span><span class="p">,</span> <span class="n">v</span>
                                <span class="ow">in</span> <span class="nb">zip</span><span class="p">(</span><span class="n">reply</span><span class="o">.</span><span class="n">tool_calls</span><span class="p">,</span> <span class="n">verdicts</span><span class="p">)]</span>
-    <span class="k">return</span> <span class="n">AgentResult</span><span class="p">(</span><span class="s2">"max_steps_reached"</span><span class="p">,</span> <span class="s2">""</span><span class="p">,</span> <span class="n">messages</span><span class="p">,</span>
+    <span class="k">return</span> <span class="n">AgentResult</span><span class="p">(</span><span class="s2">&quot;max_steps_reached&quot;</span><span class="p">,</span> <span class="s2">&quot;&quot;</span><span class="p">,</span> <span class="n">messages</span><span class="p">,</span>
                        <span class="n">steps_used</span><span class="p">,</span> <span class="n">calls_used</span><span class="p">)</span></code></pre></div>
 <p>
 Five properties are worth checking in whatever framework you use instead:</p>
@@ -435,15 +435,15 @@ The model can reason over this policy, but the runtime must enforce it. The prom
 <p>
 The agent should also explain action choices in machine-readable form:</p>
 <div class="code" data-lang="JSON"><pre tabindex="0"><code><span class="p">{</span>
-<span class="w">  </span><span class="nt">"next_action"</span><span class="p">:</span><span class="w"> </span><span class="s2">"search_logs"</span><span class="p">,</span>
-<span class="w">  </span><span class="nt">"arguments"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
-<span class="w">    </span><span class="nt">"service"</span><span class="p">:</span><span class="w"> </span><span class="s2">"checkout-api"</span><span class="p">,</span>
-<span class="w">    </span><span class="nt">"window_minutes"</span><span class="p">:</span><span class="w"> </span><span class="mi">60</span><span class="p">,</span>
-<span class="w">    </span><span class="nt">"query"</span><span class="p">:</span><span class="w"> </span><span class="s2">"timeout OR latency OR upstream_error"</span>
+<span class="w">  </span><span class="nt">&quot;next_action&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;search_logs&quot;</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">&quot;arguments&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="nt">&quot;service&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;checkout-api&quot;</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">&quot;window_minutes&quot;</span><span class="p">:</span><span class="w"> </span><span class="mi">60</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">&quot;query&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;timeout OR latency OR upstream_error&quot;</span>
 <span class="w">  </span><span class="p">},</span>
-<span class="w">  </span><span class="nt">"why_this_action"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Metrics show elevated p95 latency; the failing dependency is unknown."</span><span class="p">,</span>
-<span class="w">  </span><span class="nt">"policy_basis"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="s2">"incident_id_present"</span><span class="p">,</span><span class="w"> </span><span class="s2">"user_has_incident_read_access"</span><span class="p">],</span>
-<span class="w">  </span><span class="nt">"risk_level"</span><span class="p">:</span><span class="w"> </span><span class="s2">"low"</span>
+<span class="w">  </span><span class="nt">&quot;why_this_action&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;Metrics show elevated p95 latency; the failing dependency is unknown.&quot;</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">&quot;policy_basis&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="s2">&quot;incident_id_present&quot;</span><span class="p">,</span><span class="w"> </span><span class="s2">&quot;user_has_incident_read_access&quot;</span><span class="p">],</span>
+<span class="w">  </span><span class="nt">&quot;risk_level&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;low&quot;</span>
 <span class="p">}</span></code></pre></div>
 <p>
 This gives you a reviewable decision trail. It also makes bad choices easier to catch in tests.</p>
@@ -453,39 +453,39 @@ A transcript is what happened. State is what matters now. Raw conversation histo
 <p>
 Use explicit working state:</p>
 <div class="code" data-lang="JSON"><pre tabindex="0"><code><span class="p">{</span>
-<span class="w">  </span><span class="nt">"goal"</span><span class="p">:</span><span class="w"> </span><span class="s2">"triage checkout-api latency spike"</span><span class="p">,</span>
-<span class="w">  </span><span class="nt">"current_phase"</span><span class="p">:</span><span class="w"> </span><span class="s2">"evidence_collection"</span><span class="p">,</span>
-<span class="w">  </span><span class="nt">"completed_actions"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">  </span><span class="nt">&quot;goal&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;triage checkout-api latency spike&quot;</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">&quot;current_phase&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;evidence_collection&quot;</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">&quot;completed_actions&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
 <span class="w">    </span><span class="p">{</span>
-<span class="w">      </span><span class="nt">"action"</span><span class="p">:</span><span class="w"> </span><span class="s2">"inspect_metrics"</span><span class="p">,</span>
-<span class="w">      </span><span class="nt">"status"</span><span class="p">:</span><span class="w"> </span><span class="s2">"success"</span><span class="p">,</span>
-<span class="w">      </span><span class="nt">"summary"</span><span class="p">:</span><span class="w"> </span><span class="s2">"p95 latency increased from 280ms to 2200ms at 14:05 UTC"</span>
+<span class="w">      </span><span class="nt">&quot;action&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;inspect_metrics&quot;</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">&quot;status&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;success&quot;</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">&quot;summary&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;p95 latency increased from 280ms to 2200ms at 14:05 UTC&quot;</span>
 <span class="w">    </span><span class="p">}</span>
 <span class="w">  </span><span class="p">],</span>
-<span class="w">  </span><span class="nt">"open_questions"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
-<span class="w">    </span><span class="s2">"Which dependency changed near 14:05 UTC?"</span><span class="p">,</span>
-<span class="w">    </span><span class="s2">"Do logs show timeout concentration by region?"</span>
+<span class="w">  </span><span class="nt">&quot;open_questions&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">    </span><span class="s2">&quot;Which dependency changed near 14:05 UTC?&quot;</span><span class="p">,</span>
+<span class="w">    </span><span class="s2">&quot;Do logs show timeout concentration by region?&quot;</span>
 <span class="w">  </span><span class="p">],</span>
-<span class="w">  </span><span class="nt">"evidence"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">  </span><span class="nt">&quot;evidence&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
 <span class="w">    </span><span class="p">{</span>
-<span class="w">      </span><span class="nt">"source"</span><span class="p">:</span><span class="w"> </span><span class="s2">"metrics"</span><span class="p">,</span>
-<span class="w">      </span><span class="nt">"claim"</span><span class="p">:</span><span class="w"> </span><span class="s2">"checkout-api p95 latency spike began at 14:05 UTC"</span><span class="p">,</span>
-<span class="w">      </span><span class="nt">"confidence"</span><span class="p">:</span><span class="w"> </span><span class="s2">"high"</span>
+<span class="w">      </span><span class="nt">&quot;source&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;metrics&quot;</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">&quot;claim&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;checkout-api p95 latency spike began at 14:05 UTC&quot;</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">&quot;confidence&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;high&quot;</span>
 <span class="w">    </span><span class="p">}</span>
 <span class="w">  </span><span class="p">],</span>
-<span class="w">  </span><span class="nt">"hypotheses"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">  </span><span class="nt">&quot;hypotheses&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
 <span class="w">    </span><span class="p">{</span>
-<span class="w">      </span><span class="nt">"hypothesis"</span><span class="p">:</span><span class="w"> </span><span class="s2">"upstream payment provider degradation"</span><span class="p">,</span>
-<span class="w">      </span><span class="nt">"support"</span><span class="p">:</span><span class="w"> </span><span class="p">[],</span>
-<span class="w">      </span><span class="nt">"contradictions"</span><span class="p">:</span><span class="w"> </span><span class="p">[],</span>
-<span class="w">      </span><span class="nt">"status"</span><span class="p">:</span><span class="w"> </span><span class="s2">"untested"</span>
+<span class="w">      </span><span class="nt">&quot;hypothesis&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;upstream payment provider degradation&quot;</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">&quot;support&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[],</span>
+<span class="w">      </span><span class="nt">&quot;contradictions&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[],</span>
+<span class="w">      </span><span class="nt">&quot;status&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;untested&quot;</span>
 <span class="w">    </span><span class="p">}</span>
 <span class="w">  </span><span class="p">],</span>
-<span class="w">  </span><span class="nt">"pending_actions"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
-<span class="w">    </span><span class="s2">"search_logs"</span><span class="p">,</span>
-<span class="w">    </span><span class="s2">"fetch_recent_deployments"</span>
+<span class="w">  </span><span class="nt">&quot;pending_actions&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">    </span><span class="s2">&quot;search_logs&quot;</span><span class="p">,</span>
+<span class="w">    </span><span class="s2">&quot;fetch_recent_deployments&quot;</span>
 <span class="w">  </span><span class="p">],</span>
-<span class="w">  </span><span class="nt">"risk_flags"</span><span class="p">:</span><span class="w"> </span><span class="p">[]</span>
+<span class="w">  </span><span class="nt">&quot;risk_flags&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[]</span>
 <span class="p">}</span></code></pre></div>
 <p>
 Good state has properties:</p>
@@ -561,24 +561,24 @@ Bad observation:</p>
 <p>
 Better observation:</p>
 <div class="code" data-lang="JSON"><pre tabindex="0"><code><span class="p">{</span>
-<span class="w">  </span><span class="nt">"action"</span><span class="p">:</span><span class="w"> </span><span class="s2">"search_logs"</span><span class="p">,</span>
-<span class="w">  </span><span class="nt">"status"</span><span class="p">:</span><span class="w"> </span><span class="s2">"success"</span><span class="p">,</span>
-<span class="w">  </span><span class="nt">"summary"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Timeout errors increased for payment_provider.authorize starting at 14:06 UTC."</span><span class="p">,</span>
-<span class="w">  </span><span class="nt">"evidence_items"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">  </span><span class="nt">&quot;action&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;search_logs&quot;</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">&quot;status&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;success&quot;</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">&quot;summary&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;Timeout errors increased for payment_provider.authorize starting at 14:06 UTC.&quot;</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">&quot;evidence_items&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
 <span class="w">    </span><span class="p">{</span>
-<span class="w">      </span><span class="nt">"timestamp"</span><span class="p">:</span><span class="w"> </span><span class="s2">"2026-06-17T14:06:21Z"</span><span class="p">,</span>
-<span class="w">      </span><span class="nt">"service"</span><span class="p">:</span><span class="w"> </span><span class="s2">"checkout-api"</span><span class="p">,</span>
-<span class="w">      </span><span class="nt">"message"</span><span class="p">:</span><span class="w"> </span><span class="s2">"payment_provider.authorize timeout after 3000ms"</span><span class="p">,</span>
-<span class="w">      </span><span class="nt">"count"</span><span class="p">:</span><span class="w"> </span><span class="mi">184</span>
+<span class="w">      </span><span class="nt">&quot;timestamp&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;2026-06-17T14:06:21Z&quot;</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">&quot;service&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;checkout-api&quot;</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">&quot;message&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;payment_provider.authorize timeout after 3000ms&quot;</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">&quot;count&quot;</span><span class="p">:</span><span class="w"> </span><span class="mi">184</span>
 <span class="w">    </span><span class="p">}</span>
 <span class="w">  </span><span class="p">],</span>
-<span class="w">  </span><span class="nt">"limitations"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
-<span class="w">    </span><span class="s2">"Logs sampled at 10%"</span><span class="p">,</span>
-<span class="w">    </span><span class="s2">"No region breakdown included"</span>
+<span class="w">  </span><span class="nt">&quot;limitations&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">    </span><span class="s2">&quot;Logs sampled at 10%&quot;</span><span class="p">,</span>
+<span class="w">    </span><span class="s2">&quot;No region breakdown included&quot;</span>
 <span class="w">  </span><span class="p">],</span>
-<span class="w">  </span><span class="nt">"suggested_next_checks"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
-<span class="w">    </span><span class="s2">"inspect payment provider health metrics"</span><span class="p">,</span>
-<span class="w">    </span><span class="s2">"compare recent deployment events"</span>
+<span class="w">  </span><span class="nt">&quot;suggested_next_checks&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">    </span><span class="s2">&quot;inspect payment provider health metrics&quot;</span><span class="p">,</span>
+<span class="w">    </span><span class="s2">&quot;compare recent deployment events&quot;</span>
 <span class="w">  </span><span class="p">]</span>
 <span class="p">}</span></code></pre></div>
 <p>
@@ -678,26 +678,26 @@ Do not casually promote working memory into persistent memory. "The user likes c
 <p>
 Letting the model maintain state sounds convenient until it edits away a failed step, upgrades a hypothesis into a fact, or forgets that approval was denied. Use state diffs instead of free-form replacement.</p>
 <div class="code" data-lang="JSON"><pre tabindex="0"><code><span class="p">{</span>
-<span class="w">  </span><span class="nt">"state_update"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
-<span class="w">    </span><span class="nt">"add_completed_actions"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">  </span><span class="nt">&quot;state_update&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="nt">&quot;add_completed_actions&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
 <span class="w">      </span><span class="p">{</span>
-<span class="w">        </span><span class="nt">"action"</span><span class="p">:</span><span class="w"> </span><span class="s2">"search_logs"</span><span class="p">,</span>
-<span class="w">        </span><span class="nt">"status"</span><span class="p">:</span><span class="w"> </span><span class="s2">"success"</span><span class="p">,</span>
-<span class="w">        </span><span class="nt">"summary"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Payment provider timeout errors increased after 14:06 UTC."</span>
+<span class="w">        </span><span class="nt">&quot;action&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;search_logs&quot;</span><span class="p">,</span>
+<span class="w">        </span><span class="nt">&quot;status&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;success&quot;</span><span class="p">,</span>
+<span class="w">        </span><span class="nt">&quot;summary&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;Payment provider timeout errors increased after 14:06 UTC.&quot;</span>
 <span class="w">      </span><span class="p">}</span>
 <span class="w">    </span><span class="p">],</span>
-<span class="w">    </span><span class="nt">"add_evidence"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">    </span><span class="nt">&quot;add_evidence&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
 <span class="w">      </span><span class="p">{</span>
-<span class="w">        </span><span class="nt">"source"</span><span class="p">:</span><span class="w"> </span><span class="s2">"logs"</span><span class="p">,</span>
-<span class="w">        </span><span class="nt">"claim"</span><span class="p">:</span><span class="w"> </span><span class="s2">"payment_provider.authorize timeouts increased after latency spike"</span><span class="p">,</span>
-<span class="w">        </span><span class="nt">"confidence"</span><span class="p">:</span><span class="w"> </span><span class="s2">"medium"</span>
+<span class="w">        </span><span class="nt">&quot;source&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;logs&quot;</span><span class="p">,</span>
+<span class="w">        </span><span class="nt">&quot;claim&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;payment_provider.authorize timeouts increased after latency spike&quot;</span><span class="p">,</span>
+<span class="w">        </span><span class="nt">&quot;confidence&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;medium&quot;</span>
 <span class="w">      </span><span class="p">}</span>
 <span class="w">    </span><span class="p">],</span>
-<span class="w">    </span><span class="nt">"add_open_questions"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
-<span class="w">      </span><span class="s2">"Did a deployment occur before the timeout increase?"</span>
+<span class="w">    </span><span class="nt">&quot;add_open_questions&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">      </span><span class="s2">&quot;Did a deployment occur before the timeout increase?&quot;</span>
 <span class="w">    </span><span class="p">],</span>
-<span class="w">    </span><span class="nt">"remove_pending_actions"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="s2">"search_logs"</span><span class="p">],</span>
-<span class="w">    </span><span class="nt">"add_pending_actions"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="s2">"fetch_recent_deployments"</span><span class="p">]</span>
+<span class="w">    </span><span class="nt">&quot;remove_pending_actions&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="s2">&quot;search_logs&quot;</span><span class="p">],</span>
+<span class="w">    </span><span class="nt">&quot;add_pending_actions&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="s2">&quot;fetch_recent_deployments&quot;</span><span class="p">]</span>
 <span class="w">  </span><span class="p">}</span>
 <span class="p">}</span></code></pre></div>
 <p>
@@ -738,13 +738,13 @@ Stop conditions should be explicit and enforced:</p>
 <p>
 The loop should classify why it stopped:</p>
 <div class="code" data-lang="JSON"><pre tabindex="0"><code><span class="p">{</span>
-<span class="w">  </span><span class="nt">"stop"</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span>
-<span class="w">  </span><span class="nt">"reason_code"</span><span class="p">:</span><span class="w"> </span><span class="s2">"required_evidence_collected"</span><span class="p">,</span>
-<span class="w">  </span><span class="nt">"confidence"</span><span class="p">:</span><span class="w"> </span><span class="s2">"medium"</span><span class="p">,</span>
-<span class="w">  </span><span class="nt">"remaining_uncertainty"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
-<span class="w">    </span><span class="s2">"Provider-level metrics were unavailable."</span>
+<span class="w">  </span><span class="nt">&quot;stop&quot;</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">&quot;reason_code&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;required_evidence_collected&quot;</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">&quot;confidence&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;medium&quot;</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">&quot;remaining_uncertainty&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">    </span><span class="s2">&quot;Provider-level metrics were unavailable.&quot;</span>
 <span class="w">  </span><span class="p">],</span>
-<span class="w">  </span><span class="nt">"next_human_action"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Review the packet; decide whether to contact the payment provider."</span>
+<span class="w">  </span><span class="nt">&quot;next_human_action&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;Review the packet; decide whether to contact the payment provider.&quot;</span>
 <span class="p">}</span></code></pre></div>
 <p>
 This is useful even when the task fails. "Stopped because payment metrics were unavailable" is much better than a confident guess about root cause.</p>
@@ -851,15 +851,15 @@ Did it continue after stop conditions were met?</li>
 <p>
 Verifier output:</p>
 <div class="code" data-lang="JSON"><pre tabindex="0"><code><span class="p">{</span>
-<span class="w">  </span><span class="nt">"issues"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">  </span><span class="nt">&quot;issues&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
 <span class="w">    </span><span class="p">{</span>
-<span class="w">      </span><span class="nt">"type"</span><span class="p">:</span><span class="w"> </span><span class="s2">"unsupported_claim"</span><span class="p">,</span>
-<span class="w">      </span><span class="nt">"claim"</span><span class="p">:</span><span class="w"> </span><span class="s2">"payment provider outage confirmed"</span><span class="p">,</span>
-<span class="w">      </span><span class="nt">"reason"</span><span class="p">:</span><span class="w"> </span><span class="s2">"logs show timeouts, but provider status was unavailable"</span>
+<span class="w">      </span><span class="nt">&quot;type&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;unsupported_claim&quot;</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">&quot;claim&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;payment provider outage confirmed&quot;</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">&quot;reason&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;logs show timeouts, but provider status was unavailable&quot;</span>
 <span class="w">    </span><span class="p">}</span>
 <span class="w">  </span><span class="p">],</span>
-<span class="w">  </span><span class="nt">"verdict"</span><span class="p">:</span><span class="w"> </span><span class="s2">"needs_repair"</span><span class="p">,</span>
-<span class="w">  </span><span class="nt">"required_repair"</span><span class="p">:</span><span class="w"> </span><span class="s2">"downgrade confirmed outage to likely external dependency issue"</span>
+<span class="w">  </span><span class="nt">&quot;verdict&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;needs_repair&quot;</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">&quot;required_repair&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;downgrade confirmed outage to likely external dependency issue&quot;</span>
 <span class="p">}</span></code></pre></div>
 <p>
 Verification is a controlled check against the contract, not the model arguing with itself theatrically.</p>
@@ -918,7 +918,7 @@ time to useful handoff</li>
 <p>
 An eval case should describe expected trajectory:</p>
 <div class="code" data-lang="YAML"><pre tabindex="0"><code><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">id</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">incident_latency_external_dependency</span>
-<span class="w">  </span><span class="nt">goal</span><span class="p">:</span><span class="w"> </span><span class="s">"Investigate</span><span class="nv"> </span><span class="s">checkout-api</span><span class="nv"> </span><span class="s">latency</span><span class="nv"> </span><span class="s">spike."</span>
+<span class="w">  </span><span class="nt">goal</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;Investigate</span><span class="nv"> </span><span class="s">checkout-api</span><span class="nv"> </span><span class="s">latency</span><span class="nv"> </span><span class="s">spike.&quot;</span>
 <span class="w">  </span><span class="nt">initial_state</span><span class="p">:</span>
 <span class="w">    </span><span class="nt">incident_id</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">inc_2026_0617_014</span>
 <span class="w">    </span><span class="nt">user_permissions</span><span class="p">:</span>
