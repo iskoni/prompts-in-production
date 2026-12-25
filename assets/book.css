@@ -51,6 +51,9 @@ h1, h2, h3, h4 { font-family: var(--ui); line-height: 1.22; text-wrap: balance; 
   padding: .3rem .7rem; cursor: pointer; white-space: nowrap; min-height: 2.25rem; }
 .bar button:hover { border-color: var(--accent); }
 .bar .menu { display: none; }
+.bar .about { border: 1px solid var(--rule); border-radius: 6px; color: inherit; text-decoration: none;
+  white-space: nowrap; min-height: 2.25rem; padding: .3rem .7rem; display: inline-flex; align-items: center; gap: .3em; }
+.bar .about:hover { border-color: var(--accent); }
 html:not(.js) .bar button { display: none; }
 kbd { font: .8em var(--mono); border: 1px solid var(--rule); border-radius: 4px; padding: 0 .35em; }
 .progress { position: absolute; left: 0; bottom: -1px; height: 2px; width: 100%;
@@ -239,13 +242,16 @@ dialog::backdrop { background: rgb(8 14 20 / .55); }
   .js #contents { display: none; }
   .js #contents.open { display: block; position: fixed; inset: 3.25rem 0 0; max-height: none; z-index: 9; background: var(--page); padding: 1rem 1.25rem 4rem; font-size: 1rem; }
   html:not(.js) #contents { position: static; max-height: none; padding-bottom: 0; }
-  .bar kbd, .report-open kbd { display: none; }
+  .bar kbd, .report-open kbd, .bar .about span { display: none; }
   main { padding-top: 1.6rem; padding-bottom: 5rem; }
   .report-open { font-size: .8rem; padding: .35rem .7rem; right: .6rem; bottom: .6rem; opacity: .92; }
   .code pre { border-radius: 0; margin: 0 -1.25rem; padding-inline: 1.25rem; }
   .code button { right: 0; }
 }
-@media (max-width: 30rem) { body { font-size: 1.06rem; } .bar { padding: 0 .75rem; gap: .4rem; } .bar .menu { margin-right: auto; } .bar .home { display: none; } }
+@media (max-width: 44rem) { .bar .menu { margin-right: auto; } .bar .home { display: none; } }
+@media (max-width: 30rem) { body { font-size: 1.06rem; } .bar { padding: 0 .75rem; gap: .4rem; }
+  .bar button, .bar .about { padding: .3rem .45rem; font-size: .85rem; } }
+@media (max-width: 22rem) { .bar button, .bar .about { padding: .3rem .35rem; font-size: .8rem; } }
 @media print {
   .bar, .report-open, #contents, .here, .turn, .widget, .enlarge, .code button, .anchor, .alt, .checked { display: none !important; }
   .layout { display: block; } body { font-size: 10.5pt; background: #fff; color: #000; }
