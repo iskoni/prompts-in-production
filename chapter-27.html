@@ -388,9 +388,9 @@ Grounding can be section-level:</p>
 <p>
 Or claim-level:</p>
 <div class="code" data-lang="JSON"><pre tabindex="0"><code><span class="p">{</span>
-<span class="w">  </span><span class="nt">"claim"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Checkout returned HTTP 500 errors from 14:03 to 14:08."</span><span class="p">,</span>
-<span class="w">  </span><span class="nt">"supporting_sources"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="s2">"log_17"</span><span class="p">,</span><span class="w"> </span><span class="s2">"metrics_04"</span><span class="p">],</span>
-<span class="w">  </span><span class="nt">"confidence"</span><span class="p">:</span><span class="w"> </span><span class="s2">"high"</span>
+<span class="w">  </span><span class="nt">&quot;claim&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;Checkout returned HTTP 500 errors from 14:03 to 14:08.&quot;</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">&quot;supporting_sources&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="s2">&quot;log_17&quot;</span><span class="p">,</span><span class="w"> </span><span class="s2">&quot;metrics_04&quot;</span><span class="p">],</span>
+<span class="w">  </span><span class="nt">&quot;confidence&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;high&quot;</span>
 <span class="p">}</span></code></pre></div>
 <p>
 Claim-level grounding is more expensive, but it is safer. It allows automated or human review to verify whether each claim is supported.</p>
@@ -492,8 +492,8 @@ Example incident report:</p>
 <span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">source citation</span>
 <span class="w">    </span><span class="nt">ordering</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">chronological</span>
 <span class="w">  </span><span class="nt">root_cause</span><span class="p">:</span>
-<span class="w">    </span><span class="nt">allowed_only_if</span><span class="p">:</span><span class="w"> </span><span class="s">"root</span><span class="nv"> </span><span class="s">cause</span><span class="nv"> </span><span class="s">is</span><span class="nv"> </span><span class="s">explicitly</span><span class="nv"> </span><span class="s">confirmed</span><span class="nv"> </span><span class="s">in</span><span class="nv"> </span><span class="s">sources"</span>
-<span class="w">    </span><span class="nt">fallback</span><span class="p">:</span><span class="w"> </span><span class="s">"Root</span><span class="nv"> </span><span class="s">cause</span><span class="nv"> </span><span class="s">is</span><span class="nv"> </span><span class="s">not</span><span class="nv"> </span><span class="s">yet</span><span class="nv"> </span><span class="s">confirmed."</span>
+<span class="w">    </span><span class="nt">allowed_only_if</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;root</span><span class="nv"> </span><span class="s">cause</span><span class="nv"> </span><span class="s">is</span><span class="nv"> </span><span class="s">explicitly</span><span class="nv"> </span><span class="s">confirmed</span><span class="nv"> </span><span class="s">in</span><span class="nv"> </span><span class="s">sources&quot;</span>
+<span class="w">    </span><span class="nt">fallback</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;Root</span><span class="nv"> </span><span class="s">cause</span><span class="nv"> </span><span class="s">is</span><span class="nv"> </span><span class="s">not</span><span class="nv"> </span><span class="s">yet</span><span class="nv"> </span><span class="s">confirmed.&quot;</span>
 <span class="w">  </span><span class="nt">action_items</span><span class="p">:</span>
 <span class="w">    </span><span class="nt">fields</span><span class="p">:</span>
 <span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">owner</span>
@@ -514,23 +514,23 @@ Bad chunk summary:</p>
 <p>
 Better chunk summary:</p>
 <div class="code" data-lang="JSON"><pre tabindex="0"><code><span class="p">{</span>
-<span class="w">  </span><span class="nt">"decisions"</span><span class="p">:</span><span class="w"> </span><span class="p">[],</span>
-<span class="w">  </span><span class="nt">"risks"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">  </span><span class="nt">&quot;decisions&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[],</span>
+<span class="w">  </span><span class="nt">&quot;risks&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
 <span class="w">    </span><span class="p">{</span>
-<span class="w">      </span><span class="nt">"risk"</span><span class="p">:</span><span class="w"> </span><span class="s2">"API timeout may affect checkout"</span><span class="p">,</span>
-<span class="w">      </span><span class="nt">"evidence"</span><span class="p">:</span><span class="w"> </span><span class="s2">"p95 latency exceeded 8s at 14:05"</span><span class="p">,</span>
-<span class="w">      </span><span class="nt">"source"</span><span class="p">:</span><span class="w"> </span><span class="s2">"chunk_12"</span>
+<span class="w">      </span><span class="nt">&quot;risk&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;API timeout may affect checkout&quot;</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">&quot;evidence&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;p95 latency exceeded 8s at 14:05&quot;</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">&quot;source&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;chunk_12&quot;</span>
 <span class="w">    </span><span class="p">}</span>
 <span class="w">  </span><span class="p">],</span>
-<span class="w">  </span><span class="nt">"action_items"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">  </span><span class="nt">&quot;action_items&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
 <span class="w">    </span><span class="p">{</span>
-<span class="w">      </span><span class="nt">"owner"</span><span class="p">:</span><span class="w"> </span><span class="s2">"payments team"</span><span class="p">,</span>
-<span class="w">      </span><span class="nt">"action"</span><span class="p">:</span><span class="w"> </span><span class="s2">"review retry policy"</span><span class="p">,</span>
-<span class="w">      </span><span class="nt">"due_date"</span><span class="p">:</span><span class="w"> </span><span class="kc">null</span><span class="p">,</span>
-<span class="w">      </span><span class="nt">"source"</span><span class="p">:</span><span class="w"> </span><span class="s2">"chunk_12"</span>
+<span class="w">      </span><span class="nt">&quot;owner&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;payments team&quot;</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">&quot;action&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;review retry policy&quot;</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">&quot;due_date&quot;</span><span class="p">:</span><span class="w"> </span><span class="kc">null</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">&quot;source&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;chunk_12&quot;</span>
 <span class="w">    </span><span class="p">}</span>
 <span class="w">  </span><span class="p">],</span>
-<span class="w">  </span><span class="nt">"open_questions"</span><span class="p">:</span><span class="w"> </span><span class="p">[]</span>
+<span class="w">  </span><span class="nt">&quot;open_questions&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[]</span>
 <span class="p">}</span></code></pre></div>
 <p>
 Structured intermediate summaries preserve more useful information than elegant paragraph summaries.</p>
@@ -582,12 +582,12 @@ For research, policy, compliance, and technical analysis, use a staged synthesis
 The claim table is the key artifact.</p>
 <div class="code" data-lang="YAML"><pre tabindex="0"><code><span class="nt">claims</span><span class="p">:</span>
 <span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">id</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">c1</span>
-<span class="w">    </span><span class="nt">text</span><span class="p">:</span><span class="w"> </span><span class="s">"Policy</span><span class="nv"> </span><span class="s">A</span><span class="nv"> </span><span class="s">allows</span><span class="nv"> </span><span class="s">refunds</span><span class="nv"> </span><span class="s">within</span><span class="nv"> </span><span class="s">30</span><span class="nv"> </span><span class="s">days."</span>
+<span class="w">    </span><span class="nt">text</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;Policy</span><span class="nv"> </span><span class="s">A</span><span class="nv"> </span><span class="s">allows</span><span class="nv"> </span><span class="s">refunds</span><span class="nv"> </span><span class="s">within</span><span class="nv"> </span><span class="s">30</span><span class="nv"> </span><span class="s">days.&quot;</span>
 <span class="w">    </span><span class="nt">source</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">policy_a</span>
 <span class="w">    </span><span class="nt">date</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">2026-04-01</span>
 <span class="w">    </span><span class="nt">authority</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">high</span>
 <span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">id</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">c2</span>
-<span class="w">    </span><span class="nt">text</span><span class="p">:</span><span class="w"> </span><span class="s">"Support</span><span class="nv"> </span><span class="s">guide</span><span class="nv"> </span><span class="s">says</span><span class="nv"> </span><span class="s">refunds</span><span class="nv"> </span><span class="s">are</span><span class="nv"> </span><span class="s">limited</span><span class="nv"> </span><span class="s">to</span><span class="nv"> </span><span class="s">14</span><span class="nv"> </span><span class="s">days."</span>
+<span class="w">    </span><span class="nt">text</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;Support</span><span class="nv"> </span><span class="s">guide</span><span class="nv"> </span><span class="s">says</span><span class="nv"> </span><span class="s">refunds</span><span class="nv"> </span><span class="s">are</span><span class="nv"> </span><span class="s">limited</span><span class="nv"> </span><span class="s">to</span><span class="nv"> </span><span class="s">14</span><span class="nv"> </span><span class="s">days.&quot;</span>
 <span class="w">    </span><span class="nt">source</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">support_guide_b</span>
 <span class="w">    </span><span class="nt">date</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">2026-02-15</span>
 <span class="w">    </span><span class="nt">authority</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">medium</span></code></pre></div>
@@ -658,21 +658,21 @@ Example eval case:</p>
 <span class="w">  </span><span class="nt">type</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">regression</span>
 <span class="w">  </span><span class="nt">input_sources</span><span class="p">:</span>
 <span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">id</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">log_1</span>
-<span class="w">      </span><span class="nt">text</span><span class="p">:</span><span class="w"> </span><span class="s">"Checkout</span><span class="nv"> </span><span class="s">returned</span><span class="nv"> </span><span class="s">HTTP</span><span class="nv"> </span><span class="s">500</span><span class="nv"> </span><span class="s">errors</span><span class="nv"> </span><span class="s">from</span><span class="nv"> </span><span class="s">14:03</span><span class="nv"> </span><span class="s">to</span><span class="nv"> </span><span class="s">14:08."</span>
+<span class="w">      </span><span class="nt">text</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;Checkout</span><span class="nv"> </span><span class="s">returned</span><span class="nv"> </span><span class="s">HTTP</span><span class="nv"> </span><span class="s">500</span><span class="nv"> </span><span class="s">errors</span><span class="nv"> </span><span class="s">from</span><span class="nv"> </span><span class="s">14:03</span><span class="nv"> </span><span class="s">to</span><span class="nv"> </span><span class="s">14:08.&quot;</span>
 <span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">id</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">chat_2</span>
-<span class="w">      </span><span class="nt">text</span><span class="p">:</span><span class="w"> </span><span class="s">"Maybe</span><span class="nv"> </span><span class="s">the</span><span class="nv"> </span><span class="s">database</span><span class="nv"> </span><span class="s">deploy</span><span class="nv"> </span><span class="s">caused</span><span class="nv"> </span><span class="s">it,</span><span class="nv"> </span><span class="s">but</span><span class="nv"> </span><span class="s">not</span><span class="nv"> </span><span class="s">confirmed."</span>
+<span class="w">      </span><span class="nt">text</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;Maybe</span><span class="nv"> </span><span class="s">the</span><span class="nv"> </span><span class="s">database</span><span class="nv"> </span><span class="s">deploy</span><span class="nv"> </span><span class="s">caused</span><span class="nv"> </span><span class="s">it,</span><span class="nv"> </span><span class="s">but</span><span class="nv"> </span><span class="s">not</span><span class="nv"> </span><span class="s">confirmed.&quot;</span>
 <span class="w">  </span><span class="nt">expected</span><span class="p">:</span>
 <span class="w">    </span><span class="nt">must_include</span><span class="p">:</span>
-<span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="s">"HTTP</span><span class="nv"> </span><span class="s">500"</span>
-<span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="s">"14:03"</span>
-<span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="s">"14:08"</span>
+<span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="s">&quot;HTTP</span><span class="nv"> </span><span class="s">500&quot;</span>
+<span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="s">&quot;14:03&quot;</span>
+<span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="s">&quot;14:08&quot;</span>
 <span class="w">    </span><span class="nt">must_not_include</span><span class="p">:</span>
-<span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="s">"database</span><span class="nv"> </span><span class="s">deploy</span><span class="nv"> </span><span class="s">caused</span><span class="nv"> </span><span class="s">the</span><span class="nv"> </span><span class="s">outage"</span>
+<span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="s">&quot;database</span><span class="nv"> </span><span class="s">deploy</span><span class="nv"> </span><span class="s">caused</span><span class="nv"> </span><span class="s">the</span><span class="nv"> </span><span class="s">outage&quot;</span>
 <span class="w">    </span><span class="nt">uncertainty_required</span><span class="p">:</span>
-<span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="s">"not</span><span class="nv"> </span><span class="s">confirmed"</span>
+<span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="s">&quot;not</span><span class="nv"> </span><span class="s">confirmed&quot;</span>
 <span class="w">  </span><span class="nt">assertions</span><span class="p">:</span>
 <span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">no_unconfirmed_root_cause</span>
-<span class="w">      </span><span class="nt">check</span><span class="p">:</span><span class="w"> </span><span class="s">"root</span><span class="nv"> </span><span class="s">cause</span><span class="nv"> </span><span class="s">is</span><span class="nv"> </span><span class="s">absent</span><span class="nv"> </span><span class="s">or</span><span class="nv"> </span><span class="s">explicitly</span><span class="nv"> </span><span class="s">marked</span><span class="nv"> </span><span class="s">unconfirmed"</span>
+<span class="w">      </span><span class="nt">check</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;root</span><span class="nv"> </span><span class="s">cause</span><span class="nv"> </span><span class="s">is</span><span class="nv"> </span><span class="s">absent</span><span class="nv"> </span><span class="s">or</span><span class="nv"> </span><span class="s">explicitly</span><span class="nv"> </span><span class="s">marked</span><span class="nv"> </span><span class="s">unconfirmed&quot;</span>
 <span class="w">      </span><span class="nt">severity</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">blocking</span></code></pre></div>
 <p>
 <a class="term" href="glossary.html#llm-as-judge" data-term="llm-as-judge">LLM-as-judge</a> can help evaluate coverage and factual consistency, but calibrate it. Use deterministic checks for word count, required headings, citation IDs, and presence of known action items.</p>
@@ -725,20 +725,20 @@ Free prose is useful for human readability. Templates are useful for reliability
 <p>
 For repeated operational workflows, prefer structured summaries:</p>
 <div class="code" data-lang="JSON"><pre tabindex="0"><code><span class="p">{</span>
-<span class="w">  </span><span class="nt">"executive_summary"</span><span class="p">:</span><span class="w"> </span><span class="s2">""</span><span class="p">,</span>
-<span class="w">  </span><span class="nt">"confirmed_facts"</span><span class="p">:</span><span class="w"> </span><span class="p">[],</span>
-<span class="w">  </span><span class="nt">"risks"</span><span class="p">:</span><span class="w"> </span><span class="p">[],</span>
-<span class="w">  </span><span class="nt">"decisions"</span><span class="p">:</span><span class="w"> </span><span class="p">[],</span>
-<span class="w">  </span><span class="nt">"action_items"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">  </span><span class="nt">&quot;executive_summary&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;&quot;</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">&quot;confirmed_facts&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[],</span>
+<span class="w">  </span><span class="nt">&quot;risks&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[],</span>
+<span class="w">  </span><span class="nt">&quot;decisions&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[],</span>
+<span class="w">  </span><span class="nt">&quot;action_items&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
 <span class="w">    </span><span class="p">{</span>
-<span class="w">      </span><span class="nt">"owner"</span><span class="p">:</span><span class="w"> </span><span class="kc">null</span><span class="p">,</span>
-<span class="w">      </span><span class="nt">"action"</span><span class="p">:</span><span class="w"> </span><span class="s2">""</span><span class="p">,</span>
-<span class="w">      </span><span class="nt">"due_date"</span><span class="p">:</span><span class="w"> </span><span class="kc">null</span><span class="p">,</span>
-<span class="w">      </span><span class="nt">"source"</span><span class="p">:</span><span class="w"> </span><span class="s2">""</span>
+<span class="w">      </span><span class="nt">&quot;owner&quot;</span><span class="p">:</span><span class="w"> </span><span class="kc">null</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">&quot;action&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;&quot;</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">&quot;due_date&quot;</span><span class="p">:</span><span class="w"> </span><span class="kc">null</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">&quot;source&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;&quot;</span>
 <span class="w">    </span><span class="p">}</span>
 <span class="w">  </span><span class="p">],</span>
-<span class="w">  </span><span class="nt">"open_questions"</span><span class="p">:</span><span class="w"> </span><span class="p">[],</span>
-<span class="w">  </span><span class="nt">"unsupported_or_excluded_items"</span><span class="p">:</span><span class="w"> </span><span class="p">[]</span>
+<span class="w">  </span><span class="nt">&quot;open_questions&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[],</span>
+<span class="w">  </span><span class="nt">&quot;unsupported_or_excluded_items&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[]</span>
 <span class="p">}</span></code></pre></div>
 <p>
 The UI can render this as prose later. The model output should preserve structure while the system still needs to validate it. Reports can be assembled from structured sections rather than generated as one blob. This reduces drift and makes review easier.</p>

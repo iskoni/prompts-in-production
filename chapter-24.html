@@ -162,10 +162,10 @@ The fallback is happening too often.</code></pre></div>
 Define service-level objectives for each workflow profile. The targets here are illustrative. They are looser than the release budget in <a class="ref" href="chapter-10.html#s10-3">Section 10.3</a> on purpose, so that a release cannot use up the whole objective on its first day:</p>
 <div class="code" data-lang="YAML"><pre tabindex="0"><code><span class="nt">workflow</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">support_ticket_triage</span>
 <span class="nt">slo</span><span class="p">:</span>
-<span class="w">  </span><span class="nt">availability_30d</span><span class="p">:</span><span class="w"> </span><span class="s">"99.5%"</span>
+<span class="w">  </span><span class="nt">availability_30d</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;99.5%&quot;</span>
 <span class="w">  </span><span class="nt">p95_latency_ms</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">4500</span>
-<span class="w">  </span><span class="nt">parse_success_rate</span><span class="p">:</span><span class="w"> </span><span class="s">"99.0%"</span>
-<span class="w">  </span><span class="nt">schema_success_rate</span><span class="p">:</span><span class="w"> </span><span class="s">"98.5%"</span>
+<span class="w">  </span><span class="nt">parse_success_rate</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;99.0%&quot;</span>
+<span class="w">  </span><span class="nt">schema_success_rate</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;98.5%&quot;</span>
 <span class="w">  </span><span class="nt">missed_escalations_on_eval_set</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">0</span>
 <span class="w">  </span><span class="nt">max_cost_per_ticket_usd</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">0.08</span></code></pre></div>
 <p>
@@ -277,40 +277,40 @@ Retries should be observable. Log attempts, final status, and error class. If th
 <h2 id="s24-5"><span class="num">24.5</span> Exponential Backoff with Jitter<a class="anchor" href="#s24-5" aria-label="Link to this section">#</a></h2>
 <p>
 Retry policy should be code, not vibes. This example separates retryable errors from request defects, preserves an <a class="term" href="glossary.html#idempotency-key" data-term="idempotency-key">idempotency key</a>, and routes to fallback providers when the primary is unhealthy.</p>
-<div class="code" data-lang="Python"><pre tabindex="0"><code><span class="kn">from</span><span class="w"> </span><span class="nn">__future__</span><span class="w"> </span><span class="kn">import</span> <span class="n">annotations</span>
+<div class="code" data-lang="Python"><pre tabindex="0"><code><span class="kn">from</span> <span class="nn">__future__</span> <span class="kn">import</span> <span class="n">annotations</span>
 
-<span class="kn">from</span><span class="w"> </span><span class="nn">dataclasses</span><span class="w"> </span><span class="kn">import</span> <span class="n">dataclass</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">Any</span><span class="p">,</span> <span class="n">Callable</span><span class="p">,</span> <span class="n">Iterable</span>
-<span class="kn">import</span><span class="w"> </span><span class="nn">random</span>
-<span class="kn">import</span><span class="w"> </span><span class="nn">time</span>
+<span class="kn">from</span> <span class="nn">dataclasses</span> <span class="kn">import</span> <span class="n">dataclass</span>
+<span class="kn">from</span> <span class="nn">typing</span> <span class="kn">import</span> <span class="n">Any</span><span class="p">,</span> <span class="n">Callable</span><span class="p">,</span> <span class="n">Iterable</span>
+<span class="kn">import</span> <span class="nn">random</span>
+<span class="kn">import</span> <span class="nn">time</span>
 
-<span class="k">class</span><span class="w"> </span><span class="nc">LLMError</span><span class="p">(</span><span class="ne">Exception</span><span class="p">):</span>
+<span class="k">class</span> <span class="nc">LLMError</span><span class="p">(</span><span class="ne">Exception</span><span class="p">):</span>
     <span class="n">retryable</span> <span class="o">=</span> <span class="kc">False</span>
-    <span class="n">error_class</span> <span class="o">=</span> <span class="s2">"llm_error"</span>
+    <span class="n">error_class</span> <span class="o">=</span> <span class="s2">&quot;llm_error&quot;</span>
     <span class="n">retry_after</span><span class="p">:</span> <span class="nb">float</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>   <span class="c1"># seconds, when the server says so</span>
 
-<span class="k">class</span><span class="w"> </span><span class="nc">RateLimitError</span><span class="p">(</span><span class="n">LLMError</span><span class="p">):</span>
+<span class="k">class</span> <span class="nc">RateLimitError</span><span class="p">(</span><span class="n">LLMError</span><span class="p">):</span>
     <span class="n">retryable</span> <span class="o">=</span> <span class="kc">True</span>
-    <span class="n">error_class</span> <span class="o">=</span> <span class="s2">"rate_limit"</span>
+    <span class="n">error_class</span> <span class="o">=</span> <span class="s2">&quot;rate_limit&quot;</span>
 
-<span class="k">class</span><span class="w"> </span><span class="nc">ProviderTimeout</span><span class="p">(</span><span class="n">LLMError</span><span class="p">):</span>
+<span class="k">class</span> <span class="nc">ProviderTimeout</span><span class="p">(</span><span class="n">LLMError</span><span class="p">):</span>
     <span class="n">retryable</span> <span class="o">=</span> <span class="kc">True</span>
-    <span class="n">error_class</span> <span class="o">=</span> <span class="s2">"provider_timeout"</span>
+    <span class="n">error_class</span> <span class="o">=</span> <span class="s2">&quot;provider_timeout&quot;</span>
 
-<span class="k">class</span><span class="w"> </span><span class="nc">ProviderUnavailable</span><span class="p">(</span><span class="n">LLMError</span><span class="p">):</span>
+<span class="k">class</span> <span class="nc">ProviderUnavailable</span><span class="p">(</span><span class="n">LLMError</span><span class="p">):</span>
     <span class="n">retryable</span> <span class="o">=</span> <span class="kc">True</span>
-    <span class="n">error_class</span> <span class="o">=</span> <span class="s2">"provider_unavailable"</span>
+    <span class="n">error_class</span> <span class="o">=</span> <span class="s2">&quot;provider_unavailable&quot;</span>
 
-<span class="k">class</span><span class="w"> </span><span class="nc">InvalidRequest</span><span class="p">(</span><span class="n">LLMError</span><span class="p">):</span>
+<span class="k">class</span> <span class="nc">InvalidRequest</span><span class="p">(</span><span class="n">LLMError</span><span class="p">):</span>
     <span class="n">retryable</span> <span class="o">=</span> <span class="kc">False</span>
-    <span class="n">error_class</span> <span class="o">=</span> <span class="s2">"invalid_request"</span>
+    <span class="n">error_class</span> <span class="o">=</span> <span class="s2">&quot;invalid_request&quot;</span>
 
-<span class="k">class</span><span class="w"> </span><span class="nc">PermissionDenied</span><span class="p">(</span><span class="n">LLMError</span><span class="p">):</span>
+<span class="k">class</span> <span class="nc">PermissionDenied</span><span class="p">(</span><span class="n">LLMError</span><span class="p">):</span>
     <span class="n">retryable</span> <span class="o">=</span> <span class="kc">False</span>
-    <span class="n">error_class</span> <span class="o">=</span> <span class="s2">"permission_denied"</span>
+    <span class="n">error_class</span> <span class="o">=</span> <span class="s2">&quot;permission_denied&quot;</span>
 
 <span class="nd">@dataclass</span>
-<span class="k">class</span><span class="w"> </span><span class="nc">InferenceRequest</span><span class="p">:</span>
+<span class="k">class</span> <span class="nc">InferenceRequest</span><span class="p">:</span>
     <span class="n">prompt_id</span><span class="p">:</span> <span class="nb">str</span>
     <span class="n">prompt_version</span><span class="p">:</span> <span class="nb">str</span>
     <span class="n">payload</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Any</span><span class="p">]</span>
@@ -318,23 +318,23 @@ Retry policy should be code, not vibes. This example separates retryable errors 
     <span class="n">deadline_seconds</span><span class="p">:</span> <span class="nb">float</span>
 
 <span class="nd">@dataclass</span>
-<span class="k">class</span><span class="w"> </span><span class="nc">InferenceResult</span><span class="p">:</span>
+<span class="k">class</span> <span class="nc">InferenceResult</span><span class="p">:</span>
     <span class="n">provider</span><span class="p">:</span> <span class="nb">str</span>
     <span class="n">output</span><span class="p">:</span> <span class="nb">str</span>
     <span class="n">attempts</span><span class="p">:</span> <span class="nb">int</span>
     <span class="n">degraded</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span>             <span class="c1"># answered by a fallback provider</span>
 
-<span class="k">def</span><span class="w"> </span><span class="nf">backoff_seconds</span><span class="p">(</span><span class="n">attempt</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span> <span class="n">base</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">0.25</span><span class="p">,</span>
+<span class="k">def</span> <span class="nf">backoff_seconds</span><span class="p">(</span><span class="n">attempt</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span> <span class="n">base</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">0.25</span><span class="p">,</span>
                     <span class="n">cap</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">8.0</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">float</span><span class="p">:</span>
-<span class="w">    </span><span class="sd">"""Exponential delay with jitter, never longer than the cap.</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Exponential delay with jitter, never longer than the cap.</span>
 
 <span class="sd">    Jitter is subtracted, not added. Added jitter breaks the cap, and</span>
 <span class="sd">    clipping it afterwards would put every slow caller back in step.</span>
-<span class="sd">    """</span>
+<span class="sd">    &quot;&quot;&quot;</span>
     <span class="n">exponential</span> <span class="o">=</span> <span class="nb">min</span><span class="p">(</span><span class="n">cap</span><span class="p">,</span> <span class="n">base</span> <span class="o">*</span> <span class="p">(</span><span class="mi">2</span> <span class="o">**</span> <span class="n">attempt</span><span class="p">))</span>
     <span class="k">return</span> <span class="n">exponential</span> <span class="o">*</span> <span class="n">random</span><span class="o">.</span><span class="n">uniform</span><span class="p">(</span><span class="mf">0.5</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">)</span>
 
-<span class="k">def</span><span class="w"> </span><span class="nf">call_with_retry_and_fallback</span><span class="p">(</span>
+<span class="k">def</span> <span class="nf">call_with_retry_and_fallback</span><span class="p">(</span>
     <span class="n">providers</span><span class="p">:</span> <span class="n">Iterable</span><span class="p">[</span><span class="nb">tuple</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Callable</span><span class="p">[[</span><span class="n">InferenceRequest</span><span class="p">],</span> <span class="nb">str</span><span class="p">]]],</span>
     <span class="n">request</span><span class="p">:</span> <span class="n">InferenceRequest</span><span class="p">,</span>
     <span class="n">max_attempts_per_provider</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">3</span><span class="p">,</span>
@@ -347,7 +347,7 @@ Retry policy should be code, not vibes. This example separates retryable errors 
     <span class="k">for</span> <span class="n">position</span><span class="p">,</span> <span class="p">(</span><span class="n">provider_name</span><span class="p">,</span> <span class="n">call_provider</span><span class="p">)</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">providers</span><span class="p">):</span>
         <span class="k">for</span> <span class="n">attempt</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">max_attempts_per_provider</span><span class="p">):</span>
             <span class="k">if</span> <span class="n">now</span><span class="p">()</span> <span class="o">-</span> <span class="n">started</span> <span class="o">&gt;</span> <span class="n">request</span><span class="o">.</span><span class="n">deadline_seconds</span><span class="p">:</span>
-                <span class="k">raise</span> <span class="n">ProviderTimeout</span><span class="p">(</span><span class="s2">"workflow deadline exceeded"</span><span class="p">)</span>
+                <span class="k">raise</span> <span class="n">ProviderTimeout</span><span class="p">(</span><span class="s2">&quot;workflow deadline exceeded&quot;</span><span class="p">)</span>
 
             <span class="n">total_attempts</span> <span class="o">+=</span> <span class="mi">1</span>
             <span class="k">try</span><span class="p">:</span>
@@ -386,9 +386,9 @@ Retry policy should be code, not vibes. This example separates retryable errors 
                     <span class="k">break</span>                      <span class="c1"># waiting would miss it anyway</span>
                 <span class="n">time</span><span class="o">.</span><span class="n">sleep</span><span class="p">(</span><span class="n">delay</span><span class="p">)</span>
 
-    <span class="k">raise</span> <span class="n">last_error</span> <span class="ow">or</span> <span class="n">ProviderUnavailable</span><span class="p">(</span><span class="s2">"all providers failed"</span><span class="p">)</span>
+    <span class="k">raise</span> <span class="n">last_error</span> <span class="ow">or</span> <span class="n">ProviderUnavailable</span><span class="p">(</span><span class="s2">&quot;all providers failed&quot;</span><span class="p">)</span>
 
-<span class="k">def</span><span class="w"> </span><span class="nf">log_retry_event</span><span class="p">(</span><span class="o">**</span><span class="n">fields</span><span class="p">:</span> <span class="n">Any</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="k">def</span> <span class="nf">log_retry_event</span><span class="p">(</span><span class="o">**</span><span class="n">fields</span><span class="p">:</span> <span class="n">Any</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
     <span class="c1"># Replace with structured logging in production.</span>
     <span class="nb">print</span><span class="p">(</span><span class="n">fields</span><span class="p">)</span></code></pre></div>
 <p>
@@ -711,10 +711,10 @@ if cost budget exceeded, disable optional critique pass</li>
 <p>
 <a class="term" href="glossary.html#degraded-mode" data-term="degraded-mode">Degraded mode</a> should be explicit:</p>
 <div class="code" data-lang="JSON"><pre tabindex="0"><code><span class="p">{</span>
-<span class="w">  </span><span class="nt">"status"</span><span class="p">:</span><span class="w"> </span><span class="s2">"degraded"</span><span class="p">,</span>
-<span class="w">  </span><span class="nt">"reason"</span><span class="p">:</span><span class="w"> </span><span class="s2">"billing_api_timeout"</span><span class="p">,</span>
-<span class="w">  </span><span class="nt">"safe_response"</span><span class="p">:</span><span class="w"> </span><span class="s2">"I cannot verify current payment status right now."</span><span class="p">,</span>
-<span class="w">  </span><span class="nt">"next_action"</span><span class="p">:</span><span class="w"> </span><span class="s2">"retry_later_or_human_review"</span>
+<span class="w">  </span><span class="nt">&quot;status&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;degraded&quot;</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">&quot;reason&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;billing_api_timeout&quot;</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">&quot;safe_response&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;I cannot verify current payment status right now.&quot;</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">&quot;next_action&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;retry_later_or_human_review&quot;</span>
 <span class="p">}</span></code></pre></div>
 <p>
 Do not pretend degraded answers are normal answers.</p>
@@ -773,8 +773,8 @@ Example policy:</p>
 <div class="code" data-lang="YAML"><pre tabindex="0"><code><span class="nt">circuit_breaker</span><span class="p">:</span>
 <span class="w">  </span><span class="nt">component</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">billing_api_lookup</span>
 <span class="w">  </span><span class="nt">open_when</span><span class="p">:</span>
-<span class="w">    </span><span class="nt">timeout_rate_5m</span><span class="p">:</span><span class="w"> </span><span class="s">"&gt;</span><span class="nv"> </span><span class="s">25%"</span>
-<span class="w">    </span><span class="nt">error_rate_5m</span><span class="p">:</span><span class="w"> </span><span class="s">"&gt;</span><span class="nv"> </span><span class="s">20%"</span>
+<span class="w">    </span><span class="nt">timeout_rate_5m</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;&gt;</span><span class="nv"> </span><span class="s">25%&quot;</span>
+<span class="w">    </span><span class="nt">error_rate_5m</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;&gt;</span><span class="nv"> </span><span class="s">20%&quot;</span>
 <span class="w">  </span><span class="nt">half_open_after_seconds</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">60</span>
 <span class="w">  </span><span class="nt">test_requests</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">5</span>
 <span class="w">  </span><span class="nt">fallback</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">create_human_review_packet</span></code></pre></div>

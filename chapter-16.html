@@ -216,22 +216,22 @@ Consider support automation.</p>
 <p>
 Stage 1: classify issue type.</p>
 <div class="code" data-lang="JSON"><pre tabindex="0"><code><span class="p">{</span>
-<span class="w">  </span><span class="nt">"category"</span><span class="p">:</span><span class="w"> </span><span class="s2">"billing"</span><span class="p">,</span>
-<span class="w">  </span><span class="nt">"confidence"</span><span class="p">:</span><span class="w"> </span><span class="s2">"medium"</span>
+<span class="w">  </span><span class="nt">&quot;category&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;billing&quot;</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">&quot;confidence&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;medium&quot;</span>
 <span class="p">}</span></code></pre></div>
 <p>
 Stage 2: extract relevant fields.</p>
 <div class="code" data-lang="JSON"><pre tabindex="0"><code><span class="p">{</span>
-<span class="w">  </span><span class="nt">"invoice_id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"INV-8842"</span><span class="p">,</span>
-<span class="w">  </span><span class="nt">"reported_issue"</span><span class="p">:</span><span class="w"> </span><span class="s2">"duplicate_charge"</span><span class="p">,</span>
-<span class="w">  </span><span class="nt">"missing_information"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="s2">"payment_processor_transaction_id"</span><span class="p">]</span>
+<span class="w">  </span><span class="nt">&quot;invoice_id&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;INV-8842&quot;</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">&quot;reported_issue&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;duplicate_charge&quot;</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">&quot;missing_information&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="s2">&quot;payment_processor_transaction_id&quot;</span><span class="p">]</span>
 <span class="p">}</span></code></pre></div>
 <p>
 Stage 3: apply policy.</p>
 <div class="code" data-lang="JSON"><pre tabindex="0"><code><span class="p">{</span>
-<span class="w">  </span><span class="nt">"policy_status"</span><span class="p">:</span><span class="w"> </span><span class="s2">"possibly_eligible"</span><span class="p">,</span>
-<span class="w">  </span><span class="nt">"required_next_step"</span><span class="p">:</span><span class="w"> </span><span class="s2">"request_transaction_id"</span><span class="p">,</span>
-<span class="w">  </span><span class="nt">"human_review_required"</span><span class="p">:</span><span class="w"> </span><span class="kc">false</span>
+<span class="w">  </span><span class="nt">&quot;policy_status&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;possibly_eligible&quot;</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">&quot;required_next_step&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;request_transaction_id&quot;</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">&quot;human_review_required&quot;</span><span class="p">:</span><span class="w"> </span><span class="kc">false</span>
 <span class="p">}</span></code></pre></div>
 <p>
 Stage 4: generate the customer response.</p>
@@ -364,16 +364,16 @@ Bad interface:</p>
 <p>
 Better interface:</p>
 <div class="code" data-lang="JSON"><pre tabindex="0"><code><span class="p">{</span>
-<span class="w">  </span><span class="nt">"stage"</span><span class="p">:</span><span class="w"> </span><span class="s2">"evidence_extraction"</span><span class="p">,</span>
-<span class="w">  </span><span class="nt">"source_ids"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="s2">"policy_2026_05"</span><span class="p">,</span><span class="w"> </span><span class="s2">"contract_8842"</span><span class="p">],</span>
-<span class="w">  </span><span class="nt">"confirmed_facts"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">  </span><span class="nt">&quot;stage&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;evidence_extraction&quot;</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">&quot;source_ids&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="s2">&quot;policy_2026_05&quot;</span><span class="p">,</span><span class="w"> </span><span class="s2">&quot;contract_8842&quot;</span><span class="p">],</span>
+<span class="w">  </span><span class="nt">&quot;confirmed_facts&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
 <span class="w">    </span><span class="p">{</span>
-<span class="w">      </span><span class="nt">"claim"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Duplicate charges may be refunded after processor confirmation."</span><span class="p">,</span>
-<span class="w">      </span><span class="nt">"source_id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"policy_2026_05"</span>
+<span class="w">      </span><span class="nt">&quot;claim&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;Duplicate charges may be refunded after processor confirmation.&quot;</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">&quot;source_id&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;policy_2026_05&quot;</span>
 <span class="w">    </span><span class="p">}</span>
 <span class="w">  </span><span class="p">],</span>
-<span class="w">  </span><span class="nt">"missing_information"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="s2">"processor_transaction_id"</span><span class="p">],</span>
-<span class="w">  </span><span class="nt">"open_conflicts"</span><span class="p">:</span><span class="w"> </span><span class="p">[]</span>
+<span class="w">  </span><span class="nt">&quot;missing_information&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="s2">&quot;processor_transaction_id&quot;</span><span class="p">],</span>
+<span class="w">  </span><span class="nt">&quot;open_conflicts&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[]</span>
 <span class="p">}</span></code></pre></div>
 <p>
 Use structured interfaces when:</p>
@@ -437,22 +437,22 @@ Multi-stage systems need traces that connect the whole workflow.</p>
 <p>
 Trace record:</p>
 <div class="code" data-lang="JSON"><pre tabindex="0"><code><span class="p">{</span>
-<span class="w">  </span><span class="nt">"workflow_id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"support_CASE-1931"</span><span class="p">,</span>
-<span class="w">  </span><span class="nt">"prompt_contract"</span><span class="p">:</span><span class="w"> </span><span class="s2">"support_resolution.v4"</span><span class="p">,</span>
-<span class="w">  </span><span class="nt">"stages"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">  </span><span class="nt">&quot;workflow_id&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;support_CASE-1931&quot;</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">&quot;prompt_contract&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;support_resolution.v4&quot;</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">&quot;stages&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
 <span class="w">    </span><span class="p">{</span>
-<span class="w">      </span><span class="nt">"stage"</span><span class="p">:</span><span class="w"> </span><span class="s2">"classify"</span><span class="p">,</span>
-<span class="w">      </span><span class="nt">"prompt_version"</span><span class="p">:</span><span class="w"> </span><span class="s2">"classify.2.1.0"</span><span class="p">,</span>
-<span class="w">      </span><span class="nt">"model_profile"</span><span class="p">:</span><span class="w"> </span><span class="s2">"fast_classifier"</span><span class="p">,</span>
-<span class="w">      </span><span class="nt">"status"</span><span class="p">:</span><span class="w"> </span><span class="s2">"passed"</span><span class="p">,</span>
-<span class="w">      </span><span class="nt">"latency_ms"</span><span class="p">:</span><span class="w"> </span><span class="mi">420</span>
+<span class="w">      </span><span class="nt">&quot;stage&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;classify&quot;</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">&quot;prompt_version&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;classify.2.1.0&quot;</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">&quot;model_profile&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;fast_classifier&quot;</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">&quot;status&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;passed&quot;</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">&quot;latency_ms&quot;</span><span class="p">:</span><span class="w"> </span><span class="mi">420</span>
 <span class="w">    </span><span class="p">},</span>
 <span class="w">    </span><span class="p">{</span>
-<span class="w">      </span><span class="nt">"stage"</span><span class="p">:</span><span class="w"> </span><span class="s2">"extract"</span><span class="p">,</span>
-<span class="w">      </span><span class="nt">"prompt_version"</span><span class="p">:</span><span class="w"> </span><span class="s2">"extract.3.0.2"</span><span class="p">,</span>
-<span class="w">      </span><span class="nt">"schema_version"</span><span class="p">:</span><span class="w"> </span><span class="s2">"billing_fields.v2"</span><span class="p">,</span>
-<span class="w">      </span><span class="nt">"status"</span><span class="p">:</span><span class="w"> </span><span class="s2">"needs_more_information"</span><span class="p">,</span>
-<span class="w">      </span><span class="nt">"missing_information"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="s2">"transaction_id"</span><span class="p">]</span>
+<span class="w">      </span><span class="nt">&quot;stage&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;extract&quot;</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">&quot;prompt_version&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;extract.3.0.2&quot;</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">&quot;schema_version&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;billing_fields.v2&quot;</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">&quot;status&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;needs_more_information&quot;</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">&quot;missing_information&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="s2">&quot;transaction_id&quot;</span><span class="p">]</span>
 <span class="w">    </span><span class="p">}</span>
 <span class="w">  </span><span class="p">]</span>
 <span class="p">}</span></code></pre></div>
@@ -514,10 +514,10 @@ State transfer is where many prompt pipelines quietly go wrong. If Stage 1 guess
 <p>
 Use fields like:</p>
 <div class="code" data-lang="JSON"><pre tabindex="0"><code><span class="p">{</span>
-<span class="w">  </span><span class="nt">"confirmed"</span><span class="p">:</span><span class="w"> </span><span class="p">[],</span>
-<span class="w">  </span><span class="nt">"inferred"</span><span class="p">:</span><span class="w"> </span><span class="p">[],</span>
-<span class="w">  </span><span class="nt">"unknown"</span><span class="p">:</span><span class="w"> </span><span class="p">[],</span>
-<span class="w">  </span><span class="nt">"requires_review"</span><span class="p">:</span><span class="w"> </span><span class="p">[]</span>
+<span class="w">  </span><span class="nt">&quot;confirmed&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[],</span>
+<span class="w">  </span><span class="nt">&quot;inferred&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[],</span>
+<span class="w">  </span><span class="nt">&quot;unknown&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[],</span>
+<span class="w">  </span><span class="nt">&quot;requires_review&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[]</span>
 <span class="p">}</span></code></pre></div>
 <p>
 This keeps uncertainty alive through the workflow.</p>

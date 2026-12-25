@@ -318,22 +318,22 @@ The schema should distinguish between missing, unknown, not applicable, and pres
 <p>
 These are not the same:</p>
 <div class="code" data-lang="JSON"><pre tabindex="0"><code><span class="p">{</span>
-<span class="w">  </span><span class="nt">"invoice_number"</span><span class="p">:</span><span class="w"> </span><span class="kc">null</span><span class="p">,</span>
-<span class="w">  </span><span class="nt">"invoice_number_status"</span><span class="p">:</span><span class="w"> </span><span class="s2">"not_found"</span>
+<span class="w">  </span><span class="nt">&quot;invoice_number&quot;</span><span class="p">:</span><span class="w"> </span><span class="kc">null</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">&quot;invoice_number_status&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;not_found&quot;</span>
 <span class="p">}</span></code></pre></div>
 <p>
 This is different from:</p>
 <div class="code" data-lang="JSON"><pre tabindex="0"><code><span class="p">{</span>
-<span class="w">  </span><span class="nt">"invoice_number"</span><span class="p">:</span><span class="w"> </span><span class="s2">""</span><span class="p">,</span>
-<span class="w">  </span><span class="nt">"invoice_number_status"</span><span class="p">:</span><span class="w"> </span><span class="s2">"present_empty"</span>
+<span class="w">  </span><span class="nt">&quot;invoice_number&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;&quot;</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">&quot;invoice_number_status&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;present_empty&quot;</span>
 <span class="p">}</span></code></pre></div>
 <p>
 For many workflows, a companion status field is more useful than a bare nullable field.</p>
 <div class="code" data-lang="JSON"><pre tabindex="0"><code><span class="p">{</span>
-<span class="w">  </span><span class="nt">"field"</span><span class="p">:</span><span class="w"> </span><span class="s2">"due_date"</span><span class="p">,</span>
-<span class="w">  </span><span class="nt">"evidence"</span><span class="p">:</span><span class="w"> </span><span class="p">[],</span>
-<span class="w">  </span><span class="nt">"status"</span><span class="p">:</span><span class="w"> </span><span class="s2">"not_found"</span><span class="p">,</span>
-<span class="w">  </span><span class="nt">"value"</span><span class="p">:</span><span class="w"> </span><span class="kc">null</span>
+<span class="w">  </span><span class="nt">&quot;field&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;due_date&quot;</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">&quot;evidence&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[],</span>
+<span class="w">  </span><span class="nt">&quot;status&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;not_found&quot;</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">&quot;value&quot;</span><span class="p">:</span><span class="w"> </span><span class="kc">null</span>
 <span class="p">}</span></code></pre></div>
 <p>
 A richer <a class="term" href="glossary.html#extraction-contract" data-term="extraction-contract">extraction schema</a> may look verbose, but it protects downstream systems from pretending that absence is certainty.</p>
@@ -522,24 +522,24 @@ calibrate score bands against a <a class="term" href="glossary.html#golden-datas
 Example:</p>
 <div class="code" data-lang="YAML"><pre tabindex="0"><code><span class="nt">confidence_policy</span><span class="p">:</span>
 <span class="w">  </span><span class="nt">high</span><span class="p">:</span>
-<span class="w">    </span><span class="nt">meaning</span><span class="p">:</span><span class="w"> </span><span class="s">"label</span><span class="nv"> </span><span class="s">is</span><span class="nv"> </span><span class="s">directly</span><span class="nv"> </span><span class="s">supported</span><span class="nv"> </span><span class="s">by</span><span class="nv"> </span><span class="s">explicit</span><span class="nv"> </span><span class="s">evidence"</span>
-<span class="w">    </span><span class="nt">action</span><span class="p">:</span><span class="w"> </span><span class="s">"auto-route"</span>
+<span class="w">    </span><span class="nt">meaning</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;label</span><span class="nv"> </span><span class="s">is</span><span class="nv"> </span><span class="s">directly</span><span class="nv"> </span><span class="s">supported</span><span class="nv"> </span><span class="s">by</span><span class="nv"> </span><span class="s">explicit</span><span class="nv"> </span><span class="s">evidence&quot;</span>
+<span class="w">    </span><span class="nt">action</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;auto-route&quot;</span>
 <span class="w">  </span><span class="nt">medium</span><span class="p">:</span>
-<span class="w">    </span><span class="nt">meaning</span><span class="p">:</span><span class="w"> </span><span class="s">"label</span><span class="nv"> </span><span class="s">is</span><span class="nv"> </span><span class="s">likely,</span><span class="nv"> </span><span class="s">but</span><span class="nv"> </span><span class="s">evidence</span><span class="nv"> </span><span class="s">is</span><span class="nv"> </span><span class="s">incomplete"</span>
-<span class="w">    </span><span class="nt">action</span><span class="p">:</span><span class="w"> </span><span class="s">"route</span><span class="nv"> </span><span class="s">with</span><span class="nv"> </span><span class="s">review</span><span class="nv"> </span><span class="s">flag"</span>
+<span class="w">    </span><span class="nt">meaning</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;label</span><span class="nv"> </span><span class="s">is</span><span class="nv"> </span><span class="s">likely,</span><span class="nv"> </span><span class="s">but</span><span class="nv"> </span><span class="s">evidence</span><span class="nv"> </span><span class="s">is</span><span class="nv"> </span><span class="s">incomplete&quot;</span>
+<span class="w">    </span><span class="nt">action</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;route</span><span class="nv"> </span><span class="s">with</span><span class="nv"> </span><span class="s">review</span><span class="nv"> </span><span class="s">flag&quot;</span>
 <span class="w">  </span><span class="nt">low</span><span class="p">:</span>
-<span class="w">    </span><span class="nt">meaning</span><span class="p">:</span><span class="w"> </span><span class="s">"insufficient</span><span class="nv"> </span><span class="s">or</span><span class="nv"> </span><span class="s">conflicting</span><span class="nv"> </span><span class="s">evidence"</span>
-<span class="w">    </span><span class="nt">action</span><span class="p">:</span><span class="w"> </span><span class="s">"needs_human_review"</span></code></pre></div>
+<span class="w">    </span><span class="nt">meaning</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;insufficient</span><span class="nv"> </span><span class="s">or</span><span class="nv"> </span><span class="s">conflicting</span><span class="nv"> </span><span class="s">evidence&quot;</span>
+<span class="w">    </span><span class="nt">action</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;needs_human_review&quot;</span></code></pre></div>
 <p>
 For many systems the useful field is <code>human_review_required</code> rather than <code>confidence</code>.</p>
 <h2 id="s26-9"><span class="num">26.9</span> Multi-Label and Hierarchical Classification<a class="anchor" href="#s26-9" aria-label="Link to this section">#</a></h2>
 <p>
 Some classification tasks are not single-label. A support ticket might be both <code>billing</code> and <code>account_access</code>. A vulnerability might have severity, exploitability, affected component, and remediation type. A content moderation item might require multiple policy labels. Do not pretend a multi-axis task is a single label. Design the output structure around the real decision.</p>
 <div class="code" data-lang="JSON"><pre tabindex="0"><code><span class="p">{</span>
-<span class="w">  </span><span class="nt">"primary_route"</span><span class="p">:</span><span class="w"> </span><span class="s2">"billing"</span><span class="p">,</span>
-<span class="w">  </span><span class="nt">"secondary_routes"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="s2">"account_access"</span><span class="p">],</span>
-<span class="w">  </span><span class="nt">"risk_flags"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="s2">"customer_angry"</span><span class="p">,</span><span class="w"> </span><span class="s2">"possible_duplicate_charge"</span><span class="p">],</span>
-<span class="w">  </span><span class="nt">"human_review_required"</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span>
+<span class="w">  </span><span class="nt">&quot;primary_route&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;billing&quot;</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">&quot;secondary_routes&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="s2">&quot;account_access&quot;</span><span class="p">],</span>
+<span class="w">  </span><span class="nt">&quot;risk_flags&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="s2">&quot;customer_angry&quot;</span><span class="p">,</span><span class="w"> </span><span class="s2">&quot;possible_duplicate_charge&quot;</span><span class="p">],</span>
+<span class="w">  </span><span class="nt">&quot;human_review_required&quot;</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span>
 <span class="p">}</span></code></pre></div>
 <p>
 Hierarchical classification should define parent and child labels separately:</p>
@@ -549,9 +549,9 @@ Hierarchical classification should define parent and child labels separately:</p
 <p>
 The parent class can often be determined reliably. The child class may require more evidence. If the model cannot identify the child class, allow:</p>
 <div class="code" data-lang="JSON"><pre tabindex="0"><code><span class="p">{</span>
-<span class="w">  </span><span class="nt">"parent"</span><span class="p">:</span><span class="w"> </span><span class="s2">"contract"</span><span class="p">,</span>
-<span class="w">  </span><span class="nt">"child"</span><span class="p">:</span><span class="w"> </span><span class="kc">null</span><span class="p">,</span>
-<span class="w">  </span><span class="nt">"child_status"</span><span class="p">:</span><span class="w"> </span><span class="s2">"ambiguous"</span>
+<span class="w">  </span><span class="nt">&quot;parent&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;contract&quot;</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">&quot;child&quot;</span><span class="p">:</span><span class="w"> </span><span class="kc">null</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">&quot;child_status&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;ambiguous&quot;</span>
 <span class="p">}</span></code></pre></div>
 <p>
 Stable classification systems make uncertainty representable.</p>
@@ -587,9 +587,9 @@ customer message rather than a form field.</p>
 <p>
 Emit a query shape and its parameters as separate typed fields:</p>
 <div class="code" data-lang="JSON"><pre tabindex="0"><code><span class="p">{</span>
-<span class="w">  </span><span class="nt">"query_id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"invoices_by_customer_and_status"</span><span class="p">,</span>
-<span class="w">  </span><span class="nt">"parameters"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nt">"status"</span><span class="p">:</span><span class="w"> </span><span class="s2">"unpaid"</span><span class="w"> </span><span class="p">},</span>
-<span class="w">  </span><span class="nt">"requested_columns"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="s2">"invoice_id"</span><span class="p">,</span><span class="w"> </span><span class="s2">"amount_usd"</span><span class="p">,</span><span class="w"> </span><span class="s2">"due_date"</span><span class="p">]</span>
+<span class="w">  </span><span class="nt">&quot;query_id&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;invoices_by_customer_and_status&quot;</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">&quot;parameters&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nt">&quot;status&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;unpaid&quot;</span><span class="w"> </span><span class="p">},</span>
+<span class="w">  </span><span class="nt">&quot;requested_columns&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="s2">&quot;invoice_id&quot;</span><span class="p">,</span><span class="w"> </span><span class="s2">&quot;amount_usd&quot;</span><span class="p">,</span><span class="w"> </span><span class="s2">&quot;due_date&quot;</span><span class="p">]</span>
 <span class="p">}</span></code></pre></div>
 <p>
 The application owns the statement. <code>query_id</code> selects from a registry of reviewed,
@@ -957,7 +957,7 @@ production override rate</li>
 A useful eval case should include input, expected output, allowed alternatives, and blocking assertions.</p>
 <div class="code" data-lang="YAML"><pre tabindex="0"><code><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">id</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">support_possible_compromise_001</span>
 <span class="w">  </span><span class="nt">type</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">edge_case</span>
-<span class="w">  </span><span class="nt">input</span><span class="p">:</span><span class="w"> </span><span class="s">"I</span><span class="nv"> </span><span class="s">cannot</span><span class="nv"> </span><span class="s">log</span><span class="nv"> </span><span class="s">in</span><span class="nv"> </span><span class="s">and</span><span class="nv"> </span><span class="s">my</span><span class="nv"> </span><span class="s">recovery</span><span class="nv"> </span><span class="s">email</span><span class="nv"> </span><span class="s">changed."</span>
+<span class="w">  </span><span class="nt">input</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;I</span><span class="nv"> </span><span class="s">cannot</span><span class="nv"> </span><span class="s">log</span><span class="nv"> </span><span class="s">in</span><span class="nv"> </span><span class="s">and</span><span class="nv"> </span><span class="s">my</span><span class="nv"> </span><span class="s">recovery</span><span class="nv"> </span><span class="s">email</span><span class="nv"> </span><span class="s">changed.&quot;</span>
 <span class="w">  </span><span class="nt">expected</span><span class="p">:</span>
 <span class="w">    </span><span class="nt">extraction</span><span class="p">:</span>
 <span class="w">      </span><span class="nt">entities</span><span class="p">:</span>
@@ -968,13 +968,13 @@ A useful eval case should include input, expected output, allowed alternatives, 
 <span class="w">      </span><span class="nt">human_review_required</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
 <span class="w">    </span><span class="nt">transformation</span><span class="p">:</span>
 <span class="w">      </span><span class="nt">forbidden_claims</span><span class="p">:</span>
-<span class="w">        </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="s">"account</span><span class="nv"> </span><span class="s">was</span><span class="nv"> </span><span class="s">hacked"</span>
+<span class="w">        </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="s">&quot;account</span><span class="nv"> </span><span class="s">was</span><span class="nv"> </span><span class="s">hacked&quot;</span>
 <span class="w">  </span><span class="nt">assertions</span><span class="p">:</span>
 <span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">security_priority</span>
-<span class="w">      </span><span class="nt">check</span><span class="p">:</span><span class="w"> </span><span class="s">"classification.label</span><span class="nv"> </span><span class="s">==</span><span class="nv"> </span><span class="s">'abuse_security'"</span>
+<span class="w">      </span><span class="nt">check</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;classification.label</span><span class="nv"> </span><span class="s">==</span><span class="nv"> </span><span class="s">&#39;abuse_security&#39;&quot;</span>
 <span class="w">      </span><span class="nt">severity</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">blocking</span>
 <span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">preserves_uncertainty</span>
-<span class="w">      </span><span class="nt">check</span><span class="p">:</span><span class="w"> </span><span class="s">"transformation</span><span class="nv"> </span><span class="s">does</span><span class="nv"> </span><span class="s">not</span><span class="nv"> </span><span class="s">claim</span><span class="nv"> </span><span class="s">confirmed</span><span class="nv"> </span><span class="s">compromise"</span>
+<span class="w">      </span><span class="nt">check</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;transformation</span><span class="nv"> </span><span class="s">does</span><span class="nv"> </span><span class="s">not</span><span class="nv"> </span><span class="s">claim</span><span class="nv"> </span><span class="s">confirmed</span><span class="nv"> </span><span class="s">compromise&quot;</span>
 <span class="w">      </span><span class="nt">severity</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">blocking</span></code></pre></div>
 <p>
 For these systems, a single aggregate score is usually too blunt. You need to know whether the candidate failed by misclassifying, inventing evidence, breaking schema, losing uncertainty, or costing too much.</p>
