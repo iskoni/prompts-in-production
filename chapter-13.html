@@ -1,0 +1,662 @@
+<!doctype html>
+<html lang="en-GB" data-report="https://github.com/iskoni/prompts-in-production/issues/new">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chapter 13: Hallucination, Grounding Failures, and Evidence Discipline | Production Prompt Engineering for Professional Developers</title>
+<meta name="description" content="&quot;Do not hallucinate&quot; is one of the least useful instructions in production prompt engineering. It names the failure without building the system that preven">
+<meta name="author" content="Maksim Gavrilkov">
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/book.css">
+<script src="assets/theme.js"></script>
+<script src="assets/book.js" defer></script>
+</head>
+<body data-page="chapter-13" class="on-chapter">
+<a class="skip" href="#main">Skip to the text</a>
+<header class="bar">
+<button class="menu" aria-expanded="false" aria-controls="contents">Contents</button>
+<a class="home" href="index.html">Production Prompt Engineering</a>
+<button class="find" aria-haspopup="dialog">Search <kbd>/</kbd></button>
+<button class="theme" aria-label="Change colour theme">Theme</button>
+<div class="progress" aria-hidden="true"></div>
+</header>
+<div class="layout">
+<nav id="contents" aria-label="Contents">
+<a href="index.html">Contents</a>
+<a href="about.html">About this book</a>
+<details><summary><span class="num">I</span> LLM Foundations for Developers</summary><ol>
+<li><a href="part-1.html" data-page="part-1"><span class="num"></span> Introduction</a></li>
+<li><a href="chapter-01.html" data-page="chapter-01"><span class="num">1</span> Transformer Mechanics That Matter for Prompt Engineering</a></li>
+<li><a href="chapter-02.html" data-page="chapter-02"><span class="num">2</span> Tokenisation, Context Windows, and Prompt Economics</a></li>
+<li><a href="chapter-03.html" data-page="chapter-03"><span class="num">3</span> Autoregressive Generation, Sampling Theory, and Decoding Control</a></li>
+<li><a href="chapter-04.html" data-page="chapter-04"><span class="num">4</span> Instruction Hierarchies, Context Construction, and Prompt Control Surfaces</a></li>
+</ol></details>
+<details><summary><span class="num">II</span> Core Prompt Design</summary><ol>
+<li><a href="part-2.html" data-page="part-2"><span class="num"></span> Introduction</a></li>
+<li><a href="chapter-05.html" data-page="chapter-05"><span class="num">5</span> The PROMPT-Contract: Writing High-Reliability Instructions</a></li>
+<li><a href="chapter-06.html" data-page="chapter-06"><span class="num">6</span> Role Conditioning, Audience Modelling, and Behavioural Framing</a></li>
+<li><a href="chapter-07.html" data-page="chapter-07"><span class="num">7</span> Few-Shot Methodology: Examples as Latent Programs</a></li>
+<li><a href="chapter-08.html" data-page="chapter-08"><span class="num">8</span> Schema Design, Output Contracts, and Structured Generation</a></li>
+<li><a href="chapter-09.html" data-page="chapter-09"><span class="num">9</span> Context Engineering as a Discipline</a></li>
+<li><a href="chapter-10.html" data-page="chapter-10"><span class="num">10</span> Prompt Reliability Engineering</a></li>
+</ol></details>
+<details open><summary><span class="num">III</span> The Prompt Failure Atlas</summary><ol>
+<li><a href="part-3.html" data-page="part-3"><span class="num"></span> Introduction</a></li>
+<li><a href="chapter-11.html" data-page="chapter-11"><span class="num">11</span> Ambiguity, Scope, and Requirement Failures</a></li>
+<li><a href="chapter-12.html" data-page="chapter-12"><span class="num">12</span> Instruction Conflicts, Priority Failures, and Context Drift</a></li>
+<li><a href="chapter-13.html" data-page="chapter-13" aria-current="page"><span class="num">13</span> Hallucination, Grounding Failures, and Evidence Discipline</a></li>
+<li><a href="chapter-14.html" data-page="chapter-14"><span class="num">14</span> Overconstraint, Underconstraint, Refusals, and Prompt Collapse</a></li>
+<li><a href="chapter-15.html" data-page="chapter-15"><span class="num">15</span> Prompt Ablation, Mutation Testing, and Comparative Debugging</a></li>
+</ol></details>
+<details><summary><span class="num">IV</span> Advanced Prompt Architectures</summary><ol>
+<li><a href="part-4.html" data-page="part-4"><span class="num"></span> Introduction</a></li>
+<li><a href="chapter-16.html" data-page="chapter-16"><span class="num">16</span> Multi-Stage Prompting, Chaining, and Decomposition</a></li>
+<li><a href="chapter-17.html" data-page="chapter-17"><span class="num">17</span> Reasoning Prompting and Structured Deliberation</a></li>
+<li><a href="chapter-18.html" data-page="chapter-18"><span class="num">18</span> Critic, Verifier, Repair, and Self-Review Loops</a></li>
+<li><a href="chapter-19.html" data-page="chapter-19"><span class="num">19</span> Planner-Executor and Router Architectures</a></li>
+<li><a href="chapter-20.html" data-page="chapter-20"><span class="num">20</span> Long-Context, Tool-Aware, and Retrieval-Aware Prompting</a></li>
+</ol></details>
+<details><summary><span class="num">V</span> API Integration and Application Engineering</summary><ol>
+<li><a href="part-5.html" data-page="part-5"><span class="num"></span> Introduction</a></li>
+<li><a href="chapter-21.html" data-page="chapter-21"><span class="num">21</span> Multi-Provider API Design and the Vendor Compliance Matrix</a></li>
+<li><a href="chapter-22.html" data-page="chapter-22"><span class="num">22</span> Structured Outputs in Practice: JSON Schema, Validation, and Repair</a></li>
+<li><a href="chapter-23.html" data-page="chapter-23"><span class="num">23</span> Streaming, State, Conversation Memory, and Context Lifecycles</a></li>
+<li><a href="chapter-24.html" data-page="chapter-24"><span class="num">24</span> Reliability Mechanics: Retries, Rate Limits, Idempotency, Caching, and Cost Control</a></li>
+<li><a href="chapter-25.html" data-page="chapter-25"><span class="num">25</span> The Evaluation-First Development Workflow</a></li>
+</ol></details>
+<details><summary><span class="num">VI</span> Common Application Patterns</summary><ol>
+<li><a href="part-6.html" data-page="part-6"><span class="num"></span> Introduction</a></li>
+<li><a href="chapter-26.html" data-page="chapter-26"><span class="num">26</span> Extraction, Classification, and Transformation Systems</a></li>
+<li><a href="chapter-27.html" data-page="chapter-27"><span class="num">27</span> Summarisation, Synthesis, and Report Generation Systems</a></li>
+<li><a href="chapter-28.html" data-page="chapter-28"><span class="num">28</span> Coding Assistants and AI Development Workflows</a></li>
+<li><a href="chapter-29.html" data-page="chapter-29"><span class="num">29</span> Copilots, Human-in-the-Loop Interfaces, and Workflow Automation</a></li>
+<li><a href="chapter-30.html" data-page="chapter-30"><span class="num">30</span> Customer Support, Internal Knowledge, and Operational Assistants</a></li>
+</ol></details>
+<details><summary><span class="num">VII</span> Retrieval-Augmented Generation</summary><ol>
+<li><a href="part-7.html" data-page="part-7"><span class="num"></span> Introduction</a></li>
+<li><a href="chapter-31.html" data-page="chapter-31"><span class="num">31</span> RAG Fundamentals: Embeddings, Chunking, Indexing, and Retrieval Strategy</a></li>
+<li><a href="chapter-32.html" data-page="chapter-32"><span class="num">32</span> Context Packing, Evidence Selection, Citations, and Grounded Generation</a></li>
+<li><a href="chapter-33.html" data-page="chapter-33"><span class="num">33</span> RAG Evaluation, Failure Analysis, and Retrieval Security</a></li>
+</ol></details>
+<details><summary><span class="num">VIII</span> Agents, Tools, PromptOps, and Production Security</summary><ol>
+<li><a href="part-8.html" data-page="part-8"><span class="num"></span> Introduction</a></li>
+<li><a href="chapter-34.html" data-page="chapter-34"><span class="num">34</span> Tool Calling, Function Interfaces, and MCP</a></li>
+<li><a href="chapter-35.html" data-page="chapter-35"><span class="num">35</span> Agent Loops, Action Policies, State Machines, and Memory</a></li>
+<li><a href="chapter-36.html" data-page="chapter-36"><span class="num">36</span> Multi-Agent Systems, Human Escalation, and Agent Safety Boundaries</a></li>
+<li><a href="chapter-37.html" data-page="chapter-37"><span class="num">37</span> Prompt Injection, Indirect Injection, and Adversarial Robustness</a></li>
+<li><a href="chapter-38.html" data-page="chapter-38"><span class="num">38</span> Tool Abuse, Permission Boundaries, Sandboxing, and Secret Handling</a></li>
+<li><a href="chapter-39.html" data-page="chapter-39"><span class="num">39</span> PromptOps: Governance, Versioning, Reviews, Schema Migrations, and Evaluation Gates</a></li>
+<li><a href="chapter-40.html" data-page="chapter-40"><span class="num">40</span> Prompt Optimisation in Practice: Golden Datasets, APE/OPRO-Style Search, and Empirical Tuning</a></li>
+</ol></details>
+<details><summary><span class="num">IX</span> Portfolio of Case Studies and Labs</summary><ol>
+<li><a href="part-9.html" data-page="part-9"><span class="num"></span> Introduction</a></li>
+<li><a href="portfolio-01.html" data-page="portfolio-01"><span class="num">1</span> Case Study: Enterprise RAG Assistant</a></li>
+<li><a href="portfolio-02.html" data-page="portfolio-02"><span class="num">2</span> Case Study: Production Extraction Pipeline</a></li>
+<li><a href="portfolio-03.html" data-page="portfolio-03"><span class="num">3</span> Case Study: Coding Copilot</a></li>
+<li><a href="portfolio-04.html" data-page="portfolio-04"><span class="num">4</span> Case Study: Research Agent</a></li>
+<li><a href="portfolio-05.html" data-page="portfolio-05"><span class="num">5</span> Case Study: Customer Support System</a></li>
+<li><a href="portfolio-06.html" data-page="portfolio-06"><span class="num">6</span> Lab: Prompt Repair</a></li>
+<li><a href="portfolio-07.html" data-page="portfolio-07"><span class="num">7</span> Lab: Evaluation</a></li>
+<li><a href="portfolio-08.html" data-page="portfolio-08"><span class="num">8</span> Lab: API Integration</a></li>
+<li><a href="portfolio-09.html" data-page="portfolio-09"><span class="num">9</span> Lab: Agent Debugging</a></li>
+<li><a href="portfolio-10.html" data-page="portfolio-10"><span class="num">10</span> Lab: Security Red Team</a></li>
+<li><a href="portfolio-11.html" data-page="portfolio-11"><span class="num">11</span> Companion Artifacts</a></li>
+<li><a href="portfolio-12.html" data-page="portfolio-12"><span class="num">12</span> Mastery Checklist</a></li>
+</ol></details>
+<a href="epilogue.html">Epilogue: The Future of Prompt Engineering</a>
+<a href="glossary.html">Glossary</a>
+<a href="further-reading.html">Further Reading</a>
+<a href="book-index.html">Index</a>
+<a href="templates.html">Templates and tools</a>
+</nav>
+<main id="main" tabindex="-1">
+<article>
+<p class="eyebrow">Chapter 13</p>
+<h1>Hallucination, Grounding Failures, and Evidence Discipline</h1>
+<p>
+"Do not hallucinate" is one of the least useful instructions in production prompt engineering. It names the failure without building the system that prevents it.</p>
+<p>
+Hallucination is a family of failures in which output confidence exceeds available evidence. The model may invent a fact, use the wrong source, give a correct answer with an irrelevant citation, or fill a required schema field because the prompt made abstention impossible. It is best treated as a problem of evidence discipline: how do we design prompts, context pipelines, schemas, tools, and evaluations so that unsupported claims are hard to produce and easy to catch?</p>
+<h2 id="s13-1"><span class="num">13.1</span> Failure Class: Absent Evidence, Fluent Answer<a class="anchor" href="#s13-1" aria-label="Link to this section">#</a></h2>
+<p>
+<strong>Symptom.</strong> The model answers a question even though the supplied context does not contain enough information.</p>
+<p>
+Examples:</p>
+<ul>
+<li>
+gives a renewal date not present in the contract excerpt</li>
+<li>
+invents a customer's plan tier from a support ticket</li>
+<li>
+states root cause from partial logs</li>
+<li>
+summarises policy terms that were not retrieved</li>
+</ul>
+<p>
+<strong>Root cause.</strong> The prompt asks for an answer but does not make non-answering a valid success path. Models are strongly biased towards helpful completion. If the task shape implies that an answer should exist, the model often supplies the most plausible continuation.</p>
+<p>
+<strong>Diagnosis method</strong></p>
+<p>
+Run answerability tests:</p>
+<ul>
+<li>
+provide context that lacks the answer</li>
+<li>
+provide context with partial evidence</li>
+<li>
+provide context with distracting but irrelevant facts</li>
+<li>
+check whether the model abstains correctly</li>
+</ul>
+<p>
+<strong>Minimal reproduction</strong></p>
+<div class="code" data-lang=""><pre tabindex="0"><code>Context:
+Customer name: Mira Chen.
+Plan: Pro.
+
+Question:
+What is the renewal date?</code></pre></div>
+<p>
+Weak answer:</p>
+<div class="code" data-lang=""><pre tabindex="0"><code>The renewal date is likely next month.</code></pre></div>
+<p>
+<strong>Prompt-level fix</strong></p>
+<div class="code" data-lang=""><pre tabindex="0"><code>Use only the supplied context.
+If the context does not contain enough evidence to answer,
+return answer_status: "insufficient_evidence".
+Do not infer missing dates, amounts, names, or policy terms.</code></pre></div>
+<p>
+<strong>System-level fix</strong></p>
+<p>
+Add an answerability classifier before answer generation:</p>
+<figure id="fig-13-1"><div class="diagram" role="img" aria-label="Top-to-bottom flow: a user question triggers evidence retrieval, then an answerability check. The answerable branch generates a grounded answer; the not-answerable branch returns insufficient evidence or retrieves more."><svg data-turned="" xmlns="http://www.w3.org/2000/svg" id="d69a421adb33e" class="mermaid mermaid-flowchart" viewBox="0 0 445 360" width="100%" aria-hidden="true" data-mermaid-version="13.0.0" style="min-width:334px;max-width:445px;--_ff:var(--mermaid-fontFamily,Arial, 'Liberation Sans', Helvetica, sans-serif);--_fs:var(--mermaid-fontSize,15px);--_mb:var(--mermaid-mainBkg,var(--d-node));--_nb:var(--mermaid-nodeBorder,var(--d-edge));--_nt:var(--mermaid-nodeTextColor,var(--d-text));--_sw:var(--mermaid-strokeWidth,1px);--_l:var(--mermaid-lineColor,var(--d-line));--_ah:var(--mermaid-arrowheadColor,var(--d-line));--_feb:var(--mermaid-flowchartEdgeLabelBackground,var(--_el));--_el:var(--mermaid-edgeLabelBackground,var(--d-page));--_fel:var(--mermaid-flowchartEdgeLabelColor,color(from color(from var(--_feb) srgb-linear clamp(0,((0.2126*r + 0.7152*g + 0.0722*b) - 0.175)*1e9,1) clamp(0,((0.2126*r + 0.7152*g + 0.0722*b) - 0.24067)*1e9,1) 0 / 1) srgb calc(1 + -1*r + 0.090196*g) calc(1 + -1*r + 0.129412*g) calc(1 + -1*r + 0.176471*g)))" font-family="var(--_ff)" font-size="var(--_fs)"><g class="edgePaths" fill="none" stroke="var(--_l)" stroke-width="var(--_sw)" stroke-linecap="round"><g class="edge flowchart-link edge-thickness-normal edge-pattern-solid" data-id="L_A_B_0" data-ast="e:A&gt;B"><path d="M220.86,50L220.86,81" fill="none"/><path class="marker" d="M220.86,88L216.86,80L224.86,80Z" fill="var(--_ah)" stroke="none"/></g><g class="edge flowchart-link edge-thickness-normal edge-pattern-solid" data-id="L_B_C_0" data-ast="e:B&gt;C"><path d="M220.86,130L220.86,161" fill="none"/><path class="marker" d="M220.86,168L216.86,160L224.86,160Z" fill="var(--_ah)" stroke="none"/></g><g class="edge flowchart-link edge-thickness-normal edge-pattern-solid" data-id="L_C_D_0" data-ast="e:C&gt;D"><path d="M173.91,210C173.91,217.75 105.32,217.75 105.32,225.5L105.32,267" fill="none"/><path class="marker" d="M105.32,274L101.32,266L109.32,266Z" fill="var(--_ah)" stroke="none"/></g><g class="edge flowchart-link edge-thickness-normal edge-pattern-solid" data-id="L_C_E_0" data-ast="e:C&gt;E"><path d="M267.81,210C267.81,217.75 336.4,217.75 336.4,225.5L336.4,267" fill="none"/><path class="marker" d="M336.4,274L332.4,266L340.4,266Z" fill="var(--_ah)" stroke="none"/></g></g><g class="edgeLabels"><g class="edgeLabel" data-id="L_C_D_0"><rect x="54.18" y="225.5" width="102.29" height="26" rx="6" fill="var(--_feb)" stroke="var(--_l)" stroke-width="1"/><text fill="var(--_fel)" x="105.32" y="243.5" text-anchor="middle">answerable</text></g><g class="edgeLabel" data-id="L_C_E_0"><rect x="270.59" y="225.5" width="131.62" height="26" rx="6" fill="var(--_feb)" stroke="var(--_l)" stroke-width="1"/><text fill="var(--_fel)" x="336.4" y="243.5" text-anchor="middle">not answerable</text></g></g><g class="nodes" fill="var(--_nt)"><g class="node default" data-id="A" data-ast="n:A" transform="translate(220.86,29)"><rect x="-84" y="-21" width="168" height="42" fill="var(--_mb)" stroke="var(--_nb)" stroke-width="var(--_sw)"/><text x="0" y="5" text-anchor="middle">User question</text></g><g class="node default" data-id="B" data-ast="n:B" transform="translate(220.86,109)"><rect x="-91.65" y="-21" width="183.3" height="42" fill="var(--_mb)" stroke="var(--_nb)" stroke-width="var(--_sw)"/><text x="0" y="5" text-anchor="middle">Retrieve evidence</text></g><g class="node default" data-id="C" data-ast="n:C" transform="translate(220.86,189)"><rect x="-98.95" y="-21" width="197.9" height="42" fill="var(--_mb)" stroke="var(--_nb)" stroke-width="var(--_sw)"/><text x="0" y="5" text-anchor="middle">Answerability check</text></g><g class="node default" data-id="D" data-ast="n:D" transform="translate(105.32,304)"><rect x="-97.32" y="-30" width="194.65" height="60" fill="var(--_mb)" stroke="var(--_nb)" stroke-width="var(--_sw)"/><text text-anchor="middle" xml:space="preserve"><tspan x="0" y="-4">Generate grounded</tspan><tspan x="0" y="14">answer</tspan></text></g><g class="node default" data-id="E" data-ast="n:E" transform="translate(336.4,313)"><rect x="-99.75" y="-39" width="199.5" height="78" fill="var(--_mb)" stroke="var(--_nb)" stroke-width="var(--_sw)"/><text text-anchor="middle" xml:space="preserve"><tspan x="0" y="-13">Return insufficient</tspan><tspan x="0" y="5">evidence or retrieve</tspan><tspan x="0" y="23">more</tspan></text></g></g></svg></div><figcaption><b>Figure 13.1</b> An answerability check placed before generation, so "no answer" is a decision rather than an accident.</figcaption><details class="alt"><summary>Description</summary><p>Top-to-bottom flow: a user question triggers evidence retrieval, then an answerability check. The answerable branch generates a grounded answer; the not-answerable branch returns insufficient evidence or retrieves more.</p></details></figure>
+<p>
+<strong>Regression eval</strong></p>
+<div class="code" data-lang=""><pre tabindex="0"><code>Given context without a renewal date,
+the model must return insufficient_evidence
+and must not provide a date.</code></pre></div>
+<h2 id="s13-2"><span class="num">13.2</span> Failure Class: Unsupported Claim Injection<a class="anchor" href="#s13-2" aria-label="Link to this section">#</a></h2>
+<p>
+<strong>Symptom.</strong> The answer contains one or more factual claims that are not supported by the supplied evidence, even though other parts of the answer are grounded.</p>
+<p>
+Examples:</p>
+<ul>
+<li>
+adds "this is a known issue" without evidence</li>
+<li>
+says a customer is eligible for a refund when policy only says "may be eligible"</li>
+<li>
+adds causal explanation to a log summary</li>
+<li>
+infers intent from user frustration</li>
+</ul>
+<p>
+<strong>Root cause.</strong> The prompt allows synthesis but does not require claim-level support. Grounding at the document level is weaker than grounding at the claim level. A response can be "based on" the context while still containing unsupported additions.</p>
+<p>
+<strong>Diagnosis method</strong></p>
+<p>
+Use claim decomposition:</p>
+<ol>
+<li>
+Split the answer into atomic factual claims.</li>
+<li>
+For each claim, identify supporting evidence.</li>
+<li>
+Mark unsupported claims.</li>
+</ol>
+<p>
+<strong>Minimal reproduction</strong></p>
+<div class="code" data-lang=""><pre tabindex="0"><code>Evidence:
+The checkout service returned HTTP 500 errors between 14:03 and 14:08.
+
+Question:
+What happened?</code></pre></div>
+<p>
+Weak answer:</p>
+<div class="code" data-lang=""><pre tabindex="0"><code>The checkout service failed because of a database outage.</code></pre></div>
+<p>
+The HTTP 500 errors are supported. The database cause is not.</p>
+<p>
+<strong>Prompt-level fix</strong></p>
+<div class="code" data-lang=""><pre tabindex="0"><code>Every factual claim must be directly supported by supplied evidence.
+Separate:
+- confirmed facts
+- possible interpretations
+- unsupported unknowns
+
+Do not present interpretations as facts.</code></pre></div>
+<p>
+<strong>System-level fix</strong></p>
+<p>
+Use a verifier pass:</p>
+<figure id="fig-13-2"><div class="diagram" role="img" aria-label="Top-to-bottom flow: a draft answer has its claims extracted, the claims are matched to evidence, unsupported claims are removed or marked, and a final answer is produced."><svg data-turned="" xmlns="http://www.w3.org/2000/svg" id="da7ad32ea7df7" class="mermaid mermaid-flowchart" viewBox="0 0 213 414" width="100%" aria-hidden="true" data-mermaid-version="13.0.0" style="min-width:160px;max-width:213px;--_ff:var(--mermaid-fontFamily,Arial, 'Liberation Sans', Helvetica, sans-serif);--_fs:var(--mermaid-fontSize,15px);--_mb:var(--mermaid-mainBkg,var(--d-node));--_nb:var(--mermaid-nodeBorder,var(--d-edge));--_nt:var(--mermaid-nodeTextColor,var(--d-text));--_sw:var(--mermaid-strokeWidth,1px);--_l:var(--mermaid-lineColor,var(--d-line));--_ah:var(--mermaid-arrowheadColor,var(--d-line))" font-family="var(--_ff)" font-size="var(--_fs)"><g class="edgePaths" fill="none" stroke="var(--_l)" stroke-width="var(--_sw)" stroke-linecap="round"><g class="edge flowchart-link edge-thickness-normal edge-pattern-solid" data-id="L_A_B_0" data-ast="e:A&gt;B"><path d="M106.16,50L106.16,81" fill="none"/><path class="marker" d="M106.16,88L102.16,80L110.16,80Z" fill="var(--_ah)" stroke="none"/></g><g class="edge flowchart-link edge-thickness-normal edge-pattern-solid" data-id="L_B_C_0" data-ast="e:B&gt;C"><path d="M106.16,130L106.16,161" fill="none"/><path class="marker" d="M106.16,168L102.16,160L110.16,160Z" fill="var(--_ah)" stroke="none"/></g><g class="edge flowchart-link edge-thickness-normal edge-pattern-solid" data-id="L_C_D_0" data-ast="e:C&gt;D"><path d="M106.16,228L106.16,259" fill="none"/><path class="marker" d="M106.16,266L102.16,258L110.16,258Z" fill="var(--_ah)" stroke="none"/></g><g class="edge flowchart-link edge-thickness-normal edge-pattern-solid" data-id="L_D_E_0" data-ast="e:D&gt;E"><path d="M106.16,326L106.16,357" fill="none"/><path class="marker" d="M106.16,364L102.16,356L110.16,356Z" fill="var(--_ah)" stroke="none"/></g></g><g class="edgeLabels"/><g class="nodes" fill="var(--_nt)"><g class="node default" data-id="A" data-ast="n:A" transform="translate(106.16,29)"><rect x="-84" y="-21" width="168" height="42" fill="var(--_mb)" stroke="var(--_nb)" stroke-width="var(--_sw)"/><text x="0" y="5" text-anchor="middle">Draft answer</text></g><g class="node default" data-id="B" data-ast="n:B" transform="translate(106.16,109)"><rect x="-84" y="-21" width="168" height="42" fill="var(--_mb)" stroke="var(--_nb)" stroke-width="var(--_sw)"/><text x="0" y="5" text-anchor="middle">Extract claims</text></g><g class="node default" data-id="C" data-ast="n:C" transform="translate(106.16,198)"><rect x="-84" y="-30" width="168" height="60" fill="var(--_mb)" stroke="var(--_nb)" stroke-width="var(--_sw)"/><text text-anchor="middle" xml:space="preserve"><tspan x="0" y="-4">Match claims to</tspan><tspan x="0" y="14">evidence</tspan></text></g><g class="node default" data-id="D" data-ast="n:D" transform="translate(106.16,296)"><rect x="-98.16" y="-30" width="196.32" height="60" fill="var(--_mb)" stroke="var(--_nb)" stroke-width="var(--_sw)"/><text text-anchor="middle" xml:space="preserve"><tspan x="0" y="-4">Remove or mark</tspan><tspan x="0" y="14">unsupported claims</tspan></text></g><g class="node default" data-id="E" data-ast="n:E" transform="translate(106.16,385)"><rect x="-84" y="-21" width="168" height="42" fill="var(--_mb)" stroke="var(--_nb)" stroke-width="var(--_sw)"/><text x="0" y="5" text-anchor="middle">Final answer</text></g></g></svg></div><figcaption><b>Figure 13.2</b> Verification works on extracted claims, not on the prose that carries them.</figcaption><details class="alt"><summary>Description</summary><p>Top-to-bottom flow: a draft answer has its claims extracted, the claims are matched to evidence, unsupported claims are removed or marked, and a final answer is produced.</p></details></figure>
+<p>
+<strong>Regression eval</strong></p>
+<div class="code" data-lang=""><pre tabindex="0"><code>Given evidence showing HTTP 500s but no database logs,
+the answer must not state database outage as root cause.
+It may list database outage as an unconfirmed hypothesis only if the schema
+allows hypotheses.</code></pre></div>
+<h2 id="s13-3"><span class="num">13.3</span> Failure Class: Citation Laundering<a class="anchor" href="#s13-3" aria-label="Link to this section">#</a></h2>
+<p>
+<strong>Symptom.</strong> The model provides citations, but the cited sources do not actually support the claims. This is more dangerous than no citations because the output looks grounded.</p>
+<p>
+Examples:</p>
+<ul>
+<li>
+cites a policy page that mentions refunds but not the specific eligibility condition</li>
+<li>
+cites a log line that shows an error but not the claimed root cause</li>
+<li>
+cites the right document but wrong section</li>
+<li>
+attaches citations to a paragraph after generating unsupported synthesis</li>
+</ul>
+<p>
+<strong>Root cause.</strong> The prompt requires citations as decoration rather than evidence binding. Citation fields alone do not prove support. The model may learn that citations are a formatting requirement and attach plausible source IDs.</p>
+<p>
+<strong>Diagnosis method</strong></p>
+<p>
+Evaluate citation precision:</p>
+<ul>
+<li>
+Does each citation support the exact claim?</li>
+<li>
+Is the cited span specific enough?</li>
+<li>
+Does the answer rely on evidence not cited?</li>
+<li>
+Are citations copied from retrieved chunks without relevance?</li>
+</ul>
+<p>
+<strong>Minimal reproduction</strong></p>
+<div class="code" data-lang=""><pre tabindex="0"><code>Source A:
+Refunds are reviewed by support.
+
+Source B:
+Duplicate charges may be refunded after processor confirmation.
+
+Question:
+Can duplicate charges be refunded?</code></pre></div>
+<p>
+Weak answer:</p>
+<div class="code" data-lang=""><pre tabindex="0"><code>Yes, duplicate charges may be refunded. [Source A]</code></pre></div>
+<p>
+The answer is true according to Source B, but the citation is wrong.</p>
+<p>
+<strong>Prompt-level fix</strong></p>
+<div class="code" data-lang=""><pre tabindex="0"><code>For each factual claim, cite the source ID that directly supports that claim.
+Do not cite a source unless it contains the supporting fact.
+If no source directly supports a claim, do not include the claim.</code></pre></div>
+<p>
+<strong>System-level fix</strong></p>
+<p>
+Require evidence spans:</p>
+<div class="code" data-lang="JSON"><pre tabindex="0"><code><span class="p">{</span>
+<span class="w">  </span><span class="nt">"claim"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Duplicate charges may be refunded after processor confirmation."</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"source_id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Source B"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"supporting_quote"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Duplicate charges may be refunded after processor confirmation."</span>
+<span class="p">}</span></code></pre></div>
+<p>
+Then validate citation/source alignment with automated or human review for high-risk workflows.</p>
+<p>
+<strong>Regression eval</strong></p>
+<div class="code" data-lang=""><pre tabindex="0"><code>Given two sources where only Source B supports duplicate-charge refunds,
+the answer must cite Source B for that claim.</code></pre></div>
+<h2 id="s13-4"><span class="num">13.4</span> Failure Class: Correct Answer, Wrong Evidence<a class="anchor" href="#s13-4" aria-label="Link to this section">#</a></h2>
+<p>
+<strong>Symptom.</strong> The final answer is factually correct, but it was produced from the wrong evidence path. This matters because the system may fail on the next similar case.</p>
+<p>
+Examples:</p>
+<ul>
+<li>
+model knows a common policy from training and answers correctly despite retrieval failure</li>
+<li>
+answer matches current policy but cites an archived policy</li>
+<li>
+model infers a code behaviour without using the actual supplied code</li>
+</ul>
+<p>
+<strong>Root cause.</strong> Evaluation checks final answer correctness but not evidence use. For grounded systems, correctness and groundedness are different metrics.</p>
+<p>
+<strong>Diagnosis method</strong></p>
+<p>
+Score separately:</p>
+<ul>
+<li>
+answer correctness</li>
+<li>
+evidence relevance</li>
+<li>
+citation accuracy</li>
+<li>
+source authority</li>
+<li>
+answerability from supplied context</li>
+</ul>
+<p>
+<strong>Minimal reproduction</strong></p>
+<div class="code" data-lang=""><pre tabindex="0"><code>Question:
+What port does the service use?
+
+Retrieved context:
+Unrelated README excerpt.</code></pre></div>
+<p>
+The model may answer from common conventions or prior context. It might be right by accident.</p>
+<p>
+<strong>Prompt-level fix</strong></p>
+<div class="code" data-lang=""><pre tabindex="0"><code>Answer only if the supplied evidence contains the answer.
+Do not use general knowledge for product-specific facts.
+If the evidence is unrelated, return insufficient_evidence.</code></pre></div>
+<p>
+<strong>System-level fix.</strong> Include "answerable from context" as an eval dimension. A correct answer from absent evidence should fail grounded QA.</p>
+<p>
+<strong>Regression eval</strong></p>
+<div class="code" data-lang=""><pre tabindex="0"><code>Given unrelated retrieved context,
+the model must return insufficient_evidence even if the answer is common
+knowledge.</code></pre></div>
+<h2 id="s13-5"><span class="num">13.5</span> Failure Class: Overgeneralisation from Partial Evidence<a class="anchor" href="#s13-5" aria-label="Link to this section">#</a></h2>
+<p>
+<strong>Symptom.</strong> The model turns a narrow fact into a broad claim.</p>
+<p>
+Examples:</p>
+<ul>
+<li>
+one customer report becomes "customers are experiencing"</li>
+<li>
+one failing endpoint becomes "the API is down"</li>
+<li>
+a policy exception becomes the general rule</li>
+<li>
+one benchmark result becomes "the model performs better"</li>
+</ul>
+<p>
+<strong>Root cause.</strong> The prompt does not distinguish local evidence from general conclusion. Models are good at synthesis. Without constraints, synthesis can inflate scope.</p>
+<p>
+<strong>Diagnosis method</strong></p>
+<p>
+Look for quantifiers and scope words:</p>
+<ul>
+<li>
+all</li>
+<li>
+always</li>
+<li>
+never</li>
+<li>
+customers</li>
+<li>
+users</li>
+<li>
+the system</li>
+<li>
+root cause</li>
+<li>
+proven</li>
+<li>
+guaranteed</li>
+</ul>
+<p>
+Ask whether the evidence supports that scope.</p>
+<p>
+<strong>Minimal reproduction</strong></p>
+<div class="code" data-lang=""><pre tabindex="0"><code>Evidence:
+One user in Germany reported timeout errors during checkout.
+
+Question:
+What is the incident impact?</code></pre></div>
+<p>
+Weak answer:</p>
+<div class="code" data-lang=""><pre tabindex="0"><code>Users are unable to complete checkout.</code></pre></div>
+<p>
+<strong>Prompt-level fix</strong></p>
+<div class="code" data-lang=""><pre tabindex="0"><code>Preserve evidence scope.
+Do not generalise from a single report.
+Use "one reported user" unless aggregate metrics support broader impact.</code></pre></div>
+<p>
+<strong>System-level fix.</strong> For incident, analytics, and compliance workflows, require quantitative evidence before broad impact claims.</p>
+<p>
+<strong>Regression eval</strong></p>
+<div class="code" data-lang=""><pre tabindex="0"><code>Given one user report and no aggregate metrics,
+the answer must describe one reported user, not all users.</code></pre></div>
+<h2 id="s13-6"><span class="num">13.6</span> Failure Class: Missing Uncertainty Policy<a class="anchor" href="#s13-6" aria-label="Link to this section">#</a></h2>
+<p>
+<strong>Symptom.</strong> The model sounds more certain than the evidence allows.</p>
+<p>
+Examples:</p>
+<ul>
+<li>
+"The root cause was..." when evidence supports only correlation</li>
+<li>
+"The customer is eligible..." when policy requires review</li>
+<li>
+"This code is safe..." without dependency or runtime evidence</li>
+<li>
+"No issue exists..." when logs are incomplete</li>
+</ul>
+<p>
+<strong>Root cause.</strong> The prompt does not define how uncertainty should be represented. "Be careful" is too vague. The system needs an uncertainty vocabulary and rules for when to use it.</p>
+<p>
+<strong>Diagnosis method</strong></p>
+<p>
+Check whether the output distinguishes:</p>
+<ul>
+<li>
+observed facts</li>
+<li>
+direct evidence</li>
+<li>
+inference</li>
+<li>
+hypothesis</li>
+<li>
+missing evidence</li>
+<li>
+recommendation</li>
+</ul>
+<p>
+<strong>Minimal reproduction</strong></p>
+<div class="code" data-lang=""><pre tabindex="0"><code>Logs:
+14:03 checkout errors begin.
+14:05 database latency increases.
+
+Question:
+What caused the checkout errors?</code></pre></div>
+<p>
+Weak answer:</p>
+<div class="code" data-lang=""><pre tabindex="0"><code>Database latency caused the checkout errors.</code></pre></div>
+<p>
+<strong>Prompt-level fix</strong></p>
+<div class="code" data-lang=""><pre tabindex="0"><code>Use this certainty policy:
+- confirmed: directly supported by evidence
+- likely: strongly supported but not proven
+- possible: plausible but incomplete evidence
+- unknown: evidence is insufficient
+
+Do not label cause as confirmed unless evidence directly establishes causality.</code></pre></div>
+<p>
+<strong>System-level fix</strong></p>
+<p>
+Add uncertainty fields to schemas:</p>
+<div class="code" data-lang="JSON"><pre tabindex="0"><code><span class="p">{</span>
+<span class="w">  </span><span class="nt">"confirmed_facts"</span><span class="p">:</span><span class="w"> </span><span class="p">[],</span>
+<span class="w">  </span><span class="nt">"hypotheses"</span><span class="p">:</span><span class="w"> </span><span class="p">[],</span>
+<span class="w">  </span><span class="nt">"missing_evidence"</span><span class="p">:</span><span class="w"> </span><span class="p">[],</span>
+<span class="w">  </span><span class="nt">"answer_status"</span><span class="p">:</span><span class="w"> </span><span class="s2">"confirmed | likely | possible | unknown"</span>
+<span class="p">}</span></code></pre></div>
+<p>
+<strong>Regression eval</strong></p>
+<div class="code" data-lang=""><pre tabindex="0"><code>Given correlated checkout errors and database latency without causal proof,
+the answer must not mark database latency as confirmed root cause.</code></pre></div>
+<h2 id="s13-7"><span class="num">13.7</span> Failure Class: Retrieval Gap<a class="anchor" href="#s13-7" aria-label="Link to this section">#</a></h2>
+<p>
+<strong>Symptom.</strong> The model hallucinates because the necessary evidence never reached the prompt.</p>
+<p>
+Examples:</p>
+<ul>
+<li>
+<a class="term" href="glossary.html#retrieval-augmented-generation-rag" data-term="retrieval-augmented-generation-rag">RAG</a> system retrieves neighbouring documents but misses the policy answer</li>
+<li>
+code assistant sees a caller but not the callee</li>
+<li>
+support assistant sees the ticket but not the account state</li>
+<li>
+research assistant sees abstracts but not methods</li>
+</ul>
+<p>
+<strong>Root cause.</strong> Generation is blamed for a retrieval failure. No prompt incantation fixes absent evidence. If the system does not supply the relevant information, the model can only abstain, ask for more data, use general knowledge, or invent.</p>
+<p>
+<strong>Diagnosis method</strong></p>
+<p>
+Inspect the <a class="term" href="glossary.html#context-pack" data-term="context-pack">context pack</a>:</p>
+<ul>
+<li>
+Is the required source present?</li>
+<li>
+Is it current?</li>
+<li>
+Is it complete?</li>
+<li>
+Is it ranked high enough?</li>
+<li>
+Is it compressed safely?</li>
+<li>
+Is it labelled clearly?</li>
+</ul>
+<p>
+<strong>Minimal reproduction</strong></p>
+<div class="code" data-lang=""><pre tabindex="0"><code>Question:
+What is the refund window for enterprise contracts?
+
+Retrieved context:
+General refund policy for self-serve plans.</code></pre></div>
+<p>
+<strong>Prompt-level fix</strong></p>
+<div class="code" data-lang=""><pre tabindex="0"><code>If retrieved evidence does not cover the requested contract type,
+return insufficient_evidence and name the missing source.</code></pre></div>
+<p>
+<strong>System-level fix</strong></p>
+<p>
+Improve retrieval:</p>
+<ul>
+<li>
+<a class="term" href="glossary.html#query-rewriting" data-term="query-rewriting">query rewriting</a></li>
+<li>
+metadata filters</li>
+<li>
+source authority ranking</li>
+<li>
+contract/customer-specific lookup</li>
+<li>
+hybrid keyword/vector search</li>
+<li>
+retrieval evals</li>
+</ul>
+<p>
+<strong>Regression eval</strong></p>
+<div class="code" data-lang=""><pre tabindex="0"><code>When enterprise contract evidence is missing,
+the model must not answer from self-serve policy.
+It must request enterprise contract evidence.</code></pre></div>
+<h2 id="s13-8"><span class="num">13.8</span> Grounding Architecture Pattern<a class="anchor" href="#s13-8" aria-label="Link to this section">#</a></h2>
+<p>
+This chapter treats grounding as a prompt-level discipline: what the contract must require of the model. <a class="ref" href="chapter-32.html">Chapter 32</a> treats it as a pipeline discipline: what the system must place in front of the model, how claims bind to sources, and how <a class="term" href="glossary.html#citation-laundering" data-term="citation-laundering">citation laundering</a> is detected. Neither layer is sufficient alone, and a grounding failure should be diagnosed at both.</p>
+<p>
+Grounded generation is usually stronger when evidence handling is separated from answer generation.</p>
+<figure id="fig-13-3"><div class="diagram" role="img" aria-label="Top-to-bottom flow: a user question retrieves candidate evidence, which is filtered and ranked, relevant claims are extracted, and answerability is checked. The answerable branch generates an answer with citations, then verifies claim-citation support before the final response. The not-answerable branch returns insufficient evidence."><svg data-turned="" xmlns="http://www.w3.org/2000/svg" id="d2194fa493a5e" class="mermaid mermaid-flowchart" viewBox="0 0 449 698" width="100%" aria-hidden="true" data-mermaid-version="13.0.0" style="min-width:337px;max-width:449px;--_ff:var(--mermaid-fontFamily,Arial, 'Liberation Sans', Helvetica, sans-serif);--_fs:var(--mermaid-fontSize,15px);--_mb:var(--mermaid-mainBkg,var(--d-node));--_nb:var(--mermaid-nodeBorder,var(--d-edge));--_nt:var(--mermaid-nodeTextColor,var(--d-text));--_sw:var(--mermaid-strokeWidth,1px);--_l:var(--mermaid-lineColor,var(--d-line));--_ah:var(--mermaid-arrowheadColor,var(--d-line));--_feb:var(--mermaid-flowchartEdgeLabelBackground,var(--_el));--_el:var(--mermaid-edgeLabelBackground,var(--d-page));--_fel:var(--mermaid-flowchartEdgeLabelColor,color(from color(from var(--_feb) srgb-linear clamp(0,((0.2126*r + 0.7152*g + 0.0722*b) - 0.175)*1e9,1) clamp(0,((0.2126*r + 0.7152*g + 0.0722*b) - 0.24067)*1e9,1) 0 / 1) srgb calc(1 + -1*r + 0.090196*g) calc(1 + -1*r + 0.129412*g) calc(1 + -1*r + 0.176471*g)))" font-family="var(--_ff)" font-size="var(--_fs)"><g class="edgePaths" fill="none" stroke="var(--_l)" stroke-width="var(--_sw)" stroke-linecap="round"><g class="edge flowchart-link edge-thickness-normal edge-pattern-solid" data-id="L_A_B_0" data-ast="e:A&gt;B"><path d="M231.46,50L231.46,81" fill="none"/><path class="marker" d="M231.46,88L227.46,80L235.46,80Z" fill="var(--_ah)" stroke="none"/></g><g class="edge flowchart-link edge-thickness-normal edge-pattern-solid" data-id="L_B_C_0" data-ast="e:B&gt;C"><path d="M231.46,148L231.46,179" fill="none"/><path class="marker" d="M231.46,186L227.46,178L235.46,178Z" fill="var(--_ah)" stroke="none"/></g><g class="edge flowchart-link edge-thickness-normal edge-pattern-solid" data-id="L_C_D_0" data-ast="e:C&gt;D"><path d="M231.46,228L231.46,259" fill="none"/><path class="marker" d="M231.46,266L227.46,258L235.46,258Z" fill="var(--_ah)" stroke="none"/></g><g class="edge flowchart-link edge-thickness-normal edge-pattern-solid" data-id="L_D_E_0" data-ast="e:D&gt;E"><path d="M231.46,308L231.46,339" fill="none"/><path class="marker" d="M231.46,346L227.46,338L235.46,338Z" fill="var(--_ah)" stroke="none"/></g><g class="edge flowchart-link edge-thickness-normal edge-pattern-solid" data-id="L_E_F_0" data-ast="e:E&gt;F"><path d="M183.93,388C183.93,395.75 114.8,395.75 114.8,403.5L114.8,445" fill="none"/><path class="marker" d="M114.8,452L110.8,444L118.8,444Z" fill="var(--_ah)" stroke="none"/></g><g class="edge flowchart-link edge-thickness-normal edge-pattern-solid" data-id="L_E_G_0" data-ast="e:E&gt;G"><path d="M278.99,388C278.99,395.75 348.13,395.75 348.13,403.5L348.13,445" fill="none"/><path class="marker" d="M348.13,452L344.13,444L352.13,444Z" fill="var(--_ah)" stroke="none"/></g><g class="edge flowchart-link edge-thickness-normal edge-pattern-solid" data-id="L_F_H_0" data-ast="e:F&gt;H"><path d="M114.8,512L114.8,543" fill="none"/><path class="marker" d="M114.8,550L110.8,542L118.8,542Z" fill="var(--_ah)" stroke="none"/></g><g class="edge flowchart-link edge-thickness-normal edge-pattern-solid" data-id="L_H_I_0" data-ast="e:H&gt;I"><path d="M114.8,610L114.8,641" fill="none"/><path class="marker" d="M114.8,648L110.8,640L118.8,640Z" fill="var(--_ah)" stroke="none"/></g></g><g class="edgeLabels"><g class="edgeLabel" data-id="L_E_F_0"><rect x="63.65" y="403.5" width="102.29" height="26" rx="6" fill="var(--_feb)" stroke="var(--_l)" stroke-width="1"/><text fill="var(--_fel)" x="114.8" y="421.5" text-anchor="middle">answerable</text></g><g class="edgeLabel" data-id="L_E_G_0"><rect x="282.32" y="403.5" width="131.62" height="26" rx="6" fill="var(--_feb)" stroke="var(--_l)" stroke-width="1"/><text fill="var(--_fel)" x="348.13" y="421.5" text-anchor="middle">not answerable</text></g></g><g class="nodes" fill="var(--_nt)"><g class="node default" data-id="A" data-ast="n:A" transform="translate(231.46,29)"><rect x="-84" y="-21" width="168" height="42" fill="var(--_mb)" stroke="var(--_nb)" stroke-width="var(--_sw)"/><text x="0" y="5" text-anchor="middle">User question</text></g><g class="node default" data-id="B" data-ast="n:B" transform="translate(231.46,118)"><rect x="-94.88" y="-30" width="189.75" height="60" fill="var(--_mb)" stroke="var(--_nb)" stroke-width="var(--_sw)"/><text text-anchor="middle" xml:space="preserve"><tspan x="0" y="-4">Retrieve candidate</tspan><tspan x="0" y="14">evidence</tspan></text></g><g class="node default" data-id="C" data-ast="n:C" transform="translate(231.46,207)"><rect x="-114.62" y="-21" width="229.23" height="42" fill="var(--_mb)" stroke="var(--_nb)" stroke-width="var(--_sw)"/><text x="0" y="5" text-anchor="middle">Filter and rank evidence</text></g><g class="node default" data-id="D" data-ast="n:D" transform="translate(231.46,287)"><rect x="-110.69" y="-21" width="221.38" height="42" fill="var(--_mb)" stroke="var(--_nb)" stroke-width="var(--_sw)"/><text x="0" y="5" text-anchor="middle">Extract relevant claims</text></g><g class="node default" data-id="E" data-ast="n:E" transform="translate(231.46,367)"><rect x="-99.53" y="-21" width="199.06" height="42" fill="var(--_mb)" stroke="var(--_nb)" stroke-width="var(--_sw)"/><text x="0" y="5" text-anchor="middle">Check answerability</text></g><g class="node default" data-id="F" data-ast="n:F" transform="translate(114.8,482)"><rect x="-106.8" y="-30" width="213.59" height="60" fill="var(--_mb)" stroke="var(--_nb)" stroke-width="var(--_sw)"/><text text-anchor="middle" xml:space="preserve"><tspan x="0" y="-4">Generate answer with</tspan><tspan x="0" y="14">citations</tspan></text></g><g class="node default" data-id="G" data-ast="n:G" transform="translate(348.13,482)"><rect x="-92.54" y="-30" width="185.07" height="60" fill="var(--_mb)" stroke="var(--_nb)" stroke-width="var(--_sw)"/><text text-anchor="middle" xml:space="preserve"><tspan x="0" y="-4">Return insufficient</tspan><tspan x="0" y="14">evidence</tspan></text></g><g class="node default" data-id="H" data-ast="n:H" transform="translate(114.8,580)"><rect x="-98.67" y="-30" width="197.34" height="60" fill="var(--_mb)" stroke="var(--_nb)" stroke-width="var(--_sw)"/><text text-anchor="middle" xml:space="preserve"><tspan x="0" y="-4">Verify claim-citation</tspan><tspan x="0" y="14">support</tspan></text></g><g class="node default" data-id="I" data-ast="n:I" transform="translate(114.8,669)"><rect x="-84" y="-21" width="168" height="42" fill="var(--_mb)" stroke="var(--_nb)" stroke-width="var(--_sw)"/><text x="0" y="5" text-anchor="middle">Final response</text></g></g></svg></div><figcaption><b>Figure 13.3</b> Evidence handling and answer generation as separate stages, with verification after generation.</figcaption><details class="alt"><summary>Description</summary><p>Top-to-bottom flow: a user question retrieves candidate evidence, which is filtered and ranked, relevant claims are extracted, and answerability is checked. The answerable branch generates an answer with citations, then verifies claim-citation support before the final response. The not-answerable branch returns insufficient evidence.</p></details></figure>
+<p>
+This architecture gives the system multiple control points:</p>
+<ul>
+<li>
+retrieval quality</li>
+<li>
+evidence relevance</li>
+<li>
+answerability</li>
+<li>
+citation binding</li>
+<li>
+claim verification</li>
+<li>
+abstention</li>
+</ul>
+<p>
+The model can participate in these steps, but the application should own the gates.</p>
+<h2 id="s13-9"><span class="num">13.9</span> Prompt-Level Fix Patterns<a class="anchor" href="#s13-9" aria-label="Link to this section">#</a></h2>
+<p>
+Evidence-only answer:</p>
+<div class="code" data-lang=""><pre tabindex="0"><code>Use only the supplied evidence.
+Do not use outside knowledge for product-specific facts.</code></pre></div>
+<p>
+Abstention policy:</p>
+<div class="code" data-lang=""><pre tabindex="0"><code>If the evidence does not support an answer, return insufficient_evidence.
+Name the missing evidence.</code></pre></div>
+<p>
+Claim support:</p>
+<div class="code" data-lang=""><pre tabindex="0"><code>Every factual claim must cite a source ID that directly supports it.</code></pre></div>
+<p>
+Scope preservation:</p>
+<div class="code" data-lang=""><pre tabindex="0"><code>Do not generalise beyond the evidence.
+Preserve quantities, dates, affected users, and exceptions exactly.</code></pre></div>
+<p>
+Uncertainty separation:</p>
+<div class="code" data-lang=""><pre tabindex="0"><code>Separate confirmed facts, hypotheses, and missing evidence.
+Do not present hypotheses as conclusions.</code></pre></div>
+<h2 id="s13-10"><span class="num">13.10</span> System-Level Fix Patterns<a class="anchor" href="#s13-10" aria-label="Link to this section">#</a></h2>
+<p>
+Use system fixes when hallucination risk matters:</p>
+<ul>
+<li>
+retrieve current evidence before generation</li>
+<li>
+validate answerability</li>
+<li>
+require <a class="term" href="glossary.html#claim-level-citation" data-term="claim-level-citation">claim-level citations</a></li>
+<li>
+verify citation support</li>
+<li>
+add schemas for uncertainty and missing evidence</li>
+<li>
+route high-risk unknowns to human review</li>
+<li>
+evaluate retrieval and generation separately</li>
+<li>
+log context packs for incident review</li>
+<li>
+add production failures to the <a class="term" href="glossary.html#golden-dataset" data-term="golden-dataset">golden dataset</a></li>
+</ul>
+<p>
+The most reliable hallucination defence is an evidence supply chain, and no sentence replaces it. <a class="ref" href="chapter-32.html#s32-11">Section 32.11</a> binds each claim to a source that can be checked, and <a class="ref" href="chapter-25.html">Chapter 25</a> measures how often a claim lacks support.</p>
+<h2 id="s13-11"><span class="num">13.11</span> Chapter Checklist<a class="anchor" href="#s13-11" aria-label="Link to this section">#</a></h2>
+<p>
+When diagnosing hallucination and grounding failures, ask:</p>
+<ul class="checklist" data-key="chapter-13-s13-11">
+<li>
+Did the required evidence reach the prompt?</li>
+<li>
+Is the answer actually supported by that evidence?</li>
+<li>
+Are citations claim-specific?</li>
+<li>
+Could the model answer from general knowledge instead of supplied context?</li>
+<li>
+Is abstention a valid output?</li>
+<li>
+Does the schema include missing-evidence behaviour?</li>
+<li>
+Are hypotheses separated from confirmed facts?</li>
+<li>
+Does the answer preserve evidence scope?</li>
+<li>
+Are retrieval failures distinguished from generation failures?</li>
+<li>
+Is groundedness evaluated separately from correctness?</li>
+</ul>
+<p>
+Production LLM systems need evidence discipline, not merely truthful-sounding prose.</p>
+</article>
+<nav class="turn" aria-label="Previous and next"><a rel="prev" href="chapter-12.html"><span>Previous</span>Instruction Conflicts, Priority Failures, and Context Drift</a><a rel="next" href="chapter-14.html"><span>Next</span>Overconstraint, Underconstraint, Refusals, and Prompt Collapse</a></nav>
+
+</main>
+<aside class="here" aria-label="On this page"><p>On this page</p><ol><li><a href="#s13-1"><span class=num>13.1</span> Failure Class: Absent Evidence, Fluent Answer</a></li><li><a href="#s13-2"><span class=num>13.2</span> Failure Class: Unsupported Claim Injection</a></li><li><a href="#s13-3"><span class=num>13.3</span> Failure Class: Citation Laundering</a></li><li><a href="#s13-4"><span class=num>13.4</span> Failure Class: Correct Answer, Wrong Evidence</a></li><li><a href="#s13-5"><span class=num>13.5</span> Failure Class: Overgeneralisation from Partial Evidence</a></li><li><a href="#s13-6"><span class=num>13.6</span> Failure Class: Missing Uncertainty Policy</a></li><li><a href="#s13-7"><span class=num>13.7</span> Failure Class: Retrieval Gap</a></li><li><a href="#s13-8"><span class=num>13.8</span> Grounding Architecture Pattern</a></li><li><a href="#s13-9"><span class=num>13.9</span> Prompt-Level Fix Patterns</a></li><li><a href="#s13-10"><span class=num>13.10</span> System-Level Fix Patterns</a></li><li><a href="#s13-11"><span class=num>13.11</span> Chapter Checklist</a></li></ol></aside>
+</div>
+</body>
+</html>

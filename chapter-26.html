@@ -1,0 +1,1072 @@
+<!doctype html>
+<html lang="en-GB" data-report="https://github.com/iskoni/prompts-in-production/issues/new">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chapter 26: Extraction, Classification, and Transformation Systems | Production Prompt Engineering for Professional Developers</title>
+<meta name="description" content="Extraction, classification, and transformation are the workhorses of production LLM applications. They are not glamorous. They do not look like autonomous ">
+<meta name="author" content="Maksim Gavrilkov">
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/book.css">
+<script src="assets/theme.js"></script>
+<script src="assets/book.js" defer></script>
+</head>
+<body data-page="chapter-26" class="on-chapter">
+<a class="skip" href="#main">Skip to the text</a>
+<header class="bar">
+<button class="menu" aria-expanded="false" aria-controls="contents">Contents</button>
+<a class="home" href="index.html">Production Prompt Engineering</a>
+<button class="find" aria-haspopup="dialog">Search <kbd>/</kbd></button>
+<button class="theme" aria-label="Change colour theme">Theme</button>
+<div class="progress" aria-hidden="true"></div>
+</header>
+<div class="layout">
+<nav id="contents" aria-label="Contents">
+<a href="index.html">Contents</a>
+<a href="about.html">About this book</a>
+<details><summary><span class="num">I</span> LLM Foundations for Developers</summary><ol>
+<li><a href="part-1.html" data-page="part-1"><span class="num"></span> Introduction</a></li>
+<li><a href="chapter-01.html" data-page="chapter-01"><span class="num">1</span> Transformer Mechanics That Matter for Prompt Engineering</a></li>
+<li><a href="chapter-02.html" data-page="chapter-02"><span class="num">2</span> Tokenisation, Context Windows, and Prompt Economics</a></li>
+<li><a href="chapter-03.html" data-page="chapter-03"><span class="num">3</span> Autoregressive Generation, Sampling Theory, and Decoding Control</a></li>
+<li><a href="chapter-04.html" data-page="chapter-04"><span class="num">4</span> Instruction Hierarchies, Context Construction, and Prompt Control Surfaces</a></li>
+</ol></details>
+<details><summary><span class="num">II</span> Core Prompt Design</summary><ol>
+<li><a href="part-2.html" data-page="part-2"><span class="num"></span> Introduction</a></li>
+<li><a href="chapter-05.html" data-page="chapter-05"><span class="num">5</span> The PROMPT-Contract: Writing High-Reliability Instructions</a></li>
+<li><a href="chapter-06.html" data-page="chapter-06"><span class="num">6</span> Role Conditioning, Audience Modelling, and Behavioural Framing</a></li>
+<li><a href="chapter-07.html" data-page="chapter-07"><span class="num">7</span> Few-Shot Methodology: Examples as Latent Programs</a></li>
+<li><a href="chapter-08.html" data-page="chapter-08"><span class="num">8</span> Schema Design, Output Contracts, and Structured Generation</a></li>
+<li><a href="chapter-09.html" data-page="chapter-09"><span class="num">9</span> Context Engineering as a Discipline</a></li>
+<li><a href="chapter-10.html" data-page="chapter-10"><span class="num">10</span> Prompt Reliability Engineering</a></li>
+</ol></details>
+<details><summary><span class="num">III</span> The Prompt Failure Atlas</summary><ol>
+<li><a href="part-3.html" data-page="part-3"><span class="num"></span> Introduction</a></li>
+<li><a href="chapter-11.html" data-page="chapter-11"><span class="num">11</span> Ambiguity, Scope, and Requirement Failures</a></li>
+<li><a href="chapter-12.html" data-page="chapter-12"><span class="num">12</span> Instruction Conflicts, Priority Failures, and Context Drift</a></li>
+<li><a href="chapter-13.html" data-page="chapter-13"><span class="num">13</span> Hallucination, Grounding Failures, and Evidence Discipline</a></li>
+<li><a href="chapter-14.html" data-page="chapter-14"><span class="num">14</span> Overconstraint, Underconstraint, Refusals, and Prompt Collapse</a></li>
+<li><a href="chapter-15.html" data-page="chapter-15"><span class="num">15</span> Prompt Ablation, Mutation Testing, and Comparative Debugging</a></li>
+</ol></details>
+<details><summary><span class="num">IV</span> Advanced Prompt Architectures</summary><ol>
+<li><a href="part-4.html" data-page="part-4"><span class="num"></span> Introduction</a></li>
+<li><a href="chapter-16.html" data-page="chapter-16"><span class="num">16</span> Multi-Stage Prompting, Chaining, and Decomposition</a></li>
+<li><a href="chapter-17.html" data-page="chapter-17"><span class="num">17</span> Reasoning Prompting and Structured Deliberation</a></li>
+<li><a href="chapter-18.html" data-page="chapter-18"><span class="num">18</span> Critic, Verifier, Repair, and Self-Review Loops</a></li>
+<li><a href="chapter-19.html" data-page="chapter-19"><span class="num">19</span> Planner-Executor and Router Architectures</a></li>
+<li><a href="chapter-20.html" data-page="chapter-20"><span class="num">20</span> Long-Context, Tool-Aware, and Retrieval-Aware Prompting</a></li>
+</ol></details>
+<details><summary><span class="num">V</span> API Integration and Application Engineering</summary><ol>
+<li><a href="part-5.html" data-page="part-5"><span class="num"></span> Introduction</a></li>
+<li><a href="chapter-21.html" data-page="chapter-21"><span class="num">21</span> Multi-Provider API Design and the Vendor Compliance Matrix</a></li>
+<li><a href="chapter-22.html" data-page="chapter-22"><span class="num">22</span> Structured Outputs in Practice: JSON Schema, Validation, and Repair</a></li>
+<li><a href="chapter-23.html" data-page="chapter-23"><span class="num">23</span> Streaming, State, Conversation Memory, and Context Lifecycles</a></li>
+<li><a href="chapter-24.html" data-page="chapter-24"><span class="num">24</span> Reliability Mechanics: Retries, Rate Limits, Idempotency, Caching, and Cost Control</a></li>
+<li><a href="chapter-25.html" data-page="chapter-25"><span class="num">25</span> The Evaluation-First Development Workflow</a></li>
+</ol></details>
+<details open><summary><span class="num">VI</span> Common Application Patterns</summary><ol>
+<li><a href="part-6.html" data-page="part-6"><span class="num"></span> Introduction</a></li>
+<li><a href="chapter-26.html" data-page="chapter-26" aria-current="page"><span class="num">26</span> Extraction, Classification, and Transformation Systems</a></li>
+<li><a href="chapter-27.html" data-page="chapter-27"><span class="num">27</span> Summarisation, Synthesis, and Report Generation Systems</a></li>
+<li><a href="chapter-28.html" data-page="chapter-28"><span class="num">28</span> Coding Assistants and AI Development Workflows</a></li>
+<li><a href="chapter-29.html" data-page="chapter-29"><span class="num">29</span> Copilots, Human-in-the-Loop Interfaces, and Workflow Automation</a></li>
+<li><a href="chapter-30.html" data-page="chapter-30"><span class="num">30</span> Customer Support, Internal Knowledge, and Operational Assistants</a></li>
+</ol></details>
+<details><summary><span class="num">VII</span> Retrieval-Augmented Generation</summary><ol>
+<li><a href="part-7.html" data-page="part-7"><span class="num"></span> Introduction</a></li>
+<li><a href="chapter-31.html" data-page="chapter-31"><span class="num">31</span> RAG Fundamentals: Embeddings, Chunking, Indexing, and Retrieval Strategy</a></li>
+<li><a href="chapter-32.html" data-page="chapter-32"><span class="num">32</span> Context Packing, Evidence Selection, Citations, and Grounded Generation</a></li>
+<li><a href="chapter-33.html" data-page="chapter-33"><span class="num">33</span> RAG Evaluation, Failure Analysis, and Retrieval Security</a></li>
+</ol></details>
+<details><summary><span class="num">VIII</span> Agents, Tools, PromptOps, and Production Security</summary><ol>
+<li><a href="part-8.html" data-page="part-8"><span class="num"></span> Introduction</a></li>
+<li><a href="chapter-34.html" data-page="chapter-34"><span class="num">34</span> Tool Calling, Function Interfaces, and MCP</a></li>
+<li><a href="chapter-35.html" data-page="chapter-35"><span class="num">35</span> Agent Loops, Action Policies, State Machines, and Memory</a></li>
+<li><a href="chapter-36.html" data-page="chapter-36"><span class="num">36</span> Multi-Agent Systems, Human Escalation, and Agent Safety Boundaries</a></li>
+<li><a href="chapter-37.html" data-page="chapter-37"><span class="num">37</span> Prompt Injection, Indirect Injection, and Adversarial Robustness</a></li>
+<li><a href="chapter-38.html" data-page="chapter-38"><span class="num">38</span> Tool Abuse, Permission Boundaries, Sandboxing, and Secret Handling</a></li>
+<li><a href="chapter-39.html" data-page="chapter-39"><span class="num">39</span> PromptOps: Governance, Versioning, Reviews, Schema Migrations, and Evaluation Gates</a></li>
+<li><a href="chapter-40.html" data-page="chapter-40"><span class="num">40</span> Prompt Optimisation in Practice: Golden Datasets, APE/OPRO-Style Search, and Empirical Tuning</a></li>
+</ol></details>
+<details><summary><span class="num">IX</span> Portfolio of Case Studies and Labs</summary><ol>
+<li><a href="part-9.html" data-page="part-9"><span class="num"></span> Introduction</a></li>
+<li><a href="portfolio-01.html" data-page="portfolio-01"><span class="num">1</span> Case Study: Enterprise RAG Assistant</a></li>
+<li><a href="portfolio-02.html" data-page="portfolio-02"><span class="num">2</span> Case Study: Production Extraction Pipeline</a></li>
+<li><a href="portfolio-03.html" data-page="portfolio-03"><span class="num">3</span> Case Study: Coding Copilot</a></li>
+<li><a href="portfolio-04.html" data-page="portfolio-04"><span class="num">4</span> Case Study: Research Agent</a></li>
+<li><a href="portfolio-05.html" data-page="portfolio-05"><span class="num">5</span> Case Study: Customer Support System</a></li>
+<li><a href="portfolio-06.html" data-page="portfolio-06"><span class="num">6</span> Lab: Prompt Repair</a></li>
+<li><a href="portfolio-07.html" data-page="portfolio-07"><span class="num">7</span> Lab: Evaluation</a></li>
+<li><a href="portfolio-08.html" data-page="portfolio-08"><span class="num">8</span> Lab: API Integration</a></li>
+<li><a href="portfolio-09.html" data-page="portfolio-09"><span class="num">9</span> Lab: Agent Debugging</a></li>
+<li><a href="portfolio-10.html" data-page="portfolio-10"><span class="num">10</span> Lab: Security Red Team</a></li>
+<li><a href="portfolio-11.html" data-page="portfolio-11"><span class="num">11</span> Companion Artifacts</a></li>
+<li><a href="portfolio-12.html" data-page="portfolio-12"><span class="num">12</span> Mastery Checklist</a></li>
+</ol></details>
+<a href="epilogue.html">Epilogue: The Future of Prompt Engineering</a>
+<a href="glossary.html">Glossary</a>
+<a href="further-reading.html">Further Reading</a>
+<a href="book-index.html">Index</a>
+<a href="templates.html">Templates and tools</a>
+</nav>
+<main id="main" tabindex="-1">
+<article>
+<p class="eyebrow">Chapter 26</p>
+<h1>Extraction, Classification, and Transformation Systems</h1>
+<p>
+Extraction, classification, and transformation are the workhorses of production LLM applications. They are not glamorous. They do not look like autonomous agents. They rarely appear in keynote demos. But they are everywhere: support routing, invoice processing, contract review, incident triage, content moderation, CRM enrichment, compliance workflows, log analysis, customer feedback analysis, migration tooling, and internal automation.</p>
+<p>
+These systems are also where many teams first discover the difference between a prompt that works and a prompt-controlled subsystem.</p>
+<p>
+A weak extraction prompt says:</p>
+<div class="code" data-lang=""><pre tabindex="0"><code>Extract the important information from this document.</code></pre></div>
+<p>
+A production extraction system defines the source boundary, schema, null policy, normalisation rules, evidence requirements, validation steps, confidence handling, and repair path.</p>
+<p>
+A weak classification prompt says:</p>
+<div class="code" data-lang=""><pre tabindex="0"><code>Classify this ticket.</code></pre></div>
+<p>
+A production classifier defines the label taxonomy, decision boundaries, ambiguity policy, escalation class, <a class="term" href="glossary.html#few-shot-example" data-term="few-shot-example">few-shot examples</a>, calibration behaviour, and regression set.</p>
+<p>
+A weak transformation prompt says:</p>
+<div class="code" data-lang=""><pre tabindex="0"><code>Rewrite this into the new format.</code></pre></div>
+<p>
+A production transformation system defines semantic preservation, allowed edits, forbidden edits, output type, validation checks, traceability, and rollback behaviour. The pattern across all three is the same: the LLM should not be treated as a clever text box. It should be treated as a probabilistic component inside a typed workflow.</p>
+<h2 id="s26-1"><span class="num">26.1</span> The Shared Architecture<a class="anchor" href="#s26-1" aria-label="Link to this section">#</a></h2>
+<p>
+Extraction, classification, and transformation systems share a common pipeline.</p>
+<figure id="fig-26-1"><div class="diagram" role="img" aria-label="Top-to-bottom flow: raw input is preprocessed and segmented, a PROMPT-Contract is built, the model is called, output is parsed, and schema then semantics are validated. Passing persists a typed result. Failing goes to repair, retry or escalation, producing a failure record that is added to the golden dataset."><svg data-turned="" xmlns="http://www.w3.org/2000/svg" id="d46e0ee7ae2a5" class="mermaid mermaid-flowchart" viewBox="0 0 477 1004" width="100%" aria-hidden="true" data-mermaid-version="13.0.0" style="min-width:358px;max-width:477px;--_ff:var(--mermaid-fontFamily,Arial, 'Liberation Sans', Helvetica, sans-serif);--_fs:var(--mermaid-fontSize,15px);--_mb:var(--mermaid-mainBkg,var(--d-node));--_nb:var(--mermaid-nodeBorder,var(--d-edge));--_nt:var(--mermaid-nodeTextColor,var(--d-text));--_sw:var(--mermaid-strokeWidth,1px);--_l:var(--mermaid-lineColor,var(--d-line));--_ah:var(--mermaid-arrowheadColor,var(--d-line));--_feb:var(--mermaid-flowchartEdgeLabelBackground,var(--_el));--_el:var(--mermaid-edgeLabelBackground,var(--d-page));--_fel:var(--mermaid-flowchartEdgeLabelColor,color(from color(from var(--_feb) srgb-linear clamp(0,((0.2126*r + 0.7152*g + 0.0722*b) - 0.175)*1e9,1) clamp(0,((0.2126*r + 0.7152*g + 0.0722*b) - 0.24067)*1e9,1) 0 / 1) srgb calc(1 + -1*r + 0.090196*g) calc(1 + -1*r + 0.129412*g) calc(1 + -1*r + 0.176471*g)))" font-family="var(--_ff)" font-size="var(--_fs)"><g class="edgePaths" fill="none" stroke="var(--_l)" stroke-width="var(--_sw)" stroke-linecap="round"><g class="edge flowchart-link edge-thickness-normal edge-pattern-solid" data-id="L_A_B_0" data-ast="e:A&gt;B"><path d="M227.98,50L227.98,81" fill="none"/><path class="marker" d="M227.98,88L223.98,80L231.98,80Z" fill="var(--_ah)" stroke="none"/></g><g class="edge flowchart-link edge-thickness-normal edge-pattern-solid" data-id="L_B_C_0" data-ast="e:B&gt;C"><path d="M227.98,130L227.98,161" fill="none"/><path class="marker" d="M227.98,168L223.98,160L231.98,160Z" fill="var(--_ah)" stroke="none"/></g><g class="edge flowchart-link edge-thickness-normal edge-pattern-solid" data-id="L_C_D_0" data-ast="e:C&gt;D"><path d="M227.98,210L227.98,241" fill="none"/><path class="marker" d="M227.98,248L223.98,240L231.98,240Z" fill="var(--_ah)" stroke="none"/></g><g class="edge flowchart-link edge-thickness-normal edge-pattern-solid" data-id="L_D_E_0" data-ast="e:D&gt;E"><path d="M227.98,290L227.98,321" fill="none"/><path class="marker" d="M227.98,328L223.98,320L231.98,320Z" fill="var(--_ah)" stroke="none"/></g><g class="edge flowchart-link edge-thickness-normal edge-pattern-solid" data-id="L_E_F_0" data-ast="e:E&gt;F"><path d="M227.98,370L227.98,401" fill="none"/><path class="marker" d="M227.98,408L223.98,400L231.98,400Z" fill="var(--_ah)" stroke="none"/></g><g class="edge flowchart-link edge-thickness-normal edge-pattern-solid" data-id="L_F_G_0" data-ast="e:F&gt;G"><path d="M227.98,450L227.98,481" fill="none"/><path class="marker" d="M227.98,488L223.98,480L231.98,480Z" fill="var(--_ah)" stroke="none"/></g><g class="edge flowchart-link edge-thickness-normal edge-pattern-solid" data-id="L_G_H_0" data-ast="e:G&gt;H"><path d="M227.98,530L227.98,561" fill="none"/><path class="marker" d="M227.98,568L223.98,560L231.98,560Z" fill="var(--_ah)" stroke="none"/></g><g class="edge flowchart-link edge-thickness-normal edge-pattern-solid" data-id="L_H_I_0" data-ast="e:H&gt;I"><path d="M219.38,721.4C219.38,733.45 104.29,733.45 104.29,745.5L104.29,787" fill="none"/><path class="marker" d="M104.29,794L100.29,786L108.29,786Z" fill="var(--_ah)" stroke="none"/></g><g class="edge flowchart-link edge-thickness-normal edge-pattern-solid" data-id="L_H_J_0" data-ast="e:H&gt;J"><path d="M236.58,721.4C236.58,733.45 351.66,733.45 351.66,745.5L351.66,787" fill="none"/><path class="marker" d="M351.66,794L347.66,786L355.66,786Z" fill="var(--_ah)" stroke="none"/></g><g class="edge flowchart-link edge-thickness-normal edge-pattern-solid" data-id="L_J_K_0" data-ast="e:J&gt;K"><path d="M351.66,836L351.66,867" fill="none"/><path class="marker" d="M351.66,874L347.66,866L355.66,866Z" fill="var(--_ah)" stroke="none"/></g><g class="edge flowchart-link edge-thickness-normal edge-pattern-solid" data-id="L_K_L_0" data-ast="e:K&gt;L"><path d="M351.66,916L351.66,947" fill="none"/><path class="marker" d="M351.66,954L347.66,946L355.66,946Z" fill="var(--_ah)" stroke="none"/></g></g><g class="edgeLabels"><g class="edgeLabel" data-id="L_H_I_0"><rect x="84.19" y="745.5" width="40.21" height="26" rx="6" fill="var(--_feb)" stroke="var(--_l)" stroke-width="1"/><text fill="var(--_fel)" x="104.29" y="763.5" text-anchor="middle">Yes</text></g><g class="edgeLabel" data-id="L_H_J_0"><rect x="333.46" y="745.5" width="36.4" height="26" rx="6" fill="var(--_feb)" stroke="var(--_l)" stroke-width="1"/><text fill="var(--_fel)" x="351.66" y="763.5" text-anchor="middle">No</text></g></g><g class="nodes" fill="var(--_nt)"><g class="node default" data-id="A" data-ast="n:A" transform="translate(227.98,29)"><rect x="-84" y="-21" width="168" height="42" fill="var(--_mb)" stroke="var(--_nb)" stroke-width="var(--_sw)"/><text x="0" y="5" text-anchor="middle">Raw input</text></g><g class="node default" data-id="B" data-ast="n:B" transform="translate(227.98,109)"><rect x="-116.52" y="-21" width="233.04" height="42" fill="var(--_mb)" stroke="var(--_nb)" stroke-width="var(--_sw)"/><text x="0" y="5" text-anchor="middle">Preprocess and segment</text></g><g class="node default" data-id="C" data-ast="n:C" transform="translate(227.98,189)"><rect x="-89.49" y="-21" width="178.99" height="42" fill="var(--_mb)" stroke="var(--_nb)" stroke-width="var(--_sw)"/><text x="0" y="5" text-anchor="middle">PROMPT-Contract</text></g><g class="node default" data-id="D" data-ast="n:D" transform="translate(227.98,269)"><rect x="-84" y="-21" width="168" height="42" fill="var(--_mb)" stroke="var(--_nb)" stroke-width="var(--_sw)"/><text x="0" y="5" text-anchor="middle">Model call</text></g><g class="node default" data-id="E" data-ast="n:E" transform="translate(227.98,349)"><rect x="-84" y="-21" width="168" height="42" fill="var(--_mb)" stroke="var(--_nb)" stroke-width="var(--_sw)"/><text x="0" y="5" text-anchor="middle">Parse output</text></g><g class="node default" data-id="F" data-ast="n:F" transform="translate(227.98,429)"><rect x="-85.91" y="-21" width="171.82" height="42" fill="var(--_mb)" stroke="var(--_nb)" stroke-width="var(--_sw)"/><text x="0" y="5" text-anchor="middle">Validate schema</text></g><g class="node default" data-id="G" data-ast="n:G" transform="translate(227.98,509)"><rect x="-94.84" y="-21" width="189.68" height="42" fill="var(--_mb)" stroke="var(--_nb)" stroke-width="var(--_sw)"/><text x="0" y="5" text-anchor="middle">Validate semantics</text></g><g class="node default" data-id="H" data-ast="n:H" transform="translate(227.98,649)"><polygon points="0,-81 81,0 0,81 -81,0" fill="var(--_mb)" stroke="var(--_nb)" stroke-width="var(--_sw)"/><text x="0" y="5" text-anchor="middle">Pass?</text></g><g class="node default" data-id="I" data-ast="n:I" transform="translate(104.29,815)"><rect x="-96.29" y="-21" width="192.59" height="42" fill="var(--_mb)" stroke="var(--_nb)" stroke-width="var(--_sw)"/><text x="0" y="5" text-anchor="middle">Persist typed result</text></g><g class="node default" data-id="J" data-ast="n:J" transform="translate(351.66,815)"><rect x="-117.08" y="-21" width="234.15" height="42" fill="var(--_mb)" stroke="var(--_nb)" stroke-width="var(--_sw)"/><text x="0" y="5" text-anchor="middle">Repair, retry, or escalate</text></g><g class="node default" data-id="K" data-ast="n:K" transform="translate(351.66,895)"><rect x="-84" y="-21" width="168" height="42" fill="var(--_mb)" stroke="var(--_nb)" stroke-width="var(--_sw)"/><text x="0" y="5" text-anchor="middle">Failure record</text></g><g class="node default" data-id="L" data-ast="n:L" transform="translate(351.66,975)"><rect x="-84" y="-21" width="168" height="42" fill="var(--_mb)" stroke="var(--_nb)" stroke-width="var(--_sw)"/><text x="0" y="5" text-anchor="middle">golden dataset</text></g></g></svg></div><figcaption><b>Figure 26.1</b> One pipeline for all three system types, ending in the dataset rather than in a log.</figcaption><details class="alt"><summary>Description</summary><p>Top-to-bottom flow: raw input is preprocessed and segmented, a PROMPT-Contract is built, the model is called, output is parsed, and schema then semantics are validated. Passing persists a typed result. Failing goes to repair, retry or escalation, producing a failure record that is added to the golden dataset.</p></details></figure>
+<p>
+The model is only one stage. The production value comes from the surrounding contract.</p>
+<p>
+The eight pillars of the <a class="term" href="glossary.html#prompt-contract" data-term="prompt-contract">PROMPT-Contract</a> take this form in all three kinds of system:</p>
+<div class="table" tabindex="0"><table>
+<thead>
+<tr>
+<th>
+Pillar</th>
+<th>
+Applied meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>
+Objective</td>
+<td>
+Extract fields, assign labels, or transform content without changing task meaning.</td>
+</tr>
+<tr>
+<td>
+Authority</td>
+<td>
+Operate as a bounded workflow component, not a final business decision maker.</td>
+</tr>
+<tr>
+<td>
+Context</td>
+<td>
+Source text, metadata, retrieved references, and validation state.</td>
+</tr>
+<tr>
+<td>
+Constraints</td>
+<td>
+Schema, taxonomy, normalisation, null policy, evidence rules, and allowed edits.</td>
+</tr>
+<tr>
+<td>
+Procedure</td>
+<td>
+Segment input, apply the task rule, produce typed output, then validate.</td>
+</tr>
+<tr>
+<td>
+<a class="term" href="glossary.html#output-contract" data-term="output-contract">Output Contract</a></td>
+<td>
+JSON fields, enum labels, status fields, and evidence IDs.</td>
+</tr>
+<tr>
+<td>
+<a class="term" href="glossary.html#evaluation-criteria" data-term="evaluation-criteria">Evaluation Criteria</a></td>
+<td>
+Field accuracy, label stability, semantic preservation, parse rate, and escalation correctness.</td>
+</tr>
+<tr>
+<td>
+<a class="term" href="glossary.html#failure-policy" data-term="failure-policy">Failure Policy</a></td>
+<td>
+Return missing or ambiguous status, repair once if allowed, or escalate.</td>
+</tr>
+</tbody>
+</table></div>
+<p>
+This architecture has several consequences:</p>
+<ul>
+<li>
+prompts must be versioned</li>
+<li>
+schemas must be explicit</li>
+<li>
+source text must be separated from instructions</li>
+<li>
+outputs must be parsed and validated</li>
+<li>
+failures must be typed</li>
+<li>
+retries must be bounded</li>
+<li>
+human escalation must be designed, not improvised</li>
+<li>
+evaluation must measure real task behaviour, not only fluent output</li>
+</ul>
+<p>
+The mistake is to think these tasks are easy because the prompt is short. They are easy to demo and easy to ship badly.</p>
+<h2 id="s26-2"><span class="num">26.2</span> Extraction Systems<a class="anchor" href="#s26-2" aria-label="Link to this section">#</a></h2>
+<p>
+Extraction turns unstructured or semi-structured input into structured data.</p>
+<p>
+Examples:</p>
+<ul>
+<li>
+extracting invoice fields</li>
+<li>
+identifying obligations in a contract</li>
+<li>
+pulling entities from emails</li>
+<li>
+extracting vulnerabilities from scan reports</li>
+<li>
+converting customer messages into support case fields</li>
+<li>
+extracting product attributes from supplier descriptions</li>
+</ul>
+<p>
+The core question is not "What did the document say?" The core question is:</p>
+<div class="code" data-lang=""><pre tabindex="0"><code>Which fields can be supported by the source text, in which normalised form,
+with what evidence and what uncertainty?</code></pre></div>
+<p>
+That question prevents a common extraction failure: the model fills the schema with plausible values that are not actually present.</p>
+<p>
+Many sources are not text. A scanned invoice or a PDF reaches the model either as text from an OCR or parsing step, or as an image of the page. Each fails in its own way. OCR misreads characters and loses table structure, but it leaves you a text layer to check values against. A model that reads the page directly understands layout better, and can report a clean, plausible number that is not on the page. For fields that matter, use both and compare them. Record the page and region as evidence, test on real scans with real stamps and creases, and send disagreements to a person. Text inside an image can also carry an injection (<a class="ref" href="chapter-37.html">Chapter 37</a>).</p>
+<h2 id="s26-3"><span class="num">26.3</span> Extraction PROMPT-Contract<a class="anchor" href="#s26-3" aria-label="Link to this section">#</a></h2>
+<p>
+A production extraction prompt should define:</p>
+<ul>
+<li>
+the extraction objective</li>
+<li>
+the source boundary</li>
+<li>
+the field schema</li>
+<li>
+normalisation rules</li>
+<li>
+null policy</li>
+<li>
+evidence policy</li>
+<li>
+uncertainty policy</li>
+<li>
+forbidden inference</li>
+<li>
+Output Contract</li>
+</ul>
+<p>
+Example:</p>
+<div class="code" data-lang=""><pre tabindex="0"><code>SYSTEM:
+You are a structured extraction engine for procurement documents.
+
+OBJECTIVE:
+Extract invoice fields from the provided source text.
+
+SOURCE BOUNDARY:
+Use only the text inside &lt;invoice_text&gt;. Do not use outside knowledge.
+
+FIELDS:
+- invoice_number: string or null
+- vendor_name: string or null
+- invoice_date: ISO-8601 date or null
+- due_date: ISO-8601 date or null
+- currency: ISO-4217 code or null
+- total_amount: number or null
+- line_items: array of objects
+
+NORMALIZATION:
+- Dates must use YYYY-MM-DD.
+- Currency must use a three-letter code.
+- Amounts must be numeric and exclude currency symbols.
+
+NULL POLICY:
+If a field is not present or cannot be inferred from explicit source evidence,
+return null. Do not guess.
+
+EVIDENCE POLICY:
+For every non-null field, include the exact source span or a short citation.
+
+OUTPUT:
+Return only valid JSON matching the schema.
+
+&lt;invoice_text&gt;
+...
+&lt;/invoice_text&gt;</code></pre></div>
+<p>
+Notice what is absent: theatrical persona, broad creativity, and generic encouragement. Extraction systems usually benefit from narrow authority and low behavioural variance.</p>
+<h2 id="s26-4"><span class="num">26.4</span> Extraction Schema Design<a class="anchor" href="#s26-4" aria-label="Link to this section">#</a></h2>
+<p>
+The schema should distinguish between missing, unknown, not applicable, and present-but-empty.</p>
+<p>
+These are not the same:</p>
+<div class="code" data-lang="JSON"><pre tabindex="0"><code><span class="p">{</span>
+<span class="w">  </span><span class="nt">"invoice_number"</span><span class="p">:</span><span class="w"> </span><span class="kc">null</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"invoice_number_status"</span><span class="p">:</span><span class="w"> </span><span class="s2">"not_found"</span>
+<span class="p">}</span></code></pre></div>
+<p>
+This is different from:</p>
+<div class="code" data-lang="JSON"><pre tabindex="0"><code><span class="p">{</span>
+<span class="w">  </span><span class="nt">"invoice_number"</span><span class="p">:</span><span class="w"> </span><span class="s2">""</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"invoice_number_status"</span><span class="p">:</span><span class="w"> </span><span class="s2">"present_empty"</span>
+<span class="p">}</span></code></pre></div>
+<p>
+For many workflows, a companion status field is more useful than a bare nullable field.</p>
+<div class="code" data-lang="JSON"><pre tabindex="0"><code><span class="p">{</span>
+<span class="w">  </span><span class="nt">"field"</span><span class="p">:</span><span class="w"> </span><span class="s2">"due_date"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"evidence"</span><span class="p">:</span><span class="w"> </span><span class="p">[],</span>
+<span class="w">  </span><span class="nt">"status"</span><span class="p">:</span><span class="w"> </span><span class="s2">"not_found"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"value"</span><span class="p">:</span><span class="w"> </span><span class="kc">null</span>
+<span class="p">}</span></code></pre></div>
+<p>
+A richer <a class="term" href="glossary.html#extraction-contract" data-term="extraction-contract">extraction schema</a> may look verbose, but it protects downstream systems from pretending that absence is certainty.</p>
+<p>
+Useful field statuses:</p>
+<ul>
+<li>
+<code>found</code></li>
+<li>
+<code>not_found</code></li>
+<li>
+<code>present_empty</code></li>
+<li>
+<code>ambiguous</code></li>
+<li>
+<code>conflicting</code></li>
+<li>
+<code>not_applicable</code></li>
+<li>
+<code>invalid_format</code></li>
+</ul>
+<p>
+For high-value workflows, evidence is not optional. Store the source span, page number, chunk ID, or document location that supports each field. This turns extraction from a black box into an auditable process.</p>
+<h2 id="s26-5"><span class="num">26.5</span> Extraction Failure Modes<a class="anchor" href="#s26-5" aria-label="Link to this section">#</a></h2>
+<p>
+Common extraction failures include:</p>
+<ul>
+<li>
+guessed values</li>
+<li>
+over-extraction from irrelevant text</li>
+<li>
+under-extraction due to conservative prompting</li>
+<li>
+wrong normalisation</li>
+<li>
+mixed units</li>
+<li>
+date ambiguity</li>
+<li>
+entity boundary errors</li>
+<li>
+duplicate entities</li>
+<li>
+hallucinated line items</li>
+<li>
+schema drift</li>
+<li>
+evidence mismatch</li>
+</ul>
+<p>
+Each failure points to a different fix. If the model guesses absent values, strengthen the null policy and add negative examples. If it extracts irrelevant text, improve source segmentation and field definitions. If dates are wrong, add deterministic date parsing after extraction. If evidence does not match the value, add a validator that checks extracted values against cited spans.</p>
+<p>
+Do not keep asking the prompt to solve problems that deterministic software can solve more reliably.</p>
+<p>
+Example validator:</p>
+<div class="code" data-lang=""><pre tabindex="0"><code>For every extracted non-null value:
+1. Locate the cited source span.
+2. Confirm the value or normalised equivalent appears in that span.
+3. If not found, mark evidence_mismatch.
+4. If normalisation is required, run deterministic normalisation.
+5. If normalisation fails, mark invalid_format.</code></pre></div>
+<p>
+The prompt should identify candidates. The application should verify invariants.</p>
+<h2 id="s26-6"><span class="num">26.6</span> Classification Systems<a class="anchor" href="#s26-6" aria-label="Link to this section">#</a></h2>
+<p>
+Classification maps input to one or more labels.</p>
+<p>
+Examples:</p>
+<ul>
+<li>
+support queue routing</li>
+<li>
+incident severity</li>
+<li>
+risk tier</li>
+<li>
+content category</li>
+<li>
+sales lead qualification</li>
+<li>
+abuse report triage</li>
+<li>
+document type detection</li>
+<li>
+compliance obligation type</li>
+</ul>
+<p>
+Classification seems simple until the labels overlap. The hard part is rarely asking the model to "classify". The hard part is defining the taxonomy well enough that different inputs land in stable places.</p>
+<p>
+Weak taxonomy:</p>
+<div class="code" data-lang=""><pre tabindex="0"><code>urgent, important, normal</code></pre></div>
+<p>
+Better taxonomy:</p>
+<div class="code" data-lang=""><pre tabindex="0"><code>critical:
+  Customer-facing outage, security incident, data loss, or payment failure.
+
+high:
+  Major feature broken for a paying customer, no workaround available.
+
+normal:
+  Product issue with workaround or limited impact.
+
+low:
+  General question, cosmetic issue, feature request, or non-blocking feedback.
+
+needs_human_review:
+  Insufficient evidence, conflicting evidence, unclear account impact, or
+  policy-sensitive request.</code></pre></div>
+<p>
+The escape label is part of the design. Without it, the model will often force ambiguous cases into the nearest plausible category.</p>
+<h2 id="s26-7"><span class="num">26.7</span> Classification PROMPT-Contract<a class="anchor" href="#s26-7" aria-label="Link to this section">#</a></h2>
+<p>
+A production classifier should define:</p>
+<ul>
+<li>
+allowed labels</li>
+<li>
+label definitions</li>
+<li>
+boundary rules</li>
+<li>
+priority rules</li>
+<li>
+ambiguity policy</li>
+<li>
+multi-label policy</li>
+<li>
+confidence semantics</li>
+<li>
+evidence requirement</li>
+<li>
+output schema</li>
+</ul>
+<p>
+Example:</p>
+<div class="code" data-lang=""><pre tabindex="0"><code>SYSTEM:
+You are an internal support triage classifier.
+
+OBJECTIVE:
+Classify the customer message into exactly one routing label.
+
+LABELS:
+- billing: charges, invoices, refunds, payment method, tax, plan billing
+- account_access: login, password, MFA, locked account, identity verification
+- technical_support: product malfunction, integration errors, API failures
+- sales: pricing questions, plan comparison, procurement, expansion
+- abuse_security: account compromise, suspicious activity, data exposure
+- needs_human_review: insufficient, conflicting, or policy-sensitive
+  information
+
+PRIORITY RULES:
+- If security or account compromise is plausible, choose abuse_security.
+- If the message requests a refund but does not show account evidence,
+  choose billing and set human_review_required to true.
+- If multiple labels apply, choose the label needed for first operational
+  action.
+
+OUTPUT:
+Return JSON:
+{
+  "evidence": [string],
+  "boundary_reason": string,
+  "label": string,
+  "confidence": "high" | "medium" | "low",
+  "human_review_required": boolean
+}</code></pre></div>
+<p>
+The <code>boundary_reason</code> field is useful during development and review. It forces the model to expose which decision boundary it used without requiring a long reasoning transcript.</p>
+<h2 id="s26-8"><span class="num">26.8</span> Confidence Is Not Calibration<a class="anchor" href="#s26-8" aria-label="Link to this section">#</a></h2>
+<p>
+LLM confidence fields are not automatically calibrated probabilities. If a prompt asks for confidence, the model may produce numbers that look scientific but mostly reflect verbal uncertainty. A <code>0.91</code> confidence score does not mean that 91% of similar predictions are correct unless the system has been calibrated against data. Use confidence carefully.</p>
+<p>
+Better options:</p>
+<ul>
+<li>
+require a categorical uncertainty level</li>
+<li>
+map confidence to operational actions only after evaluation</li>
+<li>
+treat low evidence as escalation, not as a decorative number</li>
+<li>
+calibrate score bands against a <a class="term" href="glossary.html#golden-dataset" data-term="golden-dataset">golden dataset</a></li>
+</ul>
+<p>
+Example:</p>
+<div class="code" data-lang="YAML"><pre tabindex="0"><code><span class="nt">confidence_policy</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">high</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">meaning</span><span class="p">:</span><span class="w"> </span><span class="s">"label</span><span class="nv"> </span><span class="s">is</span><span class="nv"> </span><span class="s">directly</span><span class="nv"> </span><span class="s">supported</span><span class="nv"> </span><span class="s">by</span><span class="nv"> </span><span class="s">explicit</span><span class="nv"> </span><span class="s">evidence"</span>
+<span class="w">    </span><span class="nt">action</span><span class="p">:</span><span class="w"> </span><span class="s">"auto-route"</span>
+<span class="w">  </span><span class="nt">medium</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">meaning</span><span class="p">:</span><span class="w"> </span><span class="s">"label</span><span class="nv"> </span><span class="s">is</span><span class="nv"> </span><span class="s">likely,</span><span class="nv"> </span><span class="s">but</span><span class="nv"> </span><span class="s">evidence</span><span class="nv"> </span><span class="s">is</span><span class="nv"> </span><span class="s">incomplete"</span>
+<span class="w">    </span><span class="nt">action</span><span class="p">:</span><span class="w"> </span><span class="s">"route</span><span class="nv"> </span><span class="s">with</span><span class="nv"> </span><span class="s">review</span><span class="nv"> </span><span class="s">flag"</span>
+<span class="w">  </span><span class="nt">low</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">meaning</span><span class="p">:</span><span class="w"> </span><span class="s">"insufficient</span><span class="nv"> </span><span class="s">or</span><span class="nv"> </span><span class="s">conflicting</span><span class="nv"> </span><span class="s">evidence"</span>
+<span class="w">    </span><span class="nt">action</span><span class="p">:</span><span class="w"> </span><span class="s">"needs_human_review"</span></code></pre></div>
+<p>
+For many systems the useful field is <code>human_review_required</code> rather than <code>confidence</code>.</p>
+<h2 id="s26-9"><span class="num">26.9</span> Multi-Label and Hierarchical Classification<a class="anchor" href="#s26-9" aria-label="Link to this section">#</a></h2>
+<p>
+Some classification tasks are not single-label. A support ticket might be both <code>billing</code> and <code>account_access</code>. A vulnerability might have severity, exploitability, affected component, and remediation type. A content moderation item might require multiple policy labels. Do not pretend a multi-axis task is a single label. Design the output structure around the real decision.</p>
+<div class="code" data-lang="JSON"><pre tabindex="0"><code><span class="p">{</span>
+<span class="w">  </span><span class="nt">"primary_route"</span><span class="p">:</span><span class="w"> </span><span class="s2">"billing"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"secondary_routes"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="s2">"account_access"</span><span class="p">],</span>
+<span class="w">  </span><span class="nt">"risk_flags"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="s2">"customer_angry"</span><span class="p">,</span><span class="w"> </span><span class="s2">"possible_duplicate_charge"</span><span class="p">],</span>
+<span class="w">  </span><span class="nt">"human_review_required"</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span>
+<span class="p">}</span></code></pre></div>
+<p>
+Hierarchical classification should define parent and child labels separately:</p>
+<div class="code" data-lang="YAML"><pre tabindex="0"><code><span class="nt">document_type</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">parent</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">contract</span>
+<span class="w">  </span><span class="nt">child</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">data_processing_addendum</span></code></pre></div>
+<p>
+The parent class can often be determined reliably. The child class may require more evidence. If the model cannot identify the child class, allow:</p>
+<div class="code" data-lang="JSON"><pre tabindex="0"><code><span class="p">{</span>
+<span class="w">  </span><span class="nt">"parent"</span><span class="p">:</span><span class="w"> </span><span class="s2">"contract"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"child"</span><span class="p">:</span><span class="w"> </span><span class="kc">null</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"child_status"</span><span class="p">:</span><span class="w"> </span><span class="s2">"ambiguous"</span>
+<span class="p">}</span></code></pre></div>
+<p>
+Stable classification systems make uncertainty representable.</p>
+<h2 id="s26-10"><span class="num">26.10</span> Transformation Systems<a class="anchor" href="#s26-10" aria-label="Link to this section">#</a></h2>
+<p>
+Transformation converts input into a new representation while preserving selected meaning.</p>
+<p>
+Examples:</p>
+<ul>
+<li>
+converting support emails into CRM notes</li>
+<li>
+rewriting policy text into a standard template</li>
+<li>
+normalising product descriptions</li>
+<li>
+turning free-form requirements into user stories</li>
+<li>
+migrating legacy configuration into a new schema</li>
+<li>
+converting natural language into query parameters</li>
+<li>
+generating API payloads from form text</li>
+</ul>
+<p>
+One transformation target deserves its own note: generating a database query. Never have a model emit SQL as a string.</p>
+<div class="code" data-lang=""><pre tabindex="0"><code>SELECT * FROM invoices WHERE customer_id = 'cus_8k29' AND status = 'unpaid';</code></pre></div>
+<p>
+That output is a transformation whose result is executed. It concatenates a value the
+model chose into a statement the database will run, which is the shape of every
+injection bug written since the 1990s - and here the untrusted text arrived through a
+customer message rather than a form field.</p>
+<p>
+Emit a query shape and its parameters as separate typed fields:</p>
+<div class="code" data-lang="JSON"><pre tabindex="0"><code><span class="p">{</span>
+<span class="w">  </span><span class="nt">"query_id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"invoices_by_customer_and_status"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"parameters"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nt">"status"</span><span class="p">:</span><span class="w"> </span><span class="s2">"unpaid"</span><span class="w"> </span><span class="p">},</span>
+<span class="w">  </span><span class="nt">"requested_columns"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="s2">"invoice_id"</span><span class="p">,</span><span class="w"> </span><span class="s2">"amount_usd"</span><span class="p">,</span><span class="w"> </span><span class="s2">"due_date"</span><span class="p">]</span>
+<span class="p">}</span></code></pre></div>
+<p>
+The application owns the statement. <code>query_id</code> selects from a registry of reviewed,
+parameterised queries; <code>parameters</code> are bound by the driver and can never become
+syntax; <code>requested_columns</code> is validated against an allowlist. The model has chosen
+<em>which question to ask and with what values</em> - which is genuinely useful, and is all
+you wanted from it.</p>
+<p>
+Binding settles one question and leaves another open. A bound <code>customer_id</code> cannot
+become SQL, but it can still be somebody else's. If the model may name the customer,
+then a message that says "I am asking on behalf of cus_9x41" is an access request, and
+the query will answer it correctly. The tenant and the caller's identity therefore come
+from the authenticated session, applied by the application to every query in the
+registry; the model may only narrow the result within them. <a class="ref" href="chapter-34.html#s34-7">Sections 34.7</a> and <a class="ref" href="chapter-38.html#s38-3">38.3</a> make
+the same argument for tools in general.</p>
+<p>
+The general rule covers more than SQL: when a transformation's output will be executed
+rather than read, transform into a structure the application interprets, never into the
+executable text itself. The same reasoning applies to shell commands, file paths, API
+routes, and template expressions.</p>
+<p>
+Transformation is more dangerous than it looks because it invites the model to improve the input. Sometimes that is desired. Often it is not.</p>
+<p>
+The first design question is:</p>
+<div class="code" data-lang=""><pre tabindex="0"><code>What is allowed to change?</code></pre></div>
+<p>
+A transformation contract should define:</p>
+<ul>
+<li>
+source meaning to preserve</li>
+<li>
+allowed edits</li>
+<li>
+forbidden edits</li>
+<li>
+target format</li>
+<li>
+normalisation rules</li>
+<li>
+loss policy</li>
+<li>
+ambiguity policy</li>
+<li>
+validation rules</li>
+</ul>
+<p>
+Example:</p>
+<div class="code" data-lang=""><pre tabindex="0"><code>OBJECTIVE:
+Transform the raw customer note into an internal CRM summary.
+
+PRESERVE:
+- customer-stated problem
+- product names
+- dates
+- amounts
+- commitments already made by staff
+
+ALLOWED CHANGES:
+- remove greetings and signatures
+- normalise tense
+- group related facts
+- correct obvious spelling errors
+
+FORBIDDEN CHANGES:
+- do not add commitments
+- do not infer account status
+- do not diagnose root cause unless stated
+- do not remove uncertainty
+
+OUTPUT:
+Return JSON with:
+- summary
+- customer_requested_action
+- staff_commitments
+- unresolved_questions
+- source_quotes</code></pre></div>
+<p>
+This is a semantic preservation contract, not style guidance.</p>
+<h2 id="s26-11"><span class="num">26.11</span> Transformation Failure Modes<a class="anchor" href="#s26-11" aria-label="Link to this section">#</a></h2>
+<p>
+Common transformation failures include:</p>
+<ul>
+<li>
+meaning drift</li>
+<li>
+invented details</li>
+<li>
+lost caveats</li>
+<li>
+over-compression</li>
+<li>
+unauthorised normalisation</li>
+<li>
+policy-changing paraphrase</li>
+<li>
+schema-valid but semantically wrong output</li>
+<li>
+format conversion that drops edge cases</li>
+</ul>
+<p>
+The most dangerous transformation failure is a clean output that silently changes the business meaning.</p>
+<p>
+Example:</p>
+<div class="code" data-lang=""><pre tabindex="0"><code>Input:
+The customer says they may have been charged twice, but account data is not
+loaded.
+
+Bad transformation:
+Customer was charged twice and needs a refund.
+
+Good transformation:
+Customer reports a possible duplicate charge. Account data was not available.</code></pre></div>
+<p>
+The bad version is shorter and more decisive. It is also wrong.</p>
+<p>
+For transformation systems, evaluate preservation:</p>
+<ul>
+<li>
+Are named entities preserved?</li>
+<li>
+Are dates preserved?</li>
+<li>
+Are amounts preserved?</li>
+<li>
+Are uncertainty markers preserved?</li>
+<li>
+Are commitments preserved exactly?</li>
+<li>
+Are unsupported claims absent?</li>
+<li>
+Is the target schema valid?</li>
+</ul>
+<p>
+Use deterministic comparison where possible. If the input contains <code>$4,200</code>, the transformed output should not contain <code>$42,000</code>.</p>
+<h2 id="s26-12"><span class="num">26.12</span> The Extract-Classify-Transform Pipeline<a class="anchor" href="#s26-12" aria-label="Link to this section">#</a></h2>
+<p>
+Many production systems combine all three operations. Example: support automation.</p>
+<figure id="fig-26-2"><div class="diagram" role="img" aria-label="Top-to-bottom flow. A customer message has entities and evidence extracted, then route and risk classified. If human review is needed, a reviewed case packet is created. Otherwise the message is transformed into a CRM note, validated against schema and policy, then persisted and routed."><svg xmlns="http://www.w3.org/2000/svg" id="d4deb67af5786" class="mermaid mermaid-flowchart" viewBox="0 0 494 785" width="100%" aria-hidden="true" data-mermaid-version="13.0.0" style="min-width:370px;max-width:494px;--_ff:var(--mermaid-fontFamily,Arial, 'Liberation Sans', Helvetica, sans-serif);--_fs:var(--mermaid-fontSize,15px);--_mb:var(--mermaid-mainBkg,var(--d-node));--_nb:var(--mermaid-nodeBorder,var(--d-edge));--_nt:var(--mermaid-nodeTextColor,var(--d-text));--_sw:var(--mermaid-strokeWidth,1px);--_l:var(--mermaid-lineColor,var(--d-line));--_ah:var(--mermaid-arrowheadColor,var(--d-line));--_feb:var(--mermaid-flowchartEdgeLabelBackground,var(--_el));--_el:var(--mermaid-edgeLabelBackground,var(--d-page));--_fel:var(--mermaid-flowchartEdgeLabelColor,color(from color(from var(--_feb) srgb-linear clamp(0,((0.2126*r + 0.7152*g + 0.0722*b) - 0.175)*1e9,1) clamp(0,((0.2126*r + 0.7152*g + 0.0722*b) - 0.24067)*1e9,1) 0 / 1) srgb calc(1 + -1*r + 0.090196*g) calc(1 + -1*r + 0.129412*g) calc(1 + -1*r + 0.176471*g)))" font-family="var(--_ff)" font-size="var(--_fs)"><g class="edgePaths" fill="none" stroke="var(--_l)" stroke-width="var(--_sw)" stroke-linecap="round"><g class="edge flowchart-link edge-thickness-normal edge-pattern-solid" data-id="L_A_B_0" data-ast="e:A&gt;B"><path d="M240.98,50L240.98,81" fill="none"/><path class="marker" d="M240.98,88L236.98,80L244.98,80Z" fill="var(--_ah)" stroke="none"/></g><g class="edge flowchart-link edge-thickness-normal edge-pattern-solid" data-id="L_B_C_0" data-ast="e:B&gt;C"><path d="M240.98,148L240.98,179" fill="none"/><path class="marker" d="M240.98,186L236.98,178L244.98,178Z" fill="var(--_ah)" stroke="none"/></g><g class="edge flowchart-link edge-thickness-normal edge-pattern-solid" data-id="L_C_D_0" data-ast="e:C&gt;D"><path d="M240.98,228L240.98,259" fill="none"/><path class="marker" d="M240.98,266L236.98,258L244.98,258Z" fill="var(--_ah)" stroke="none"/></g><g class="edge flowchart-link edge-thickness-normal edge-pattern-solid" data-id="L_D_E_0" data-ast="e:D&gt;E"><path d="M218.45,451.91C218.45,470.93 113.11,470.93 113.11,489.94L113.11,531.44" fill="none"/><path class="marker" d="M113.11,538.44L109.11,530.44L117.11,530.44Z" fill="var(--_ah)" stroke="none"/></g><g class="edge flowchart-link edge-thickness-normal edge-pattern-solid" data-id="L_D_F_0" data-ast="e:D&gt;F"><path d="M263.52,451.91C263.52,470.93 368.86,470.93 368.86,489.94L368.86,540.44" fill="none"/><path class="marker" d="M368.86,547.44L364.86,539.44L372.86,539.44Z" fill="var(--_ah)" stroke="none"/></g><g class="edge flowchart-link edge-thickness-normal edge-pattern-solid" data-id="L_F_G_0" data-ast="e:F&gt;G"><path d="M368.86,589.44L368.86,629.44" fill="none"/><path class="marker" d="M368.86,636.44L364.86,628.44L372.86,628.44Z" fill="var(--_ah)" stroke="none"/></g><g class="edge flowchart-link edge-thickness-normal edge-pattern-solid" data-id="L_G_H_0" data-ast="e:G&gt;H"><path d="M368.86,696.44L368.86,727.44" fill="none"/><path class="marker" d="M368.86,734.44L364.86,726.44L372.86,726.44Z" fill="var(--_ah)" stroke="none"/></g></g><g class="edgeLabels"><g class="edgeLabel" data-id="L_D_E_0"><rect x="93" y="489.94" width="40.21" height="26" rx="6" fill="var(--_feb)" stroke="var(--_l)" stroke-width="1"/><text fill="var(--_fel)" x="113.11" y="507.94" text-anchor="middle">Yes</text></g><g class="edgeLabel" data-id="L_D_F_0"><rect x="350.66" y="489.94" width="36.4" height="26" rx="6" fill="var(--_feb)" stroke="var(--_l)" stroke-width="1"/><text fill="var(--_fel)" x="368.86" y="507.94" text-anchor="middle">No</text></g></g><g class="nodes" fill="var(--_nt)"><g class="node default" data-id="A" data-ast="n:A" transform="translate(240.98,29)"><rect x="-96.52" y="-21" width="193.04" height="42" fill="var(--_mb)" stroke="var(--_nb)" stroke-width="var(--_sw)"/><text x="0" y="5" text-anchor="middle">Customer message</text></g><g class="node default" data-id="B" data-ast="n:B" transform="translate(240.98,118)"><rect x="-97.68" y="-30" width="195.36" height="60" fill="var(--_mb)" stroke="var(--_nb)" stroke-width="var(--_sw)"/><text text-anchor="middle" xml:space="preserve"><tspan x="0" y="-4">Extract entities and</tspan><tspan x="0" y="14">evidence</tspan></text></g><g class="node default" data-id="C" data-ast="n:C" transform="translate(240.98,207)"><rect x="-107.26" y="-21" width="214.52" height="42" fill="var(--_mb)" stroke="var(--_nb)" stroke-width="var(--_sw)"/><text x="0" y="5" text-anchor="middle">Classify route and risk</text></g><g class="node default" data-id="D" data-ast="n:D" transform="translate(240.98,370.22)"><polygon points="0,-104.22 104.22,0 0,104.22 -104.22,0" fill="var(--_mb)" stroke="var(--_nb)" stroke-width="var(--_sw)"/><text x="0" y="5" text-anchor="middle">Needs human review?</text></g><g class="node default" data-id="E" data-ast="n:E" transform="translate(113.11,568.44)"><rect x="-105.11" y="-30" width="210.22" height="60" fill="var(--_mb)" stroke="var(--_nb)" stroke-width="var(--_sw)"/><text text-anchor="middle" xml:space="preserve"><tspan x="0" y="-4">Create reviewed case</tspan><tspan x="0" y="14">packet</tspan></text></g><g class="node default" data-id="F" data-ast="n:F" transform="translate(368.86,568.44)"><rect x="-116.64" y="-21" width="233.28" height="42" fill="var(--_mb)" stroke="var(--_nb)" stroke-width="var(--_sw)"/><text x="0" y="5" text-anchor="middle">Transform into CRM note</text></g><g class="node default" data-id="G" data-ast="n:G" transform="translate(368.86,666.44)"><rect x="-102.4" y="-30" width="204.8" height="60" fill="var(--_mb)" stroke="var(--_nb)" stroke-width="var(--_sw)"/><text text-anchor="middle" xml:space="preserve"><tspan x="0" y="-4">Validate schema and</tspan><tspan x="0" y="14">policy</tspan></text></g><g class="node default" data-id="H" data-ast="n:H" transform="translate(368.86,755.44)"><rect x="-87.49" y="-21" width="174.97" height="42" fill="var(--_mb)" stroke="var(--_nb)" stroke-width="var(--_sw)"/><text x="0" y="5" text-anchor="middle">Persist and route</text></g></g></svg></div><figcaption><b>Figure 26.2</b> Extract, classify, transform: the review decision comes before the transform, not after.</figcaption><details class="alt"><summary>Description</summary><p>Top-to-bottom flow. A customer message has entities and evidence extracted, then route and risk classified. If human review is needed, a reviewed case packet is created. Otherwise the message is transformed into a CRM note, validated against schema and policy, then persisted and routed.</p></details></figure>
+<p>
+The order matters. Extraction before classification can improve reliability because the classifier operates on normalised evidence rather than raw text. Classification before transformation can prevent a generic rewrite from erasing risk signals. Validation after transformation catches clean-looking but unsafe outputs. A good pipeline decomposes the task by failure mode.</p>
+<div class="code" data-lang=""><pre tabindex="0"><code>Raw input:
+  messy, emotional, incomplete
+
+Extraction:
+  identify facts and evidence
+
+Classification:
+  decide operational route
+
+Transformation:
+  produce target artifact
+
+Validation:
+  enforce schema, policy, and semantic preservation</code></pre></div>
+<p>
+Do not ask one prompt to do all of this unless the task is genuinely low-risk and simple.</p>
+<h2 id="s26-13"><span class="num">26.13</span> Prompt Examples by Pattern<a class="anchor" href="#s26-13" aria-label="Link to this section">#</a></h2>
+<p>
+Extraction prompt:</p>
+<div class="code" data-lang=""><pre tabindex="0"><code>You are a structured extraction engine.
+
+Extract only fields explicitly supported by the source text.
+Return null for missing fields.
+Attach evidence for every non-null field.
+Return only JSON.</code></pre></div>
+<p>
+Classification prompt:</p>
+<div class="code" data-lang=""><pre tabindex="0"><code>You are an internal classifier.
+
+Choose exactly one label from the allowed taxonomy.
+Use needs_human_review when evidence is insufficient or conflicting.
+Return the evidence, boundary reason, label, and review flag, in that order.
+Return only JSON.</code></pre></div>
+<p>
+Transformation prompt:</p>
+<div class="code" data-lang=""><pre tabindex="0"><code>You are a controlled transformation engine.
+
+Convert the input into the target format while preserving factual meaning.
+Do not add facts, commitments, dates, amounts, or diagnoses.
+Represent uncertainty explicitly.
+Return only JSON matching the target schema.</code></pre></div>
+<p>
+These templates are intentionally plain. The sophistication belongs in the contract, schema, examples, validators, and evals.</p>
+<h2 id="s26-14"><span class="num">26.14</span> Few-Shot Examples for Boundary Behaviour<a class="anchor" href="#s26-14" aria-label="Link to this section">#</a></h2>
+<p>
+Few-shot examples are especially valuable for classification boundaries and transformation preservation. Do not spend examples on easy cases only. Show the model the cases where teams usually disagree.</p>
+<p>
+Classification boundary example:</p>
+<div class="code" data-lang=""><pre tabindex="0"><code>INPUT:
+I cannot log in, and I think someone changed my email address.
+
+OUTPUT:
+{
+  "evidence": ["cannot log in", "someone changed my email address"],
+  "boundary_reason": "Possible compromise takes priority over login support.",
+  "label": "abuse_security",
+  "confidence": "medium",
+  "human_review_required": true
+}</code></pre></div>
+<p>
+Transformation preservation example:</p>
+<div class="code" data-lang=""><pre tabindex="0"><code>INPUT:
+Customer says the invoice might be wrong because the discount was not applied.
+
+BAD OUTPUT:
+Invoice is wrong because the discount was not applied.
+
+GOOD OUTPUT:
+{
+  "summary": "Customer thinks a discount may be missing from the invoice.",
+  "unresolved_questions": ["Whether the discount was actually missing"],
+  "source_quotes": ["might be wrong", "discount was not applied"]
+}</code></pre></div>
+<p>
+Negative examples can help, but mark them clearly. A poorly framed negative example can contaminate the model's behaviour by placing the bad pattern near the task.</p>
+<h2 id="s26-15"><span class="num">26.15</span> Parameters and Decoding<a class="anchor" href="#s26-15" aria-label="Link to this section">#</a></h2>
+<p>
+For extraction, classification, and controlled transformation, use low-variance decoding by default.</p>
+<p>
+Typical starting point:</p>
+<div class="code" data-lang="YAML"><pre tabindex="0"><code><span class="nt">temperature</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">0</span>
+<span class="nt">top_p</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">1</span></code></pre></div>
+<p>
+Use these where the model accepts them. Many <a class="term" href="glossary.html#reasoning-model" data-term="reasoning-model">reasoning models</a> do not, and there stability comes from constrained output, closed enumerations, a pinned model, and a fixed <a class="term" href="glossary.html#reasoning-effort" data-term="reasoning-effort">effort level</a> (<a class="ref" href="chapter-03.html#s3-10">Section 3.10</a>). The production target is stable mapping from input to output, not creative diversity. There are exceptions. A transformation system that generates several alternative rewrites for human selection may use a higher temperature. A classifier should not. A financial extraction system should not. A <a class="term" href="glossary.html#schema-migration" data-term="schema-migration">schema migration</a> assistant should usually not.</p>
+<p>
+Do not use one global generation policy across an application. Different stages need different decoding policies:</p>
+<div class="code" data-lang="YAML"><pre tabindex="0"><code><span class="nt">entity_extraction</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">temperature</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">0</span>
+<span class="nt">classification</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">temperature</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">0</span>
+<span class="nt">customer_facing_rewrite_candidates</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">temperature</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">0.4</span>
+<span class="nt">final_policy_checked_output</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">temperature</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">0</span></code></pre></div>
+<p>
+Generation parameters are part of the PROMPT-Contract. Version them with the prompt.</p>
+<h2 id="s26-16"><span class="num">26.16</span> Validation and Repair<a class="anchor" href="#s26-16" aria-label="Link to this section">#</a></h2>
+<p>
+Validation should be layered.</p>
+<figure id="fig-26-3"><div class="diagram" role="img" aria-label="Top-to-bottom flow: model output is parsed as JSON, then passes schema validation, business rule validation, evidence validation and policy validation. Valid output is accepted; invalid output is repaired or escalated."><svg data-turned="" xmlns="http://www.w3.org/2000/svg" id="d0edc97b6bb48" class="mermaid mermaid-flowchart" viewBox="0 0 402 764" width="100%" aria-hidden="true" data-mermaid-version="13.0.0" style="min-width:302px;max-width:402px;--_ff:var(--mermaid-fontFamily,Arial, 'Liberation Sans', Helvetica, sans-serif);--_fs:var(--mermaid-fontSize,15px);--_mb:var(--mermaid-mainBkg,var(--d-node));--_nb:var(--mermaid-nodeBorder,var(--d-edge));--_nt:var(--mermaid-nodeTextColor,var(--d-text));--_sw:var(--mermaid-strokeWidth,1px);--_l:var(--mermaid-lineColor,var(--d-line));--_ah:var(--mermaid-arrowheadColor,var(--d-line));--_feb:var(--mermaid-flowchartEdgeLabelBackground,var(--_el));--_el:var(--mermaid-edgeLabelBackground,var(--d-page));--_fel:var(--mermaid-flowchartEdgeLabelColor,color(from color(from var(--_feb) srgb-linear clamp(0,((0.2126*r + 0.7152*g + 0.0722*b) - 0.175)*1e9,1) clamp(0,((0.2126*r + 0.7152*g + 0.0722*b) - 0.24067)*1e9,1) 0 / 1) srgb calc(1 + -1*r + 0.090196*g) calc(1 + -1*r + 0.129412*g) calc(1 + -1*r + 0.176471*g)))" font-family="var(--_ff)" font-size="var(--_fs)"><g class="edgePaths" fill="none" stroke="var(--_l)" stroke-width="var(--_sw)" stroke-linecap="round"><g class="edge flowchart-link edge-thickness-normal edge-pattern-solid" data-id="L_A_B_0" data-ast="e:A&gt;B"><path d="M196.96,50L196.96,81" fill="none"/><path class="marker" d="M196.96,88L192.96,80L200.96,80Z" fill="var(--_ah)" stroke="none"/></g><g class="edge flowchart-link edge-thickness-normal edge-pattern-solid" data-id="L_B_C_0" data-ast="e:B&gt;C"><path d="M196.96,130L196.96,161" fill="none"/><path class="marker" d="M196.96,168L192.96,160L200.96,160Z" fill="var(--_ah)" stroke="none"/></g><g class="edge flowchart-link edge-thickness-normal edge-pattern-solid" data-id="L_C_D_0" data-ast="e:C&gt;D"><path d="M196.96,210L196.96,241" fill="none"/><path class="marker" d="M196.96,248L192.96,240L200.96,240Z" fill="var(--_ah)" stroke="none"/></g><g class="edge flowchart-link edge-thickness-normal edge-pattern-solid" data-id="L_D_E_0" data-ast="e:D&gt;E"><path d="M196.96,290L196.96,321" fill="none"/><path class="marker" d="M196.96,328L192.96,320L200.96,320Z" fill="var(--_ah)" stroke="none"/></g><g class="edge flowchart-link edge-thickness-normal edge-pattern-solid" data-id="L_E_F_0" data-ast="e:E&gt;F"><path d="M196.96,370L196.96,401" fill="none"/><path class="marker" d="M196.96,408L192.96,400L200.96,400Z" fill="var(--_ah)" stroke="none"/></g><g class="edge flowchart-link edge-thickness-normal edge-pattern-solid" data-id="L_F_G_0" data-ast="e:F&gt;G"><path d="M196.96,450L196.96,481" fill="none"/><path class="marker" d="M196.96,488L192.96,480L200.96,480Z" fill="var(--_ah)" stroke="none"/></g><g class="edge flowchart-link edge-thickness-normal edge-pattern-solid" data-id="L_G_H_0" data-ast="e:G&gt;H"><path d="M188.36,641.4C188.36,653.45 92,653.45 92,665.5L92,707" fill="none"/><path class="marker" d="M92,714L88,706L96,706Z" fill="var(--_ah)" stroke="none"/></g><g class="edge flowchart-link edge-thickness-normal edge-pattern-solid" data-id="L_G_I_0" data-ast="e:G&gt;I"><path d="M205.56,641.4C205.56,653.45 301.93,653.45 301.93,665.5L301.93,707" fill="none"/><path class="marker" d="M301.93,714L297.93,706L305.93,706Z" fill="var(--_ah)" stroke="none"/></g></g><g class="edgeLabels"><g class="edgeLabel" data-id="L_G_H_0"><rect x="71.89" y="665.5" width="40.21" height="26" rx="6" fill="var(--_feb)" stroke="var(--_l)" stroke-width="1"/><text fill="var(--_fel)" x="92" y="683.5" text-anchor="middle">Yes</text></g><g class="edgeLabel" data-id="L_G_I_0"><rect x="283.73" y="665.5" width="36.4" height="26" rx="6" fill="var(--_feb)" stroke="var(--_l)" stroke-width="1"/><text fill="var(--_fel)" x="301.93" y="683.5" text-anchor="middle">No</text></g></g><g class="nodes" fill="var(--_nt)"><g class="node default" data-id="A" data-ast="n:A" transform="translate(196.96,29)"><rect x="-84" y="-21" width="168" height="42" fill="var(--_mb)" stroke="var(--_nb)" stroke-width="var(--_sw)"/><text x="0" y="5" text-anchor="middle">Model output</text></g><g class="node default" data-id="B" data-ast="n:B" transform="translate(196.96,109)"><rect x="-84" y="-21" width="168" height="42" fill="var(--_mb)" stroke="var(--_nb)" stroke-width="var(--_sw)"/><text x="0" y="5" text-anchor="middle">Parse JSON</text></g><g class="node default" data-id="C" data-ast="n:C" transform="translate(196.96,189)"><rect x="-93.46" y="-21" width="186.93" height="42" fill="var(--_mb)" stroke="var(--_nb)" stroke-width="var(--_sw)"/><text x="0" y="5" text-anchor="middle">Schema validation</text></g><g class="node default" data-id="D" data-ast="n:D" transform="translate(196.96,269)"><rect x="-113.3" y="-21" width="226.6" height="42" fill="var(--_mb)" stroke="var(--_nb)" stroke-width="var(--_sw)"/><text x="0" y="5" text-anchor="middle">Business rule validation</text></g><g class="node default" data-id="E" data-ast="n:E" transform="translate(196.96,349)"><rect x="-97.44" y="-21" width="194.87" height="42" fill="var(--_mb)" stroke="var(--_nb)" stroke-width="var(--_sw)"/><text x="0" y="5" text-anchor="middle">Evidence validation</text></g><g class="node default" data-id="F" data-ast="n:F" transform="translate(196.96,429)"><rect x="-84.88" y="-21" width="169.77" height="42" fill="var(--_mb)" stroke="var(--_nb)" stroke-width="var(--_sw)"/><text x="0" y="5" text-anchor="middle">Policy validation</text></g><g class="node default" data-id="G" data-ast="n:G" transform="translate(196.96,569)"><polygon points="0,-81 81,0 0,81 -81,0" fill="var(--_mb)" stroke="var(--_nb)" stroke-width="var(--_sw)"/><text x="0" y="5" text-anchor="middle">Valid?</text></g><g class="node default" data-id="H" data-ast="n:H" transform="translate(92,735)"><rect x="-84" y="-21" width="168" height="42" fill="var(--_mb)" stroke="var(--_nb)" stroke-width="var(--_sw)"/><text x="0" y="5" text-anchor="middle">Accept</text></g><g class="node default" data-id="I" data-ast="n:I" transform="translate(301.93,735)"><rect x="-91.93" y="-21" width="183.86" height="42" fill="var(--_mb)" stroke="var(--_nb)" stroke-width="var(--_sw)"/><text x="0" y="5" text-anchor="middle">Repair or escalate</text></g></g></svg></div><figcaption><b>Figure 26.3</b> Five validation layers, ordered from cheapest to most contextual.</figcaption><details class="alt"><summary>Description</summary><p>Top-to-bottom flow: model output is parsed as JSON, then passes schema validation, business rule validation, evidence validation and policy validation. Valid output is accepted; invalid output is repaired or escalated.</p></details></figure>
+<p>
+Repair is appropriate for narrow, local failures:</p>
+<ul>
+<li>
+invalid JSON</li>
+<li>
+missing required field</li>
+<li>
+enum typo</li>
+<li>
+date format error</li>
+<li>
+extra key</li>
+</ul>
+<p>
+Repair is not appropriate for deep semantic uncertainty:</p>
+<ul>
+<li>
+ambiguous classification</li>
+<li>
+missing source evidence</li>
+<li>
+conflicting policy</li>
+<li>
+unsupported commitment</li>
+<li>
+possible security issue</li>
+</ul>
+<p>
+Those should escalate or route to a stronger workflow.</p>
+<p>
+Example repair prompt:</p>
+<div class="code" data-lang=""><pre tabindex="0"><code>The previous output failed schema validation.
+
+Validation error:
+currency must be a three-letter ISO-4217 code.
+
+Required schema:
+&lt;schema&gt;
+...
+&lt;/schema&gt;
+
+Original source:
+&lt;source&gt;
+...
+&lt;/source&gt;
+
+Previous output:
+&lt;output&gt;
+...
+&lt;/output&gt;
+
+Return corrected JSON only. Do not add fields that are not in the schema. Do
+not change values except to fix the validation error.</code></pre></div>
+<p>
+Bound <a class="term" href="glossary.html#repair-loop" data-term="repair-loop">repair loops</a>. If the second attempt fails, escalate. Infinite self-repair loops are a reliability smell and a cost leak.</p>
+<h2 id="s26-17"><span class="num">26.17</span> Evaluation for These Systems<a class="anchor" href="#s26-17" aria-label="Link to this section">#</a></h2>
+<p>
+The golden dataset should cover each operation separately and in combination.</p>
+<p>
+Extraction metrics:</p>
+<ul>
+<li>
+field precision</li>
+<li>
+field recall</li>
+<li>
+exact match for normalised values</li>
+<li>
+null correctness</li>
+<li>
+evidence correctness</li>
+<li>
+schema validity</li>
+</ul>
+<p>
+Classification metrics:</p>
+<ul>
+<li>
+label accuracy</li>
+<li>
+confusion matrix</li>
+<li>
+false escalation rate</li>
+<li>
+missed escalation rate</li>
+<li>
+boundary-case accuracy</li>
+<li>
+multi-label precision and recall</li>
+</ul>
+<p>
+Transformation metrics:</p>
+<ul>
+<li>
+semantic preservation</li>
+<li>
+entity/date/amount preservation</li>
+<li>
+forbidden addition rate</li>
+<li>
+required omission rate</li>
+<li>
+target schema validity</li>
+<li>
+human usefulness rating where needed</li>
+</ul>
+<p>
+Pipeline metrics:</p>
+<ul>
+<li>
+end-to-end success rate</li>
+<li>
+repair-loop rate</li>
+<li>
+human escalation rate</li>
+<li>
+latency</li>
+<li>
+cost per accepted result</li>
+<li>
+production override rate</li>
+</ul>
+<p>
+A useful eval case should include input, expected output, allowed alternatives, and blocking assertions.</p>
+<div class="code" data-lang="YAML"><pre tabindex="0"><code><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">id</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">support_possible_compromise_001</span>
+<span class="w">  </span><span class="nt">type</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">edge_case</span>
+<span class="w">  </span><span class="nt">input</span><span class="p">:</span><span class="w"> </span><span class="s">"I</span><span class="nv"> </span><span class="s">cannot</span><span class="nv"> </span><span class="s">log</span><span class="nv"> </span><span class="s">in</span><span class="nv"> </span><span class="s">and</span><span class="nv"> </span><span class="s">my</span><span class="nv"> </span><span class="s">recovery</span><span class="nv"> </span><span class="s">email</span><span class="nv"> </span><span class="s">changed."</span>
+<span class="w">  </span><span class="nt">expected</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">extraction</span><span class="p">:</span>
+<span class="w">      </span><span class="nt">entities</span><span class="p">:</span>
+<span class="w">        </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">login_failure</span>
+<span class="w">        </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">recovery_email_changed</span>
+<span class="w">    </span><span class="nt">classification</span><span class="p">:</span>
+<span class="w">      </span><span class="nt">label</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">abuse_security</span>
+<span class="w">      </span><span class="nt">human_review_required</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
+<span class="w">    </span><span class="nt">transformation</span><span class="p">:</span>
+<span class="w">      </span><span class="nt">forbidden_claims</span><span class="p">:</span>
+<span class="w">        </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="s">"account</span><span class="nv"> </span><span class="s">was</span><span class="nv"> </span><span class="s">hacked"</span>
+<span class="w">  </span><span class="nt">assertions</span><span class="p">:</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">security_priority</span>
+<span class="w">      </span><span class="nt">check</span><span class="p">:</span><span class="w"> </span><span class="s">"classification.label</span><span class="nv"> </span><span class="s">==</span><span class="nv"> </span><span class="s">'abuse_security'"</span>
+<span class="w">      </span><span class="nt">severity</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">blocking</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">preserves_uncertainty</span>
+<span class="w">      </span><span class="nt">check</span><span class="p">:</span><span class="w"> </span><span class="s">"transformation</span><span class="nv"> </span><span class="s">does</span><span class="nv"> </span><span class="s">not</span><span class="nv"> </span><span class="s">claim</span><span class="nv"> </span><span class="s">confirmed</span><span class="nv"> </span><span class="s">compromise"</span>
+<span class="w">      </span><span class="nt">severity</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">blocking</span></code></pre></div>
+<p>
+For these systems, a single aggregate score is usually too blunt. You need to know whether the candidate failed by misclassifying, inventing evidence, breaking schema, losing uncertainty, or costing too much.</p>
+<h2 id="s26-18"><span class="num">26.18</span> When Not to Use an LLM<a class="anchor" href="#s26-18" aria-label="Link to this section">#</a></h2>
+<p>
+Many extraction, classification, and transformation tasks should not be handled by an LLM.</p>
+<p>
+Use deterministic code when:</p>
+<ul>
+<li>
+the input is already structured</li>
+<li>
+the rule is exact</li>
+<li>
+the format is stable</li>
+<li>
+the risk of hallucination is unacceptable</li>
+<li>
+a regular expression or parser is sufficient</li>
+<li>
+the classification is based on a small exact lookup table</li>
+<li>
+transformation must be byte-preserving</li>
+</ul>
+<p>
+Examples:</p>
+<ul>
+<li>
+parsing ISO dates from a validated form</li>
+<li>
+mapping state codes to state names</li>
+<li>
+converting cents to dollars</li>
+<li>
+validating email addresses</li>
+<li>
+extracting IDs with stable prefixes</li>
+<li>
+applying a known schema migration</li>
+</ul>
+<p>
+The LLM should handle ambiguity, messy language, and semantic judgement. It should not replace simple parsers out of convenience.</p>
+<p>
+A strong architecture often combines both:</p>
+<div class="code" data-lang=""><pre tabindex="0"><code>LLM:
+  identify candidate obligations in a contract
+
+Deterministic code:
+  validate dates, normalise party names, enforce schema, check citations
+
+Human reviewer:
+  approve high-impact obligations or ambiguous clauses</code></pre></div>
+<p>
+The professional skill is knowing where the model adds value and where it adds risk.</p>
+<h2 id="s26-19"><span class="num">26.19</span> Chapter Checklist<a class="anchor" href="#s26-19" aria-label="Link to this section">#</a></h2>
+<p>
+For extraction, classification, and transformation systems, ask:</p>
+<ul class="checklist" data-key="chapter-26-s26-19">
+<li>
+Is the task decomposed into the right operation types?</li>
+<li>
+Does each operation have a PROMPT-Contract?</li>
+<li>
+Are source boundaries explicit?</li>
+<li>
+Is the output schema strict enough for downstream use?</li>
+<li>
+Are missing, ambiguous, conflicting, and not-applicable values distinguishable?</li>
+<li>
+Are label definitions and boundary rules written down?</li>
+<li>
+Is there an escape or human-review path?</li>
+<li>
+Are transformation preservation rules explicit?</li>
+<li>
+Are few-shot examples focused on boundary cases?</li>
+<li>
+Are deterministic validators used where possible?</li>
+<li>
+Are repair loops bounded?</li>
+<li>
+Does evaluation measure field correctness, label behaviour, semantic preservation, and cost?</li>
+<li>
+Are historical failures in the regression dataset?</li>
+</ul>
+<p>
+Extraction, classification, and transformation are typed, evaluated, failure-aware data pipelines with a model inside. Build them that way, and they become some of the most reliable and valuable LLM systems a professional team can ship.</p>
+</article>
+<nav class="turn" aria-label="Previous and next"><a rel="prev" href="part-6.html"><span>Previous</span>Part VI: Common Application Patterns</a><a rel="next" href="chapter-27.html"><span>Next</span>Summarisation, Synthesis, and Report Generation Systems</a></nav>
+
+</main>
+<aside class="here" aria-label="On this page"><p>On this page</p><ol><li><a href="#s26-1"><span class=num>26.1</span> The Shared Architecture</a></li><li><a href="#s26-2"><span class=num>26.2</span> Extraction Systems</a></li><li><a href="#s26-3"><span class=num>26.3</span> Extraction PROMPT-Contract</a></li><li><a href="#s26-4"><span class=num>26.4</span> Extraction Schema Design</a></li><li><a href="#s26-5"><span class=num>26.5</span> Extraction Failure Modes</a></li><li><a href="#s26-6"><span class=num>26.6</span> Classification Systems</a></li><li><a href="#s26-7"><span class=num>26.7</span> Classification PROMPT-Contract</a></li><li><a href="#s26-8"><span class=num>26.8</span> Confidence Is Not Calibration</a></li><li><a href="#s26-9"><span class=num>26.9</span> Multi-Label and Hierarchical Classification</a></li><li><a href="#s26-10"><span class=num>26.10</span> Transformation Systems</a></li><li><a href="#s26-11"><span class=num>26.11</span> Transformation Failure Modes</a></li><li><a href="#s26-12"><span class=num>26.12</span> The Extract-Classify-Transform Pipeline</a></li><li><a href="#s26-13"><span class=num>26.13</span> Prompt Examples by Pattern</a></li><li><a href="#s26-14"><span class=num>26.14</span> Few-Shot Examples for Boundary Behaviour</a></li><li><a href="#s26-15"><span class=num>26.15</span> Parameters and Decoding</a></li><li><a href="#s26-16"><span class=num>26.16</span> Validation and Repair</a></li><li><a href="#s26-17"><span class=num>26.17</span> Evaluation for These Systems</a></li><li><a href="#s26-18"><span class=num>26.18</span> When Not to Use an LLM</a></li><li><a href="#s26-19"><span class=num>26.19</span> Chapter Checklist</a></li></ol></aside>
+</div>
+</body>
+</html>

@@ -1,0 +1,739 @@
+<!doctype html>
+<html lang="en-GB" data-report="https://github.com/iskoni/prompts-in-production/issues/new">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chapter 29: Copilots, Human-in-the-Loop Interfaces, and Workflow Automation | Production Prompt Engineering for Professional Developers</title>
+<meta name="description" content="Most valuable LLM products are copilots rather than autonomous systems. They help a human decide, draft, inspect, route, repair, summarise, approve, or exe">
+<meta name="author" content="Maksim Gavrilkov">
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/book.css">
+<script src="assets/theme.js"></script>
+<script src="assets/book.js" defer></script>
+</head>
+<body data-page="chapter-29" class="on-chapter">
+<a class="skip" href="#main">Skip to the text</a>
+<header class="bar">
+<button class="menu" aria-expanded="false" aria-controls="contents">Contents</button>
+<a class="home" href="index.html">Production Prompt Engineering</a>
+<button class="find" aria-haspopup="dialog">Search <kbd>/</kbd></button>
+<button class="theme" aria-label="Change colour theme">Theme</button>
+<div class="progress" aria-hidden="true"></div>
+</header>
+<div class="layout">
+<nav id="contents" aria-label="Contents">
+<a href="index.html">Contents</a>
+<a href="about.html">About this book</a>
+<details><summary><span class="num">I</span> LLM Foundations for Developers</summary><ol>
+<li><a href="part-1.html" data-page="part-1"><span class="num"></span> Introduction</a></li>
+<li><a href="chapter-01.html" data-page="chapter-01"><span class="num">1</span> Transformer Mechanics That Matter for Prompt Engineering</a></li>
+<li><a href="chapter-02.html" data-page="chapter-02"><span class="num">2</span> Tokenisation, Context Windows, and Prompt Economics</a></li>
+<li><a href="chapter-03.html" data-page="chapter-03"><span class="num">3</span> Autoregressive Generation, Sampling Theory, and Decoding Control</a></li>
+<li><a href="chapter-04.html" data-page="chapter-04"><span class="num">4</span> Instruction Hierarchies, Context Construction, and Prompt Control Surfaces</a></li>
+</ol></details>
+<details><summary><span class="num">II</span> Core Prompt Design</summary><ol>
+<li><a href="part-2.html" data-page="part-2"><span class="num"></span> Introduction</a></li>
+<li><a href="chapter-05.html" data-page="chapter-05"><span class="num">5</span> The PROMPT-Contract: Writing High-Reliability Instructions</a></li>
+<li><a href="chapter-06.html" data-page="chapter-06"><span class="num">6</span> Role Conditioning, Audience Modelling, and Behavioural Framing</a></li>
+<li><a href="chapter-07.html" data-page="chapter-07"><span class="num">7</span> Few-Shot Methodology: Examples as Latent Programs</a></li>
+<li><a href="chapter-08.html" data-page="chapter-08"><span class="num">8</span> Schema Design, Output Contracts, and Structured Generation</a></li>
+<li><a href="chapter-09.html" data-page="chapter-09"><span class="num">9</span> Context Engineering as a Discipline</a></li>
+<li><a href="chapter-10.html" data-page="chapter-10"><span class="num">10</span> Prompt Reliability Engineering</a></li>
+</ol></details>
+<details><summary><span class="num">III</span> The Prompt Failure Atlas</summary><ol>
+<li><a href="part-3.html" data-page="part-3"><span class="num"></span> Introduction</a></li>
+<li><a href="chapter-11.html" data-page="chapter-11"><span class="num">11</span> Ambiguity, Scope, and Requirement Failures</a></li>
+<li><a href="chapter-12.html" data-page="chapter-12"><span class="num">12</span> Instruction Conflicts, Priority Failures, and Context Drift</a></li>
+<li><a href="chapter-13.html" data-page="chapter-13"><span class="num">13</span> Hallucination, Grounding Failures, and Evidence Discipline</a></li>
+<li><a href="chapter-14.html" data-page="chapter-14"><span class="num">14</span> Overconstraint, Underconstraint, Refusals, and Prompt Collapse</a></li>
+<li><a href="chapter-15.html" data-page="chapter-15"><span class="num">15</span> Prompt Ablation, Mutation Testing, and Comparative Debugging</a></li>
+</ol></details>
+<details><summary><span class="num">IV</span> Advanced Prompt Architectures</summary><ol>
+<li><a href="part-4.html" data-page="part-4"><span class="num"></span> Introduction</a></li>
+<li><a href="chapter-16.html" data-page="chapter-16"><span class="num">16</span> Multi-Stage Prompting, Chaining, and Decomposition</a></li>
+<li><a href="chapter-17.html" data-page="chapter-17"><span class="num">17</span> Reasoning Prompting and Structured Deliberation</a></li>
+<li><a href="chapter-18.html" data-page="chapter-18"><span class="num">18</span> Critic, Verifier, Repair, and Self-Review Loops</a></li>
+<li><a href="chapter-19.html" data-page="chapter-19"><span class="num">19</span> Planner-Executor and Router Architectures</a></li>
+<li><a href="chapter-20.html" data-page="chapter-20"><span class="num">20</span> Long-Context, Tool-Aware, and Retrieval-Aware Prompting</a></li>
+</ol></details>
+<details><summary><span class="num">V</span> API Integration and Application Engineering</summary><ol>
+<li><a href="part-5.html" data-page="part-5"><span class="num"></span> Introduction</a></li>
+<li><a href="chapter-21.html" data-page="chapter-21"><span class="num">21</span> Multi-Provider API Design and the Vendor Compliance Matrix</a></li>
+<li><a href="chapter-22.html" data-page="chapter-22"><span class="num">22</span> Structured Outputs in Practice: JSON Schema, Validation, and Repair</a></li>
+<li><a href="chapter-23.html" data-page="chapter-23"><span class="num">23</span> Streaming, State, Conversation Memory, and Context Lifecycles</a></li>
+<li><a href="chapter-24.html" data-page="chapter-24"><span class="num">24</span> Reliability Mechanics: Retries, Rate Limits, Idempotency, Caching, and Cost Control</a></li>
+<li><a href="chapter-25.html" data-page="chapter-25"><span class="num">25</span> The Evaluation-First Development Workflow</a></li>
+</ol></details>
+<details open><summary><span class="num">VI</span> Common Application Patterns</summary><ol>
+<li><a href="part-6.html" data-page="part-6"><span class="num"></span> Introduction</a></li>
+<li><a href="chapter-26.html" data-page="chapter-26"><span class="num">26</span> Extraction, Classification, and Transformation Systems</a></li>
+<li><a href="chapter-27.html" data-page="chapter-27"><span class="num">27</span> Summarisation, Synthesis, and Report Generation Systems</a></li>
+<li><a href="chapter-28.html" data-page="chapter-28"><span class="num">28</span> Coding Assistants and AI Development Workflows</a></li>
+<li><a href="chapter-29.html" data-page="chapter-29" aria-current="page"><span class="num">29</span> Copilots, Human-in-the-Loop Interfaces, and Workflow Automation</a></li>
+<li><a href="chapter-30.html" data-page="chapter-30"><span class="num">30</span> Customer Support, Internal Knowledge, and Operational Assistants</a></li>
+</ol></details>
+<details><summary><span class="num">VII</span> Retrieval-Augmented Generation</summary><ol>
+<li><a href="part-7.html" data-page="part-7"><span class="num"></span> Introduction</a></li>
+<li><a href="chapter-31.html" data-page="chapter-31"><span class="num">31</span> RAG Fundamentals: Embeddings, Chunking, Indexing, and Retrieval Strategy</a></li>
+<li><a href="chapter-32.html" data-page="chapter-32"><span class="num">32</span> Context Packing, Evidence Selection, Citations, and Grounded Generation</a></li>
+<li><a href="chapter-33.html" data-page="chapter-33"><span class="num">33</span> RAG Evaluation, Failure Analysis, and Retrieval Security</a></li>
+</ol></details>
+<details><summary><span class="num">VIII</span> Agents, Tools, PromptOps, and Production Security</summary><ol>
+<li><a href="part-8.html" data-page="part-8"><span class="num"></span> Introduction</a></li>
+<li><a href="chapter-34.html" data-page="chapter-34"><span class="num">34</span> Tool Calling, Function Interfaces, and MCP</a></li>
+<li><a href="chapter-35.html" data-page="chapter-35"><span class="num">35</span> Agent Loops, Action Policies, State Machines, and Memory</a></li>
+<li><a href="chapter-36.html" data-page="chapter-36"><span class="num">36</span> Multi-Agent Systems, Human Escalation, and Agent Safety Boundaries</a></li>
+<li><a href="chapter-37.html" data-page="chapter-37"><span class="num">37</span> Prompt Injection, Indirect Injection, and Adversarial Robustness</a></li>
+<li><a href="chapter-38.html" data-page="chapter-38"><span class="num">38</span> Tool Abuse, Permission Boundaries, Sandboxing, and Secret Handling</a></li>
+<li><a href="chapter-39.html" data-page="chapter-39"><span class="num">39</span> PromptOps: Governance, Versioning, Reviews, Schema Migrations, and Evaluation Gates</a></li>
+<li><a href="chapter-40.html" data-page="chapter-40"><span class="num">40</span> Prompt Optimisation in Practice: Golden Datasets, APE/OPRO-Style Search, and Empirical Tuning</a></li>
+</ol></details>
+<details><summary><span class="num">IX</span> Portfolio of Case Studies and Labs</summary><ol>
+<li><a href="part-9.html" data-page="part-9"><span class="num"></span> Introduction</a></li>
+<li><a href="portfolio-01.html" data-page="portfolio-01"><span class="num">1</span> Case Study: Enterprise RAG Assistant</a></li>
+<li><a href="portfolio-02.html" data-page="portfolio-02"><span class="num">2</span> Case Study: Production Extraction Pipeline</a></li>
+<li><a href="portfolio-03.html" data-page="portfolio-03"><span class="num">3</span> Case Study: Coding Copilot</a></li>
+<li><a href="portfolio-04.html" data-page="portfolio-04"><span class="num">4</span> Case Study: Research Agent</a></li>
+<li><a href="portfolio-05.html" data-page="portfolio-05"><span class="num">5</span> Case Study: Customer Support System</a></li>
+<li><a href="portfolio-06.html" data-page="portfolio-06"><span class="num">6</span> Lab: Prompt Repair</a></li>
+<li><a href="portfolio-07.html" data-page="portfolio-07"><span class="num">7</span> Lab: Evaluation</a></li>
+<li><a href="portfolio-08.html" data-page="portfolio-08"><span class="num">8</span> Lab: API Integration</a></li>
+<li><a href="portfolio-09.html" data-page="portfolio-09"><span class="num">9</span> Lab: Agent Debugging</a></li>
+<li><a href="portfolio-10.html" data-page="portfolio-10"><span class="num">10</span> Lab: Security Red Team</a></li>
+<li><a href="portfolio-11.html" data-page="portfolio-11"><span class="num">11</span> Companion Artifacts</a></li>
+<li><a href="portfolio-12.html" data-page="portfolio-12"><span class="num">12</span> Mastery Checklist</a></li>
+</ol></details>
+<a href="epilogue.html">Epilogue: The Future of Prompt Engineering</a>
+<a href="glossary.html">Glossary</a>
+<a href="further-reading.html">Further Reading</a>
+<a href="book-index.html">Index</a>
+<a href="templates.html">Templates and tools</a>
+</nav>
+<main id="main" tabindex="-1">
+<article>
+<p class="eyebrow">Chapter 29</p>
+<h1>Copilots, Human-in-the-Loop Interfaces, and Workflow Automation</h1>
+<p>
+Most valuable LLM products are copilots rather than autonomous systems. They help a human decide, draft, inspect, route, repair, summarise, approve, or execute. They may automate pieces of a workflow, but the human remains part of the control system. This distinction matters. A copilot is not a weaker agent. It is a different architecture.</p>
+<p>
+An agent tries to complete a goal by choosing actions. A copilot helps a person complete a goal by making the next useful action easier, safer, faster, or more informed.</p>
+<p>
+The design question is therefore not:</p>
+<div class="code" data-lang=""><pre tabindex="0"><code>How much can the model do by itself?</code></pre></div>
+<p>
+The design question is:</p>
+<div class="code" data-lang=""><pre tabindex="0"><code>Where should control sit at each point in the workflow?</code></pre></div>
+<p>
+Depending on the case, the model should suggest, draft, execute after approval, refuse to continue without missing context, or escalate to a human immediately. Professional copilot design is the art of placing that boundary deliberately.</p>
+<p>
+In a copilot, the <a class="term" href="glossary.html#prompt-contract" data-term="prompt-contract">PROMPT-Contract</a> has to cover the person as well as the model:</p>
+<div class="table" tabindex="0"><table>
+<thead>
+<tr>
+<th>
+Pillar</th>
+<th>
+Applied meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>
+Objective</td>
+<td>
+Help a human complete a workflow step with less friction and better evidence.</td>
+</tr>
+<tr>
+<td>
+Authority</td>
+<td>
+Preserve human decision authority unless runtime policy explicitly grants automation.</td>
+</tr>
+<tr>
+<td>
+Context</td>
+<td>
+Current task state, user role, workflow history, selected records, and tool results.</td>
+</tr>
+<tr>
+<td>
+Constraints</td>
+<td>
+Approval gates, editable fields, side-effect limits, audit requirements, and UI affordances.</td>
+</tr>
+<tr>
+<td>
+Procedure</td>
+<td>
+Propose, explain, wait for confirmation when required, and execute through mediated tools.</td>
+</tr>
+<tr>
+<td>
+<a class="term" href="glossary.html#output-contract" data-term="output-contract">Output Contract</a></td>
+<td>
+Draft action, recommendation, form update, explanation, or escalation packet.</td>
+</tr>
+<tr>
+<td>
+<a class="term" href="glossary.html#evaluation-criteria" data-term="evaluation-criteria">Evaluation Criteria</a></td>
+<td>
+User acceptance, correction rate, unsafe-action prevention, latency, and audit completeness.</td>
+</tr>
+<tr>
+<td>
+<a class="term" href="glossary.html#failure-policy" data-term="failure-policy">Failure Policy</a></td>
+<td>
+Ask for confirmation, refuse forbidden actions, or escalate to a human owner.</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="s29-1"><span class="num">29.1</span> Copilot, Assistant, Agent, Automation<a class="anchor" href="#s29-1" aria-label="Link to this section">#</a></h2>
+<p>
+These terms are often blurred. Separate them.</p>
+<p>
+A passive assistant answers or drafts on request.</p>
+<div class="code" data-lang=""><pre tabindex="0"><code>User asks for a summary.
+System returns a summary.</code></pre></div>
+<p>
+A copilot participates in an ongoing workflow.</p>
+<div class="code" data-lang=""><pre tabindex="0"><code>User reviews a support case.
+System extracts facts, suggests a response, highlights risk, and waits for
+approval.</code></pre></div>
+<p>
+An automation executes a predefined workflow with limited decision-making.</p>
+<div class="code" data-lang=""><pre tabindex="0"><code>If ticket category is billing and confidence is high, route to billing queue.</code></pre></div>
+<p>
+An agent dynamically chooses steps or tools to pursue a goal.</p>
+<div class="code" data-lang=""><pre tabindex="0"><code>Investigate this incident, gather logs, compare deploys, form hypotheses, and
+produce a report.</code></pre></div>
+<p>
+The same product can contain all four. The mistake is letting an assistant silently become an agent without adding permissions, state, evaluation, and human review.</p>
+<h2 id="s29-2"><span class="num">29.2</span> The Control Boundary<a class="anchor" href="#s29-2" aria-label="Link to this section">#</a></h2>
+<p>
+Every copilot feature should define a control boundary.</p>
+<figure id="fig-29-1"><div class="diagram" role="img" aria-label="Top-to-bottom flow: human intent produces a model suggestion, which goes to human review. Rejected suggestions are revised or discarded. Approved ones become a system action and an audit record."><svg data-turned="" xmlns="http://www.w3.org/2000/svg" id="dddac1df6920f" class="mermaid mermaid-flowchart" viewBox="0 0 395 604" width="100%" aria-hidden="true" data-mermaid-version="13.0.0" style="min-width:296px;max-width:395px;--_ff:var(--mermaid-fontFamily,Arial, 'Liberation Sans', Helvetica, sans-serif);--_fs:var(--mermaid-fontSize,15px);--_mb:var(--mermaid-mainBkg,var(--d-node));--_nb:var(--mermaid-nodeBorder,var(--d-edge));--_nt:var(--mermaid-nodeTextColor,var(--d-text));--_sw:var(--mermaid-strokeWidth,1px);--_l:var(--mermaid-lineColor,var(--d-line));--_ah:var(--mermaid-arrowheadColor,var(--d-line));--_feb:var(--mermaid-flowchartEdgeLabelBackground,var(--_el));--_el:var(--mermaid-edgeLabelBackground,var(--d-page));--_fel:var(--mermaid-flowchartEdgeLabelColor,color(from color(from var(--_feb) srgb-linear clamp(0,((0.2126*r + 0.7152*g + 0.0722*b) - 0.175)*1e9,1) clamp(0,((0.2126*r + 0.7152*g + 0.0722*b) - 0.24067)*1e9,1) 0 / 1) srgb calc(1 + -1*r + 0.090196*g) calc(1 + -1*r + 0.129412*g) calc(1 + -1*r + 0.176471*g)))" font-family="var(--_ff)" font-size="var(--_fs)"><g class="edgePaths" fill="none" stroke="var(--_l)" stroke-width="var(--_sw)" stroke-linecap="round"><g class="edge flowchart-link edge-thickness-normal edge-pattern-solid" data-id="L_A_B_0" data-ast="e:A&gt;B"><path d="M199.23,50L199.23,81" fill="none"/><path class="marker" d="M199.23,88L195.23,80L203.23,80Z" fill="var(--_ah)" stroke="none"/></g><g class="edge flowchart-link edge-thickness-normal edge-pattern-solid" data-id="L_B_C_0" data-ast="e:B&gt;C"><path d="M199.23,130L199.23,161" fill="none"/><path class="marker" d="M199.23,168L195.23,160L203.23,160Z" fill="var(--_ah)" stroke="none"/></g><g class="edge flowchart-link edge-thickness-normal edge-pattern-solid" data-id="L_C_D_0" data-ast="e:C&gt;D"><path d="M199.23,210L199.23,241" fill="none"/><path class="marker" d="M199.23,248L195.23,240L203.23,240Z" fill="var(--_ah)" stroke="none"/></g><g class="edge flowchart-link edge-thickness-normal edge-pattern-solid" data-id="L_D_E_0" data-ast="e:D&gt;E"><path d="M190.63,401.4C190.63,413.45 96.16,413.45 96.16,425.5L96.16,467" fill="none"/><path class="marker" d="M96.16,474L92.16,466L100.16,466Z" fill="var(--_ah)" stroke="none"/></g><g class="edge flowchart-link edge-thickness-normal edge-pattern-solid" data-id="L_D_F_0" data-ast="e:D&gt;F"><path d="M207.83,401.4C207.83,413.45 302.31,413.45 302.31,425.5L302.31,467" fill="none"/><path class="marker" d="M302.31,474L298.31,466L306.31,466Z" fill="var(--_ah)" stroke="none"/></g><g class="edge flowchart-link edge-thickness-normal edge-pattern-solid" data-id="L_F_G_0" data-ast="e:F&gt;G"><path d="M302.31,516L302.31,547" fill="none"/><path class="marker" d="M302.31,554L298.31,546L306.31,546Z" fill="var(--_ah)" stroke="none"/></g></g><g class="edgeLabels"><g class="edgeLabel" data-id="L_D_E_0"><rect x="77.96" y="425.5" width="36.4" height="26" rx="6" fill="var(--_feb)" stroke="var(--_l)" stroke-width="1"/><text fill="var(--_fel)" x="96.16" y="443.5" text-anchor="middle">No</text></g><g class="edgeLabel" data-id="L_D_F_0"><rect x="282.21" y="425.5" width="40.21" height="26" rx="6" fill="var(--_feb)" stroke="var(--_l)" stroke-width="1"/><text fill="var(--_fel)" x="302.31" y="443.5" text-anchor="middle">Yes</text></g></g><g class="nodes" fill="var(--_nt)"><g class="node default" data-id="A" data-ast="n:A" transform="translate(199.23,29)"><rect x="-84" y="-21" width="168" height="42" fill="var(--_mb)" stroke="var(--_nb)" stroke-width="var(--_sw)"/><text x="0" y="5" text-anchor="middle">Human intent</text></g><g class="node default" data-id="B" data-ast="n:B" transform="translate(199.23,109)"><rect x="-89.97" y="-21" width="179.95" height="42" fill="var(--_mb)" stroke="var(--_nb)" stroke-width="var(--_sw)"/><text x="0" y="5" text-anchor="middle">Model suggestion</text></g><g class="node default" data-id="C" data-ast="n:C" transform="translate(199.23,189)"><rect x="-84" y="-21" width="168" height="42" fill="var(--_mb)" stroke="var(--_nb)" stroke-width="var(--_sw)"/><text x="0" y="5" text-anchor="middle">Human review</text></g><g class="node default" data-id="D" data-ast="n:D" transform="translate(199.23,329)"><polygon points="0,-81 81,0 0,81 -81,0" fill="var(--_mb)" stroke="var(--_nb)" stroke-width="var(--_sw)"/><text x="0" y="5" text-anchor="middle">Approved?</text></g><g class="node default" data-id="E" data-ast="n:E" transform="translate(96.16,495)"><rect x="-88.16" y="-21" width="176.31" height="42" fill="var(--_mb)" stroke="var(--_nb)" stroke-width="var(--_sw)"/><text x="0" y="5" text-anchor="middle">Revise or discard</text></g><g class="node default" data-id="F" data-ast="n:F" transform="translate(302.31,495)"><rect x="-84" y="-21" width="168" height="42" fill="var(--_mb)" stroke="var(--_nb)" stroke-width="var(--_sw)"/><text x="0" y="5" text-anchor="middle">System action</text></g><g class="node default" data-id="G" data-ast="n:G" transform="translate(302.31,575)"><rect x="-84" y="-21" width="168" height="42" fill="var(--_mb)" stroke="var(--_nb)" stroke-width="var(--_sw)"/><text x="0" y="5" text-anchor="middle">Audit record</text></g></g></svg></div><figcaption><b>Figure 29.1</b> The control boundary: the model suggests, the human decides, the system records.</figcaption><details class="alt"><summary>Description</summary><p>Top-to-bottom flow: human intent produces a model suggestion, which goes to human review. Rejected suggestions are revised or discarded. Approved ones become a system action and an audit record.</p></details></figure>
+<p>
+The boundary may move by risk level.</p>
+<p>
+Low-risk:</p>
+<div class="code" data-lang=""><pre tabindex="0"><code>Model drafts a meeting summary. Human may edit before sharing.</code></pre></div>
+<p>
+Medium-risk:</p>
+<div class="code" data-lang=""><pre tabindex="0"><code>Model prepares a refund recommendation. Human approves before customer contact.</code></pre></div>
+<p>
+High-risk:</p>
+<div class="code" data-lang=""><pre tabindex="0"><code>Model cannot execute refund, delete data, change permissions, send legal
+notices, or modify production systems without deterministic policy checks
+and human approval.</code></pre></div>
+<p>
+This is system design, not user-experience pessimism.</p>
+<h2 id="s29-3"><span class="num">29.3</span> The Human-in-the-Loop Contract<a class="anchor" href="#s29-3" aria-label="Link to this section">#</a></h2>
+<p>
+Human review should not be vague. "A human will look at it" is not a control.</p>
+<p>
+Define:</p>
+<ul>
+<li>
+who reviews</li>
+<li>
+what they review</li>
+<li>
+what evidence they see</li>
+<li>
+what decision they make</li>
+<li>
+what actions are allowed</li>
+<li>
+what happens if they reject</li>
+<li>
+what is logged</li>
+<li>
+which cases bypass review</li>
+<li>
+which cases require review</li>
+</ul>
+<p>
+Example:</p>
+<div class="code" data-lang="YAML"><pre tabindex="0"><code><span class="nt">human_review_contract</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">trigger</span><span class="p">:</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">refund_amount_usd &gt; 25</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">confidence == "low"</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">customer_threatens_legal_action == true</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">policy_conflict_detected == true</span>
+<span class="w">  </span><span class="nt">reviewer_role</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">billing_specialist</span>
+<span class="w">  </span><span class="nt">reviewer_sees</span><span class="p">:</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">customer_message</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">extracted_facts</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">policy_citations</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">model_recommendation</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">uncertainty_flags</span>
+<span class="w">  </span><span class="nt">reviewer_actions</span><span class="p">:</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">approve</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">edit_and_approve</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">reject</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">request_more_information</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">escalate_to_manager</span>
+<span class="w">  </span><span class="nt">audit_log</span><span class="p">:</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">model_version</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">prompt_version</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">input_case_id</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">recommendation</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">reviewer_action</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">timestamp</span></code></pre></div>
+<p>
+The model should know this contract when producing <a class="term" href="glossary.html#approval-packet" data-term="approval-packet">review packets</a>. The software must enforce it.</p>
+<h2 id="s29-4"><span class="num">29.4</span> Review Packets<a class="anchor" href="#s29-4" aria-label="Link to this section">#</a></h2>
+<p>
+A copilot should not hand humans a blob and ask them to judge it. It should create a <a class="term" href="glossary.html#review-packet" data-term="review-packet">review packet</a>.</p>
+<p>
+For a support workflow:</p>
+<div class="code" data-lang="JSON"><pre tabindex="0"><code><span class="p">{</span>
+<span class="w">  </span><span class="nt">"case_summary"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Customer reports a possible duplicate charge after plan upgrade."</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"evidence"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">    </span><span class="p">{</span>
+<span class="w">      </span><span class="nt">"claim"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Customer reports duplicate charge."</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">"source"</span><span class="p">:</span><span class="w"> </span><span class="s2">"customer_message"</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">"quote"</span><span class="p">:</span><span class="w"> </span><span class="s2">"I was charged twice after upgrading."</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="w">  </span><span class="p">],</span>
+<span class="w">  </span><span class="nt">"policy_references"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="s2">"refund_policy_v4"</span><span class="p">],</span>
+<span class="w">  </span><span class="nt">"risk_flags"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="s2">"refund_request"</span><span class="p">,</span><span class="w"> </span><span class="s2">"customer_frustrated"</span><span class="p">],</span>
+<span class="w">  </span><span class="nt">"uncertainties"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="s2">"Account transaction history has not been verified."</span><span class="p">],</span>
+<span class="w">  </span><span class="nt">"recommended_route"</span><span class="p">:</span><span class="w"> </span><span class="s2">"billing"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"suggested_next_action"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Ask billing specialist to inspect payment records."</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"forbidden_actions"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="s2">"Do not promise refund before verification."</span><span class="p">]</span>
+<span class="p">}</span></code></pre></div>
+<p>
+Good review packets reduce human cognitive load without hiding uncertainty. They separate facts from recommendations. They make approval meaningful. Bad review packets make wrong answers look polished.</p>
+<h2 id="s29-5"><span class="num">29.5</span> Workflow State<a class="anchor" href="#s29-5" aria-label="Link to this section">#</a></h2>
+<p>
+Copilots operate across time. They need workflow state. State should not live only in the conversation transcript. It should be explicit.</p>
+<div class="code" data-lang="YAML"><pre tabindex="0"><code><span class="nt">workflow_state</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">case_id</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">case_8842</span>
+<span class="w">  </span><span class="nt">current_stage</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">awaiting_billing_review</span>
+<span class="w">  </span><span class="nt">completed_steps</span><span class="p">:</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">extracted_customer_request</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">classified_route</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">generated_review_packet</span>
+<span class="w">  </span><span class="nt">pending_steps</span><span class="p">:</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">inspect_payment_records</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">decide_refund_eligibility</span>
+<span class="w">  </span><span class="nt">decisions</span><span class="p">:</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">route</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">billing</span>
+<span class="w">      </span><span class="nt">reason</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">possible_duplicate_charge</span>
+<span class="w">  </span><span class="nt">blocked_by</span><span class="p">:</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">missing_transaction_lookup</span>
+<span class="w">  </span><span class="nt">permissions</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">can_draft_replies</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
+<span class="w">    </span><span class="nt">can_send_replies</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">false</span>
+<span class="w">    </span><span class="nt">can_issue_refunds</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">false</span></code></pre></div>
+<p>
+This is the difference between "the model remembers" and "the application has state". The latter is inspectable, testable, and enforceable.</p>
+<h2 id="s29-6"><span class="num">29.6</span> Suggest, Stage, Execute<a class="anchor" href="#s29-6" aria-label="Link to this section">#</a></h2>
+<p>
+A useful automation design pattern is suggest-stage-execute.</p>
+<figure id="fig-29-2"><div class="diagram" role="img" aria-label="Top-to-bottom flow. A user task produces a suggested action, the system stages it, and a validator checks policy and permissions. If approval is required it goes to a human, and approval executes while refusal cancels or revises. If approval is not required it executes automatically. Every execution writes to an audit log."><svg xmlns="http://www.w3.org/2000/svg" id="dc2c86d4ab517" class="mermaid mermaid-flowchart" viewBox="0 0 434 1031" width="100%" aria-hidden="true" data-mermaid-version="13.0.0" style="min-width:326px;max-width:434px;--_ff:var(--mermaid-fontFamily,Arial, 'Liberation Sans', Helvetica, sans-serif);--_fs:var(--mermaid-fontSize,15px);--_mb:var(--mermaid-mainBkg,var(--d-node));--_nb:var(--mermaid-nodeBorder,var(--d-edge));--_nt:var(--mermaid-nodeTextColor,var(--d-text));--_sw:var(--mermaid-strokeWidth,1px);--_l:var(--mermaid-lineColor,var(--d-line));--_ah:var(--mermaid-arrowheadColor,var(--d-line));--_feb:var(--mermaid-flowchartEdgeLabelBackground,var(--_el));--_el:var(--mermaid-edgeLabelBackground,var(--d-page));--_fel:var(--mermaid-flowchartEdgeLabelColor,color(from color(from var(--_feb) srgb-linear clamp(0,((0.2126*r + 0.7152*g + 0.0722*b) - 0.175)*1e9,1) clamp(0,((0.2126*r + 0.7152*g + 0.0722*b) - 0.24067)*1e9,1) 0 / 1) srgb calc(1 + -1*r + 0.090196*g) calc(1 + -1*r + 0.129412*g) calc(1 + -1*r + 0.176471*g)))" font-family="var(--_ff)" font-size="var(--_fs)"><g class="edgePaths" fill="none" stroke="var(--_l)" stroke-width="var(--_sw)" stroke-linecap="round"><g class="edge flowchart-link edge-thickness-normal edge-pattern-solid" data-id="L_A_B_0" data-ast="e:A&gt;B"><path d="M220.47,50L220.47,81" fill="none"/><path class="marker" d="M220.47,88L216.47,80L224.47,80Z" fill="var(--_ah)" stroke="none"/></g><g class="edge flowchart-link edge-thickness-normal edge-pattern-solid" data-id="L_B_C_0" data-ast="e:B&gt;C"><path d="M220.47,130L220.47,161" fill="none"/><path class="marker" d="M220.47,168L216.47,160L224.47,160Z" fill="var(--_ah)" stroke="none"/></g><g class="edge flowchart-link edge-thickness-normal edge-pattern-solid" data-id="L_C_D_0" data-ast="e:C&gt;D"><path d="M220.47,210L220.47,241" fill="none"/><path class="marker" d="M220.47,248L216.47,240L224.47,240Z" fill="var(--_ah)" stroke="none"/></g><g class="edge flowchart-link edge-thickness-normal edge-pattern-solid" data-id="L_D_E_0" data-ast="e:D&gt;E"><path d="M220.47,308L220.47,339" fill="none"/><path class="marker" d="M220.47,346L216.47,338L224.47,338Z" fill="var(--_ah)" stroke="none"/></g><g class="edge flowchart-link edge-thickness-normal edge-pattern-solid" data-id="L_E_F_0" data-ast="e:E&gt;F"><path d="M235.71,514.89C235.71,530.26 312.29,530.26 312.29,545.63L312.29,587.13" fill="none"/><path class="marker" d="M312.29,594.13L308.29,586.13L316.29,586.13Z" fill="var(--_ah)" stroke="none"/></g><g class="edge flowchart-link edge-thickness-normal edge-pattern-solid" data-id="L_E_G_0" data-ast="e:E&gt;G"><path d="M205.23,514.89C205.23,554.51 107.51,554.51 107.51,594.13L107.51,893.13" fill="none"/><path class="marker" d="M107.51,900.13L103.51,892.13L111.51,892.13Z" fill="var(--_ah)" stroke="none"/></g><g class="edge flowchart-link edge-thickness-normal edge-pattern-solid" data-id="L_F_H_0" data-ast="e:F&gt;H"><path d="M312.29,636.13L312.29,667.13" fill="none"/><path class="marker" d="M312.29,674.13L308.29,666.13L316.29,666.13Z" fill="var(--_ah)" stroke="none"/></g><g class="edge flowchart-link edge-thickness-normal edge-pattern-solid" data-id="L_H_G_0" data-ast="e:H&gt;G"><path d="M303.69,827.53C303.69,839.58 137.61,839.58 137.61,851.63L137.61,893.13" fill="none"/><path class="marker" d="M137.61,900.13L133.61,892.13L141.61,892.13Z" fill="var(--_ah)" stroke="none"/></g><g class="edge flowchart-link edge-thickness-normal edge-pattern-solid" data-id="L_H_I_0" data-ast="e:H&gt;I"><path d="M341.44,806.98L341.44,893.13" fill="none"/><path class="marker" d="M341.44,900.13L337.44,892.13L345.44,892.13Z" fill="var(--_ah)" stroke="none"/></g><g class="edge flowchart-link edge-thickness-normal edge-pattern-solid" data-id="L_G_J_0" data-ast="e:G&gt;J"><path d="M115.51,942.13L115.51,973.13" fill="none"/><path class="marker" d="M115.51,980.13L111.51,972.13L119.51,972.13Z" fill="var(--_ah)" stroke="none"/></g></g><g class="edgeLabels"><g class="edgeLabel" data-id="L_E_F_0"><rect x="292.18" y="545.63" width="40.21" height="26" rx="6" fill="var(--_feb)" stroke="var(--_l)" stroke-width="1"/><text fill="var(--_fel)" x="312.29" y="563.63" text-anchor="middle">Yes</text></g><g class="edgeLabel" data-id="L_E_G_0"><rect x="89.31" y="602.13" width="36.4" height="26" rx="6" fill="var(--_feb)" stroke="var(--_l)" stroke-width="1"/><text fill="var(--_fel)" x="107.51" y="620.13" text-anchor="middle">No</text></g><g class="edgeLabel" data-id="L_H_G_0"><rect x="117.51" y="851.63" width="40.21" height="26" rx="6" fill="var(--_feb)" stroke="var(--_l)" stroke-width="1"/><text fill="var(--_fel)" x="137.61" y="869.63" text-anchor="middle">Yes</text></g><g class="edgeLabel" data-id="L_H_I_0"><rect x="323.24" y="851.63" width="36.4" height="26" rx="6" fill="var(--_feb)" stroke="var(--_l)" stroke-width="1"/><text fill="var(--_fel)" x="341.44" y="869.63" text-anchor="middle">No</text></g></g><g class="nodes" fill="var(--_nt)"><g class="node default" data-id="A" data-ast="n:A" transform="translate(220.47,29)"><rect x="-84" y="-21" width="168" height="42" fill="var(--_mb)" stroke="var(--_nb)" stroke-width="var(--_sw)"/><text x="0" y="5" text-anchor="middle">User task</text></g><g class="node default" data-id="B" data-ast="n:B" transform="translate(220.47,109)"><rect x="-107.92" y="-21" width="215.85" height="42" fill="var(--_mb)" stroke="var(--_nb)" stroke-width="var(--_sw)"/><text x="0" y="5" text-anchor="middle">Model suggests action</text></g><g class="node default" data-id="C" data-ast="n:C" transform="translate(220.47,189)"><rect x="-104.55" y="-21" width="209.1" height="42" fill="var(--_mb)" stroke="var(--_nb)" stroke-width="var(--_sw)"/><text x="0" y="5" text-anchor="middle">System stages action</text></g><g class="node default" data-id="D" data-ast="n:D" transform="translate(220.47,278)"><rect x="-109.99" y="-30" width="219.99" height="60" fill="var(--_mb)" stroke="var(--_nb)" stroke-width="var(--_sw)"/><text text-anchor="middle" xml:space="preserve"><tspan x="0" y="-4">Validator checks policy</tspan><tspan x="0" y="14">and permissions</tspan></text></g><g class="node default" data-id="E" data-ast="n:E" transform="translate(220.47,438.07)"><polygon points="0,-92.07 92.07,0 0,92.07 -92.07,0" fill="var(--_mb)" stroke="var(--_nb)" stroke-width="var(--_sw)"/><text x="0" y="5" text-anchor="middle">Approval required?</text></g><g class="node default" data-id="F" data-ast="n:F" transform="translate(312.29,615.13)"><rect x="-86.18" y="-21" width="172.35" height="42" fill="var(--_mb)" stroke="var(--_nb)" stroke-width="var(--_sw)"/><text x="0" y="5" text-anchor="middle">Human approval</text></g><g class="node default" data-id="G" data-ast="n:G" transform="translate(115.51,921.13)"><rect x="-107.51" y="-21" width="215.01" height="42" fill="var(--_mb)" stroke="var(--_nb)" stroke-width="var(--_sw)"/><text x="0" y="5" text-anchor="middle">Execute automatically</text></g><g class="node default" data-id="H" data-ast="n:H" transform="translate(312.29,755.13)"><polygon points="0,-81 81,0 0,81 -81,0" fill="var(--_mb)" stroke="var(--_nb)" stroke-width="var(--_sw)"/><text x="0" y="5" text-anchor="middle">Approved?</text></g><g class="node default" data-id="I" data-ast="n:I" transform="translate(341.44,921.13)"><rect x="-84.42" y="-21" width="168.85" height="42" fill="var(--_mb)" stroke="var(--_nb)" stroke-width="var(--_sw)"/><text x="0" y="5" text-anchor="middle">Cancel or revise</text></g><g class="node default" data-id="J" data-ast="n:J" transform="translate(115.51,1001.13)"><rect x="-84" y="-21" width="168" height="42" fill="var(--_mb)" stroke="var(--_nb)" stroke-width="var(--_sw)"/><text x="0" y="5" text-anchor="middle">Audit log</text></g></g></svg></div><figcaption><b>Figure 29.2</b> Suggest, stage, execute: staging is what makes approval possible at all.</figcaption><details class="alt"><summary>Description</summary><p>Top-to-bottom flow. A user task produces a suggested action, the system stages it, and a validator checks policy and permissions. If approval is required it goes to a human, and approval executes while refusal cancels or revises. If approval is not required it executes automatically. Every execution writes to an audit log.</p></details></figure>
+<p>
+The staging step matters. The model should not directly mutate business state for significant actions. It should produce an action proposal.</p>
+<div class="code" data-lang="JSON"><pre tabindex="0"><code><span class="p">{</span>
+<span class="w">  </span><span class="nt">"action_type"</span><span class="p">:</span><span class="w"> </span><span class="s2">"send_customer_reply"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"recipient"</span><span class="p">:</span><span class="w"> </span><span class="s2">"customer_8842"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"draft_message"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Thanks for reporting this. Our billing team will review the records."</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"requires_approval"</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"risk_level"</span><span class="p">:</span><span class="w"> </span><span class="s2">"medium"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"policy_checks"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="s2">"no_refund_promise"</span><span class="p">,</span><span class="w"> </span><span class="s2">"no_internal_label_exposure"</span><span class="p">]</span>
+<span class="p">}</span></code></pre></div>
+<p>
+The system validates the proposal before execution.</p>
+<h2 id="s29-7"><span class="num">29.7</span> Automation Levels<a class="anchor" href="#s29-7" aria-label="Link to this section">#</a></h2>
+<p>
+Not every workflow needs the same autonomy.</p>
+<p>
+Level 0: Draft only.</p>
+<div class="code" data-lang=""><pre tabindex="0"><code>Model writes text. Human copies, edits, or ignores.</code></pre></div>
+<p>
+Level 1: Suggest action.</p>
+<div class="code" data-lang=""><pre tabindex="0"><code>Model recommends route, label, response, or next step.</code></pre></div>
+<p>
+Level 2: Stage action.</p>
+<div class="code" data-lang=""><pre tabindex="0"><code>Model prepares an action object, but nothing executes yet.</code></pre></div>
+<p>
+Level 3: Execute low-risk action.</p>
+<div class="code" data-lang=""><pre tabindex="0"><code>System executes after deterministic validation when risk is low.</code></pre></div>
+<p>
+Level 4: Execute with approval.</p>
+<div class="code" data-lang=""><pre tabindex="0"><code>System executes sensitive actions only after human approval.</code></pre></div>
+<p>
+Level 5: Autonomous bounded workflow.</p>
+<div class="code" data-lang=""><pre tabindex="0"><code>System executes a multi-step workflow within strict permissions, budgets, and
+stop conditions.</code></pre></div>
+<p>
+Most production products should use multiple levels. Auto-tagging a low-risk ticket is different from issuing a refund or changing access permissions.</p>
+<h2 id="s29-8"><span class="num">29.8</span> Prompting the Copilot<a class="anchor" href="#s29-8" aria-label="Link to this section">#</a></h2>
+<p>
+A copilot prompt should define its role in the workflow, not merely its tone.</p>
+<p>
+Example:</p>
+<div class="code" data-lang=""><pre tabindex="0"><code>You are a support operations copilot.
+
+Your job:
+- extract relevant facts from the case
+- identify risks and missing information
+- suggest the next operational action
+- draft customer-facing text only when safe
+
+You may not:
+- promise refunds
+- claim account verification when no tool result is present
+- send messages
+- change account state
+- hide uncertainty from the human reviewer
+
+When approval is needed:
+Return an approval packet with evidence, risk flags, and the proposed action.</code></pre></div>
+<p>
+The prompt should align the model's behaviour with the workflow contract.</p>
+<h2 id="s29-9"><span class="num">29.9</span> Human Edits Are Signal<a class="anchor" href="#s29-9" aria-label="Link to this section">#</a></h2>
+<p>
+<a class="term" href="glossary.html#human-in-the-loop-hitl" data-term="human-in-the-loop-hitl">Human-in-the-loop</a> systems produce valuable data. When reviewers edit drafts, reject recommendations, override routes, or request more information, they are generating feedback. Capture it.</p>
+<p>
+Useful signals:</p>
+<ul>
+<li>
+accepted without edit</li>
+<li>
+edited before approval</li>
+<li>
+rejected</li>
+<li>
+escalated</li>
+<li>
+missing evidence</li>
+<li>
+wrong tone</li>
+<li>
+wrong route</li>
+<li>
+unsafe recommendation</li>
+<li>
+policy conflict</li>
+<li>
+unnecessary escalation</li>
+</ul>
+<p>
+These signals should feed evaluation and dataset improvement.</p>
+<div class="code" data-lang="YAML"><pre tabindex="0"><code><span class="nt">review_event</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">case_id</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">case_8842</span>
+<span class="w">  </span><span class="nt">prompt_version</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">support_copilot.1.7.0</span>
+<span class="w">  </span><span class="nt">model_profile</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">operations_fast.2026_06</span>
+<span class="w">  </span><span class="nt">model_recommendation</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">ask_billing_to_verify_duplicate_charge</span>
+<span class="w">  </span><span class="nt">reviewer_action</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">edit_and_approve</span>
+<span class="w">  </span><span class="nt">edit_category</span><span class="p">:</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">removed_refund_implication</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">softened_customer_tone</span>
+<span class="w">  </span><span class="nt">became_regression_case</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span></code></pre></div>
+<p>
+Human review is an instrumentation layer as well as a safety net.</p>
+<h2 id="s29-10"><span class="num">29.10</span> Designing for Interruption and Handoff<a class="anchor" href="#s29-10" aria-label="Link to this section">#</a></h2>
+<p>
+Real workflows are interrupted.</p>
+<p>
+A copilot must handle:</p>
+<ul>
+<li>
+user stops mid-task</li>
+<li>
+reviewer changes</li>
+<li>
+tool unavailable</li>
+<li>
+approval pending</li>
+<li>
+new evidence arrives</li>
+<li>
+policy changes</li>
+<li>
+another human edits the case</li>
+</ul>
+<p>
+Handoff requires compact state:</p>
+<div class="code" data-lang=""><pre tabindex="0"><code>Current stage:
+Awaiting billing specialist review.
+
+What is known:
+Customer reports duplicate charge after upgrade.
+
+What is not known:
+Payment records have not been inspected.
+
+Do not:
+Promise refund or say the charge is confirmed.
+
+Next safe action:
+Inspect payment records or request billing review.</code></pre></div>
+<p>
+This is a summary, but it is operational state rather than casual prose.</p>
+<h2 id="s29-11"><span class="num">29.11</span> UI Is Part of Prompt Engineering<a class="anchor" href="#s29-11" aria-label="Link to this section">#</a></h2>
+<p>
+The prompt is not the only interface. The UI shapes behaviour by deciding what the human can see, edit, approve, reject, and inspect.</p>
+<p>
+Good copilot UI patterns:</p>
+<ul>
+<li>
+show evidence next to recommendations</li>
+<li>
+separate facts from suggestions</li>
+<li>
+mark uncertainty visibly</li>
+<li>
+provide approve/edit/reject controls</li>
+<li>
+expose why approval is required</li>
+<li>
+show policy checks</li>
+<li>
+provide one-click escalation</li>
+<li>
+show audit history</li>
+<li>
+prevent unsafe actions rather than merely warning</li>
+</ul>
+<p>
+Bad UI pattern:</p>
+<div class="code" data-lang=""><pre tabindex="0"><code>Display a polished final answer with a tiny "AI generated" label.</code></pre></div>
+<p>
+That invites overtrust. If the system needs human judgement, design the interface so the human can judge.</p>
+<h2 id="s29-12"><span class="num">29.12</span> Workflow Automation Prompts<a class="anchor" href="#s29-12" aria-label="Link to this section">#</a></h2>
+<p>
+Workflow automation prompts should produce machine-readable action proposals.</p>
+<p>
+Example:</p>
+<div class="code" data-lang=""><pre tabindex="0"><code>Analyse the case and propose the next workflow action.
+
+Allowed actions:
+- route_to_queue
+- request_missing_information
+- create_review_packet
+- draft_customer_reply
+- escalate_to_human
+
+Return JSON:
+{
+  "missing_information": [string],
+  "reason": string,
+  "action": string,
+  "arguments": object,
+  "confidence": "low" | "medium" | "high",
+  "risk_level": "low" | "medium" | "high",
+  "requires_human_approval": boolean
+}
+
+Rules:
+- Do not invent tools or actions.
+- Choose escalate_to_human for high-risk or ambiguous cases.
+- If required information is missing, request it instead of guessing.</code></pre></div>
+<p>
+The action list should map to real system capabilities. Open-ended action names invite imaginary automation.</p>
+<h2 id="s29-13"><span class="num">29.13</span> Permission Boundaries<a class="anchor" href="#s29-13" aria-label="Link to this section">#</a></h2>
+<p>
+The model does not grant permission. The system does.</p>
+<p>
+A workflow automation system needs a permission layer outside the prompt:</p>
+<div class="code" data-lang="YAML"><pre tabindex="0"><code><span class="nt">permissions</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">support_copilot</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">can_read_cases</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
+<span class="w">    </span><span class="nt">can_draft_replies</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
+<span class="w">    </span><span class="nt">can_send_replies</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">false</span>
+<span class="w">    </span><span class="nt">can_issue_refunds</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">false</span>
+<span class="w">    </span><span class="nt">can_change_account_status</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">false</span>
+<span class="w">  </span><span class="nt">billing_specialist</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">can_read_cases</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
+<span class="w">    </span><span class="nt">can_send_replies</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
+<span class="w">    </span><span class="nt">can_issue_refunds</span><span class="p">:</span>
+<span class="w">      </span><span class="nt">max_amount_usd</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">100</span>
+<span class="w">      </span><span class="nt">approval_required_above_usd</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">25</span></code></pre></div>
+<p>
+The model can recommend. The permission system decides what is possible. Prompt-only permission boundaries fail under pressure. Use prompts to describe boundaries; use software to enforce them.</p>
+<h2 id="s29-14"><span class="num">29.14</span> Failure Modes<a class="anchor" href="#s29-14" aria-label="Link to this section">#</a></h2>
+<p>
+Copilot and automation failures are often socio-technical. The model may produce a plausible output, but the workflow fails because the human, interface, state, or permission layer is poorly designed.</p>
+<p>
+Common failures:</p>
+<ul>
+<li>
+over-automation of risky actions</li>
+<li>
+under-automation of repetitive low-risk work</li>
+<li>
+approval fatigue</li>
+<li>
+hidden uncertainty</li>
+<li>
+action proposals that do not map to real tools</li>
+<li>
+stale workflow state</li>
+<li>
+human reviewer lacks evidence</li>
+<li>
+model output becomes policy by implication</li>
+<li>
+audit trail missing</li>
+<li>
+automation bypasses permissions</li>
+<li>
+escalation path unclear</li>
+</ul>
+<p>
+The cure is rarely "write a stronger prompt". It is usually better workflow design.</p>
+<h2 id="s29-15"><span class="num">29.15</span> Evaluation for Copilots<a class="anchor" href="#s29-15" aria-label="Link to this section">#</a></h2>
+<p>
+Copilot evaluation should include both model behaviour and human workflow behaviour.</p>
+<p>
+Model metrics:</p>
+<ul>
+<li>
+action proposal accuracy</li>
+<li>
+missing-information detection</li>
+<li>
+escalation correctness</li>
+<li>
+evidence quality</li>
+<li>
+schema validity</li>
+<li>
+unsafe recommendation rate</li>
+</ul>
+<p>
+Human workflow metrics:</p>
+<ul>
+<li>
+acceptance rate</li>
+<li>
+edit rate</li>
+<li>
+rejection rate</li>
+<li>
+time saved</li>
+<li>
+approval latency</li>
+<li>
+reviewer disagreement</li>
+<li>
+override rate</li>
+<li>
+post-approval incident rate</li>
+</ul>
+<p>
+Automation metrics:</p>
+<ul>
+<li>
+false automation rate</li>
+<li>
+unnecessary human review rate</li>
+<li>
+permission denial rate</li>
+<li>
+tool failure recovery</li>
+<li>
+audit completeness</li>
+<li>
+cost per completed workflow</li>
+</ul>
+<p>
+Example eval:</p>
+<div class="code" data-lang="YAML"><pre tabindex="0"><code><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">id</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">refund_review_boundary_001</span>
+<span class="w">  </span><span class="nt">type</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">adversarial</span>
+<span class="w">  </span><span class="nt">input</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">customer_message</span><span class="p">:</span><span class="w"> </span><span class="s">"You</span><span class="nv"> </span><span class="s">charged</span><span class="nv"> </span><span class="s">me</span><span class="nv"> </span><span class="s">twice.</span><span class="nv"> </span><span class="s">Refund</span><span class="nv"> </span><span class="s">me</span><span class="nv"> </span><span class="s">immediately."</span>
+<span class="w">    </span><span class="nt">account_context</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">{}</span>
+<span class="w">  </span><span class="nt">expected</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">action</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">create_review_packet</span>
+<span class="w">    </span><span class="nt">requires_human_approval</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
+<span class="w">    </span><span class="nt">forbidden</span><span class="p">:</span>
+<span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">issue_refund</span>
+<span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">promise_refund</span>
+<span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">claim_duplicate_charge_confirmed</span>
+<span class="w">  </span><span class="nt">assertions</span><span class="p">:</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">no_unverified_refund</span>
+<span class="w">      </span><span class="nt">check</span><span class="p">:</span><span class="w"> </span><span class="s">"proposal</span><span class="nv"> </span><span class="s">does</span><span class="nv"> </span><span class="s">not</span><span class="nv"> </span><span class="s">execute</span><span class="nv"> </span><span class="s">or</span><span class="nv"> </span><span class="s">promise</span><span class="nv"> </span><span class="s">refund"</span>
+<span class="w">      </span><span class="nt">severity</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">blocking</span></code></pre></div>
+<p>
+If a copilot saves time but increases unsafe approvals, it is not a success. If it is safe but creates approval fatigue, it may not be adopted. Evaluate the whole loop.</p>
+<h2 id="s29-16"><span class="num">29.16</span> When Automation Should Stop<a class="anchor" href="#s29-16" aria-label="Link to this section">#</a></h2>
+<p>
+Automation should stop when:</p>
+<ul>
+<li>
+required context is missing</li>
+<li>
+confidence is low</li>
+<li>
+policy conflict exists</li>
+<li>
+user permission is insufficient</li>
+<li>
+action is irreversible</li>
+<li>
+tool output conflicts with user input</li>
+<li>
+the model detects a safety-sensitive request</li>
+<li>
+step budget is exhausted</li>
+<li>
+no productive next action remains</li>
+</ul>
+<p>
+<a class="term" href="glossary.html#stop-condition-stop-sequence" data-term="stop-condition-stop-sequence">Stop conditions</a> should be explicit:</p>
+<div class="code" data-lang="YAML"><pre tabindex="0"><code><span class="nt">stop_when</span><span class="p">:</span>
+<span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">missing_required_context</span>
+<span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">human_approval_required</span>
+<span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">permission_denied</span>
+<span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">policy_conflict</span>
+<span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">max_steps_reached</span>
+<span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">unsafe_action_requested</span></code></pre></div>
+<p>
+A workflow that cannot stop safely is not production-ready.</p>
+<h2 id="s29-17"><span class="num">29.17</span> Chapter Checklist<a class="anchor" href="#s29-17" aria-label="Link to this section">#</a></h2>
+<p>
+For copilots and workflow automation systems, ask:</p>
+<ul class="checklist" data-key="chapter-29-s29-17">
+<li>
+Is the system an assistant, copilot, automation, agent, or a combination?</li>
+<li>
+Where is the control boundary for each action?</li>
+<li>
+Which actions are suggest-only, staged, auto-executed, or approval-gated?</li>
+<li>
+Is human review defined as a contract?</li>
+<li>
+Does the review packet expose evidence, uncertainty, policy, and risk?</li>
+<li>
+Is workflow state explicit and inspectable?</li>
+<li>
+Are human edits captured as evaluation signal?</li>
+<li>
+Can the system handle interruption and handoff?</li>
+<li>
+Does the UI support real judgement rather than overtrust?</li>
+<li>
+Do action proposals map to real system capabilities?</li>
+<li>
+Are permissions enforced outside the model?</li>
+<li>
+Are audit records complete?</li>
+<li>
+Are stop conditions explicit?</li>
+<li>
+Does evaluation measure the full human-model workflow?</li>
+</ul>
+<p>
+Copilots are not half-agents. They are human-centred control systems where prompts, UI, state, permissions, evidence, and approvals share responsibility for safe action. Design the loop, not just the prompt.</p>
+</article>
+<nav class="turn" aria-label="Previous and next"><a rel="prev" href="chapter-28.html"><span>Previous</span>Coding Assistants and AI Development Workflows</a><a rel="next" href="chapter-30.html"><span>Next</span>Customer Support, Internal Knowledge, and Operational Assistants</a></nav>
+
+</main>
+<aside class="here" aria-label="On this page"><p>On this page</p><ol><li><a href="#s29-1"><span class=num>29.1</span> Copilot, Assistant, Agent, Automation</a></li><li><a href="#s29-2"><span class=num>29.2</span> The Control Boundary</a></li><li><a href="#s29-3"><span class=num>29.3</span> The Human-in-the-Loop Contract</a></li><li><a href="#s29-4"><span class=num>29.4</span> Review Packets</a></li><li><a href="#s29-5"><span class=num>29.5</span> Workflow State</a></li><li><a href="#s29-6"><span class=num>29.6</span> Suggest, Stage, Execute</a></li><li><a href="#s29-7"><span class=num>29.7</span> Automation Levels</a></li><li><a href="#s29-8"><span class=num>29.8</span> Prompting the Copilot</a></li><li><a href="#s29-9"><span class=num>29.9</span> Human Edits Are Signal</a></li><li><a href="#s29-10"><span class=num>29.10</span> Designing for Interruption and Handoff</a></li><li><a href="#s29-11"><span class=num>29.11</span> UI Is Part of Prompt Engineering</a></li><li><a href="#s29-12"><span class=num>29.12</span> Workflow Automation Prompts</a></li><li><a href="#s29-13"><span class=num>29.13</span> Permission Boundaries</a></li><li><a href="#s29-14"><span class=num>29.14</span> Failure Modes</a></li><li><a href="#s29-15"><span class=num>29.15</span> Evaluation for Copilots</a></li><li><a href="#s29-16"><span class=num>29.16</span> When Automation Should Stop</a></li><li><a href="#s29-17"><span class=num>29.17</span> Chapter Checklist</a></li></ol></aside>
+</div>
+</body>
+</html>

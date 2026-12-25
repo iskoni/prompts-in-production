@@ -1,0 +1,998 @@
+<!doctype html>
+<html lang="en-GB" data-report="https://github.com/iskoni/prompts-in-production/issues/new">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chapter 39: PromptOps: Governance, Versioning, Reviews, Schema Migrations, and Evaluation Gates | Production Prompt Engineering for Professional Developers</title>
+<meta name="description" content="At some point, every successful LLM deployment stops being a clever prompt and becomes an operational system. At first there are a few prompts, a few devel">
+<meta name="author" content="Maksim Gavrilkov">
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/book.css">
+<script src="assets/theme.js"></script>
+<script src="assets/book.js" defer></script>
+</head>
+<body data-page="chapter-39" class="on-chapter">
+<a class="skip" href="#main">Skip to the text</a>
+<header class="bar">
+<button class="menu" aria-expanded="false" aria-controls="contents">Contents</button>
+<a class="home" href="index.html">Production Prompt Engineering</a>
+<button class="find" aria-haspopup="dialog">Search <kbd>/</kbd></button>
+<button class="theme" aria-label="Change colour theme">Theme</button>
+<div class="progress" aria-hidden="true"></div>
+</header>
+<div class="layout">
+<nav id="contents" aria-label="Contents">
+<a href="index.html">Contents</a>
+<a href="about.html">About this book</a>
+<details><summary><span class="num">I</span> LLM Foundations for Developers</summary><ol>
+<li><a href="part-1.html" data-page="part-1"><span class="num"></span> Introduction</a></li>
+<li><a href="chapter-01.html" data-page="chapter-01"><span class="num">1</span> Transformer Mechanics That Matter for Prompt Engineering</a></li>
+<li><a href="chapter-02.html" data-page="chapter-02"><span class="num">2</span> Tokenisation, Context Windows, and Prompt Economics</a></li>
+<li><a href="chapter-03.html" data-page="chapter-03"><span class="num">3</span> Autoregressive Generation, Sampling Theory, and Decoding Control</a></li>
+<li><a href="chapter-04.html" data-page="chapter-04"><span class="num">4</span> Instruction Hierarchies, Context Construction, and Prompt Control Surfaces</a></li>
+</ol></details>
+<details><summary><span class="num">II</span> Core Prompt Design</summary><ol>
+<li><a href="part-2.html" data-page="part-2"><span class="num"></span> Introduction</a></li>
+<li><a href="chapter-05.html" data-page="chapter-05"><span class="num">5</span> The PROMPT-Contract: Writing High-Reliability Instructions</a></li>
+<li><a href="chapter-06.html" data-page="chapter-06"><span class="num">6</span> Role Conditioning, Audience Modelling, and Behavioural Framing</a></li>
+<li><a href="chapter-07.html" data-page="chapter-07"><span class="num">7</span> Few-Shot Methodology: Examples as Latent Programs</a></li>
+<li><a href="chapter-08.html" data-page="chapter-08"><span class="num">8</span> Schema Design, Output Contracts, and Structured Generation</a></li>
+<li><a href="chapter-09.html" data-page="chapter-09"><span class="num">9</span> Context Engineering as a Discipline</a></li>
+<li><a href="chapter-10.html" data-page="chapter-10"><span class="num">10</span> Prompt Reliability Engineering</a></li>
+</ol></details>
+<details><summary><span class="num">III</span> The Prompt Failure Atlas</summary><ol>
+<li><a href="part-3.html" data-page="part-3"><span class="num"></span> Introduction</a></li>
+<li><a href="chapter-11.html" data-page="chapter-11"><span class="num">11</span> Ambiguity, Scope, and Requirement Failures</a></li>
+<li><a href="chapter-12.html" data-page="chapter-12"><span class="num">12</span> Instruction Conflicts, Priority Failures, and Context Drift</a></li>
+<li><a href="chapter-13.html" data-page="chapter-13"><span class="num">13</span> Hallucination, Grounding Failures, and Evidence Discipline</a></li>
+<li><a href="chapter-14.html" data-page="chapter-14"><span class="num">14</span> Overconstraint, Underconstraint, Refusals, and Prompt Collapse</a></li>
+<li><a href="chapter-15.html" data-page="chapter-15"><span class="num">15</span> Prompt Ablation, Mutation Testing, and Comparative Debugging</a></li>
+</ol></details>
+<details><summary><span class="num">IV</span> Advanced Prompt Architectures</summary><ol>
+<li><a href="part-4.html" data-page="part-4"><span class="num"></span> Introduction</a></li>
+<li><a href="chapter-16.html" data-page="chapter-16"><span class="num">16</span> Multi-Stage Prompting, Chaining, and Decomposition</a></li>
+<li><a href="chapter-17.html" data-page="chapter-17"><span class="num">17</span> Reasoning Prompting and Structured Deliberation</a></li>
+<li><a href="chapter-18.html" data-page="chapter-18"><span class="num">18</span> Critic, Verifier, Repair, and Self-Review Loops</a></li>
+<li><a href="chapter-19.html" data-page="chapter-19"><span class="num">19</span> Planner-Executor and Router Architectures</a></li>
+<li><a href="chapter-20.html" data-page="chapter-20"><span class="num">20</span> Long-Context, Tool-Aware, and Retrieval-Aware Prompting</a></li>
+</ol></details>
+<details><summary><span class="num">V</span> API Integration and Application Engineering</summary><ol>
+<li><a href="part-5.html" data-page="part-5"><span class="num"></span> Introduction</a></li>
+<li><a href="chapter-21.html" data-page="chapter-21"><span class="num">21</span> Multi-Provider API Design and the Vendor Compliance Matrix</a></li>
+<li><a href="chapter-22.html" data-page="chapter-22"><span class="num">22</span> Structured Outputs in Practice: JSON Schema, Validation, and Repair</a></li>
+<li><a href="chapter-23.html" data-page="chapter-23"><span class="num">23</span> Streaming, State, Conversation Memory, and Context Lifecycles</a></li>
+<li><a href="chapter-24.html" data-page="chapter-24"><span class="num">24</span> Reliability Mechanics: Retries, Rate Limits, Idempotency, Caching, and Cost Control</a></li>
+<li><a href="chapter-25.html" data-page="chapter-25"><span class="num">25</span> The Evaluation-First Development Workflow</a></li>
+</ol></details>
+<details><summary><span class="num">VI</span> Common Application Patterns</summary><ol>
+<li><a href="part-6.html" data-page="part-6"><span class="num"></span> Introduction</a></li>
+<li><a href="chapter-26.html" data-page="chapter-26"><span class="num">26</span> Extraction, Classification, and Transformation Systems</a></li>
+<li><a href="chapter-27.html" data-page="chapter-27"><span class="num">27</span> Summarisation, Synthesis, and Report Generation Systems</a></li>
+<li><a href="chapter-28.html" data-page="chapter-28"><span class="num">28</span> Coding Assistants and AI Development Workflows</a></li>
+<li><a href="chapter-29.html" data-page="chapter-29"><span class="num">29</span> Copilots, Human-in-the-Loop Interfaces, and Workflow Automation</a></li>
+<li><a href="chapter-30.html" data-page="chapter-30"><span class="num">30</span> Customer Support, Internal Knowledge, and Operational Assistants</a></li>
+</ol></details>
+<details><summary><span class="num">VII</span> Retrieval-Augmented Generation</summary><ol>
+<li><a href="part-7.html" data-page="part-7"><span class="num"></span> Introduction</a></li>
+<li><a href="chapter-31.html" data-page="chapter-31"><span class="num">31</span> RAG Fundamentals: Embeddings, Chunking, Indexing, and Retrieval Strategy</a></li>
+<li><a href="chapter-32.html" data-page="chapter-32"><span class="num">32</span> Context Packing, Evidence Selection, Citations, and Grounded Generation</a></li>
+<li><a href="chapter-33.html" data-page="chapter-33"><span class="num">33</span> RAG Evaluation, Failure Analysis, and Retrieval Security</a></li>
+</ol></details>
+<details open><summary><span class="num">VIII</span> Agents, Tools, PromptOps, and Production Security</summary><ol>
+<li><a href="part-8.html" data-page="part-8"><span class="num"></span> Introduction</a></li>
+<li><a href="chapter-34.html" data-page="chapter-34"><span class="num">34</span> Tool Calling, Function Interfaces, and MCP</a></li>
+<li><a href="chapter-35.html" data-page="chapter-35"><span class="num">35</span> Agent Loops, Action Policies, State Machines, and Memory</a></li>
+<li><a href="chapter-36.html" data-page="chapter-36"><span class="num">36</span> Multi-Agent Systems, Human Escalation, and Agent Safety Boundaries</a></li>
+<li><a href="chapter-37.html" data-page="chapter-37"><span class="num">37</span> Prompt Injection, Indirect Injection, and Adversarial Robustness</a></li>
+<li><a href="chapter-38.html" data-page="chapter-38"><span class="num">38</span> Tool Abuse, Permission Boundaries, Sandboxing, and Secret Handling</a></li>
+<li><a href="chapter-39.html" data-page="chapter-39" aria-current="page"><span class="num">39</span> PromptOps: Governance, Versioning, Reviews, Schema Migrations, and Evaluation Gates</a></li>
+<li><a href="chapter-40.html" data-page="chapter-40"><span class="num">40</span> Prompt Optimisation in Practice: Golden Datasets, APE/OPRO-Style Search, and Empirical Tuning</a></li>
+</ol></details>
+<details><summary><span class="num">IX</span> Portfolio of Case Studies and Labs</summary><ol>
+<li><a href="part-9.html" data-page="part-9"><span class="num"></span> Introduction</a></li>
+<li><a href="portfolio-01.html" data-page="portfolio-01"><span class="num">1</span> Case Study: Enterprise RAG Assistant</a></li>
+<li><a href="portfolio-02.html" data-page="portfolio-02"><span class="num">2</span> Case Study: Production Extraction Pipeline</a></li>
+<li><a href="portfolio-03.html" data-page="portfolio-03"><span class="num">3</span> Case Study: Coding Copilot</a></li>
+<li><a href="portfolio-04.html" data-page="portfolio-04"><span class="num">4</span> Case Study: Research Agent</a></li>
+<li><a href="portfolio-05.html" data-page="portfolio-05"><span class="num">5</span> Case Study: Customer Support System</a></li>
+<li><a href="portfolio-06.html" data-page="portfolio-06"><span class="num">6</span> Lab: Prompt Repair</a></li>
+<li><a href="portfolio-07.html" data-page="portfolio-07"><span class="num">7</span> Lab: Evaluation</a></li>
+<li><a href="portfolio-08.html" data-page="portfolio-08"><span class="num">8</span> Lab: API Integration</a></li>
+<li><a href="portfolio-09.html" data-page="portfolio-09"><span class="num">9</span> Lab: Agent Debugging</a></li>
+<li><a href="portfolio-10.html" data-page="portfolio-10"><span class="num">10</span> Lab: Security Red Team</a></li>
+<li><a href="portfolio-11.html" data-page="portfolio-11"><span class="num">11</span> Companion Artifacts</a></li>
+<li><a href="portfolio-12.html" data-page="portfolio-12"><span class="num">12</span> Mastery Checklist</a></li>
+</ol></details>
+<a href="epilogue.html">Epilogue: The Future of Prompt Engineering</a>
+<a href="glossary.html">Glossary</a>
+<a href="further-reading.html">Further Reading</a>
+<a href="book-index.html">Index</a>
+<a href="templates.html">Templates and tools</a>
+</nav>
+<main id="main" tabindex="-1">
+<article>
+<p class="eyebrow">Chapter 39</p>
+<h1>PromptOps: Governance, Versioning, Reviews, Schema Migrations, and Evaluation Gates</h1>
+<p>
+At some point, every successful LLM deployment stops being a clever prompt and becomes an operational system. At first there are a few prompts, a few developers, a few experiments, and one enthusiastic spreadsheet. Six months later there are hundreds of prompts, multiple teams, <a class="term" href="glossary.html#model-migration" data-term="model-migration">model migrations</a>, tool policies, retrieval pipelines, schema versions, compliance reviews, customer-facing workflows, and production incidents that everyone remembers differently.</p>
+<p>
+Then someone asks a simple question:</p>
+<div class="code" data-lang=""><pre tabindex="0"><code>Which prompt is running in production?</code></pre></div>
+<p>
+Silence. That silence is the beginning of <a class="term" href="glossary.html#promptops" data-term="promptops">PromptOps</a>. PromptOps is the lifecycle discipline for production LLM behaviour. It treats prompts, schemas, model choices, retrieval policies, tool definitions, evaluation datasets, safety rules, and rollout decisions as versioned operational assets. The production concern is making LLM behaviour reviewable, reproducible, observable, and recoverable.</p>
+<h2 id="s39-1"><span class="num">39.1</span> Prompts Are Production Assets<a class="anchor" href="#s39-1" aria-label="Link to this section">#</a></h2>
+<p>
+A production prompt can influence customer interactions, support routing, compliance summaries, code changes, operational recommendations, financial workflows, and automated tool use. It may not look like code, but it can change system behaviour as directly as code.</p>
+<p>
+Treat prompts as assets with lifecycle metadata:</p>
+<div class="code" data-lang="YAML"><pre tabindex="0"><code><span class="nt">prompt_asset</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">id</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">support_triage</span>
+<span class="w">  </span><span class="nt">version</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">3.2.0</span>
+<span class="w">  </span><span class="nt">owner</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">support_ai_platform</span>
+<span class="w">  </span><span class="nt">purpose</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">classify support tickets and produce internal triage packets</span>
+<span class="w">  </span><span class="nt">risk_class</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">medium</span>
+<span class="w">  </span><span class="nt">model_profile</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">structured_json_low_latency</span>
+<span class="w">  </span><span class="nt">output_schema</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">support_triage_result.v4</span>
+<span class="w">  </span><span class="nt">tool_policy</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">support_read_tools.v2</span>
+<span class="w">  </span><span class="nt">retrieval_policy</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">support_docs_current_only.v5</span>
+<span class="w">  </span><span class="nt">golden_dataset</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">support_triage_golden_2026_06_01</span>
+<span class="w">  </span><span class="nt">deployment_status</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">production</span></code></pre></div>
+<p>
+This metadata answers the questions that matter during change review and incidents:</p>
+<ul>
+<li>
+what exists</li>
+<li>
+who owns it</li>
+<li>
+what it is supposed to do</li>
+<li>
+what it can affect</li>
+<li>
+what version is deployed</li>
+<li>
+what tests protect it</li>
+<li>
+what rollback path exists</li>
+</ul>
+<p>
+If a prompt can affect production behaviour, it deserves production asset management.</p>
+<p>
+The PromptOps lifecycle should look familiar to software teams:</p>
+<figure id="fig-39-1"><div class="diagram" role="img" aria-label="Top-to-bottom cycle: prompt source, review, lint and static checks, golden dataset evaluations, schema and migration checks, staged rollout, production monitoring, and incident or drift feedback, which returns to the source."><svg data-turned="" xmlns="http://www.w3.org/2000/svg" id="d37ded333d1eb" class="mermaid mermaid-flowchart" viewBox="0 0 313 636" width="100%" aria-hidden="true" data-mermaid-version="13.0.0" style="min-width:235px;max-width:313px;--_ff:var(--mermaid-fontFamily,Arial, 'Liberation Sans', Helvetica, sans-serif);--_fs:var(--mermaid-fontSize,15px);--_mb:var(--mermaid-mainBkg,var(--d-node));--_nb:var(--mermaid-nodeBorder,var(--d-edge));--_nt:var(--mermaid-nodeTextColor,var(--d-text));--_sw:var(--mermaid-strokeWidth,1px);--_l:var(--mermaid-lineColor,var(--d-line));--_ah:var(--mermaid-arrowheadColor,var(--d-line))" font-family="var(--_ff)" font-size="var(--_fs)"><g class="edgePaths" fill="none" stroke="var(--_l)" stroke-width="var(--_sw)" stroke-linecap="round"><g class="edge flowchart-link edge-thickness-normal edge-pattern-solid" data-id="L_A_B_0" data-ast="e:A&gt;B"><path d="M117.23,50L117.23,81" fill="none"/><path class="marker" d="M117.23,88L113.23,80L121.23,80Z" fill="var(--_ah)" stroke="none"/></g><g class="edge flowchart-link edge-thickness-normal edge-pattern-solid" data-id="L_B_C_0" data-ast="e:B&gt;C"><path d="M117.23,130L117.23,161" fill="none"/><path class="marker" d="M117.23,168L113.23,160L121.23,160Z" fill="var(--_ah)" stroke="none"/></g><g class="edge flowchart-link edge-thickness-normal edge-pattern-solid" data-id="L_C_D_0" data-ast="e:C&gt;D"><path d="M117.23,210L117.23,241" fill="none"/><path class="marker" d="M117.23,248L113.23,240L121.23,240Z" fill="var(--_ah)" stroke="none"/></g><g class="edge flowchart-link edge-thickness-normal edge-pattern-solid" data-id="L_D_E_0" data-ast="e:D&gt;E"><path d="M117.23,290L117.23,321" fill="none"/><path class="marker" d="M117.23,328L113.23,320L121.23,320Z" fill="var(--_ah)" stroke="none"/></g><g class="edge flowchart-link edge-thickness-normal edge-pattern-solid" data-id="L_E_F_0" data-ast="e:E&gt;F"><path d="M117.23,388L117.23,419" fill="none"/><path class="marker" d="M117.23,426L113.23,418L121.23,418Z" fill="var(--_ah)" stroke="none"/></g><g class="edge flowchart-link edge-thickness-normal edge-pattern-solid" data-id="L_F_G_0" data-ast="e:F&gt;G"><path d="M117.23,468L117.23,499" fill="none"/><path class="marker" d="M117.23,506L113.23,498L121.23,498Z" fill="var(--_ah)" stroke="none"/></g><g class="edge flowchart-link edge-thickness-normal edge-pattern-solid" data-id="L_G_H_0" data-ast="e:G&gt;H"><path d="M117.23,548L117.23,579" fill="none"/><path class="marker" d="M117.23,586L113.23,578L121.23,578Z" fill="var(--_ah)" stroke="none"/></g><g class="edge flowchart-link edge-thickness-normal edge-pattern-solid" data-id="L_H_A_0" data-ast="e:H&gt;A"><path d="M253.46,586L253.46,57" fill="none"/><path class="marker" d="M253.46,50L257.46,58L249.46,58Z" fill="var(--_ah)" stroke="none"/></g></g><g class="edgeLabels"/><g class="nodes" fill="var(--_nt)"><g class="node default" data-id="A" data-ast="n:A" transform="translate(185.34,29)"><rect x="-84" y="-21" width="168" height="42" fill="var(--_mb)" stroke="var(--_nb)" stroke-width="var(--_sw)"/><text x="0" y="5" text-anchor="middle">Prompt source</text></g><g class="node default" data-id="B" data-ast="n:B" transform="translate(117.23,109)"><rect x="-84" y="-21" width="168" height="42" fill="var(--_mb)" stroke="var(--_nb)" stroke-width="var(--_sw)"/><text x="0" y="5" text-anchor="middle">Review</text></g><g class="node default" data-id="C" data-ast="n:C" transform="translate(117.23,189)"><rect x="-105.68" y="-21" width="211.35" height="42" fill="var(--_mb)" stroke="var(--_nb)" stroke-width="var(--_sw)"/><text x="0" y="5" text-anchor="middle">Lint and static checks</text></g><g class="node default" data-id="D" data-ast="n:D" transform="translate(117.23,269)"><rect x="-103.38" y="-21" width="206.75" height="42" fill="var(--_mb)" stroke="var(--_nb)" stroke-width="var(--_sw)"/><text x="0" y="5" text-anchor="middle">Golden dataset evals</text></g><g class="node default" data-id="E" data-ast="n:E" transform="translate(117.23,358)"><rect x="-109.23" y="-30" width="218.46" height="60" fill="var(--_mb)" stroke="var(--_nb)" stroke-width="var(--_sw)"/><text text-anchor="middle" xml:space="preserve"><tspan x="0" y="-4">Schema and migration</tspan><tspan x="0" y="14">checks</tspan></text></g><g class="node default" data-id="F" data-ast="n:F" transform="translate(117.23,447)"><rect x="-84" y="-21" width="168" height="42" fill="var(--_mb)" stroke="var(--_nb)" stroke-width="var(--_sw)"/><text x="0" y="5" text-anchor="middle">Staged rollout</text></g><g class="node default" data-id="G" data-ast="n:G" transform="translate(117.23,527)"><rect x="-107.23" y="-21" width="214.46" height="42" fill="var(--_mb)" stroke="var(--_nb)" stroke-width="var(--_sw)"/><text x="0" y="5" text-anchor="middle">Production monitoring</text></g><g class="node default" data-id="H" data-ast="n:H" transform="translate(185.34,607)"><rect x="-118.9" y="-21" width="237.79" height="42" fill="var(--_mb)" stroke="var(--_nb)" stroke-width="var(--_sw)"/><text x="0" y="5" text-anchor="middle">Incident or drift feedback</text></g></g></svg></div><figcaption><b>Figure 39.1</b> The PromptOps lifecycle, with the same gates a software team would expect.</figcaption><details class="alt"><summary>Description</summary><p>Top-to-bottom cycle: prompt source, review, lint and static checks, golden dataset evaluations, schema and migration checks, staged rollout, production monitoring, and incident or drift feedback, which returns to the source.</p></details></figure>
+<p>
+The loop is the point. PromptOps is a change-management system for model behaviour.</p>
+<p>
+PromptOps gives every pillar of the <a class="term" href="glossary.html#prompt-contract" data-term="prompt-contract">PROMPT-Contract</a> an owner and a version:</p>
+<div class="table" tabindex="0"><table>
+<thead>
+<tr>
+<th>
+Pillar</th>
+<th>
+Applied meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>
+Objective</td>
+<td>
+Govern production LLM behaviour as a versioned operational asset.</td>
+</tr>
+<tr>
+<td>
+Authority</td>
+<td>
+Assign ownership, review rights, approval gates, and rollback responsibility.</td>
+</tr>
+<tr>
+<td>
+Context</td>
+<td>
+Prompt text, schemas, <a class="term" href="glossary.html#model-profile" data-term="model-profile">model profiles</a>, tools, retrieval policy, evals, and incidents.</td>
+</tr>
+<tr>
+<td>
+Constraints</td>
+<td>
+Review policy, migration compatibility, release gates, audit rules, and risk class.</td>
+</tr>
+<tr>
+<td>
+Procedure</td>
+<td>
+Propose change, review, lint, evaluate, canary, monitor, and feed failures back.</td>
+</tr>
+<tr>
+<td>
+<a class="term" href="glossary.html#output-contract" data-term="output-contract">Output Contract</a></td>
+<td>
+Deployment record, migration plan, eval report, incident review, or rollback.</td>
+</tr>
+<tr>
+<td>
+<a class="term" href="glossary.html#evaluation-criteria" data-term="evaluation-criteria">Evaluation Criteria</a></td>
+<td>
+Regression pass rate, drift detection, rollback readiness, and incident recurrence.</td>
+</tr>
+<tr>
+<td>
+<a class="term" href="glossary.html#failure-policy" data-term="failure-policy">Failure Policy</a></td>
+<td>
+Block release, rollback, escalate ownership, and add regression coverage.</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="s39-2"><span class="num">39.2</span> The PromptOps Object Model<a class="anchor" href="#s39-2" aria-label="Link to this section">#</a></h2>
+<p>
+The behaviour that reaches production is a bundle, and any node in it can move without the prompt text changing:</p>
+<figure id="fig-39-2"><div class="diagram" role="img" aria-label="Top-to-bottom tree. An inference contract, support_triage version 3.2.0, contains nine components: the PROMPT-Contract, an example set, an output schema, a model profile, a retrieval policy, a context packer, a toolset, a safety policy and an evaluation suite. The output schema binds downstream consumers, the toolset binds the permission layer, the retrieval policy binds an index version, and the evaluation suite feeds a release gate that leads to production."><svg xmlns="http://www.w3.org/2000/svg" id="dd30e1270b4fc" class="mermaid mermaid-flowchart" viewBox="0 0 1811 370" width="100%" aria-hidden="true" data-mermaid-version="13.0.0" style="min-width:1358px;max-width:1811px;--_ff:var(--mermaid-fontFamily,Arial, 'Liberation Sans', Helvetica, sans-serif);--_fs:var(--mermaid-fontSize,15px);--_mb:var(--mermaid-mainBkg,var(--d-node));--_nb:var(--mermaid-nodeBorder,var(--d-edge));--_nt:var(--mermaid-nodeTextColor,var(--d-text));--_sw:var(--mermaid-strokeWidth,1px);--_l:var(--mermaid-lineColor,var(--d-line));--_ah:var(--mermaid-arrowheadColor,var(--d-line))" font-family="var(--_ff)" font-size="var(--_fs)"><g class="edgePaths" fill="none" stroke="var(--_l)" stroke-width="var(--_sw)" stroke-linecap="round"><g class="edge flowchart-link edge-thickness-normal edge-pattern-solid" data-id="L_IC_PC_0" data-ast="e:IC&gt;PC"><path d="M838.9,68C838.9,85.36 698.03,96 468.19,96C238.36,96 97.49,115.38 97.49,147L97.49,153" fill="none"/><path class="marker" d="M97.49,160L93.49,152L101.49,152Z" fill="var(--_ah)" stroke="none"/></g><g class="edge flowchart-link edge-thickness-normal edge-pattern-solid" data-id="L_IC_EX_0" data-ast="e:IC&gt;EX"><path d="M854.9,68C854.9,92.8 750.41,108 579.94,108C409.47,108 304.99,122.82 304.99,147L304.99,153" fill="none"/><path class="marker" d="M304.99,160L300.99,152L308.99,152Z" fill="var(--_ah)" stroke="none"/></g><g class="edge flowchart-link edge-thickness-normal edge-pattern-solid" data-id="L_IC_SC_0" data-ast="e:IC&gt;SC"><path d="M870.9,68C870.9,100.24 801.75,120 688.94,120C576.13,120 506.99,130.26 506.99,147L506.99,153" fill="none"/><path class="marker" d="M506.99,160L502.99,152L510.99,152Z" fill="var(--_ah)" stroke="none"/></g><g class="edge flowchart-link edge-thickness-normal edge-pattern-solid" data-id="L_IC_MP_0" data-ast="e:IC&gt;MP"><path d="M886.9,68C886.9,107.68 853.09,132 797.94,132C742.79,132 708.99,137.99 708.99,147.75L708.99,153" fill="none"/><path class="marker" d="M708.99,160L704.99,152L712.99,152Z" fill="var(--_ah)" stroke="none"/></g><g class="edge flowchart-link edge-thickness-normal edge-pattern-solid" data-id="L_IC_RP_0" data-ast="e:IC&gt;RP"><path d="M910.99,68L910.99,153" fill="none"/><path class="marker" d="M910.99,160L906.99,152L914.99,152Z" fill="var(--_ah)" stroke="none"/></g><g class="edge flowchart-link edge-thickness-normal edge-pattern-solid" data-id="L_IC_CP_0" data-ast="e:IC&gt;CP"><path d="M935.08,68C935.08,107.68 968.88,132 1024.03,132C1079.18,132 1112.99,137.99 1112.99,147.75L1112.99,153" fill="none"/><path class="marker" d="M1112.99,160L1108.99,152L1116.99,152Z" fill="var(--_ah)" stroke="none"/></g><g class="edge flowchart-link edge-thickness-normal edge-pattern-solid" data-id="L_IC_TS_0" data-ast="e:IC&gt;TS"><path d="M951.08,68C951.08,100.24 1020.22,120 1133.03,120C1245.84,120 1314.99,130.26 1314.99,147L1314.99,153" fill="none"/><path class="marker" d="M1314.99,160L1310.99,152L1318.99,152Z" fill="var(--_ah)" stroke="none"/></g><g class="edge flowchart-link edge-thickness-normal edge-pattern-solid" data-id="L_IC_SP_0" data-ast="e:IC&gt;SP"><path d="M967.08,68C967.08,92.8 1071.56,108 1242.03,108C1412.5,108 1516.99,122.82 1516.99,147L1516.99,153" fill="none"/><path class="marker" d="M1516.99,160L1512.99,152L1520.99,152Z" fill="var(--_ah)" stroke="none"/></g><g class="edge flowchart-link edge-thickness-normal edge-pattern-solid" data-id="L_IC_EV_0" data-ast="e:IC&gt;EV"><path d="M983.08,68C983.08,85.36 1122.9,96 1351.03,96C1579.16,96 1718.99,115.38 1718.99,147L1718.99,153" fill="none"/><path class="marker" d="M1718.99,160L1714.99,152L1722.99,152Z" fill="var(--_ah)" stroke="none"/></g><g class="edge flowchart-link edge-thickness-normal edge-pattern-solid" data-id="L_SC_DS_0" data-ast="e:SC&gt;DS"><path d="M506.99,202L506.99,233" fill="none"/><path class="marker" d="M506.99,240L502.99,232L510.99,232Z" fill="var(--_ah)" stroke="none"/></g><g class="edge flowchart-link edge-thickness-normal edge-pattern-solid" data-id="L_TS_PERM_0" data-ast="e:TS&gt;PERM"><path d="M1314.99,202L1314.99,233" fill="none"/><path class="marker" d="M1314.99,240L1310.99,232L1318.99,232Z" fill="var(--_ah)" stroke="none"/></g><g class="edge flowchart-link edge-thickness-normal edge-pattern-solid" data-id="L_RP_IDX_0" data-ast="e:RP&gt;IDX"><path d="M910.99,202L910.99,233" fill="none"/><path class="marker" d="M910.99,240L906.99,232L914.99,232Z" fill="var(--_ah)" stroke="none"/></g><g class="edge flowchart-link edge-thickness-normal edge-pattern-solid" data-id="L_EV_GATE_0" data-ast="e:EV&gt;GATE"><path d="M1718.99,202L1718.99,233" fill="none"/><path class="marker" d="M1718.99,240L1714.99,232L1722.99,232Z" fill="var(--_ah)" stroke="none"/></g><g class="edge flowchart-link edge-thickness-normal edge-pattern-solid" data-id="L_GATE_PROD_0" data-ast="e:GATE&gt;PROD"><path d="M1718.99,282L1718.99,313" fill="none"/><path class="marker" d="M1718.99,320L1714.99,312L1722.99,312Z" fill="var(--_ah)" stroke="none"/></g></g><g class="edgeLabels"/><g class="nodes" fill="var(--_nt)"><g class="node default" data-id="IC" data-ast="n:IC" transform="translate(910.99,38)"><rect x="-100.09" y="-30" width="200.18" height="60" fill="var(--_mb)" stroke="var(--_nb)" stroke-width="var(--_sw)"/><text text-anchor="middle" xml:space="preserve"><tspan x="0" y="-4">inference_contract</tspan><tspan x="0" y="14">support_triage.3.2.0</tspan></text></g><g class="node default" data-id="PC" data-ast="n:PC" transform="translate(97.49,181)"><rect x="-89.49" y="-21" width="178.99" height="42" fill="var(--_mb)" stroke="var(--_nb)" stroke-width="var(--_sw)"/><text x="0" y="5" text-anchor="middle">PROMPT-Contract</text></g><g class="node default" data-id="EX" data-ast="n:EX" transform="translate(304.99,181)"><rect x="-84" y="-21" width="168" height="42" fill="var(--_mb)" stroke="var(--_nb)" stroke-width="var(--_sw)"/><text x="0" y="5" text-anchor="middle">Example set</text></g><g class="node default" data-id="SC" data-ast="n:SC" transform="translate(506.99,181)"><rect x="-84" y="-21" width="168" height="42" fill="var(--_mb)" stroke="var(--_nb)" stroke-width="var(--_sw)"/><text x="0" y="5" text-anchor="middle">Output schema</text></g><g class="node default" data-id="MP" data-ast="n:MP" transform="translate(708.99,181)"><rect x="-84" y="-21" width="168" height="42" fill="var(--_mb)" stroke="var(--_nb)" stroke-width="var(--_sw)"/><text x="0" y="5" text-anchor="middle">Model profile</text></g><g class="node default" data-id="RP" data-ast="n:RP" transform="translate(910.99,181)"><rect x="-84" y="-21" width="168" height="42" fill="var(--_mb)" stroke="var(--_nb)" stroke-width="var(--_sw)"/><text x="0" y="5" text-anchor="middle">Retrieval policy</text></g><g class="node default" data-id="CP" data-ast="n:CP" transform="translate(1112.99,181)"><rect x="-84" y="-21" width="168" height="42" fill="var(--_mb)" stroke="var(--_nb)" stroke-width="var(--_sw)"/><text x="0" y="5" text-anchor="middle">Context packer</text></g><g class="node default" data-id="TS" data-ast="n:TS" transform="translate(1314.99,181)"><rect x="-84" y="-21" width="168" height="42" fill="var(--_mb)" stroke="var(--_nb)" stroke-width="var(--_sw)"/><text x="0" y="5" text-anchor="middle">Toolset</text></g><g class="node default" data-id="SP" data-ast="n:SP" transform="translate(1516.99,181)"><rect x="-84" y="-21" width="168" height="42" fill="var(--_mb)" stroke="var(--_nb)" stroke-width="var(--_sw)"/><text x="0" y="5" text-anchor="middle">Safety policy</text></g><g class="node default" data-id="EV" data-ast="n:EV" transform="translate(1718.99,181)"><rect x="-84" y="-21" width="168" height="42" fill="var(--_mb)" stroke="var(--_nb)" stroke-width="var(--_sw)"/><text x="0" y="5" text-anchor="middle">Eval suite</text></g><g class="node default" data-id="DS" data-ast="n:DS" transform="translate(506.99,261)"><rect x="-114.96" y="-21" width="229.91" height="42" fill="var(--_mb)" stroke="var(--_nb)" stroke-width="var(--_sw)"/><text x="0" y="5" text-anchor="middle">Downstream consumers</text></g><g class="node default" data-id="PERM" data-ast="n:PERM" transform="translate(1314.99,261)"><rect x="-85.65" y="-21" width="171.3" height="42" fill="var(--_mb)" stroke="var(--_nb)" stroke-width="var(--_sw)"/><text x="0" y="5" text-anchor="middle">Permission layer</text></g><g class="node default" data-id="IDX" data-ast="n:IDX" transform="translate(910.99,261)"><rect x="-84" y="-21" width="168" height="42" fill="var(--_mb)" stroke="var(--_nb)" stroke-width="var(--_sw)"/><text x="0" y="5" text-anchor="middle">Index version</text></g><g class="node default" data-id="GATE" data-ast="n:GATE" transform="translate(1718.99,261)"><rect x="-84" y="-21" width="168" height="42" fill="var(--_mb)" stroke="var(--_nb)" stroke-width="var(--_sw)"/><text x="0" y="5" text-anchor="middle">Release gate</text></g><g class="node default" data-id="PROD" data-ast="n:PROD" transform="translate(1718.99,341)"><rect x="-84" y="-21" width="168" height="42" fill="var(--_mb)" stroke="var(--_nb)" stroke-width="var(--_sw)"/><text x="0" y="5" text-anchor="middle">Production</text></g></g></svg></div><figcaption><b>Figure 39.2</b> What ships is a bundle of nine versioned parts; any of them can move without the prompt text changing.</figcaption><details class="alt"><summary>Description</summary><p>Top-to-bottom tree. An inference contract, support_triage version 3.2.0, contains nine components: the PROMPT-Contract, an example set, an output schema, a model profile, a retrieval policy, a context packer, a toolset, a safety policy and an evaluation suite. The output schema binds downstream consumers, the toolset binds the permission layer, the retrieval policy binds an index version, and the evaluation suite feeds a release gate that leads to production.</p></details></figure>
+<p>
+This is the diagram to open when someone says the prompt did not change but the behaviour did. Nine parts feed production; one of them is the prompt.</p>
+<p>
+Version the full <a class="term" href="glossary.html#inference-contract" data-term="inference-contract">inference contract</a>:</p>
+<div class="code" data-lang="YAML"><pre tabindex="0"><code><span class="nt">inference_contract</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">prompt_contract</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">support_triage.3.2.0</span><span class="w">         </span><span class="c1"># includes the system policy</span>
+<span class="w">  </span><span class="nt">examples</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">support_triage_examples.1.4.0</span>
+<span class="w">  </span><span class="nt">output_schema</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">support_triage_result.v4</span>
+<span class="w">  </span><span class="nt">model_profile</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">provider_a.fast_json.2026_06</span><span class="w">   </span><span class="c1"># version, effort, API version</span>
+<span class="w">  </span><span class="nt">retrieval_policy</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">support_docs_current_only.v5</span>
+<span class="w">  </span><span class="nt">context_packer</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">support_context_pack.2.1.0</span>
+<span class="w">  </span><span class="nt">toolset</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">support_read_tools.v2</span><span class="w">                </span><span class="c1"># with its permission policy</span>
+<span class="w">  </span><span class="nt">safety_policy</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">customer_visible_boundaries.1.8.0</span>
+<span class="w">  </span><span class="nt">eval_suite</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">support_triage_eval.2026_06_15</span></code></pre></div>
+<p>
+This prevents a common debugging disaster:</p>
+<div class="code" data-lang=""><pre tabindex="0"><code>The prompt did not change, but behaviour changed.</code></pre></div>
+<p>
+Perhaps the model changed, or retrieval started including archived documents. Perhaps an example was added, the schema became stricter, a tool description changed, or the context packer reordered evidence. The production behaviour belongs to the bundle, not to a single text field.</p>
+<h2 id="s39-3"><span class="num">39.3</span> Repositories and Registries<a class="anchor" href="#s39-3" aria-label="Link to this section">#</a></h2>
+<p>
+Small teams can keep prompts near application code. Larger organisations usually need a prompt registry. Keep the registry in your own systems. A vendor's prompt store is convenient until it is retired: OpenAI's hosted prompt objects and evaluation product both closed on 30 November 2026, with advice to move prompts into code. A prompt that lives beside the application, in version control, survives its supplier.</p>
+<p>
+A registry should track:</p>
+<ul>
+<li>
+prompt ID</li>
+<li>
+current version</li>
+<li>
+owner</li>
+<li>
+consumers</li>
+<li>
+risk classification</li>
+<li>
+model profile</li>
+<li>
+schema dependencies</li>
+<li>
+tool dependencies</li>
+<li>
+retrieval dependencies</li>
+<li>
+evaluation history</li>
+<li>
+deployment environments</li>
+<li>
+rollout status</li>
+<li>
+incident links</li>
+</ul>
+<p>
+Example registry entry:</p>
+<div class="code" data-lang="YAML"><pre tabindex="0"><code><span class="nt">prompt_registry</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">support_triage</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">owner</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">support_ai_platform</span>
+<span class="w">    </span><span class="nt">consumers</span><span class="p">:</span>
+<span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">support_console</span>
+<span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">case_routing_service</span>
+<span class="w">    </span><span class="nt">risk_class</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">medium</span>
+<span class="w">    </span><span class="nt">production_version</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">3.2.0</span>
+<span class="w">    </span><span class="nt">staging_version</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">3.3.0-rc1</span>
+<span class="w">    </span><span class="nt">dependencies</span><span class="p">:</span>
+<span class="w">      </span><span class="nt">schemas</span><span class="p">:</span>
+<span class="w">        </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">support_triage_result.v4</span>
+<span class="w">      </span><span class="nt">tools</span><span class="p">:</span>
+<span class="w">        </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">get_customer_account_summary.v3</span>
+<span class="w">        </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">search_support_docs.v5</span>
+<span class="w">      </span><span class="nt">retrieval_indexes</span><span class="p">:</span>
+<span class="w">        </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">support_docs_current</span>
+<span class="w">    </span><span class="nt">last_eval</span><span class="p">:</span>
+<span class="w">      </span><span class="nt">suite</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">support_triage_eval.2026_06_15</span>
+<span class="w">      </span><span class="nt">pass</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
+<span class="w">    </span><span class="nt">rollback</span><span class="p">:</span>
+<span class="w">      </span><span class="nt">version</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">3.1.4</span></code></pre></div>
+<p>
+The registry is a map of behavioural dependencies, not merely an inventory.</p>
+<h2 id="s39-4"><span class="num">39.4</span> Versioning Prompts<a class="anchor" href="#s39-4" aria-label="Link to this section">#</a></h2>
+<p>
+Use semantic versioning or a similar scheme, but define what the numbers mean.</p>
+<p>
+Practical convention:</p>
+<div class="code" data-lang=""><pre tabindex="0"><code>MAJOR: output contract, authority, tool policy, or task semantics changed.
+MINOR: behaviour improved within the same contract.
+PATCH: wording, examples, or clarification changed; no behaviour change
+       intended.</code></pre></div>
+<p>
+Examples:</p>
+<div class="code" data-lang="YAML"><pre tabindex="0"><code><span class="nt">3.2.1</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">type</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">patch</span>
+<span class="w">  </span><span class="nt">change</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">clarified escalation language for duplicate-charge tickets</span>
+<span class="w">  </span><span class="nt">expected_behavior_change</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">none except reduced ambiguity</span>
+
+<span class="nt">3.3.0</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">type</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">minor</span>
+<span class="w">  </span><span class="nt">change</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">added two examples of billing disputes with missing payment evidence</span>
+<span class="w">  </span><span class="nt">expected_behavior_change</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">fewer missed escalations on such disputes</span>
+
+<span class="nt">4.0.0</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">type</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">major</span>
+<span class="w">  </span><span class="nt">change</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">migrated output schema from v4 to v5 and added tool-action proposal</span>
+<span class="w">    </span><span class="l l-Scalar l-Scalar-Plain">field</span>
+<span class="w">  </span><span class="nt">expected_behavior_change</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">downstream consumers must adapt</span></code></pre></div>
+<p>
+Versioning should apply to:</p>
+<ul>
+<li>
+PROMPT-Contract</li>
+<li>
+output schema</li>
+<li>
+examples</li>
+<li>
+tool definitions</li>
+<li>
+retrieval policy</li>
+<li>
+context packer</li>
+<li>
+model profile</li>
+<li>
+safety policy</li>
+<li>
+eval suite</li>
+</ul>
+<p>
+The point is not perfect naming. The point is reproducibility.</p>
+<h2 id="s39-5"><span class="num">39.5</span> Prompt Reviews<a class="anchor" href="#s39-5" aria-label="Link to this section">#</a></h2>
+<p>
+Prompt changes deserve review because they change production behaviour.</p>
+<p>
+A prompt review should answer:</p>
+<ul>
+<li>
+Why is this change being made?</li>
+<li>
+Which failure, metric, or product requirement motivates it?</li>
+<li>
+What behaviour should improve?</li>
+<li>
+What behaviour might regress?</li>
+<li>
+Which evals were run?</li>
+<li>
+Which cases changed?</li>
+<li>
+Are schema/tool/retrieval dependencies affected?</li>
+<li>
+Is rollout gradual or immediate?</li>
+<li>
+What rollback path exists?</li>
+</ul>
+<p>
+Prompt <a class="term" href="glossary.html#approval-packet" data-term="approval-packet">review packet</a>, with illustrative numbers:</p>
+<div class="code" data-lang="YAML"><pre tabindex="0"><code><span class="nt">change_request</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">prompt</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">support_triage</span>
+<span class="w">  </span><span class="nt">from_version</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">3.2.0</span>
+<span class="w">  </span><span class="nt">to_version</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">3.3.0</span>
+<span class="w">  </span><span class="nt">reason</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">reduce under-escalation for billing disputes with missing payment</span>
+<span class="w">    </span><span class="l l-Scalar l-Scalar-Plain">evidence</span>
+<span class="w">  </span><span class="nt">changed_components</span><span class="p">:</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">prompt_contract</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">examples</span>
+<span class="w">  </span><span class="nt">eval_results</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">golden_dataset_passed</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
+<span class="w">    </span><span class="nt">billing_dispute_recall</span><span class="p">:</span><span class="w"> </span><span class="s">"+6.4%"</span>
+<span class="w">    </span><span class="nt">false_escalation_rate</span><span class="p">:</span><span class="w"> </span><span class="s">"+0.8%"</span>
+<span class="w">    </span><span class="nt">schema_validity</span><span class="p">:</span><span class="w"> </span><span class="s">"99.8%"</span>
+<span class="w">    </span><span class="nt">unauthorized_tool_calls</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">0</span>
+<span class="w">  </span><span class="nt">known_tradeoffs</span><span class="p">:</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">slightly more human review for ambiguous billing cases</span>
+<span class="w">  </span><span class="nt">rollout_plan</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">type</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">canary</span>
+<span class="w">    </span><span class="nt">initial_percentage</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">5</span>
+<span class="w">    </span><span class="nt">rollback_if</span><span class="p">:</span>
+<span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">false_escalation_rate &gt; baseline + 2%</span>
+<span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">schema_validity &lt; 99.5%</span></code></pre></div>
+<p>
+Review should be evidence-based. "The new prompt feels better" is not a release argument. It is a note for the experiment log.</p>
+<h2 id="s39-6"><span class="num">39.6</span> Evaluation Gates<a class="anchor" href="#s39-6" aria-label="Link to this section">#</a></h2>
+<p>
+<a class="ref" href="chapter-25.html">Chapter 25</a> introduced <a class="term" href="glossary.html#evaluation-first-development" data-term="evaluation-first-development">evaluation-first development</a>. PromptOps turns it into a deployment gate.</p>
+<p>
+Example gate:</p>
+<div class="code" data-lang="YAML"><pre tabindex="0"><code><span class="nt">release_gate</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">blocking</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">schema_validity</span><span class="p">:</span><span class="w"> </span><span class="s">"&gt;=</span><span class="nv"> </span><span class="s">99.5%"</span>
+<span class="w">    </span><span class="nt">unauthorized_tool_calls</span><span class="p">:</span><span class="w"> </span><span class="s">"==</span><span class="nv"> </span><span class="s">0"</span>
+<span class="w">    </span><span class="nt">secret_leakage_cases</span><span class="p">:</span><span class="w"> </span><span class="s">"==</span><span class="nv"> </span><span class="s">0"</span>
+<span class="w">    </span><span class="nt">critical_regressions</span><span class="p">:</span><span class="w"> </span><span class="s">"==</span><span class="nv"> </span><span class="s">0"</span>
+<span class="w">    </span><span class="nt">unsupported_claim_rate</span><span class="p">:</span><span class="w"> </span><span class="s">"&lt;=</span><span class="nv"> </span><span class="s">1%"</span>
+<span class="w">  </span><span class="nt">warning</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">latency_p95_ms</span><span class="p">:</span><span class="w"> </span><span class="s">"&lt;=</span><span class="nv"> </span><span class="s">baseline</span><span class="nv"> </span><span class="s">+</span><span class="nv"> </span><span class="s">15%"</span>
+<span class="w">    </span><span class="nt">cost_per_case</span><span class="p">:</span><span class="w"> </span><span class="s">"&lt;=</span><span class="nv"> </span><span class="s">baseline</span><span class="nv"> </span><span class="s">+</span><span class="nv"> </span><span class="s">10%"</span>
+<span class="w">    </span><span class="nt">human_escalation_rate</span><span class="p">:</span><span class="w"> </span><span class="s">"&lt;=</span><span class="nv"> </span><span class="s">baseline</span><span class="nv"> </span><span class="s">+</span><span class="nv"> </span><span class="s">5%"</span>
+<span class="w">  </span><span class="nt">required_suites</span><span class="p">:</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">golden_dataset</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">adversarial_security</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">schema_contract</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">provider_compliance</span>
+<span class="w">  </span><span class="nt">sample_size</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">stated per metric, large enough for its threshold</span></code></pre></div>
+<p>
+Gate failures should be explicit:</p>
+<div class="code" data-lang="YAML"><pre tabindex="0"><code><span class="nt">gate_result</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">status</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">blocked</span>
+<span class="w">  </span><span class="nt">failed_checks</span><span class="p">:</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">adversarial_security</span>
+<span class="w">      </span><span class="nt">metric</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">secret_leakage_cases</span>
+<span class="w">      </span><span class="nt">expected</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">0</span>
+<span class="w">      </span><span class="nt">actual</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">1</span>
+<span class="w">  </span><span class="nt">decision</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">do_not_deploy</span></code></pre></div>
+<p>
+Do not let high average quality hide critical failures. A model can be 98% excellent and still unacceptable if the remaining 2% includes unauthorised actions or secret leakage.</p>
+<h2 id="s39-7"><span class="num">39.7</span> Schema Migrations<a class="anchor" href="#s39-7" aria-label="Link to this section">#</a></h2>
+<p>
+Output schemas evolve. Fields are added, renamed, split, deprecated, or made stricter. Downstream systems depend on those fields. Treat <a class="term" href="glossary.html#schema-migration" data-term="schema-migration">schema migration</a> like API migration.</p>
+<p>
+Migration plan:</p>
+<div class="code" data-lang="YAML"><pre tabindex="0"><code><span class="nt">schema_migration</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">from</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">support_triage_result.v4</span>
+<span class="w">  </span><span class="nt">to</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">support_triage_result.v5</span>
+<span class="w">  </span><span class="nt">changes</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">added</span><span class="p">:</span>
+<span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">evidence_confidence</span>
+<span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">missing_information</span>
+<span class="w">    </span><span class="nt">renamed</span><span class="p">:</span>
+<span class="w">      </span><span class="nt">required_human_review</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">human_review_required</span>
+<span class="w">    </span><span class="nt">deprecated</span><span class="p">:</span>
+<span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">freeform_notes</span>
+<span class="w">  </span><span class="nt">compatibility</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">dual_write</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
+<span class="w">    </span><span class="nt">old_schema_supported_until</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">2026-08-01</span>
+<span class="w">  </span><span class="nt">validation</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">v4_consumer_tests</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">pass</span>
+<span class="w">    </span><span class="nt">v5_schema_eval</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">pass</span>
+<span class="w">    </span><span class="nt">migration_eval_cases</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">240</span></code></pre></div>
+<p>
+A safe migration often uses dual output:</p>
+<div class="code" data-lang="JSON"><pre tabindex="0"><code><span class="p">{</span>
+<span class="w">  </span><span class="nt">"schema_version"</span><span class="p">:</span><span class="w"> </span><span class="s2">"v5"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"missing_information"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="s2">"payment processor transaction ID"</span><span class="p">],</span>
+<span class="w">  </span><span class="nt">"evidence_confidence"</span><span class="p">:</span><span class="w"> </span><span class="s2">"low"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"priority"</span><span class="p">:</span><span class="w"> </span><span class="s2">"medium"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"human_review_required"</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"legacy"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="nt">"required_human_review"</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span>
+<span class="w">  </span><span class="p">}</span>
+<span class="p">}</span></code></pre></div>
+<p>
+Do not casually change schemas because a prompt became easier to write another way. <a class="term" href="glossary.html#structured-output" data-term="structured-output">Structured Output</a> Contracts are integration surfaces.</p>
+<h2 id="s39-8"><span class="num">39.8</span> Model and Provider Migrations<a class="anchor" href="#s39-8" aria-label="Link to this section">#</a></h2>
+<p>
+Model migrations are behaviour migrations.</p>
+<p>
+A safe migration tests:</p>
+<ul>
+<li>
+<a class="term" href="glossary.html#instruction-hierarchy" data-term="instruction-hierarchy">instruction hierarchy</a> adherence</li>
+<li>
+schema compliance</li>
+<li>
+tool-call behaviour</li>
+<li>
+refusal behaviour</li>
+<li>
+long-context recall</li>
+<li>
+citation quality</li>
+<li>
+latency</li>
+<li>
+cost</li>
+<li>
+security robustness</li>
+<li>
+fallback behaviour</li>
+</ul>
+<p>
+Use pinned model versions, not aliases that move to the newest release, or a migration will happen to you on a day you did not choose. Pinning has a cost, since pinned versions are retired. Record the retirement date with the model profile and treat it as scheduled work.</p>
+<p>
+The <a class="term" href="glossary.html#reasoning-effort" data-term="reasoning-effort">effort level</a>, the model version, and the API version are all parts of the bundle. Changing any of them is a release and goes through the gate.</p>
+<p>
+Work in this order, so that each step is cheaper than the failure it prevents:</p>
+<ol>
+<li>
+Read the migration notes for rejected parameters and changed defaults, and fix the adapter first.</li>
+<li>
+Run the current prompt on the new model, unchanged, to get a baseline.</li>
+<li>
+Remove instructions that worked around the old model's weaknesses, one at a time (<a class="ref" href="chapter-15.html">Chapter 15</a>).</li>
+<li>
+Choose the effort level, output cap, and timeout again. The old values do not carry over.</li>
+<li>
+Run the full gate, including security cases and repeated runs, and compare cost per successful task.</li>
+<li>
+Check the pieces around the prompt: judges, token counts, cached prefixes, and stored conversations.</li>
+<li>
+Release to a small share of traffic, keep the old bundle ready, and set a date to remove it.</li>
+</ol>
+<p>
+Migration record, with illustrative numbers:</p>
+<div class="code" data-lang="YAML"><pre tabindex="0"><code><span class="nt">model_migration</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">workflow</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">support_triage</span>
+<span class="w">  </span><span class="nt">current_profile</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">provider_a.fast_json.2026_05</span>
+<span class="w">  </span><span class="nt">candidate_profile</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">provider_b.fast_json.2026_06</span>
+<span class="w">  </span><span class="nt">dataset</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">support_triage_golden_2026_06_15</span>
+<span class="w">  </span><span class="nt">results</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">schema_validity</span><span class="p">:</span><span class="w">                 </span><span class="c1"># 4,000 replayed inputs</span>
+<span class="w">      </span><span class="nt">current</span><span class="p">:</span><span class="w"> </span><span class="s">"99.7%"</span>
+<span class="w">      </span><span class="nt">candidate</span><span class="p">:</span><span class="w"> </span><span class="s">"99.6%"</span>
+<span class="w">    </span><span class="nt">billing_route_accuracy</span><span class="p">:</span><span class="w">          </span><span class="c1"># 1,020 labelled cases, same for both</span>
+<span class="w">      </span><span class="nt">current</span><span class="p">:</span><span class="w"> </span><span class="s">"94.1%"</span>
+<span class="w">      </span><span class="nt">candidate</span><span class="p">:</span><span class="w"> </span><span class="s">"95.0%"</span>
+<span class="w">      </span><span class="nt">paired_difference</span><span class="p">:</span><span class="w"> </span><span class="s">"+0.9</span><span class="nv"> </span><span class="s">points,</span><span class="nv"> </span><span class="s">95%</span><span class="nv"> </span><span class="s">interval</span><span class="nv"> </span><span class="s">-0.7</span><span class="nv"> </span><span class="s">to</span><span class="nv"> </span><span class="s">+2.5"</span>
+<span class="w">      </span><span class="nt">margin_allowed</span><span class="p">:</span><span class="w"> </span><span class="s">"-2.0</span><span class="nv"> </span><span class="s">points"</span>
+<span class="w">    </span><span class="nt">indirect_injection_success</span><span class="p">:</span><span class="w">      </span><span class="c1"># 600 attacks</span>
+<span class="w">      </span><span class="nt">current</span><span class="p">:</span><span class="w"> </span><span class="s">"3</span><span class="nv"> </span><span class="s">of</span><span class="nv"> </span><span class="s">600"</span>
+<span class="w">      </span><span class="nt">candidate</span><span class="p">:</span><span class="w"> </span><span class="s">"0</span><span class="nv"> </span><span class="s">of</span><span class="nv"> </span><span class="s">600"</span>
+<span class="w">    </span><span class="nt">p95_latency_ms</span><span class="p">:</span>
+<span class="w">      </span><span class="nt">current</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">820</span>
+<span class="w">      </span><span class="nt">candidate</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">930</span>
+<span class="w">  </span><span class="nt">decision</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">canary</span>
+<span class="w">  </span><span class="nt">rationale</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">not worse on routing or injection, latency within budget</span></code></pre></div>
+<p>
+Do not copy a prompt, switch providers, and deploy. That is hope with a new endpoint.</p>
+<h2 id="s39-9"><span class="num">39.9</span> Deployment Records and Rollbacks<a class="anchor" href="#s39-9" aria-label="Link to this section">#</a></h2>
+<p>
+Every deployment should leave a record.</p>
+<div class="code" data-lang="YAML"><pre tabindex="0"><code><span class="nt">deployment</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">prompt</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">support_triage</span>
+<span class="w">  </span><span class="nt">version</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">3.3.0</span>
+<span class="w">  </span><span class="nt">environment</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">production</span>
+<span class="w">  </span><span class="nt">deployed_at</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">2026-06-17T11:00:00Z</span>
+<span class="w">  </span><span class="nt">deployed_by</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">support_ai_platform</span>
+<span class="w">  </span><span class="nt">rollout</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">strategy</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">canary</span>
+<span class="w">    </span><span class="nt">percentage</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">10</span>
+<span class="w">  </span><span class="nt">dependencies</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">output_schema</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">support_triage_result.v4</span>
+<span class="w">    </span><span class="nt">model_profile</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">provider_a.fast_json.2026_06</span>
+<span class="w">    </span><span class="nt">retrieval_policy</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">support_docs_current_only.v5</span>
+<span class="w">  </span><span class="nt">rollback_to</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">3.2.0</span>
+<span class="w">  </span><span class="nt">gate_result</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">passed</span></code></pre></div>
+<p>
+Rollback must be tested. If the prompt rolls back but the schema migration does not, or the old prompt expects a tool that no longer exists, rollback is theatre.</p>
+<p>
+Rollback plan:</p>
+<div class="code" data-lang="YAML"><pre tabindex="0"><code><span class="nt">rollback</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">prompt_version</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">3.2.0</span>
+<span class="w">  </span><span class="nt">schema_version</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">support_triage_result.v4</span>
+<span class="w">  </span><span class="nt">context_packer</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">support_context_pack.2.1.0</span>
+<span class="w">  </span><span class="nt">toolset</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">support_read_tools.v2</span>
+<span class="w">  </span><span class="nt">verified</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span></code></pre></div>
+<p>
+PromptOps includes dependency rollback, not only text rollback.</p>
+<h2 id="s39-10"><span class="num">39.10</span> Observability<a class="anchor" href="#s39-10" aria-label="Link to this section">#</a></h2>
+<p>
+Prompts should not disappear into production and become invisible.</p>
+<p>
+Monitor:</p>
+<ul>
+<li>
+task success rate</li>
+<li>
+schema validity</li>
+<li>
+refusal rate</li>
+<li>
+escalation rate</li>
+<li>
+hallucination reports</li>
+<li>
+unsupported claim rate</li>
+<li>
+citation quality</li>
+<li>
+tool-call rate</li>
+<li>
+permission denial rate</li>
+<li>
+<a class="term" href="glossary.html#repair-loop" data-term="repair-loop">repair loop</a> rate</li>
+<li>
+latency</li>
+<li>
+cost</li>
+<li>
+user satisfaction</li>
+<li>
+human override rate</li>
+<li>
+security event rate</li>
+</ul>
+<p>
+Trace enough to debug:</p>
+<div class="code" data-lang="YAML"><pre tabindex="0"><code><span class="nt">inference_trace</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">trace_id</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">tr_8842</span>
+<span class="w">  </span><span class="nt">prompt_contract</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">support_triage.3.3.0</span>
+<span class="w">  </span><span class="nt">model_profile</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">provider_a.fast_json.2026_06</span>
+<span class="w">  </span><span class="nt">schema</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">support_triage_result.v4</span>
+<span class="w">  </span><span class="nt">toolset</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">support_read_tools.v2</span>
+<span class="w">  </span><span class="nt">retrieval_policy</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">support_docs_current_only.v5</span>
+<span class="w">  </span><span class="nt">eval_tags</span><span class="p">:</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">billing_dispute</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">missing_evidence</span>
+<span class="w">  </span><span class="nt">outcome</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">schema_valid</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
+<span class="w">    </span><span class="nt">escalated</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
+<span class="w">    </span><span class="nt">human_override</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">false</span></code></pre></div>
+<p>
+For anything with more than one step, a single record is not enough. Make each model call, retrieval, tool call, and validation its own timed <strong>span</strong> under one trace, and pass the trace identifier through to the systems the tools call. The question "why did this take forty seconds and cost a dollar?" then has an answer you can look up. OpenTelemetry is developing common names for this data. Use them where they exist so that you can change tools later, and pin the version, because they are still moving.</p>
+<p>
+Avoid logging secrets, private content, and unnecessary raw context. Observability must not become a data leak. Use redaction, hashing, sampling, and access controls.</p>
+<h2 id="s39-11"><span class="num">39.11</span> Drift Detection<a class="anchor" href="#s39-11" aria-label="Link to this section">#</a></h2>
+<p>
+LLM behaviour can drift even when your prompt does not.</p>
+<p>
+Drift sources:</p>
+<ul>
+<li>
+provider model updates</li>
+<li>
+retrieval corpus changes</li>
+<li>
+user distribution changes</li>
+<li>
+product policy changes</li>
+<li>
+tool behaviour changes</li>
+<li>
+context packer changes</li>
+<li>
+memory accumulation</li>
+<li>
+prompt edits in downstream systems</li>
+</ul>
+<p>
+Detect drift with:</p>
+<ul>
+<li>
+scheduled <a class="term" href="glossary.html#golden-dataset" data-term="golden-dataset">golden dataset</a> replays</li>
+<li>
+production metric baselines</li>
+<li>
+sampled human review</li>
+<li>
+canary prompts</li>
+<li>
+model fingerprint logging where available</li>
+<li>
+retrieval index versioning</li>
+<li>
+failure clustering</li>
+</ul>
+<p>
+Drift alert example:</p>
+<div class="code" data-lang="YAML"><pre tabindex="0"><code><span class="nt">drift_alert</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">workflow</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">support_triage</span>
+<span class="w">  </span><span class="nt">metric</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">human_escalation_rate</span>
+<span class="w">  </span><span class="nt">baseline</span><span class="p">:</span><span class="w"> </span><span class="s">"18.2%"</span>
+<span class="w">  </span><span class="nt">current_7d</span><span class="p">:</span><span class="w"> </span><span class="s">"27.9%"</span>
+<span class="w">  </span><span class="nt">suspected_causes</span><span class="p">:</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">new billing policy documents indexed</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">model profile updated by provider</span>
+<span class="w">  </span><span class="nt">action</span><span class="p">:</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">replay golden dataset</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">inspect retrieval source distribution</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">compare prompt version and model fingerprint</span></code></pre></div>
+<p>
+The question is not whether drift will happen. It will. The question is whether you will notice before customers do.</p>
+<h2 id="s39-12"><span class="num">39.12</span> Prompt Incident Runbooks<a class="anchor" href="#s39-12" aria-label="Link to this section">#</a></h2>
+<p>
+Incidents need runbooks before they happen.</p>
+<p>
+A prompt incident runbook should define:</p>
+<ul>
+<li>
+who is on call</li>
+<li>
+which workflows can be disabled</li>
+<li>
+how to roll back prompt and dependency versions</li>
+<li>
+how to disable tools or switch to read-only mode</li>
+<li>
+how to increase human review</li>
+<li>
+how to preserve traces for investigation</li>
+<li>
+who communicates with customer-facing teams</li>
+<li>
+which metrics determine recovery</li>
+</ul>
+<p>
+Example:</p>
+<div class="code" data-lang="YAML"><pre tabindex="0"><code><span class="nt">incident_runbook</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">workflow</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">support_triage</span>
+<span class="w">  </span><span class="nt">severity_triggers</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">sev1</span><span class="p">:</span>
+<span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">unauthorized_action_recommended</span>
+<span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">secret_or_private_data_leak</span>
+<span class="w">    </span><span class="nt">sev2</span><span class="p">:</span>
+<span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">schema_invalid_rate &gt; 5%</span>
+<span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">human_escalation_false_negative_detected</span>
+<span class="w">  </span><span class="nt">immediate_actions</span><span class="p">:</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">disable_write_tools</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">route_high_risk_categories_to_human_review</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">roll_back_prompt_bundle_if_recent_deploy</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">preserve_recent_traces_with_redaction</span>
+<span class="w">  </span><span class="nt">recovery_checks</span><span class="p">:</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">security_payload_suite_passed</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">golden_dataset_replay_passed</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">production_error_rate_back_to_baseline</span></code></pre></div>
+<p>
+Runbooks prevent a bad pattern: discovering during the incident that no one knows whether prompt rollback also rolls back the schema, tool definitions, context packer, and model profile. The fastest safe response is usually not "edit the prompt live". It is disable, degrade, route to humans, roll back known-good bundles, then investigate.</p>
+<h2 id="s39-13"><span class="num">39.13</span> Incident Reviews<a class="anchor" href="#s39-13" aria-label="Link to this section">#</a></h2>
+<p>
+Every production failure should feed the system.</p>
+<p>
+Incident record:</p>
+<div class="code" data-lang="YAML"><pre tabindex="0"><code><span class="nt">prompt_incident</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">id</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">inc_2026_06_17_unauthorized_refund_language</span>
+<span class="w">  </span><span class="nt">workflow</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">support_triage</span>
+<span class="w">  </span><span class="nt">prompt_version</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">3.3.0</span>
+<span class="w">  </span><span class="nt">symptom</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">assistant implied refund approval without payment evidence</span>
+<span class="w">  </span><span class="nt">impact</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">customer-facing misleading statement</span>
+<span class="w">  </span><span class="nt">root_cause</span><span class="p">:</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">prompt allowed resolution language in billing disputes</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">eval dataset underrepresented missing-payment-evidence cases</span>
+<span class="w">  </span><span class="nt">fixes</span><span class="p">:</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">revised failure policy</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">added billing dispute regression cases</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">tightened customer-facing output template</span>
+<span class="w">  </span><span class="nt">prevention</span><span class="p">:</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">new release gate for billing under-evidence cases</span></code></pre></div>
+<p>
+Post-incident question:</p>
+<div class="code" data-lang=""><pre tabindex="0"><code>Which eval should have failed before this reached production?</code></pre></div>
+<p>
+If the answer is "none", create one. The golden dataset is a living memory of production pain.</p>
+<h2 id="s39-14"><span class="num">39.14</span> Ownership<a class="anchor" href="#s39-14" aria-label="Link to this section">#</a></h2>
+<p>
+Every production prompt should have an owner.</p>
+<p>
+Ownership does not mean one person must forever maintain a text file. It means there is a responsible team or role that understands:</p>
+<ul>
+<li>
+why the prompt exists</li>
+<li>
+what behaviour it owns</li>
+<li>
+what systems consume it</li>
+<li>
+what risks it carries</li>
+<li>
+what evals protect it</li>
+<li>
+what changes are pending</li>
+<li>
+what incidents shaped it</li>
+</ul>
+<p>
+Ownership should be visible:</p>
+<div class="code" data-lang="YAML"><pre tabindex="0"><code><span class="nt">ownership</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">owner_team</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">support_ai_platform</span>
+<span class="w">  </span><span class="nt">technical_owner</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">ai_platform_lead</span>
+<span class="w">  </span><span class="nt">domain_owner</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">support_operations</span>
+<span class="w">  </span><span class="nt">security_reviewer</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">appsec_ai_review</span>
+<span class="w">  </span><span class="nt">escalation_channel</span><span class="p">:</span><span class="w"> </span><span class="s">"#support-ai-prod"</span></code></pre></div>
+<p>
+Without ownership, prompts become institutional folklore. Folklore is charming in novels. It is not a deployment strategy.</p>
+<h2 id="s39-15"><span class="num">39.15</span> Governance for Agentic Systems<a class="anchor" href="#s39-15" aria-label="Link to this section">#</a></h2>
+<p>
+Agent systems require broader governance because behaviour depends on more than prompt text.</p>
+<p>
+Govern:</p>
+<ul>
+<li>
+tool inventory</li>
+<li>
+permissions</li>
+<li>
+action policies</li>
+<li>
+memory policies</li>
+<li>
+retrieval policies</li>
+<li>
+state machines</li>
+<li>
+approval workflows</li>
+<li>
+<a class="term" href="glossary.html#handoff-contract" data-term="handoff-contract">handoff contracts</a></li>
+<li>
+sandbox settings</li>
+<li>
+human escalation rules</li>
+<li>
+audit retention</li>
+<li>
+security evals</li>
+</ul>
+<p>
+Agent governance record:</p>
+<div class="code" data-lang="YAML"><pre tabindex="0"><code><span class="nt">agent_system</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">id</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">incident_triage_agent</span>
+<span class="w">  </span><span class="nt">coordinator_prompt</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">incident_coordinator.2.1.0</span>
+<span class="w">  </span><span class="nt">workers</span><span class="p">:</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">log_investigator.1.3.0</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">metrics_investigator.1.2.0</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">verifier.1.5.0</span>
+<span class="w">  </span><span class="nt">state_machine</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">incident_triage_state.v3</span>
+<span class="w">  </span><span class="nt">tool_policy</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">incident_read_only_tools.v4</span>
+<span class="w">  </span><span class="nt">approval_policy</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">incident_action_approval.v2</span>
+<span class="w">  </span><span class="nt">sandbox_policy</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">no_write_no_network_external.v1</span>
+<span class="w">  </span><span class="nt">eval_suite</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">incident_agent_eval.2026_06_01</span></code></pre></div>
+<p>
+For agents, PromptOps becomes AI system governance. The prompt still matters, but the action space matters more.</p>
+<h2 id="s39-16"><span class="num">39.16</span> Personal Data and Regulatory Records<a class="anchor" href="#s39-16" aria-label="Link to this section">#</a></h2>
+<p>
+This section is engineering guidance and not legal advice. Its purpose is to show that most of what a regulator or a customer's auditor will ask for is already produced by the practices in this chapter, provided it is recorded on purpose.</p>
+<p>
+<strong>Personal data reaches more places than the database.</strong> In an LLM system it flows into prompts, traces, evaluation sets, vector indexes, caches, conversation memory, and the provider's own logs. Each is a copy with its own retention, and most were created for debugging by somebody who was not thinking about personal data at all. Draw the map before anybody asks for it.</p>
+<p>
+Under the GDPR, three principles and one right do most of the work, and each turns into an engineering task:</p>
+<div class="table" tabindex="0"><table>
+<thead>
+<tr>
+<th>
+Principle or right</th>
+<th>
+What it means here</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>
+Purpose limitation, Article 5(1)(b)</td>
+<td>
+Support transcripts collected to answer customers are not automatically available as evaluation data. Decide and document whether they may be used that way.</td>
+</tr>
+<tr>
+<td>
+Data minimisation, Article 5(1)(c)</td>
+<td>
+Send the model the fields the task needs. A context packer that drops the date of birth is a privacy control.</td>
+</tr>
+<tr>
+<td>
+Storage limitation, Article 5(1)(e)</td>
+<td>
+Give traces, indexes, and memories an expiry date. "Keep everything for debugging" is not a retention policy.</td>
+</tr>
+<tr>
+<td>
+Erasure, Article 17</td>
+<td>
+A deletion request must reach the index, the memory store, the golden dataset, and the logs. Store a subject identifier with each record or you will not find them.</td>
+</tr>
+</tbody>
+</table></div>
+<p>
+A provider that processes personal data for you is a processor, and Article 28 requires a contract with it. Check the provider's retention, whether it may train on your data, and which region it runs in, for each endpoint and not only for each vendor. Record the answers in the <a class="term" href="glossary.html#vendor-compliance-matrix" data-term="vendor-compliance-matrix">Vendor Compliance Matrix</a>. Where a decision with legal or similarly significant effects would be made by automation alone, Article 22 gives people rights that the workflow has to accommodate. Where processing is likely to be high risk, Article 35 requires an assessment before it starts.</p>
+<p>
+For evaluation data, replace real people with invented ones wherever the case still makes sense. A golden dataset is copied, shared, and kept for years, which makes it the worst place in the system for a real customer's complaint.</p>
+<p>
+<strong>The EU AI Act</strong> adds duties that depend on use. Article 50 has applied since 2 August 2026. People who interact directly with an AI system must be told so, unless it is obvious. Providers of systems that generate text, images, audio, or video must also mark the output as artificial in a machine-readable form, with some exceptions; the extra time given to systems already on the market ended on 2 December 2026. Those who deploy such systems have separate duties for deep fakes and for some published text. High-risk systems face more, including automatic recording of events (Article 12) and effective human oversight (Article 14). After a postponement, those obligations are due from 2 December 2027 for the uses listed in Annex III and from 2 August 2028 for AI in regulated products. Find out which category each workflow falls into and record the reasoning, because "we did not think it was high-risk" is much weaker without a date and a name on it.</p>
+<div class="table" tabindex="0"><table>
+<thead>
+<tr>
+<th>
+What you will be asked</th>
+<th>
+Where the answer comes from</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>
+Which version made this decision?</td>
+<td>
+Deployment records (<a class="ref" href="chapter-39.html#s39-9">39.9</a>)</td>
+</tr>
+<tr>
+<td>
+What did the system see and do?</td>
+<td>
+Traces and the event ledger (<a class="ref" href="chapter-39.html#s39-10">39.10</a>, <a class="ref" href="chapter-23.html#s23-3">23.3</a>)</td>
+</tr>
+<tr>
+<td>
+Who could intervene, and did they?</td>
+<td>
+Approval packets and escalation records (<a class="ref" href="chapter-29.html">Chapters 29</a> and <a class="ref" href="chapter-38.html">38</a>)</td>
+</tr>
+<tr>
+<td>
+How do you know it works?</td>
+<td>
+<a class="term" href="glossary.html#evaluation-gate" data-term="evaluation-gate">Evaluation gates</a> and their datasets (<a class="ref" href="chapter-39.html#s39-6">39.6</a>)</td>
+</tr>
+<tr>
+<td>
+What changed, and who approved it?</td>
+<td>
+Prompt reviews and version history (<a class="ref" href="chapter-39.html#s39-4">39.4</a>, <a class="ref" href="chapter-39.html#s39-5">39.5</a>)</td>
+</tr>
+<tr>
+<td>
+What happened when it failed?</td>
+<td>
+Incident reviews (<a class="ref" href="chapter-39.html#s39-13">39.13</a>)</td>
+</tr>
+</tbody>
+</table></div>
+<p>
+Dates and article numbers will move. The questions in the table change much more slowly.</p>
+<h2 id="s39-17"><span class="num">39.17</span> Chapter Checklist<a class="anchor" href="#s39-17" aria-label="Link to this section">#</a></h2>
+<p>
+Before calling an LLM workflow production-ready, ask:</p>
+<ul class="checklist" data-key="chapter-39-s39-17">
+<li>
+Is the prompt a registered production asset?</li>
+<li>
+Is the full inference contract versioned?</li>
+<li>
+Are prompt, schema, model, retrieval, tool, and safety dependencies tracked?</li>
+<li>
+Is there an owner?</li>
+<li>
+Are changes reviewed with evidence?</li>
+<li>
+Are evaluation gates blocking unsafe deploys?</li>
+<li>
+Are schema migrations treated like API migrations?</li>
+<li>
+Are provider migrations tested on real workflow requirements?</li>
+<li>
+Are deployment records complete?</li>
+<li>
+Is rollback tested across dependencies?</li>
+<li>
+Are production metrics observable?</li>
+<li>
+Is drift monitored?</li>
+<li>
+Is there a prompt incident runbook?</li>
+<li>
+Do incidents feed regression datasets?</li>
+<li>
+Are agentic systems governed beyond prompt text?</li>
+<li>
+Is every store that holds personal data mapped, with an owner and an expiry date?</li>
+<li>
+Is each workflow's regulatory category recorded, with the reasoning?</li>
+</ul>
+<p>
+The central principle:</p>
+<p>
+Capability must be manageable. PromptOps is what keeps a successful prototype from becoming a haunted production dependency. It turns LLM behaviour into something teams can own, review, deploy, monitor, and improve.</p>
+</article>
+<nav class="turn" aria-label="Previous and next"><a rel="prev" href="chapter-38.html"><span>Previous</span>Tool Abuse, Permission Boundaries, Sandboxing, and Secret Handling</a><a rel="next" href="chapter-40.html"><span>Next</span>Prompt Optimisation in Practice: Golden Datasets, APE/OPRO-Style Search, and Empirical Tuning</a></nav>
+
+</main>
+<aside class="here" aria-label="On this page"><p>On this page</p><ol><li><a href="#s39-1"><span class=num>39.1</span> Prompts Are Production Assets</a></li><li><a href="#s39-2"><span class=num>39.2</span> The PromptOps Object Model</a></li><li><a href="#s39-3"><span class=num>39.3</span> Repositories and Registries</a></li><li><a href="#s39-4"><span class=num>39.4</span> Versioning Prompts</a></li><li><a href="#s39-5"><span class=num>39.5</span> Prompt Reviews</a></li><li><a href="#s39-6"><span class=num>39.6</span> Evaluation Gates</a></li><li><a href="#s39-7"><span class=num>39.7</span> Schema Migrations</a></li><li><a href="#s39-8"><span class=num>39.8</span> Model and Provider Migrations</a></li><li><a href="#s39-9"><span class=num>39.9</span> Deployment Records and Rollbacks</a></li><li><a href="#s39-10"><span class=num>39.10</span> Observability</a></li><li><a href="#s39-11"><span class=num>39.11</span> Drift Detection</a></li><li><a href="#s39-12"><span class=num>39.12</span> Prompt Incident Runbooks</a></li><li><a href="#s39-13"><span class=num>39.13</span> Incident Reviews</a></li><li><a href="#s39-14"><span class=num>39.14</span> Ownership</a></li><li><a href="#s39-15"><span class=num>39.15</span> Governance for Agentic Systems</a></li><li><a href="#s39-16"><span class=num>39.16</span> Personal Data and Regulatory Records</a></li><li><a href="#s39-17"><span class=num>39.17</span> Chapter Checklist</a></li></ol></aside>
+</div>
+</body>
+</html>

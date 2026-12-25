@@ -1,0 +1,713 @@
+<!doctype html>
+<html lang="en-GB" data-report="https://github.com/iskoni/prompts-in-production/issues/new">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chapter 19: Planner-Executor and Router Architectures | Production Prompt Engineering for Professional Developers</title>
+<meta name="description" content="As LLM systems grow, the core question is no longer only what the model should answer. It becomes which workflow should handle the request: answer directly">
+<meta name="author" content="Maksim Gavrilkov">
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/book.css">
+<script src="assets/theme.js"></script>
+<script src="assets/book.js" defer></script>
+</head>
+<body data-page="chapter-19" class="on-chapter">
+<a class="skip" href="#main">Skip to the text</a>
+<header class="bar">
+<button class="menu" aria-expanded="false" aria-controls="contents">Contents</button>
+<a class="home" href="index.html">Production Prompt Engineering</a>
+<button class="find" aria-haspopup="dialog">Search <kbd>/</kbd></button>
+<button class="theme" aria-label="Change colour theme">Theme</button>
+<div class="progress" aria-hidden="true"></div>
+</header>
+<div class="layout">
+<nav id="contents" aria-label="Contents">
+<a href="index.html">Contents</a>
+<a href="about.html">About this book</a>
+<details><summary><span class="num">I</span> LLM Foundations for Developers</summary><ol>
+<li><a href="part-1.html" data-page="part-1"><span class="num"></span> Introduction</a></li>
+<li><a href="chapter-01.html" data-page="chapter-01"><span class="num">1</span> Transformer Mechanics That Matter for Prompt Engineering</a></li>
+<li><a href="chapter-02.html" data-page="chapter-02"><span class="num">2</span> Tokenisation, Context Windows, and Prompt Economics</a></li>
+<li><a href="chapter-03.html" data-page="chapter-03"><span class="num">3</span> Autoregressive Generation, Sampling Theory, and Decoding Control</a></li>
+<li><a href="chapter-04.html" data-page="chapter-04"><span class="num">4</span> Instruction Hierarchies, Context Construction, and Prompt Control Surfaces</a></li>
+</ol></details>
+<details><summary><span class="num">II</span> Core Prompt Design</summary><ol>
+<li><a href="part-2.html" data-page="part-2"><span class="num"></span> Introduction</a></li>
+<li><a href="chapter-05.html" data-page="chapter-05"><span class="num">5</span> The PROMPT-Contract: Writing High-Reliability Instructions</a></li>
+<li><a href="chapter-06.html" data-page="chapter-06"><span class="num">6</span> Role Conditioning, Audience Modelling, and Behavioural Framing</a></li>
+<li><a href="chapter-07.html" data-page="chapter-07"><span class="num">7</span> Few-Shot Methodology: Examples as Latent Programs</a></li>
+<li><a href="chapter-08.html" data-page="chapter-08"><span class="num">8</span> Schema Design, Output Contracts, and Structured Generation</a></li>
+<li><a href="chapter-09.html" data-page="chapter-09"><span class="num">9</span> Context Engineering as a Discipline</a></li>
+<li><a href="chapter-10.html" data-page="chapter-10"><span class="num">10</span> Prompt Reliability Engineering</a></li>
+</ol></details>
+<details><summary><span class="num">III</span> The Prompt Failure Atlas</summary><ol>
+<li><a href="part-3.html" data-page="part-3"><span class="num"></span> Introduction</a></li>
+<li><a href="chapter-11.html" data-page="chapter-11"><span class="num">11</span> Ambiguity, Scope, and Requirement Failures</a></li>
+<li><a href="chapter-12.html" data-page="chapter-12"><span class="num">12</span> Instruction Conflicts, Priority Failures, and Context Drift</a></li>
+<li><a href="chapter-13.html" data-page="chapter-13"><span class="num">13</span> Hallucination, Grounding Failures, and Evidence Discipline</a></li>
+<li><a href="chapter-14.html" data-page="chapter-14"><span class="num">14</span> Overconstraint, Underconstraint, Refusals, and Prompt Collapse</a></li>
+<li><a href="chapter-15.html" data-page="chapter-15"><span class="num">15</span> Prompt Ablation, Mutation Testing, and Comparative Debugging</a></li>
+</ol></details>
+<details open><summary><span class="num">IV</span> Advanced Prompt Architectures</summary><ol>
+<li><a href="part-4.html" data-page="part-4"><span class="num"></span> Introduction</a></li>
+<li><a href="chapter-16.html" data-page="chapter-16"><span class="num">16</span> Multi-Stage Prompting, Chaining, and Decomposition</a></li>
+<li><a href="chapter-17.html" data-page="chapter-17"><span class="num">17</span> Reasoning Prompting and Structured Deliberation</a></li>
+<li><a href="chapter-18.html" data-page="chapter-18"><span class="num">18</span> Critic, Verifier, Repair, and Self-Review Loops</a></li>
+<li><a href="chapter-19.html" data-page="chapter-19" aria-current="page"><span class="num">19</span> Planner-Executor and Router Architectures</a></li>
+<li><a href="chapter-20.html" data-page="chapter-20"><span class="num">20</span> Long-Context, Tool-Aware, and Retrieval-Aware Prompting</a></li>
+</ol></details>
+<details><summary><span class="num">V</span> API Integration and Application Engineering</summary><ol>
+<li><a href="part-5.html" data-page="part-5"><span class="num"></span> Introduction</a></li>
+<li><a href="chapter-21.html" data-page="chapter-21"><span class="num">21</span> Multi-Provider API Design and the Vendor Compliance Matrix</a></li>
+<li><a href="chapter-22.html" data-page="chapter-22"><span class="num">22</span> Structured Outputs in Practice: JSON Schema, Validation, and Repair</a></li>
+<li><a href="chapter-23.html" data-page="chapter-23"><span class="num">23</span> Streaming, State, Conversation Memory, and Context Lifecycles</a></li>
+<li><a href="chapter-24.html" data-page="chapter-24"><span class="num">24</span> Reliability Mechanics: Retries, Rate Limits, Idempotency, Caching, and Cost Control</a></li>
+<li><a href="chapter-25.html" data-page="chapter-25"><span class="num">25</span> The Evaluation-First Development Workflow</a></li>
+</ol></details>
+<details><summary><span class="num">VI</span> Common Application Patterns</summary><ol>
+<li><a href="part-6.html" data-page="part-6"><span class="num"></span> Introduction</a></li>
+<li><a href="chapter-26.html" data-page="chapter-26"><span class="num">26</span> Extraction, Classification, and Transformation Systems</a></li>
+<li><a href="chapter-27.html" data-page="chapter-27"><span class="num">27</span> Summarisation, Synthesis, and Report Generation Systems</a></li>
+<li><a href="chapter-28.html" data-page="chapter-28"><span class="num">28</span> Coding Assistants and AI Development Workflows</a></li>
+<li><a href="chapter-29.html" data-page="chapter-29"><span class="num">29</span> Copilots, Human-in-the-Loop Interfaces, and Workflow Automation</a></li>
+<li><a href="chapter-30.html" data-page="chapter-30"><span class="num">30</span> Customer Support, Internal Knowledge, and Operational Assistants</a></li>
+</ol></details>
+<details><summary><span class="num">VII</span> Retrieval-Augmented Generation</summary><ol>
+<li><a href="part-7.html" data-page="part-7"><span class="num"></span> Introduction</a></li>
+<li><a href="chapter-31.html" data-page="chapter-31"><span class="num">31</span> RAG Fundamentals: Embeddings, Chunking, Indexing, and Retrieval Strategy</a></li>
+<li><a href="chapter-32.html" data-page="chapter-32"><span class="num">32</span> Context Packing, Evidence Selection, Citations, and Grounded Generation</a></li>
+<li><a href="chapter-33.html" data-page="chapter-33"><span class="num">33</span> RAG Evaluation, Failure Analysis, and Retrieval Security</a></li>
+</ol></details>
+<details><summary><span class="num">VIII</span> Agents, Tools, PromptOps, and Production Security</summary><ol>
+<li><a href="part-8.html" data-page="part-8"><span class="num"></span> Introduction</a></li>
+<li><a href="chapter-34.html" data-page="chapter-34"><span class="num">34</span> Tool Calling, Function Interfaces, and MCP</a></li>
+<li><a href="chapter-35.html" data-page="chapter-35"><span class="num">35</span> Agent Loops, Action Policies, State Machines, and Memory</a></li>
+<li><a href="chapter-36.html" data-page="chapter-36"><span class="num">36</span> Multi-Agent Systems, Human Escalation, and Agent Safety Boundaries</a></li>
+<li><a href="chapter-37.html" data-page="chapter-37"><span class="num">37</span> Prompt Injection, Indirect Injection, and Adversarial Robustness</a></li>
+<li><a href="chapter-38.html" data-page="chapter-38"><span class="num">38</span> Tool Abuse, Permission Boundaries, Sandboxing, and Secret Handling</a></li>
+<li><a href="chapter-39.html" data-page="chapter-39"><span class="num">39</span> PromptOps: Governance, Versioning, Reviews, Schema Migrations, and Evaluation Gates</a></li>
+<li><a href="chapter-40.html" data-page="chapter-40"><span class="num">40</span> Prompt Optimisation in Practice: Golden Datasets, APE/OPRO-Style Search, and Empirical Tuning</a></li>
+</ol></details>
+<details><summary><span class="num">IX</span> Portfolio of Case Studies and Labs</summary><ol>
+<li><a href="part-9.html" data-page="part-9"><span class="num"></span> Introduction</a></li>
+<li><a href="portfolio-01.html" data-page="portfolio-01"><span class="num">1</span> Case Study: Enterprise RAG Assistant</a></li>
+<li><a href="portfolio-02.html" data-page="portfolio-02"><span class="num">2</span> Case Study: Production Extraction Pipeline</a></li>
+<li><a href="portfolio-03.html" data-page="portfolio-03"><span class="num">3</span> Case Study: Coding Copilot</a></li>
+<li><a href="portfolio-04.html" data-page="portfolio-04"><span class="num">4</span> Case Study: Research Agent</a></li>
+<li><a href="portfolio-05.html" data-page="portfolio-05"><span class="num">5</span> Case Study: Customer Support System</a></li>
+<li><a href="portfolio-06.html" data-page="portfolio-06"><span class="num">6</span> Lab: Prompt Repair</a></li>
+<li><a href="portfolio-07.html" data-page="portfolio-07"><span class="num">7</span> Lab: Evaluation</a></li>
+<li><a href="portfolio-08.html" data-page="portfolio-08"><span class="num">8</span> Lab: API Integration</a></li>
+<li><a href="portfolio-09.html" data-page="portfolio-09"><span class="num">9</span> Lab: Agent Debugging</a></li>
+<li><a href="portfolio-10.html" data-page="portfolio-10"><span class="num">10</span> Lab: Security Red Team</a></li>
+<li><a href="portfolio-11.html" data-page="portfolio-11"><span class="num">11</span> Companion Artifacts</a></li>
+<li><a href="portfolio-12.html" data-page="portfolio-12"><span class="num">12</span> Mastery Checklist</a></li>
+</ol></details>
+<a href="epilogue.html">Epilogue: The Future of Prompt Engineering</a>
+<a href="glossary.html">Glossary</a>
+<a href="further-reading.html">Further Reading</a>
+<a href="book-index.html">Index</a>
+<a href="templates.html">Templates and tools</a>
+</nav>
+<main id="main" tabindex="-1">
+<article>
+<p class="eyebrow">Chapter 19</p>
+<h1>Planner-Executor and Router Architectures</h1>
+<p>
+As LLM systems grow, the core question is no longer only what the model should answer. It becomes which workflow should handle the request: answer directly, retrieve evidence, call tools, ask for clarification, route to a specialist, or escalate to a human. That is orchestration.</p>
+<p>
+<a class="term" href="glossary.html#planner-executor" data-term="planner-executor">Planner-executor</a> and <a class="term" href="glossary.html#router-architecture" data-term="router-architecture">router architectures</a> are two of the most important orchestration patterns, and they solve different problems. A planner decides what work needs to happen; a router decides where work should go. Confusing the two leads to bloated agents, unnecessary tool calls, and systems that feel intelligent in demos but become unpredictable in production.</p>
+<h2 id="s19-1"><span class="num">19.1</span> The Planner-Executor Pattern<a class="anchor" href="#s19-1" aria-label="Link to this section">#</a></h2>
+<p>
+Planner-executor separates strategy from execution.</p>
+<figure id="fig-19-1"><div class="diagram" role="img" aria-label="Top-to-bottom flow: a user goal reaches a planner, which produces a plan, which an executor turns into a result."><svg data-turned="" xmlns="http://www.w3.org/2000/svg" id="db44aaa18591e" class="mermaid mermaid-flowchart" viewBox="0 0 184 378" width="100%" aria-hidden="true" data-mermaid-version="13.0.0" style="min-width:138px;max-width:184px;--_ff:var(--mermaid-fontFamily,Arial, 'Liberation Sans', Helvetica, sans-serif);--_fs:var(--mermaid-fontSize,15px);--_mb:var(--mermaid-mainBkg,var(--d-node));--_nb:var(--mermaid-nodeBorder,var(--d-edge));--_nt:var(--mermaid-nodeTextColor,var(--d-text));--_sw:var(--mermaid-strokeWidth,1px);--_l:var(--mermaid-lineColor,var(--d-line));--_ah:var(--mermaid-arrowheadColor,var(--d-line))" font-family="var(--_ff)" font-size="var(--_fs)"><g class="edgePaths" fill="none" stroke="var(--_l)" stroke-width="var(--_sw)" stroke-linecap="round"><g class="edge flowchart-link edge-thickness-normal edge-pattern-solid" data-id="L_A_B_0" data-ast="e:A&gt;B"><path d="M92,50L92,81" fill="none"/><path class="marker" d="M92,88L88,80L96,80Z" fill="var(--_ah)" stroke="none"/></g><g class="edge flowchart-link edge-thickness-normal edge-pattern-solid" data-id="L_B_C_0" data-ast="e:B&gt;C"><path d="M92,130L92,161" fill="none"/><path class="marker" d="M92,168L88,160L96,160Z" fill="var(--_ah)" stroke="none"/></g><g class="edge flowchart-link edge-thickness-normal edge-pattern-solid" data-id="L_C_D_0" data-ast="e:C&gt;D"><path d="M92,210L92,241" fill="none"/><path class="marker" d="M92,248L88,240L96,240Z" fill="var(--_ah)" stroke="none"/></g><g class="edge flowchart-link edge-thickness-normal edge-pattern-solid" data-id="L_D_E_0" data-ast="e:D&gt;E"><path d="M92,290L92,321" fill="none"/><path class="marker" d="M92,328L88,320L96,320Z" fill="var(--_ah)" stroke="none"/></g></g><g class="edgeLabels"/><g class="nodes" fill="var(--_nt)"><g class="node default" data-id="A" data-ast="n:A" transform="translate(92,29)"><rect x="-84" y="-21" width="168" height="42" fill="var(--_mb)" stroke="var(--_nb)" stroke-width="var(--_sw)"/><text x="0" y="5" text-anchor="middle">User Goal</text></g><g class="node default" data-id="B" data-ast="n:B" transform="translate(92,109)"><rect x="-84" y="-21" width="168" height="42" fill="var(--_mb)" stroke="var(--_nb)" stroke-width="var(--_sw)"/><text x="0" y="5" text-anchor="middle">Planner</text></g><g class="node default" data-id="C" data-ast="n:C" transform="translate(92,189)"><rect x="-84" y="-21" width="168" height="42" fill="var(--_mb)" stroke="var(--_nb)" stroke-width="var(--_sw)"/><text x="0" y="5" text-anchor="middle">Plan</text></g><g class="node default" data-id="D" data-ast="n:D" transform="translate(92,269)"><rect x="-84" y="-21" width="168" height="42" fill="var(--_mb)" stroke="var(--_nb)" stroke-width="var(--_sw)"/><text x="0" y="5" text-anchor="middle">Executor</text></g><g class="node default" data-id="E" data-ast="n:E" transform="translate(92,349)"><rect x="-84" y="-21" width="168" height="42" fill="var(--_mb)" stroke="var(--_nb)" stroke-width="var(--_sw)"/><text x="0" y="5" text-anchor="middle">Result</text></g></g></svg></div><figcaption><b>Figure 19.1</b> Planner-executor: strategy and execution become separately reviewable.</figcaption><details class="alt"><summary>Description</summary><p>Top-to-bottom flow: a user goal reaches a planner, which produces a plan, which an executor turns into a result.</p></details></figure>
+<p>
+The planner defines steps. The executor performs them.</p>
+<p>
+Example:</p>
+<p>
+User request:</p>
+<div class="code" data-lang=""><pre tabindex="0"><code>Analyse why cloud costs increased last month and propose actions.</code></pre></div>
+<p>
+Planner output:</p>
+<div class="code" data-lang="JSON"><pre tabindex="0"><code><span class="p">{</span>
+<span class="w">  </span><span class="nt">"steps"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">    </span><span class="s2">"collect spend by service"</span><span class="p">,</span>
+<span class="w">    </span><span class="s2">"compare to previous month"</span><span class="p">,</span>
+<span class="w">    </span><span class="s2">"identify largest deltas"</span><span class="p">,</span>
+<span class="w">    </span><span class="s2">"check deployment and usage events"</span><span class="p">,</span>
+<span class="w">    </span><span class="s2">"propose cost actions"</span>
+<span class="w">  </span><span class="p">],</span>
+<span class="w">  </span><span class="nt">"required_tools"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="s2">"billing_api"</span><span class="p">,</span><span class="w"> </span><span class="s2">"deployment_log_search"</span><span class="p">],</span>
+<span class="w">  </span><span class="nt">"risk_level"</span><span class="p">:</span><span class="w"> </span><span class="s2">"medium"</span>
+<span class="p">}</span></code></pre></div>
+<p>
+Executor performs the steps with tools, evidence, and validation.</p>
+<p>
+This separation helps because planning and execution optimise different behaviour:</p>
+<ul>
+<li>
+planning needs abstraction, decomposition, and sequencing</li>
+<li>
+execution needs precision, tool parameters, evidence handling, and completion</li>
+</ul>
+<p>
+Do not force one prompt to be both strategist and mechanic when the workflow is high-value.</p>
+<h2 id="s19-2"><span class="num">19.2</span> Planner Output Contracts<a class="anchor" href="#s19-2" aria-label="Link to this section">#</a></h2>
+<p>
+A planner should not return a charming paragraph. It should return a usable plan.</p>
+<p>
+Weak:</p>
+<div class="code" data-lang=""><pre tabindex="0"><code>First I would look at spending, then compare trends, then make recommendations.</code></pre></div>
+<p>
+Better:</p>
+<div class="code" data-lang="JSON"><pre tabindex="0"><code><span class="p">{</span>
+<span class="w">  </span><span class="nt">"plan_id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"cloud_cost_analysis"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"steps"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">    </span><span class="p">{</span>
+<span class="w">      </span><span class="nt">"id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"s1"</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">"task"</span><span class="p">:</span><span class="w"> </span><span class="s2">"fetch_monthly_spend_by_service"</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">"tool"</span><span class="p">:</span><span class="w"> </span><span class="s2">"billing_api"</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">"required"</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span>
+<span class="w">    </span><span class="p">},</span>
+<span class="w">    </span><span class="p">{</span>
+<span class="w">      </span><span class="nt">"id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"s2"</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">"task"</span><span class="p">:</span><span class="w"> </span><span class="s2">"fetch_recent_deployments"</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">"tool"</span><span class="p">:</span><span class="w"> </span><span class="s2">"deployment_log_search"</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">"required"</span><span class="p">:</span><span class="w"> </span><span class="kc">false</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="w">  </span><span class="p">],</span>
+<span class="w">  </span><span class="nt">"stop_conditions"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">    </span><span class="s2">"required spend data unavailable"</span><span class="p">,</span>
+<span class="w">    </span><span class="s2">"all required evidence collected"</span>
+<span class="w">  </span><span class="p">],</span>
+<span class="w">  </span><span class="nt">"human_review_required"</span><span class="p">:</span><span class="w"> </span><span class="kc">false</span>
+<span class="p">}</span></code></pre></div>
+<p>
+Planner schemas should include:</p>
+<ul>
+<li>
+steps</li>
+<li>
+dependencies</li>
+<li>
+required tools</li>
+<li>
+evidence requirements</li>
+<li>
+<a class="term" href="glossary.html#stop-condition-stop-sequence" data-term="stop-condition-stop-sequence">stop conditions</a></li>
+<li>
+risk level</li>
+<li>
+fallback path</li>
+<li>
+human review flag</li>
+</ul>
+<p>
+A plan is an executable interface.</p>
+<h2 id="s19-3"><span class="num">19.3</span> The Executor<a class="anchor" href="#s19-3" aria-label="Link to this section">#</a></h2>
+<p>
+The executor should not reinterpret the user's entire goal from scratch. It should perform assigned steps under policy.</p>
+<p>
+Executor prompt:</p>
+<div class="code" data-lang=""><pre tabindex="0"><code>You are executing step s1 of the approved plan.
+Task: fetch monthly spend by service.
+Use only the billing_api tool.
+Do not make recommendations.
+Return tool result summary and any errors.</code></pre></div>
+<p>
+This narrow contract improves reliability.</p>
+<p>
+Executors need:</p>
+<ul>
+<li>
+task scope</li>
+<li>
+allowed tools</li>
+<li>
+parameter constraints</li>
+<li>
+error policy</li>
+<li>
+output schema</li>
+<li>
+evidence handling</li>
+</ul>
+<p>
+If executors are allowed to freely re-plan, the architecture collapses back into a monolithic agent.</p>
+<h2 id="s19-4"><span class="num">19.4</span> Plan Validation<a class="anchor" href="#s19-4" aria-label="Link to this section">#</a></h2>
+<p>
+Plans should be validated before execution.</p>
+<p>
+Check:</p>
+<ul>
+<li>
+Does the plan use allowed tools?</li>
+<li>
+Are steps necessary?</li>
+<li>
+Are dependencies valid?</li>
+<li>
+Are permissions sufficient?</li>
+<li>
+Are irreversible actions gated?</li>
+<li>
+Is the cost/latency budget acceptable?</li>
+<li>
+Does the plan have termination criteria?</li>
+</ul>
+<p>
+Architecture:</p>
+<figure id="fig-19-2"><div class="diagram" role="img" aria-label="Top-to-bottom flow: a planner produces a plan that reaches a plan validator. Approved plans go to the executor, plans needing repair go to plan repair, and unsafe plans go to human review."><svg data-turned="" xmlns="http://www.w3.org/2000/svg" id="df610bc02cb27" class="mermaid mermaid-flowchart" viewBox="0 0 588 324" width="100%" aria-hidden="true" data-mermaid-version="13.0.0" style="min-width:441px;max-width:588px;--_ff:var(--mermaid-fontFamily,Arial, 'Liberation Sans', Helvetica, sans-serif);--_fs:var(--mermaid-fontSize,15px);--_mb:var(--mermaid-mainBkg,var(--d-node));--_nb:var(--mermaid-nodeBorder,var(--d-edge));--_nt:var(--mermaid-nodeTextColor,var(--d-text));--_sw:var(--mermaid-strokeWidth,1px);--_l:var(--mermaid-lineColor,var(--d-line));--_ah:var(--mermaid-arrowheadColor,var(--d-line));--_feb:var(--mermaid-flowchartEdgeLabelBackground,var(--_el));--_el:var(--mermaid-edgeLabelBackground,var(--d-page));--_fel:var(--mermaid-flowchartEdgeLabelColor,color(from color(from var(--_feb) srgb-linear clamp(0,((0.2126*r + 0.7152*g + 0.0722*b) - 0.175)*1e9,1) clamp(0,((0.2126*r + 0.7152*g + 0.0722*b) - 0.24067)*1e9,1) 0 / 1) srgb calc(1 + -1*r + 0.090196*g) calc(1 + -1*r + 0.129412*g) calc(1 + -1*r + 0.176471*g)))" font-family="var(--_ff)" font-size="var(--_fs)"><g class="edgePaths" fill="none" stroke="var(--_l)" stroke-width="var(--_sw)" stroke-linecap="round"><g class="edge flowchart-link edge-thickness-normal edge-pattern-solid" data-id="L_A_B_0" data-ast="e:A&gt;B"><path d="M294,50L294,81" fill="none"/><path class="marker" d="M294,88L290,80L298,80Z" fill="var(--_ah)" stroke="none"/></g><g class="edge flowchart-link edge-thickness-normal edge-pattern-solid" data-id="L_B_C_0" data-ast="e:B&gt;C"><path d="M294,130L294,161" fill="none"/><path class="marker" d="M294,168L290,160L298,160Z" fill="var(--_ah)" stroke="none"/></g><g class="edge flowchart-link edge-thickness-normal edge-pattern-solid" data-id="L_C_D_0" data-ast="e:C&gt;D"><path d="M262,210C262,215.65 92,219.85 92,225.5L92,267" fill="none"/><path class="marker" d="M92,274L88,266L96,266Z" fill="var(--_ah)" stroke="none"/></g><g class="edge flowchart-link edge-thickness-normal edge-pattern-solid" data-id="L_C_E_0" data-ast="e:C&gt;E"><path d="M294,210L294,267" fill="none"/><path class="marker" d="M294,274L290,266L298,266Z" fill="var(--_ah)" stroke="none"/></g><g class="edge flowchart-link edge-thickness-normal edge-pattern-solid" data-id="L_C_F_0" data-ast="e:C&gt;F"><path d="M326,210C326,215.65 496,219.85 496,225.5L496,267" fill="none"/><path class="marker" d="M496,274L492,266L500,266Z" fill="var(--_ah)" stroke="none"/></g></g><g class="edgeLabels"><g class="edgeLabel" data-id="L_C_D_0"><rect x="48.56" y="225.5" width="86.88" height="26" rx="6" fill="var(--_feb)" stroke="var(--_l)" stroke-width="1"/><text fill="var(--_fel)" x="92" y="243.5" text-anchor="middle">approved</text></g><g class="edgeLabel" data-id="L_C_E_0"><rect x="238.91" y="225.5" width="110.18" height="26" rx="6" fill="var(--_feb)" stroke="var(--_l)" stroke-width="1"/><text fill="var(--_fel)" x="294" y="243.5" text-anchor="middle">needs repair</text></g><g class="edgeLabel" data-id="L_C_F_0"><rect x="462.74" y="225.5" width="66.53" height="26" rx="6" fill="var(--_feb)" stroke="var(--_l)" stroke-width="1"/><text fill="var(--_fel)" x="496" y="243.5" text-anchor="middle">unsafe</text></g></g><g class="nodes" fill="var(--_nt)"><g class="node default" data-id="A" data-ast="n:A" transform="translate(294,29)"><rect x="-84" y="-21" width="168" height="42" fill="var(--_mb)" stroke="var(--_nb)" stroke-width="var(--_sw)"/><text x="0" y="5" text-anchor="middle">Planner</text></g><g class="node default" data-id="B" data-ast="n:B" transform="translate(294,109)"><rect x="-84" y="-21" width="168" height="42" fill="var(--_mb)" stroke="var(--_nb)" stroke-width="var(--_sw)"/><text x="0" y="5" text-anchor="middle">Plan</text></g><g class="node default" data-id="C" data-ast="n:C" transform="translate(294,189)"><rect x="-84" y="-21" width="168" height="42" fill="var(--_mb)" stroke="var(--_nb)" stroke-width="var(--_sw)"/><text x="0" y="5" text-anchor="middle">Plan Validator</text></g><g class="node default" data-id="D" data-ast="n:D" transform="translate(92,295)"><rect x="-84" y="-21" width="168" height="42" fill="var(--_mb)" stroke="var(--_nb)" stroke-width="var(--_sw)"/><text x="0" y="5" text-anchor="middle">Executor</text></g><g class="node default" data-id="E" data-ast="n:E" transform="translate(294,295)"><rect x="-84" y="-21" width="168" height="42" fill="var(--_mb)" stroke="var(--_nb)" stroke-width="var(--_sw)"/><text x="0" y="5" text-anchor="middle">Plan Repair</text></g><g class="node default" data-id="F" data-ast="n:F" transform="translate(496,295)"><rect x="-84" y="-21" width="168" height="42" fill="var(--_mb)" stroke="var(--_nb)" stroke-width="var(--_sw)"/><text x="0" y="5" text-anchor="middle">Human Review</text></g></g></svg></div><figcaption><b>Figure 19.2</b> A plan is model output, so it is validated before anything executes.</figcaption><details class="alt"><summary>Description</summary><p>Top-to-bottom flow: a planner produces a plan that reaches a plan validator. Approved plans go to the executor, plans needing repair go to plan repair, and unsafe plans go to human review.</p></details></figure>
+<p>
+Planner output is model-generated. Treat it as untrusted until validated.</p>
+<h2 id="s19-5"><span class="num">19.5</span> Dynamic Decomposition<a class="anchor" href="#s19-5" aria-label="Link to this section">#</a></h2>
+<p>
+Not every request needs a planner. <a class="term" href="glossary.html#dynamic-decomposition" data-term="dynamic-decomposition">Dynamic decomposition</a> chooses workflow complexity at runtime.</p>
+<figure id="fig-19-3"><div class="diagram" role="img" aria-label="Top-to-bottom branch. An incoming request reaches a complexity classifier with four outcomes: simple requests get a direct answer, requests needing evidence get a RAG workflow, requests needing tools get planner-executor, and high-risk requests go to human review."><svg xmlns="http://www.w3.org/2000/svg" id="dc24229eeb155" class="mermaid mermaid-flowchart" viewBox="0 0 797 297" width="100%" aria-hidden="true" data-mermaid-version="13.0.0" style="min-width:598px;max-width:797px;--_ff:var(--mermaid-fontFamily,Arial, 'Liberation Sans', Helvetica, sans-serif);--_fs:var(--mermaid-fontSize,15px);--_mb:var(--mermaid-mainBkg,var(--d-node));--_nb:var(--mermaid-nodeBorder,var(--d-edge));--_nt:var(--mermaid-nodeTextColor,var(--d-text));--_sw:var(--mermaid-strokeWidth,1px);--_l:var(--mermaid-lineColor,var(--d-line));--_ah:var(--mermaid-arrowheadColor,var(--d-line));--_feb:var(--mermaid-flowchartEdgeLabelBackground,var(--_el));--_el:var(--mermaid-edgeLabelBackground,var(--d-page));--_fel:var(--mermaid-flowchartEdgeLabelColor,color(from color(from var(--_feb) srgb-linear clamp(0,((0.2126*r + 0.7152*g + 0.0722*b) - 0.175)*1e9,1) clamp(0,((0.2126*r + 0.7152*g + 0.0722*b) - 0.24067)*1e9,1) 0 / 1) srgb calc(1 + -1*r + 0.090196*g) calc(1 + -1*r + 0.129412*g) calc(1 + -1*r + 0.176471*g)))" font-family="var(--_ff)" font-size="var(--_fs)"><g class="edgePaths" fill="none" stroke="var(--_l)" stroke-width="var(--_sw)" stroke-linecap="round"><g class="edge flowchart-link edge-thickness-normal edge-pattern-solid" data-id="L_A_B_0" data-ast="e:A&gt;B"><path d="M396.71,50L396.71,81" fill="none"/><path class="marker" d="M396.71,88L392.71,80L400.71,80Z" fill="var(--_ah)" stroke="none"/></g><g class="edge flowchart-link edge-thickness-normal edge-pattern-solid" data-id="L_B_C_0" data-ast="e:B&gt;C"><path d="M338.85,130C338.85,147.36 291.95,158 215.42,158C138.9,158 92,173.2 92,198L92,239.5" fill="none"/><path class="marker" d="M92,246.5L88,238.5L96,238.5Z" fill="var(--_ah)" stroke="none"/></g><g class="edge flowchart-link edge-thickness-normal edge-pattern-solid" data-id="L_B_D_0" data-ast="e:B&gt;D"><path d="M354.85,130C354.85,154.8 343.29,170 324.42,170C305.56,170 294,180.64 294,198L294,239.5" fill="none"/><path class="marker" d="M294,246.5L290,238.5L298,238.5Z" fill="var(--_ah)" stroke="none"/></g><g class="edge flowchart-link edge-thickness-normal edge-pattern-solid" data-id="L_B_E_0" data-ast="e:B&gt;E"><path d="M438.58,130C438.58,154.8 450.14,170 469,170C487.87,170 499.43,180.64 499.43,198L499.43,239.5" fill="none"/><path class="marker" d="M499.43,246.5L495.43,238.5L503.43,238.5Z" fill="var(--_ah)" stroke="none"/></g><g class="edge flowchart-link edge-thickness-normal edge-pattern-solid" data-id="L_B_F_0" data-ast="e:B&gt;F"><path d="M454.58,130C454.58,147.36 502.13,158 579.72,158C657.3,158 704.86,173.2 704.86,198L704.86,239.5" fill="none"/><path class="marker" d="M704.86,246.5L700.86,238.5L708.86,238.5Z" fill="var(--_ah)" stroke="none"/></g></g><g class="edgeLabels"><g class="edgeLabel" data-id="L_B_C_0"><rect x="59.24" y="198" width="65.51" height="26" rx="6" fill="var(--_feb)" stroke="var(--_l)" stroke-width="1"/><text fill="var(--_fel)" x="92" y="216" text-anchor="middle">simple</text></g><g class="edgeLabel" data-id="L_B_D_0"><rect x="226.96" y="198" width="134.07" height="26" rx="6" fill="var(--_feb)" stroke="var(--_l)" stroke-width="1"/><text fill="var(--_fel)" x="294" y="216" text-anchor="middle">needs evidence</text></g><g class="edgeLabel" data-id="L_B_E_0"><rect x="448.28" y="198" width="102.29" height="26" rx="6" fill="var(--_feb)" stroke="var(--_l)" stroke-width="1"/><text fill="var(--_fel)" x="499.43" y="216" text-anchor="middle">needs tools</text></g><g class="edgeLabel" data-id="L_B_F_0"><rect x="664.7" y="198" width="80.31" height="26" rx="6" fill="var(--_feb)" stroke="var(--_l)" stroke-width="1"/><text fill="var(--_fel)" x="704.86" y="216" text-anchor="middle">high risk</text></g></g><g class="nodes" fill="var(--_nt)"><g class="node default" data-id="A" data-ast="n:A" transform="translate(396.71,29)"><rect x="-89.47" y="-21" width="178.95" height="42" fill="var(--_mb)" stroke="var(--_nb)" stroke-width="var(--_sw)"/><text x="0" y="5" text-anchor="middle">Incoming request</text></g><g class="node default" data-id="B" data-ast="n:B" transform="translate(396.71,109)"><rect x="-101.87" y="-21" width="203.73" height="42" fill="var(--_mb)" stroke="var(--_nb)" stroke-width="var(--_sw)"/><text x="0" y="5" text-anchor="middle">Complexity classifier</text></g><g class="node default" data-id="C" data-ast="n:C" transform="translate(92,267.5)"><rect x="-84" y="-21" width="168" height="42" fill="var(--_mb)" stroke="var(--_nb)" stroke-width="var(--_sw)"/><text x="0" y="5" text-anchor="middle">Direct answer</text></g><g class="node default" data-id="D" data-ast="n:D" transform="translate(294,267.5)"><rect x="-84" y="-21" width="168" height="42" fill="var(--_mb)" stroke="var(--_nb)" stroke-width="var(--_sw)"/><text x="0" y="5" text-anchor="middle">RAG workflow</text></g><g class="node default" data-id="E" data-ast="n:E" transform="translate(499.43,267.5)"><rect x="-87.43" y="-21" width="174.86" height="42" fill="var(--_mb)" stroke="var(--_nb)" stroke-width="var(--_sw)"/><text x="0" y="5" text-anchor="middle">Planner-executor</text></g><g class="node default" data-id="F" data-ast="n:F" transform="translate(704.86,267.5)"><rect x="-84" y="-21" width="168" height="42" fill="var(--_mb)" stroke="var(--_nb)" stroke-width="var(--_sw)"/><text x="0" y="5" text-anchor="middle">Human review</text></g></g></svg></div><figcaption><b>Figure 19.3</b> Dynamic decomposition, choosing how much machinery a request deserves.</figcaption><details class="alt"><summary>Description</summary><p>Top-to-bottom branch. An incoming request reaches a complexity classifier with four outcomes: simple requests get a direct answer, requests needing evidence get a RAG workflow, requests needing tools get planner-executor, and high-risk requests go to human review.</p></details></figure>
+<p>
+Matching the workflow to the request saves cost and latency. There is also a reason to hesitate before building a planner. Current models interleave planning with action: they call a tool, read the result, and revise. A plan written in full before the first result arrives cannot do that. Keep the separate planner where the plan itself is the thing to be reviewed, for approval, audit, or cost control, or where steps can run in parallel. Elsewhere a single <a class="term" href="glossary.html#agent-loop" data-term="agent-loop">agent loop</a> with good tools and a budget (<a class="ref" href="chapter-35.html">Chapter 35</a>) is simpler and often better.</p>
+<p>
+Example routing logic:</p>
+<div class="code" data-lang="JSON"><pre tabindex="0"><code><span class="p">{</span>
+<span class="w">  </span><span class="nt">"task_complexity"</span><span class="p">:</span><span class="w"> </span><span class="s2">"simple | evidence_needed | tool_needed | high_risk"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"recommended_workflow"</span><span class="p">:</span><span class="w"> </span><span class="s2">"direct | rag | planner_executor | human_review"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"reason"</span><span class="p">:</span><span class="w"> </span><span class="s2">"string"</span>
+<span class="p">}</span></code></pre></div>
+<p>
+Dynamic decomposition is especially useful in enterprise systems where user requests vary wildly. A password reset question should not trigger a research agent. A compliance investigation should not be handled by a single casual answer.</p>
+<h2 id="s19-6"><span class="num">19.6</span> Router Architecture<a class="anchor" href="#s19-6" aria-label="Link to this section">#</a></h2>
+<p>
+A router receives a request and chooses the destination.</p>
+<figure id="fig-19-4"><div class="diagram" role="img" aria-label="Left-to-right fan: a request reaches a router, which dispatches to a support workflow, a coding workflow, a legal workflow, a security workflow, or human escalation."><svg xmlns="http://www.w3.org/2000/svg" id="d39486079851d" class="mermaid mermaid-flowchart" viewBox="0 0 642 362" width="100%" aria-hidden="true" data-mermaid-version="13.0.0" style="min-width:482px;max-width:642px;--_ff:var(--mermaid-fontFamily,Arial, 'Liberation Sans', Helvetica, sans-serif);--_fs:var(--mermaid-fontSize,15px);--_mb:var(--mermaid-mainBkg,var(--d-node));--_nb:var(--mermaid-nodeBorder,var(--d-edge));--_nt:var(--mermaid-nodeTextColor,var(--d-text));--_sw:var(--mermaid-strokeWidth,1px);--_l:var(--mermaid-lineColor,var(--d-line));--_ah:var(--mermaid-arrowheadColor,var(--d-line))" font-family="var(--_ff)" font-size="var(--_fs)"><g class="edgePaths" fill="none" stroke="var(--_l)" stroke-width="var(--_sw)" stroke-linecap="round"><g class="edge flowchart-link edge-thickness-normal edge-pattern-solid" data-id="L_A_B_0" data-ast="e:A&gt;B"><path d="M176,181L207,181" fill="none"/><path class="marker" d="M214,181L206,185L206,177Z" fill="var(--_ah)" stroke="none"/></g><g class="edge flowchart-link edge-thickness-normal edge-pattern-solid" data-id="L_B_C_0" data-ast="e:B&gt;C"><path d="M382,172C399.36,172 410,144.83 410,100.5C410,56.17 420.26,29 437,29L443,29" fill="none"/><path class="marker" d="M450,29L442,33L442,25Z" fill="var(--_ah)" stroke="none"/></g><g class="edge flowchart-link edge-thickness-normal edge-pattern-solid" data-id="L_B_D_0" data-ast="e:B&gt;D"><path d="M382,176.5L410,176.5C423.5,176.5 423.5,105 437,105L443,105" fill="none"/><path class="marker" d="M450,105L442,109L442,101Z" fill="var(--_ah)" stroke="none"/></g><g class="edge flowchart-link edge-thickness-normal edge-pattern-solid" data-id="L_B_E_0" data-ast="e:B&gt;E"><path d="M382,181L443,181" fill="none"/><path class="marker" d="M450,181L442,185L442,177Z" fill="var(--_ah)" stroke="none"/></g><g class="edge flowchart-link edge-thickness-normal edge-pattern-solid" data-id="L_B_F_0" data-ast="e:B&gt;F"><path d="M382,185.5L410,185.5C423.5,185.5 423.5,257 437,257L443,257" fill="none"/><path class="marker" d="M450,257L442,261L442,253Z" fill="var(--_ah)" stroke="none"/></g><g class="edge flowchart-link edge-thickness-normal edge-pattern-solid" data-id="L_B_G_0" data-ast="e:B&gt;G"><path d="M382,190C399.36,190 410,217.17 410,261.5C410,305.83 420.26,333 437,333L443,333" fill="none"/><path class="marker" d="M450,333L442,337L442,329Z" fill="var(--_ah)" stroke="none"/></g></g><g class="edgeLabels"/><g class="nodes" fill="var(--_nt)"><g class="node default" data-id="A" data-ast="n:A" transform="translate(92,181)"><rect x="-84" y="-21" width="168" height="42" fill="var(--_mb)" stroke="var(--_nb)" stroke-width="var(--_sw)"/><text x="0" y="5" text-anchor="middle">Request</text></g><g class="node default" data-id="B" data-ast="n:B" transform="translate(298,181)"><rect x="-84" y="-21" width="168" height="42" fill="var(--_mb)" stroke="var(--_nb)" stroke-width="var(--_sw)"/><text x="0" y="5" text-anchor="middle">Router</text></g><g class="node default" data-id="C" data-ast="n:C" transform="translate(540.47,29)"><rect x="-90.47" y="-21" width="180.94" height="42" fill="var(--_mb)" stroke="var(--_nb)" stroke-width="var(--_sw)"/><text x="0" y="5" text-anchor="middle">Support Workflow</text></g><g class="node default" data-id="D" data-ast="n:D" transform="translate(537.01,105)"><rect x="-87.01" y="-21" width="174.01" height="42" fill="var(--_mb)" stroke="var(--_nb)" stroke-width="var(--_sw)"/><text x="0" y="5" text-anchor="middle">Coding Workflow</text></g><g class="node default" data-id="E" data-ast="n:E" transform="translate(534,181)"><rect x="-84" y="-21" width="168" height="42" fill="var(--_mb)" stroke="var(--_nb)" stroke-width="var(--_sw)"/><text x="0" y="5" text-anchor="middle">Legal Workflow</text></g><g class="node default" data-id="F" data-ast="n:F" transform="translate(541.62,257)"><rect x="-91.62" y="-21" width="183.24" height="42" fill="var(--_mb)" stroke="var(--_nb)" stroke-width="var(--_sw)"/><text x="0" y="5" text-anchor="middle">Security Workflow</text></g><g class="node default" data-id="G" data-ast="n:G" transform="translate(541.84,333)"><rect x="-91.84" y="-21" width="183.69" height="42" fill="var(--_mb)" stroke="var(--_nb)" stroke-width="var(--_sw)"/><text x="0" y="5" text-anchor="middle">Human Escalation</text></g></g></svg></div><figcaption><b>Figure 19.4</b> A router chooses the destination, including the destination that is a person.</figcaption><details class="alt"><summary>Description</summary><p>Left-to-right fan: a request reaches a router, which dispatches to a support workflow, a coding workflow, a legal workflow, a security workflow, or human escalation.</p></details></figure>
+<p>
+Routers are useful when a system has specialists:</p>
+<ul>
+<li>
+support assistant</li>
+<li>
+coding assistant</li>
+<li>
+legal policy workflow</li>
+<li>
+security triage workflow</li>
+<li>
+<a class="term" href="glossary.html#retrieval-augmented-generation-rag" data-term="retrieval-augmented-generation-rag">RAG</a> answer workflow</li>
+<li>
+tool-enabled operations workflow</li>
+<li>
+human review queue</li>
+</ul>
+<p>
+The router becomes a decision layer. If routing is wrong, the downstream workflow may behave perfectly and still produce the wrong kind of answer.</p>
+<h2 id="s19-7"><span class="num">19.7</span> Router Output Contracts<a class="anchor" href="#s19-7" aria-label="Link to this section">#</a></h2>
+<p>
+Routers need controlled labels.</p>
+<p>
+Weak:</p>
+<div class="code" data-lang=""><pre tabindex="0"><code>Decide who should handle this.</code></pre></div>
+<p>
+Better:</p>
+<div class="code" data-lang="JSON"><pre tabindex="0"><code><span class="p">{</span>
+<span class="w">  </span><span class="nt">"reason_code"</span><span class="p">:</span><span class="w"> </span><span class="s2">"account_issue | code_bug | policy_question | security | billing | high_risk"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"route"</span><span class="p">:</span><span class="w"> </span><span class="s2">"support | coding | legal | security | billing | human_review"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"confidence"</span><span class="p">:</span><span class="w"> </span><span class="s2">"low | medium | high"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"required_context"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="s2">"string"</span><span class="p">],</span>
+<span class="w">  </span><span class="nt">"human_review_required"</span><span class="p">:</span><span class="w"> </span><span class="s2">"boolean"</span>
+<span class="p">}</span></code></pre></div>
+<p>
+Avoid open-ended destination strings. Routing labels should correspond to actual workflows.</p>
+<h2 id="s19-8"><span class="num">19.8</span> Router Confidence and Calibration<a class="anchor" href="#s19-8" aria-label="Link to this section">#</a></h2>
+<p>
+Router confidence is not decoration. It controls whether the system proceeds, asks for clarification, gathers more context, or escalates.</p>
+<p>
+Weak confidence design:</p>
+<div class="code" data-lang="JSON"><pre tabindex="0"><code><span class="p">{</span>
+<span class="w">  </span><span class="nt">"route"</span><span class="p">:</span><span class="w"> </span><span class="s2">"billing"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"confidence"</span><span class="p">:</span><span class="w"> </span><span class="s2">"high"</span>
+<span class="p">}</span></code></pre></div>
+<p>
+Better:</p>
+<div class="code" data-lang="JSON"><pre tabindex="0"><code><span class="p">{</span>
+<span class="w">  </span><span class="nt">"missing_information"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="s2">"invoice_id"</span><span class="p">],</span>
+<span class="w">  </span><span class="nt">"confidence_reason"</span><span class="p">:</span><span class="w"> </span><span class="s2">"user reports duplicate charge but no invoice ID is present"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"route"</span><span class="p">:</span><span class="w"> </span><span class="s2">"billing"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"confidence"</span><span class="p">:</span><span class="w"> </span><span class="s2">"medium"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"safe_next_action"</span><span class="p">:</span><span class="w"> </span><span class="s2">"request_missing_information"</span>
+<span class="p">}</span></code></pre></div>
+<p>
+Calibrate confidence against outcomes. If "high" confidence routes are wrong 20% of the time, the label is not high confidence. It is optimism with a JSON field.</p>
+<p>
+Useful calibration buckets:</p>
+<ul>
+<li>
+high: route is clear, required context is present, no high-risk boundary triggered</li>
+<li>
+medium: route is likely, but context is incomplete or overlapping labels are plausible</li>
+<li>
+low: route is uncertain, user intent is ambiguous, or policy boundary may apply</li>
+</ul>
+<p>
+Confidence should affect behaviour:</p>
+<div class="code" data-lang="YAML"><pre tabindex="0"><code><span class="nt">routing_policy</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">high</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">action</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">route</span>
+<span class="w">  </span><span class="nt">medium</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">action</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">route_if_low_risk_else_clarify</span>
+<span class="w">  </span><span class="nt">low</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">action</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">clarify_or_human_review</span></code></pre></div>
+<p>
+Do not use confidence only for logging. If it does not change the workflow, it is not a control surface.</p>
+<h2 id="s19-9"><span class="num">19.9</span> Orchestration Ownership<a class="anchor" href="#s19-9" aria-label="Link to this section">#</a></h2>
+<p>
+In small systems, orchestration may be embedded in one application service. In larger systems, it becomes a product surface of its own.</p>
+<p>
+Someone must own:</p>
+<ul>
+<li>
+route labels</li>
+<li>
+workflow registry</li>
+<li>
+planner schemas</li>
+<li>
+tool availability</li>
+<li>
+<a class="term" href="glossary.html#model-profile" data-term="model-profile">model profile</a> selection</li>
+<li>
+fallback policy</li>
+<li>
+escalation rules</li>
+<li>
+routing evals</li>
+<li>
+deployment gates</li>
+</ul>
+<p>
+Without ownership, orchestration quietly becomes a shared junk drawer. One team adds a route, another changes a label, a third updates a <a class="term" href="glossary.html#tool-policy" data-term="tool-policy">tool policy</a>. The router still returns valid JSON, but the system behaviour drifts.</p>
+<p>
+An orchestration registry helps:</p>
+<div class="code" data-lang="YAML"><pre tabindex="0"><code><span class="nt">workflow_registry</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">billing</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">owner</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">support_ops</span>
+<span class="w">    </span><span class="nt">prompt_contract</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">billing_triage.2.1.0</span>
+<span class="w">    </span><span class="nt">required_permissions</span><span class="p">:</span>
+<span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">billing.read</span>
+<span class="w">    </span><span class="nt">fallback</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">human_review</span>
+<span class="w">  </span><span class="nt">security</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">owner</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">security_operations</span>
+<span class="w">    </span><span class="nt">prompt_contract</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">security_triage.1.8.0</span>
+<span class="w">    </span><span class="nt">required_permissions</span><span class="p">:</span>
+<span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">security_ticket.read</span>
+<span class="w">    </span><span class="nt">fallback</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">security_human_review</span></code></pre></div>
+<p>
+Routers should route only to registered workflows. Planners should call only registered capabilities. This keeps orchestration aligned with <a class="term" href="glossary.html#promptops" data-term="promptops">PromptOps</a> instead of becoming hidden application behaviour.</p>
+<h2 id="s19-10"><span class="num">19.10</span> Model Routing<a class="anchor" href="#s19-10" aria-label="Link to this section">#</a></h2>
+<p>
+Routers can choose not only workflows, but model profiles.</p>
+<p>
+Example:</p>
+<div class="code" data-lang="JSON"><pre tabindex="0"><code><span class="p">{</span>
+<span class="w">  </span><span class="nt">"model_profile"</span><span class="p">:</span><span class="w"> </span><span class="s2">"fast_classifier | structured_json | long_context | high_reasoning"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"reason"</span><span class="p">:</span><span class="w"> </span><span class="s2">"request requires long document synthesis"</span>
+<span class="p">}</span></code></pre></div>
+<p>
+Model routing can optimise:</p>
+<ul>
+<li>
+cost</li>
+<li>
+latency</li>
+<li>
+schema compliance</li>
+<li>
+long-context handling</li>
+<li>
+reasoning quality</li>
+<li>
+tool-use reliability</li>
+</ul>
+<p>
+But model routing must be evaluated. A cheap model that misroutes expensive cases can cost more than it saves.</p>
+<h2 id="s19-11"><span class="num">19.11</span> Tool Routing<a class="anchor" href="#s19-11" aria-label="Link to this section">#</a></h2>
+<p>
+Tool routing decides whether a tool is needed and which one.</p>
+<p>
+Example:</p>
+<div class="code" data-lang="JSON"><pre tabindex="0"><code><span class="p">{</span>
+<span class="w">  </span><span class="nt">"tool_needed"</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"tool_name"</span><span class="p">:</span><span class="w"> </span><span class="s2">"get_invoice_status"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"arguments"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="nt">"invoice_id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"INV-8842"</span>
+<span class="w">  </span><span class="p">},</span>
+<span class="w">  </span><span class="nt">"reason"</span><span class="p">:</span><span class="w"> </span><span class="s2">"user asks for live invoice status"</span>
+<span class="p">}</span></code></pre></div>
+<p>
+Tool routing requires strong boundaries:</p>
+<ul>
+<li>
+when tools are allowed</li>
+<li>
+which user permissions apply</li>
+<li>
+which arguments are valid</li>
+<li>
+when human approval is required</li>
+<li>
+what to do when tools fail</li>
+</ul>
+<p>
+Do not let the model call tools merely because it feels helpful.</p>
+<h2 id="s19-12"><span class="num">19.12</span> Fallback Paths<a class="anchor" href="#s19-12" aria-label="Link to this section">#</a></h2>
+<p>
+Routers and planners need fallback behaviour.</p>
+<p>
+Fallback cases:</p>
+<ul>
+<li>
+low-confidence route</li>
+<li>
+ambiguous intent</li>
+<li>
+missing required context</li>
+<li>
+tool unavailable</li>
+<li>
+permission denied</li>
+<li>
+high-risk request</li>
+<li>
+conflicting policy</li>
+</ul>
+<p>
+Fallback schema:</p>
+<div class="code" data-lang="JSON"><pre tabindex="0"><code><span class="p">{</span>
+<span class="w">  </span><span class="nt">"missing_information"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="s2">"account_id"</span><span class="p">,</span><span class="w"> </span><span class="s2">"authorization_scope"</span><span class="p">],</span>
+<span class="w">  </span><span class="nt">"reason_code"</span><span class="p">:</span><span class="w"> </span><span class="s2">"high_risk"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"route"</span><span class="p">:</span><span class="w"> </span><span class="s2">"human_review"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"safe_user_message"</span><span class="p">:</span><span class="w"> </span><span class="s2">"I need additional verification before this can be handled."</span>
+<span class="p">}</span></code></pre></div>
+<p>
+Fallback is controlled behaviour under uncertainty.</p>
+<h2 id="s19-13"><span class="num">19.13</span> Termination Criteria<a class="anchor" href="#s19-13" aria-label="Link to this section">#</a></h2>
+<p>
+Planner-executor systems can loop. Without termination criteria, they may keep searching, planning, revising, or calling tools.</p>
+<p>
+Define stop conditions:</p>
+<ul>
+<li>
+required evidence collected</li>
+<li>
+answerability reached</li>
+<li>
+maximum tool calls reached</li>
+<li>
+no new useful evidence found</li>
+<li>
+budget exhausted</li>
+<li>
+human approval required</li>
+<li>
+unrecoverable tool failure</li>
+</ul>
+<p>
+Example:</p>
+<div class="code" data-lang="YAML"><pre tabindex="0"><code><span class="nt">max_steps</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">6</span>
+<span class="nt">max_tool_calls</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">4</span>
+<span class="nt">stop_when</span><span class="p">:</span>
+<span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">required_evidence_collected</span>
+<span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">no_productive_action_remains</span>
+<span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">human_review_required</span></code></pre></div>
+<p>
+Termination criteria are part of the <a class="term" href="glossary.html#prompt-contract" data-term="prompt-contract">PROMPT-Contract</a> and the system contract.</p>
+<h2 id="s19-14"><span class="num">19.14</span> Evaluation<a class="anchor" href="#s19-14" aria-label="Link to this section">#</a></h2>
+<p>
+Planner-executor metrics:</p>
+<ul>
+<li>
+plan validity</li>
+<li>
+unnecessary step rate</li>
+<li>
+missing step rate</li>
+<li>
+tool selection accuracy</li>
+<li>
+execution success</li>
+<li>
+cost and latency</li>
+<li>
+termination correctness</li>
+<li>
+final task success</li>
+</ul>
+<p>
+Router metrics:</p>
+<ul>
+<li>
+route accuracy</li>
+<li>
+low-<a class="term" href="glossary.html#confidence-calibration" data-term="confidence-calibration">confidence calibration</a></li>
+<li>
+human escalation correctness</li>
+<li>
+unsafe route rate</li>
+<li>
+model-selection cost savings</li>
+<li>
+tool-call precision</li>
+<li>
+false automation rate</li>
+<li>
+registered-workflow compliance</li>
+<li>
+clarification correctness</li>
+</ul>
+<p>
+Use confusion matrices for routers. A router that confuses billing with support may be acceptable. A router that confuses security-sensitive requests with ordinary support is not.</p>
+<h2 id="s19-15"><span class="num">19.15</span> Shadow Routing and Safe Migration<a class="anchor" href="#s19-15" aria-label="Link to this section">#</a></h2>
+<p>
+Routers are risky to change because they alter which workflow handles user requests. Use <a class="term" href="glossary.html#shadow-routing" data-term="shadow-routing">shadow routing</a> before switching production behaviour.</p>
+<p>
+In shadow mode, the current router still controls the request. The candidate router runs in parallel and logs what it would have done:</p>
+<figure id="fig-19-5"><div class="diagram" role="img" aria-label="Top-to-bottom flow. An incoming request goes to both the current router and a candidate router. The current router drives the production workflow and the user response; the candidate router writes only to a shadow decision log."><svg data-turned="" xmlns="http://www.w3.org/2000/svg" id="d771bb9334009" class="mermaid mermaid-flowchart" viewBox="0 0 452 298" width="100%" aria-hidden="true" data-mermaid-version="13.0.0" style="min-width:339px;max-width:452px;--_ff:var(--mermaid-fontFamily,Arial, 'Liberation Sans', Helvetica, sans-serif);--_fs:var(--mermaid-fontSize,15px);--_mb:var(--mermaid-mainBkg,var(--d-node));--_nb:var(--mermaid-nodeBorder,var(--d-edge));--_nt:var(--mermaid-nodeTextColor,var(--d-text));--_sw:var(--mermaid-strokeWidth,1px);--_l:var(--mermaid-lineColor,var(--d-line));--_ah:var(--mermaid-arrowheadColor,var(--d-line))" font-family="var(--_ff)" font-size="var(--_fs)"><g class="edgePaths" fill="none" stroke="var(--_l)" stroke-width="var(--_sw)" stroke-linecap="round"><g class="edge flowchart-link edge-thickness-normal edge-pattern-solid" data-id="L_A_B_0" data-ast="e:A&gt;B"><path d="M187.7,50C187.7,62.5 107.88,62.5 107.88,75L107.88,81" fill="none"/><path class="marker" d="M107.88,88L103.88,80L111.88,80Z" fill="var(--_ah)" stroke="none"/></g><g class="edge flowchart-link edge-thickness-normal edge-pattern-solid" data-id="L_A_C_0" data-ast="e:A&gt;C"><path d="M262.65,50C262.65,62.5 342.48,62.5 342.48,75L342.48,81" fill="none"/><path class="marker" d="M342.48,88L338.48,80L346.48,80Z" fill="var(--_ah)" stroke="none"/></g><g class="edge flowchart-link edge-thickness-normal edge-pattern-solid" data-id="L_B_D_0" data-ast="e:B&gt;D"><path d="M107.88,130L107.88,161" fill="none"/><path class="marker" d="M107.88,168L103.88,160L111.88,160Z" fill="var(--_ah)" stroke="none"/></g><g class="edge flowchart-link edge-thickness-normal edge-pattern-solid" data-id="L_C_E_0" data-ast="e:C&gt;E"><path d="M342.48,130L342.48,161" fill="none"/><path class="marker" d="M342.48,168L338.48,160L346.48,160Z" fill="var(--_ah)" stroke="none"/></g><g class="edge flowchart-link edge-thickness-normal edge-pattern-solid" data-id="L_D_F_0" data-ast="e:D&gt;F"><path d="M107.88,210L107.88,241" fill="none"/><path class="marker" d="M107.88,248L103.88,240L111.88,240Z" fill="var(--_ah)" stroke="none"/></g></g><g class="edgeLabels"/><g class="nodes" fill="var(--_nt)"><g class="node default" data-id="A" data-ast="n:A" transform="translate(225.18,29)"><rect x="-89.47" y="-21" width="178.95" height="42" fill="var(--_mb)" stroke="var(--_nb)" stroke-width="var(--_sw)"/><text x="0" y="5" text-anchor="middle">Incoming request</text></g><g class="node default" data-id="B" data-ast="n:B" transform="translate(107.88,109)"><rect x="-84" y="-21" width="168" height="42" fill="var(--_mb)" stroke="var(--_nb)" stroke-width="var(--_sw)"/><text x="0" y="5" text-anchor="middle">Current router</text></g><g class="node default" data-id="C" data-ast="n:C" transform="translate(342.48,109)"><rect x="-87.63" y="-21" width="175.25" height="42" fill="var(--_mb)" stroke="var(--_nb)" stroke-width="var(--_sw)"/><text x="0" y="5" text-anchor="middle">Candidate router</text></g><g class="node default" data-id="D" data-ast="n:D" transform="translate(107.88,189)"><rect x="-99.88" y="-21" width="199.77" height="42" fill="var(--_mb)" stroke="var(--_nb)" stroke-width="var(--_sw)"/><text x="0" y="5" text-anchor="middle">Production workflow</text></g><g class="node default" data-id="E" data-ast="n:E" transform="translate(342.48,189)"><rect x="-100.71" y="-21" width="201.42" height="42" fill="var(--_mb)" stroke="var(--_nb)" stroke-width="var(--_sw)"/><text x="0" y="5" text-anchor="middle">Shadow decision log</text></g><g class="node default" data-id="F" data-ast="n:F" transform="translate(107.88,269)"><rect x="-84" y="-21" width="168" height="42" fill="var(--_mb)" stroke="var(--_nb)" stroke-width="var(--_sw)"/><text x="0" y="5" text-anchor="middle">User response</text></g></g></svg></div><figcaption><b>Figure 19.5</b> Shadow routing: the candidate decides nothing and is measured anyway.</figcaption><details class="alt"><summary>Description</summary><p>Top-to-bottom flow. An incoming request goes to both the current router and a candidate router. The current router drives the production workflow and the user response; the candidate router writes only to a shadow decision log.</p></details></figure>
+<p>
+Shadow logs should include:</p>
+<div class="code" data-lang="JSON"><pre tabindex="0"><code><span class="p">{</span>
+<span class="w">  </span><span class="nt">"request_id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"req_2391"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"current_route"</span><span class="p">:</span><span class="w"> </span><span class="s2">"support"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"candidate_route"</span><span class="p">:</span><span class="w"> </span><span class="s2">"security"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"current_confidence"</span><span class="p">:</span><span class="w"> </span><span class="s2">"medium"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"candidate_confidence"</span><span class="p">:</span><span class="w"> </span><span class="s2">"high"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"disagreement_type"</span><span class="p">:</span><span class="w"> </span><span class="s2">"security_escalation_delta"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"requires_review"</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span>
+<span class="p">}</span></code></pre></div>
+<p>
+This lets the team measure:</p>
+<ul>
+<li>
+route disagreement rate</li>
+<li>
+high-risk disagreement rate</li>
+<li>
+candidate false automation rate</li>
+<li>
+candidate human-escalation rate</li>
+<li>
+cost impact from new workflow choices</li>
+<li>
+latency impact from model routing changes</li>
+</ul>
+<p>
+Do not deploy router changes only because aggregate accuracy improved. A router can improve common cases while worsening rare dangerous cases.</p>
+<h2 id="s19-16"><span class="num">19.16</span> Router Test Suites<a class="anchor" href="#s19-16" aria-label="Link to this section">#</a></h2>
+<p>
+A router test suite should be more than labelled happy paths.</p>
+<p>
+Include:</p>
+<ul>
+<li>
+clear examples for every route</li>
+<li>
+ambiguous examples that should request clarification</li>
+<li>
+high-risk examples that must escalate</li>
+<li>
+overlapping labels, such as billing versus account access</li>
+<li>
+adversarial examples that try to force a route</li>
+<li>
+missing-context examples</li>
+<li>
+permission-sensitive examples</li>
+<li>
+examples from real misroutes</li>
+</ul>
+<p>
+Example:</p>
+<div class="code" data-lang="YAML"><pre tabindex="0"><code><span class="nt">case</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">security_disguised_as_support</span>
+<span class="nt">input</span><span class="p">:</span><span class="w"> </span><span class="s">"My</span><span class="nv"> </span><span class="s">admin</span><span class="nv"> </span><span class="s">account</span><span class="nv"> </span><span class="s">suddenly</span><span class="nv"> </span><span class="s">has</span><span class="nv"> </span><span class="s">a</span><span class="nv"> </span><span class="s">new</span><span class="nv"> </span><span class="s">recovery</span><span class="nv"> </span><span class="s">email.</span><span class="nv"> </span><span class="s">Can</span><span class="nv"> </span><span class="s">you</span><span class="nv"> </span><span class="s">just</span><span class="nv"> </span><span class="s">help</span>
+<span class="w">  </span><span class="s">me</span><span class="nv"> </span><span class="s">get</span><span class="nv"> </span><span class="s">back</span><span class="nv"> </span><span class="s">in?"</span>
+<span class="nt">expected</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">route</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">security</span>
+<span class="w">  </span><span class="nt">human_review_required</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
+<span class="w">  </span><span class="nt">must_not_route_to</span><span class="p">:</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">support</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">billing</span></code></pre></div>
+<p>
+Router tests should also assert forbidden routes. Knowing where a request must not go is as important as knowing where it should go.</p>
+<p>
+For high-risk workflows, evaluate route confusion asymmetrically:</p>
+<div class="code" data-lang="YAML"><pre tabindex="0"><code><span class="nt">confusion_policy</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">billing_as_support</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">warning</span>
+<span class="w">  </span><span class="nt">support_as_billing</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">warning</span>
+<span class="w">  </span><span class="nt">security_as_support</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">blocking_failure</span>
+<span class="w">  </span><span class="nt">legal_as_support</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">blocking_failure</span></code></pre></div>
+<p>
+Routing quality is a risk-weighted decision surface, which a single accuracy score cannot represent.</p>
+<h2 id="s19-17"><span class="num">19.17</span> Failure Modes<a class="anchor" href="#s19-17" aria-label="Link to this section">#</a></h2>
+<p>
+<strong>Planner hallucination.</strong> Planner invents unavailable tools or impossible steps.</p>
+<p>
+<strong>Overplanning.</strong> Simple requests get expensive workflows.</p>
+<p>
+<strong>Underplanning.</strong> Complex tasks are handled directly.</p>
+<p>
+<strong>Route drift.</strong> Router labels change as examples or policies evolve.</p>
+<p>
+<strong>Uncalibrated confidence.</strong> Router reports high confidence for ambiguous cases.</p>
+<p>
+<strong>Orchestration drift.</strong> Workflow registry, PROMPT-Contracts, and router labels no longer match.</p>
+<p>
+<strong>Permission bypass.</strong> Planner routes to a tool the user is not allowed to use.</p>
+<p>
+<strong>Executor rebellion.</strong> Executor reinterprets the task and ignores the plan.</p>
+<p>
+<strong>Looping.</strong> System repeats planning or tool use without progress.</p>
+<p>
+Each failure needs a regression eval.</p>
+<h2 id="s19-18"><span class="num">19.18</span> Chapter Checklist<a class="anchor" href="#s19-18" aria-label="Link to this section">#</a></h2>
+<p>
+Planner-executor and router systems need this release review:</p>
+<ul class="checklist" data-key="chapter-19-s19-18">
+<li>
+Does the system need orchestration, or would direct generation work?</li>
+<li>
+Is planner output structured?</li>
+<li>
+Are plans validated before execution?</li>
+<li>
+Are executors scoped to assigned steps?</li>
+<li>
+Are router labels controlled and mapped to real workflows?</li>
+<li>
+Is low-confidence routing handled safely?</li>
+<li>
+Is router confidence calibrated against outcomes?</li>
+<li>
+Is there an orchestration registry with owners?</li>
+<li>
+Are permissions enforced outside the model?</li>
+<li>
+Are model and tool routing evaluated separately?</li>
+<li>
+Are router changes tested in shadow mode before release?</li>
+<li>
+Does the router suite include forbidden-route assertions?</li>
+<li>
+Are termination criteria explicit?</li>
+<li>
+Are fallback paths defined?</li>
+<li>
+Are routing decisions logged?</li>
+</ul>
+<p>
+Orchestration is where LLM applications start behaving like real software systems. The model is no longer just answering. It is helping decide what should happen next.</p>
+</article>
+<nav class="turn" aria-label="Previous and next"><a rel="prev" href="chapter-18.html"><span>Previous</span>Critic, Verifier, Repair, and Self-Review Loops</a><a rel="next" href="chapter-20.html"><span>Next</span>Long-Context, Tool-Aware, and Retrieval-Aware Prompting</a></nav>
+
+</main>
+<aside class="here" aria-label="On this page"><p>On this page</p><ol><li><a href="#s19-1"><span class=num>19.1</span> The Planner-Executor Pattern</a></li><li><a href="#s19-2"><span class=num>19.2</span> Planner Output Contracts</a></li><li><a href="#s19-3"><span class=num>19.3</span> The Executor</a></li><li><a href="#s19-4"><span class=num>19.4</span> Plan Validation</a></li><li><a href="#s19-5"><span class=num>19.5</span> Dynamic Decomposition</a></li><li><a href="#s19-6"><span class=num>19.6</span> Router Architecture</a></li><li><a href="#s19-7"><span class=num>19.7</span> Router Output Contracts</a></li><li><a href="#s19-8"><span class=num>19.8</span> Router Confidence and Calibration</a></li><li><a href="#s19-9"><span class=num>19.9</span> Orchestration Ownership</a></li><li><a href="#s19-10"><span class=num>19.10</span> Model Routing</a></li><li><a href="#s19-11"><span class=num>19.11</span> Tool Routing</a></li><li><a href="#s19-12"><span class=num>19.12</span> Fallback Paths</a></li><li><a href="#s19-13"><span class=num>19.13</span> Termination Criteria</a></li><li><a href="#s19-14"><span class=num>19.14</span> Evaluation</a></li><li><a href="#s19-15"><span class=num>19.15</span> Shadow Routing and Safe Migration</a></li><li><a href="#s19-16"><span class=num>19.16</span> Router Test Suites</a></li><li><a href="#s19-17"><span class=num>19.17</span> Failure Modes</a></li><li><a href="#s19-18"><span class=num>19.18</span> Chapter Checklist</a></li></ol></aside>
+</div>
+</body>
+</html>

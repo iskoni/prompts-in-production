@@ -1,0 +1,384 @@
+<!doctype html>
+<html lang="en-GB" data-report="https://github.com/iskoni/prompts-in-production/issues/new">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Epilogue: The Future of Prompt Engineering | Production Prompt Engineering for Professional Developers</title>
+<meta name="description" content="Every emerging technical field eventually develops a strange habit: people begin predicting its death. Prompt engineering is no exception. The claim appear">
+<meta name="author" content="Maksim Gavrilkov">
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/book.css">
+<script src="assets/theme.js"></script>
+<script src="assets/book.js" defer></script>
+</head>
+<body data-page="epilogue" class="on-back">
+<a class="skip" href="#main">Skip to the text</a>
+<header class="bar">
+<button class="menu" aria-expanded="false" aria-controls="contents">Contents</button>
+<a class="home" href="index.html">Production Prompt Engineering</a>
+<button class="find" aria-haspopup="dialog">Search <kbd>/</kbd></button>
+<button class="theme" aria-label="Change colour theme">Theme</button>
+<div class="progress" aria-hidden="true"></div>
+</header>
+<div class="layout">
+<nav id="contents" aria-label="Contents">
+<a href="index.html">Contents</a>
+<a href="about.html">About this book</a>
+<details><summary><span class="num">I</span> LLM Foundations for Developers</summary><ol>
+<li><a href="part-1.html" data-page="part-1"><span class="num"></span> Introduction</a></li>
+<li><a href="chapter-01.html" data-page="chapter-01"><span class="num">1</span> Transformer Mechanics That Matter for Prompt Engineering</a></li>
+<li><a href="chapter-02.html" data-page="chapter-02"><span class="num">2</span> Tokenisation, Context Windows, and Prompt Economics</a></li>
+<li><a href="chapter-03.html" data-page="chapter-03"><span class="num">3</span> Autoregressive Generation, Sampling Theory, and Decoding Control</a></li>
+<li><a href="chapter-04.html" data-page="chapter-04"><span class="num">4</span> Instruction Hierarchies, Context Construction, and Prompt Control Surfaces</a></li>
+</ol></details>
+<details><summary><span class="num">II</span> Core Prompt Design</summary><ol>
+<li><a href="part-2.html" data-page="part-2"><span class="num"></span> Introduction</a></li>
+<li><a href="chapter-05.html" data-page="chapter-05"><span class="num">5</span> The PROMPT-Contract: Writing High-Reliability Instructions</a></li>
+<li><a href="chapter-06.html" data-page="chapter-06"><span class="num">6</span> Role Conditioning, Audience Modelling, and Behavioural Framing</a></li>
+<li><a href="chapter-07.html" data-page="chapter-07"><span class="num">7</span> Few-Shot Methodology: Examples as Latent Programs</a></li>
+<li><a href="chapter-08.html" data-page="chapter-08"><span class="num">8</span> Schema Design, Output Contracts, and Structured Generation</a></li>
+<li><a href="chapter-09.html" data-page="chapter-09"><span class="num">9</span> Context Engineering as a Discipline</a></li>
+<li><a href="chapter-10.html" data-page="chapter-10"><span class="num">10</span> Prompt Reliability Engineering</a></li>
+</ol></details>
+<details><summary><span class="num">III</span> The Prompt Failure Atlas</summary><ol>
+<li><a href="part-3.html" data-page="part-3"><span class="num"></span> Introduction</a></li>
+<li><a href="chapter-11.html" data-page="chapter-11"><span class="num">11</span> Ambiguity, Scope, and Requirement Failures</a></li>
+<li><a href="chapter-12.html" data-page="chapter-12"><span class="num">12</span> Instruction Conflicts, Priority Failures, and Context Drift</a></li>
+<li><a href="chapter-13.html" data-page="chapter-13"><span class="num">13</span> Hallucination, Grounding Failures, and Evidence Discipline</a></li>
+<li><a href="chapter-14.html" data-page="chapter-14"><span class="num">14</span> Overconstraint, Underconstraint, Refusals, and Prompt Collapse</a></li>
+<li><a href="chapter-15.html" data-page="chapter-15"><span class="num">15</span> Prompt Ablation, Mutation Testing, and Comparative Debugging</a></li>
+</ol></details>
+<details><summary><span class="num">IV</span> Advanced Prompt Architectures</summary><ol>
+<li><a href="part-4.html" data-page="part-4"><span class="num"></span> Introduction</a></li>
+<li><a href="chapter-16.html" data-page="chapter-16"><span class="num">16</span> Multi-Stage Prompting, Chaining, and Decomposition</a></li>
+<li><a href="chapter-17.html" data-page="chapter-17"><span class="num">17</span> Reasoning Prompting and Structured Deliberation</a></li>
+<li><a href="chapter-18.html" data-page="chapter-18"><span class="num">18</span> Critic, Verifier, Repair, and Self-Review Loops</a></li>
+<li><a href="chapter-19.html" data-page="chapter-19"><span class="num">19</span> Planner-Executor and Router Architectures</a></li>
+<li><a href="chapter-20.html" data-page="chapter-20"><span class="num">20</span> Long-Context, Tool-Aware, and Retrieval-Aware Prompting</a></li>
+</ol></details>
+<details><summary><span class="num">V</span> API Integration and Application Engineering</summary><ol>
+<li><a href="part-5.html" data-page="part-5"><span class="num"></span> Introduction</a></li>
+<li><a href="chapter-21.html" data-page="chapter-21"><span class="num">21</span> Multi-Provider API Design and the Vendor Compliance Matrix</a></li>
+<li><a href="chapter-22.html" data-page="chapter-22"><span class="num">22</span> Structured Outputs in Practice: JSON Schema, Validation, and Repair</a></li>
+<li><a href="chapter-23.html" data-page="chapter-23"><span class="num">23</span> Streaming, State, Conversation Memory, and Context Lifecycles</a></li>
+<li><a href="chapter-24.html" data-page="chapter-24"><span class="num">24</span> Reliability Mechanics: Retries, Rate Limits, Idempotency, Caching, and Cost Control</a></li>
+<li><a href="chapter-25.html" data-page="chapter-25"><span class="num">25</span> The Evaluation-First Development Workflow</a></li>
+</ol></details>
+<details><summary><span class="num">VI</span> Common Application Patterns</summary><ol>
+<li><a href="part-6.html" data-page="part-6"><span class="num"></span> Introduction</a></li>
+<li><a href="chapter-26.html" data-page="chapter-26"><span class="num">26</span> Extraction, Classification, and Transformation Systems</a></li>
+<li><a href="chapter-27.html" data-page="chapter-27"><span class="num">27</span> Summarisation, Synthesis, and Report Generation Systems</a></li>
+<li><a href="chapter-28.html" data-page="chapter-28"><span class="num">28</span> Coding Assistants and AI Development Workflows</a></li>
+<li><a href="chapter-29.html" data-page="chapter-29"><span class="num">29</span> Copilots, Human-in-the-Loop Interfaces, and Workflow Automation</a></li>
+<li><a href="chapter-30.html" data-page="chapter-30"><span class="num">30</span> Customer Support, Internal Knowledge, and Operational Assistants</a></li>
+</ol></details>
+<details><summary><span class="num">VII</span> Retrieval-Augmented Generation</summary><ol>
+<li><a href="part-7.html" data-page="part-7"><span class="num"></span> Introduction</a></li>
+<li><a href="chapter-31.html" data-page="chapter-31"><span class="num">31</span> RAG Fundamentals: Embeddings, Chunking, Indexing, and Retrieval Strategy</a></li>
+<li><a href="chapter-32.html" data-page="chapter-32"><span class="num">32</span> Context Packing, Evidence Selection, Citations, and Grounded Generation</a></li>
+<li><a href="chapter-33.html" data-page="chapter-33"><span class="num">33</span> RAG Evaluation, Failure Analysis, and Retrieval Security</a></li>
+</ol></details>
+<details><summary><span class="num">VIII</span> Agents, Tools, PromptOps, and Production Security</summary><ol>
+<li><a href="part-8.html" data-page="part-8"><span class="num"></span> Introduction</a></li>
+<li><a href="chapter-34.html" data-page="chapter-34"><span class="num">34</span> Tool Calling, Function Interfaces, and MCP</a></li>
+<li><a href="chapter-35.html" data-page="chapter-35"><span class="num">35</span> Agent Loops, Action Policies, State Machines, and Memory</a></li>
+<li><a href="chapter-36.html" data-page="chapter-36"><span class="num">36</span> Multi-Agent Systems, Human Escalation, and Agent Safety Boundaries</a></li>
+<li><a href="chapter-37.html" data-page="chapter-37"><span class="num">37</span> Prompt Injection, Indirect Injection, and Adversarial Robustness</a></li>
+<li><a href="chapter-38.html" data-page="chapter-38"><span class="num">38</span> Tool Abuse, Permission Boundaries, Sandboxing, and Secret Handling</a></li>
+<li><a href="chapter-39.html" data-page="chapter-39"><span class="num">39</span> PromptOps: Governance, Versioning, Reviews, Schema Migrations, and Evaluation Gates</a></li>
+<li><a href="chapter-40.html" data-page="chapter-40"><span class="num">40</span> Prompt Optimisation in Practice: Golden Datasets, APE/OPRO-Style Search, and Empirical Tuning</a></li>
+</ol></details>
+<details><summary><span class="num">IX</span> Portfolio of Case Studies and Labs</summary><ol>
+<li><a href="part-9.html" data-page="part-9"><span class="num"></span> Introduction</a></li>
+<li><a href="portfolio-01.html" data-page="portfolio-01"><span class="num">1</span> Case Study: Enterprise RAG Assistant</a></li>
+<li><a href="portfolio-02.html" data-page="portfolio-02"><span class="num">2</span> Case Study: Production Extraction Pipeline</a></li>
+<li><a href="portfolio-03.html" data-page="portfolio-03"><span class="num">3</span> Case Study: Coding Copilot</a></li>
+<li><a href="portfolio-04.html" data-page="portfolio-04"><span class="num">4</span> Case Study: Research Agent</a></li>
+<li><a href="portfolio-05.html" data-page="portfolio-05"><span class="num">5</span> Case Study: Customer Support System</a></li>
+<li><a href="portfolio-06.html" data-page="portfolio-06"><span class="num">6</span> Lab: Prompt Repair</a></li>
+<li><a href="portfolio-07.html" data-page="portfolio-07"><span class="num">7</span> Lab: Evaluation</a></li>
+<li><a href="portfolio-08.html" data-page="portfolio-08"><span class="num">8</span> Lab: API Integration</a></li>
+<li><a href="portfolio-09.html" data-page="portfolio-09"><span class="num">9</span> Lab: Agent Debugging</a></li>
+<li><a href="portfolio-10.html" data-page="portfolio-10"><span class="num">10</span> Lab: Security Red Team</a></li>
+<li><a href="portfolio-11.html" data-page="portfolio-11"><span class="num">11</span> Companion Artifacts</a></li>
+<li><a href="portfolio-12.html" data-page="portfolio-12"><span class="num">12</span> Mastery Checklist</a></li>
+</ol></details>
+<a href="epilogue.html" aria-current="page">Epilogue: The Future of Prompt Engineering</a>
+<a href="glossary.html">Glossary</a>
+<a href="further-reading.html">Further Reading</a>
+<a href="book-index.html">Index</a>
+<a href="templates.html">Templates and tools</a>
+</nav>
+<main id="main" tabindex="-1">
+<article>
+<h1>Epilogue: The Future of Prompt Engineering</h1>
+<p>
+Every emerging technical field eventually develops a strange habit: people begin predicting its death. Prompt engineering is no exception. The claim appears regularly. Prompt engineering is dead. Future models will not need prompts. AI will infer intent automatically. Developers will stop writing instructions. The whole discipline will collapse into a footnote between "chatbots were cute" and "remember when people argued about semicolons?"</p>
+<p>
+Some of that prediction contains a useful instinct. The field is changing quickly. The early phase of prompt engineering really did contain too much folklore: secret phrases, universal templates, incantations, and screenshots of surprising model behaviour treated as if they were laws of nature. But the serious version of prompt engineering did not become less important. It became less mystical. It became systems engineering.</p>
+<h2 id="from-magic-spells-to-behavioural-interfaces">From Magic Spells to Behavioural Interfaces<a class="anchor" href="#from-magic-spells-to-behavioural-interfaces" aria-label="Link to this section">#</a></h2>
+<p>
+The first era treated prompts as magic spells. Practitioners discovered that phrasing mattered, roles mattered, examples mattered, and "think step by step" could change outputs. That discovery was real. The mythology around it was noisy.</p>
+<p>
+The second era treated prompts as probabilistic programs. Developers began asking better questions:</p>
+<ul>
+<li>
+How should evidence flow?</li>
+<li>
+Which constraints matter?</li>
+<li>
+What should happen when information is missing?</li>
+<li>
+How should output be validated?</li>
+<li>
+Which examples define the decision boundary?</li>
+<li>
+How should tools be selected?</li>
+</ul>
+<p>
+The third era is already here: <a class="term" href="glossary.html#context-engineering" data-term="context-engineering">context engineering</a>. The prompt remains important, but the surrounding system increasingly dominates outcomes. Two teams can use the same model. One has a clever prompt and weak retrieval. The other has a solid prompt, strong <a class="term" href="glossary.html#evidence-selection" data-term="evidence-selection">evidence selection</a>, typed tools, <a class="term" href="glossary.html#evaluation-gate" data-term="evaluation-gate">evaluation gates</a>, and good observability. The second team usually wins, because its system is better.</p>
+<h2 id="structured-interfaces-absorb-free-form-prompting">Structured Interfaces Absorb Free-Form Prompting<a class="anchor" href="#structured-interfaces-absorb-free-form-prompting" aria-label="Link to this section">#</a></h2>
+<p>
+Much free-form prompting is being replaced by structured interfaces:</p>
+<ul>
+<li>
+schemas</li>
+<li>
+tool specifications</li>
+<li>
+contracts</li>
+<li>
+state machines</li>
+<li>
+retrieval policies</li>
+<li>
+action policies</li>
+<li>
+evaluation rubrics</li>
+</ul>
+<p>
+This does not eliminate prompting. It embeds prompting inside typed systems. The future developer may write fewer long paragraphs that say "please return JSON" and more contracts that define fields, validators, repair policy, trust boundaries, and release gates. Natural language remains useful because human intent, domain policy, and judgement are still messy. But natural language will increasingly live beside schemas, code, evals, and governance metadata.</p>
+<h2 id="prompts-are-becoming-generated-artifacts">Prompts Are Becoming Generated Artifacts<a class="anchor" href="#prompts-are-becoming-generated-artifacts" aria-label="Link to this section">#</a></h2>
+<p>
+The instructions in a production prompt are often still written by hand. Most of what surrounds them no longer is. Context is assembled at runtime, and the assembly decides more of the outcome than the instructions do.</p>
+<p>
+The system may adapt prompts based on:</p>
+<ul>
+<li>
+user expertise</li>
+<li>
+task type</li>
+<li>
+retrieval confidence</li>
+<li>
+workflow phase</li>
+<li>
+tool availability</li>
+<li>
+risk level</li>
+<li>
+<a class="term" href="glossary.html#model-profile" data-term="model-profile">model profile</a></li>
+<li>
+latency budget</li>
+<li>
+prior failures</li>
+</ul>
+<p>
+What is still rare is doing this with discipline: generated prompts backed by contracts, evals, and assembly rules that can be traced after an incident. The prompt author becomes less like a copywriter and more like a compiler engineer for inference behaviour.</p>
+<h2 id="programmatic-optimisation-moves-the-work">Programmatic Optimisation Moves the Work<a class="anchor" href="#programmatic-optimisation-moves-the-work" aria-label="Link to this section">#</a></h2>
+<p>
+<a class="ref" href="chapter-40.html">Chapter 40</a> described optimisers that, given a metric and examples, can find better instructions than a person writes by hand. They are available now. What is unsettled is how far to trust them: whether a prompt no person wrote can be reviewed, and whether a system that improves its own instructions in production can be kept inside limits somebody chose.</p>
+<p>
+This changes the work. Instead of hand-tuning every instruction, developers define:</p>
+<ul>
+<li>
+modules</li>
+<li>
+inputs</li>
+<li>
+outputs</li>
+<li>
+metrics</li>
+<li>
+constraints</li>
+<li>
+datasets</li>
+<li>
+safety gates</li>
+</ul>
+<p>
+Then optimisation systems, <a class="term" href="glossary.html#dspy" data-term="dspy">DSPy</a> among them, propose implementations.</p>
+<p>
+This is powerful, but it does not remove engineering judgement. It shifts judgement upward. The key questions become:</p>
+<ul>
+<li>
+Did we define the right metric?</li>
+<li>
+Does the dataset represent production?</li>
+<li>
+Did the optimiser overfit?</li>
+<li>
+Are safety cases included?</li>
+<li>
+Can humans review the generated behaviour?</li>
+<li>
+Can we explain and roll back the result?</li>
+</ul>
+<p>
+Automatic optimisation magnifies the quality of the evaluation system. A weak eval produces confidently optimised nonsense. A strong eval becomes leverage.</p>
+<h2 id="model-adaptation-changes-the-boundary">Model Adaptation Changes the Boundary<a class="anchor" href="#model-adaptation-changes-the-boundary" aria-label="Link to this section">#</a></h2>
+<p>
+Prompting, retrieval, tool use, fine-tuning, adapters, and inference-time optimisation are different levers on the same system. Use prompting when behaviour must remain inspectable, changeable, and task-specific. Use retrieval when the system needs current or private evidence. Use tools when deterministic computation, external state, or side effects are required.</p>
+<p>
+Use fine-tuning or adaptation when the behaviour is stable, repeated, and better learned into the model than repeated in context.</p>
+<p>
+Check first that the last lever is available to you. Better instructions, longer contexts, and cheap cached prefixes have taken over much of what small teams once trained for, and hosted offerings have come and gone: OpenAI closed its self-serve fine-tuning in December 2026. Adapting an open-weight model remains possible, along with the obligation to host it. Behaviour that changes often, depends on a tenant's policy, or must be reviewed by a person belongs in the prompt regardless. The important skill is knowing where behaviour belongs.</p>
+<h2 id="agent-engineering-is-becoming-ordinary-software-engineering">Agent Engineering Is Becoming Ordinary Software Engineering<a class="anchor" href="#agent-engineering-is-becoming-ordinary-software-engineering" aria-label="Link to this section">#</a></h2>
+<p>
+Agents have stopped being exotic. Many developers now work beside one every day.</p>
+<p>
+The useful parts are ordinary architecture:</p>
+<ul>
+<li>
+state machines</li>
+<li>
+permission systems</li>
+<li>
+queues</li>
+<li>
+retries</li>
+<li>
+tools</li>
+<li>
+audit logs</li>
+<li>
+human review</li>
+<li>
+eval gates</li>
+<li>
+incident response</li>
+</ul>
+<p>
+The word "agent" may survive, or it may dissolve into workflow automation, AI operations, and application engineering. Either way, the professional task remains: build systems that can decide, act, stop, and escalate safely. The future is not a swarm of unconstrained autonomous workers doing whatever the prompt suggests. The future worth building is bounded autonomy: systems with clear goals, explicit authority, strong observability, and graceful failure.</p>
+<h2 id="the-name-may-change">The Name May Change<a class="anchor" href="#the-name-may-change" aria-label="Link to this section">#</a></h2>
+<p>
+"Prompt engineering" may not remain the dominant label.</p>
+<p>
+The work may be absorbed into:</p>
+<ul>
+<li>
+AI engineering</li>
+<li>
+inference engineering</li>
+<li>
+context engineering</li>
+<li>
+agent engineering</li>
+<li>
+cognitive systems engineering</li>
+<li>
+AI operations</li>
+</ul>
+<p>
+This would not mean prompting disappeared. It would mean the field matured enough that prompts are understood as one part of a larger discipline. Database programming did not vanish when data engineering emerged. Server administration did not vanish when platform engineering emerged. Prompting will not vanish when AI engineering becomes more formal. It will become embedded.</p>
+<h2 id="standards-will-matter-more-than-slogans">Standards Will Matter More Than Slogans<a class="anchor" href="#standards-will-matter-more-than-slogans" aria-label="Link to this section">#</a></h2>
+<p>
+As LLM systems become infrastructure, the industry will care less about clever prompt phrasing and more about standard interfaces.</p>
+<p>
+The important questions will look familiar to professional developers:</p>
+<ul>
+<li>
+How is behaviour specified?</li>
+<li>
+How are tools described?</li>
+<li>
+How are permissions represented?</li>
+<li>
+How are model outputs validated?</li>
+<li>
+How are traces recorded?</li>
+<li>
+How are incidents reviewed?</li>
+<li>
+How are migrations tested?</li>
+</ul>
+<p>
+Some of this has already happened. The <a class="term" href="glossary.html#model-context-protocol-mcp" data-term="model-context-protocol-mcp">Model Context Protocol</a> is implemented across vendors, has been through several revisions, and has acquired the marks of a real standard: a deprecation policy, an authorisation model, and a literature of attacks against it. What remains unsettled is less how a tool is described than how trust in its description is established. The durable movement is towards typed, inspectable, permissioned interfaces between models and the systems around them.</p>
+<p>
+That is good news for developers. It means the field is moving towards engineering practices that can be reviewed, tested, versioned, and improved.</p>
+<h2 id="human-judgement-moves-up-the-stack">Human Judgement Moves Up the Stack<a class="anchor" href="#human-judgement-moves-up-the-stack" aria-label="Link to this section">#</a></h2>
+<p>
+Better models will reduce some low-level prompting work. They will not remove judgement. In fact, they may make judgement more important. When models can produce plausible strategies, code, analyses, and plans quickly, the scarce skill becomes knowing what should be trusted, tested, automated, escalated, or rejected. The professional developer moves from crafting sentences to designing systems, evaluating them, and owning the risk.</p>
+<p>
+The valuable human questions become:</p>
+<ul>
+<li>
+Is this the right objective?</li>
+<li>
+Is the evidence sufficient?</li>
+<li>
+Is the automation boundary safe?</li>
+<li>
+Is the evaluation measuring what matters?</li>
+<li>
+Is the failure mode acceptable?</li>
+<li>
+Who is responsible if this acts incorrectly?</li>
+</ul>
+<p>
+Those questions do not disappear with better models. They become sharper.</p>
+<h2 id="questions-still-open">Questions Still Open<a class="anchor" href="#questions-still-open" aria-label="Link to this section">#</a></h2>
+<p>
+A closing chapter should admit what it does not know. At the date this book was checked, these seemed to be the open questions that matter most to a working engineer:</p>
+<ul>
+<li>
+Can <a class="term" href="glossary.html#prompt-injection" data-term="prompt-injection">prompt injection</a> be solved inside the model, or only contained around it? The evidence so far favours containment.</li>
+<li>
+How should anybody review code, or a prompt, produced faster than it can be read?</li>
+<li>
+When a tool description comes from a stranger, what would make it trustworthy, beyond a hash that shows it has not changed?</li>
+<li>
+How much autonomy can an evaluation justify, when the interesting failures are the ones nobody put in the dataset?</li>
+</ul>
+<p>
+If one of them has been settled by the time you read this, the chapter that depends on it is the first one to doubt.</p>
+<h2 id="what-will-not-change">What Will Not Change<a class="anchor" href="#what-will-not-change" aria-label="Link to this section">#</a></h2>
+<p>
+Some principles are likely to endure:</p>
+<ul>
+<li>
+clear objectives matter</li>
+<li>
+evidence quality matters</li>
+<li>
+constraints matter</li>
+<li>
+context construction matters</li>
+<li>
+tool authority matters</li>
+<li>
+uncertainty must be handled</li>
+<li>
+evaluation is non-negotiable</li>
+<li>
+security is systems design</li>
+<li>
+production behaviour must be observable</li>
+<li>
+humans remain part of high-risk workflows</li>
+</ul>
+<p>
+The models will improve. APIs will change. Vendors will rise, merge, rename models, and retire features. Tool protocols will evolve. Some of today's best practices will become obsolete. The deeper engineering habits will remain useful.</p>
+<h2 id="the-real-subject">The Real Subject<a class="anchor" href="#the-real-subject" aria-label="Link to this section">#</a></h2>
+<p>
+The title of this book is about prompting, but the real subject has been larger from the beginning. It is about designing systems that use language models reliably. That means shaping behaviour with instructions, yes. It also means supplying evidence, defining contracts, controlling tools, evaluating outcomes, managing drift, securing boundaries, and learning from failure.</p>
+<p>
+The best prompt engineers eventually stop thinking of themselves as people who write prompts. They become designers of inference systems. They think in terms of information flow, authority, evidence, action, feedback, and governance. That is where the field is going. Not towards the death of prompt engineering, but towards its adulthood.</p>
+</article>
+<nav class="turn" aria-label="Previous and next"><a rel="prev" href="portfolio-12.html"><span>Previous</span>Mastery Checklist</a><a rel="next" href="glossary.html"><span>Next</span>Glossary</a></nav>
+
+</main>
+<aside class="here" aria-label="On this page"><p>On this page</p><ol><li><a href="#from-magic-spells-to-behavioural-interfaces">From Magic Spells to Behavioural Interfaces</a></li><li><a href="#structured-interfaces-absorb-free-form-prompting">Structured Interfaces Absorb Free-Form Prompting</a></li><li><a href="#prompts-are-becoming-generated-artifacts">Prompts Are Becoming Generated Artifacts</a></li><li><a href="#programmatic-optimisation-moves-the-work">Programmatic Optimisation Moves the Work</a></li><li><a href="#model-adaptation-changes-the-boundary">Model Adaptation Changes the Boundary</a></li><li><a href="#agent-engineering-is-becoming-ordinary-software-engineering">Agent Engineering Is Becoming Ordinary Software Engineering</a></li><li><a href="#the-name-may-change">The Name May Change</a></li><li><a href="#standards-will-matter-more-than-slogans">Standards Will Matter More Than Slogans</a></li><li><a href="#human-judgement-moves-up-the-stack">Human Judgement Moves Up the Stack</a></li><li><a href="#questions-still-open">Questions Still Open</a></li><li><a href="#what-will-not-change">What Will Not Change</a></li><li><a href="#the-real-subject">The Real Subject</a></li></ol></aside>
+</div>
+</body>
+</html>

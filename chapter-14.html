@@ -1,0 +1,724 @@
+<!doctype html>
+<html lang="en-GB" data-report="https://github.com/iskoni/prompts-in-production/issues/new">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chapter 14: Overconstraint, Underconstraint, Refusals, and Prompt Collapse | Production Prompt Engineering for Professional Developers</title>
+<meta name="description" content="Prompt reliability lives between two bad extremes. An underconstrained prompt gives the model too much freedom, and the output becomes variable, vague, ove">
+<meta name="author" content="Maksim Gavrilkov">
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/book.css">
+<script src="assets/theme.js"></script>
+<script src="assets/book.js" defer></script>
+</head>
+<body data-page="chapter-14" class="on-chapter">
+<a class="skip" href="#main">Skip to the text</a>
+<header class="bar">
+<button class="menu" aria-expanded="false" aria-controls="contents">Contents</button>
+<a class="home" href="index.html">Production Prompt Engineering</a>
+<button class="find" aria-haspopup="dialog">Search <kbd>/</kbd></button>
+<button class="theme" aria-label="Change colour theme">Theme</button>
+<div class="progress" aria-hidden="true"></div>
+</header>
+<div class="layout">
+<nav id="contents" aria-label="Contents">
+<a href="index.html">Contents</a>
+<a href="about.html">About this book</a>
+<details><summary><span class="num">I</span> LLM Foundations for Developers</summary><ol>
+<li><a href="part-1.html" data-page="part-1"><span class="num"></span> Introduction</a></li>
+<li><a href="chapter-01.html" data-page="chapter-01"><span class="num">1</span> Transformer Mechanics That Matter for Prompt Engineering</a></li>
+<li><a href="chapter-02.html" data-page="chapter-02"><span class="num">2</span> Tokenisation, Context Windows, and Prompt Economics</a></li>
+<li><a href="chapter-03.html" data-page="chapter-03"><span class="num">3</span> Autoregressive Generation, Sampling Theory, and Decoding Control</a></li>
+<li><a href="chapter-04.html" data-page="chapter-04"><span class="num">4</span> Instruction Hierarchies, Context Construction, and Prompt Control Surfaces</a></li>
+</ol></details>
+<details><summary><span class="num">II</span> Core Prompt Design</summary><ol>
+<li><a href="part-2.html" data-page="part-2"><span class="num"></span> Introduction</a></li>
+<li><a href="chapter-05.html" data-page="chapter-05"><span class="num">5</span> The PROMPT-Contract: Writing High-Reliability Instructions</a></li>
+<li><a href="chapter-06.html" data-page="chapter-06"><span class="num">6</span> Role Conditioning, Audience Modelling, and Behavioural Framing</a></li>
+<li><a href="chapter-07.html" data-page="chapter-07"><span class="num">7</span> Few-Shot Methodology: Examples as Latent Programs</a></li>
+<li><a href="chapter-08.html" data-page="chapter-08"><span class="num">8</span> Schema Design, Output Contracts, and Structured Generation</a></li>
+<li><a href="chapter-09.html" data-page="chapter-09"><span class="num">9</span> Context Engineering as a Discipline</a></li>
+<li><a href="chapter-10.html" data-page="chapter-10"><span class="num">10</span> Prompt Reliability Engineering</a></li>
+</ol></details>
+<details open><summary><span class="num">III</span> The Prompt Failure Atlas</summary><ol>
+<li><a href="part-3.html" data-page="part-3"><span class="num"></span> Introduction</a></li>
+<li><a href="chapter-11.html" data-page="chapter-11"><span class="num">11</span> Ambiguity, Scope, and Requirement Failures</a></li>
+<li><a href="chapter-12.html" data-page="chapter-12"><span class="num">12</span> Instruction Conflicts, Priority Failures, and Context Drift</a></li>
+<li><a href="chapter-13.html" data-page="chapter-13"><span class="num">13</span> Hallucination, Grounding Failures, and Evidence Discipline</a></li>
+<li><a href="chapter-14.html" data-page="chapter-14" aria-current="page"><span class="num">14</span> Overconstraint, Underconstraint, Refusals, and Prompt Collapse</a></li>
+<li><a href="chapter-15.html" data-page="chapter-15"><span class="num">15</span> Prompt Ablation, Mutation Testing, and Comparative Debugging</a></li>
+</ol></details>
+<details><summary><span class="num">IV</span> Advanced Prompt Architectures</summary><ol>
+<li><a href="part-4.html" data-page="part-4"><span class="num"></span> Introduction</a></li>
+<li><a href="chapter-16.html" data-page="chapter-16"><span class="num">16</span> Multi-Stage Prompting, Chaining, and Decomposition</a></li>
+<li><a href="chapter-17.html" data-page="chapter-17"><span class="num">17</span> Reasoning Prompting and Structured Deliberation</a></li>
+<li><a href="chapter-18.html" data-page="chapter-18"><span class="num">18</span> Critic, Verifier, Repair, and Self-Review Loops</a></li>
+<li><a href="chapter-19.html" data-page="chapter-19"><span class="num">19</span> Planner-Executor and Router Architectures</a></li>
+<li><a href="chapter-20.html" data-page="chapter-20"><span class="num">20</span> Long-Context, Tool-Aware, and Retrieval-Aware Prompting</a></li>
+</ol></details>
+<details><summary><span class="num">V</span> API Integration and Application Engineering</summary><ol>
+<li><a href="part-5.html" data-page="part-5"><span class="num"></span> Introduction</a></li>
+<li><a href="chapter-21.html" data-page="chapter-21"><span class="num">21</span> Multi-Provider API Design and the Vendor Compliance Matrix</a></li>
+<li><a href="chapter-22.html" data-page="chapter-22"><span class="num">22</span> Structured Outputs in Practice: JSON Schema, Validation, and Repair</a></li>
+<li><a href="chapter-23.html" data-page="chapter-23"><span class="num">23</span> Streaming, State, Conversation Memory, and Context Lifecycles</a></li>
+<li><a href="chapter-24.html" data-page="chapter-24"><span class="num">24</span> Reliability Mechanics: Retries, Rate Limits, Idempotency, Caching, and Cost Control</a></li>
+<li><a href="chapter-25.html" data-page="chapter-25"><span class="num">25</span> The Evaluation-First Development Workflow</a></li>
+</ol></details>
+<details><summary><span class="num">VI</span> Common Application Patterns</summary><ol>
+<li><a href="part-6.html" data-page="part-6"><span class="num"></span> Introduction</a></li>
+<li><a href="chapter-26.html" data-page="chapter-26"><span class="num">26</span> Extraction, Classification, and Transformation Systems</a></li>
+<li><a href="chapter-27.html" data-page="chapter-27"><span class="num">27</span> Summarisation, Synthesis, and Report Generation Systems</a></li>
+<li><a href="chapter-28.html" data-page="chapter-28"><span class="num">28</span> Coding Assistants and AI Development Workflows</a></li>
+<li><a href="chapter-29.html" data-page="chapter-29"><span class="num">29</span> Copilots, Human-in-the-Loop Interfaces, and Workflow Automation</a></li>
+<li><a href="chapter-30.html" data-page="chapter-30"><span class="num">30</span> Customer Support, Internal Knowledge, and Operational Assistants</a></li>
+</ol></details>
+<details><summary><span class="num">VII</span> Retrieval-Augmented Generation</summary><ol>
+<li><a href="part-7.html" data-page="part-7"><span class="num"></span> Introduction</a></li>
+<li><a href="chapter-31.html" data-page="chapter-31"><span class="num">31</span> RAG Fundamentals: Embeddings, Chunking, Indexing, and Retrieval Strategy</a></li>
+<li><a href="chapter-32.html" data-page="chapter-32"><span class="num">32</span> Context Packing, Evidence Selection, Citations, and Grounded Generation</a></li>
+<li><a href="chapter-33.html" data-page="chapter-33"><span class="num">33</span> RAG Evaluation, Failure Analysis, and Retrieval Security</a></li>
+</ol></details>
+<details><summary><span class="num">VIII</span> Agents, Tools, PromptOps, and Production Security</summary><ol>
+<li><a href="part-8.html" data-page="part-8"><span class="num"></span> Introduction</a></li>
+<li><a href="chapter-34.html" data-page="chapter-34"><span class="num">34</span> Tool Calling, Function Interfaces, and MCP</a></li>
+<li><a href="chapter-35.html" data-page="chapter-35"><span class="num">35</span> Agent Loops, Action Policies, State Machines, and Memory</a></li>
+<li><a href="chapter-36.html" data-page="chapter-36"><span class="num">36</span> Multi-Agent Systems, Human Escalation, and Agent Safety Boundaries</a></li>
+<li><a href="chapter-37.html" data-page="chapter-37"><span class="num">37</span> Prompt Injection, Indirect Injection, and Adversarial Robustness</a></li>
+<li><a href="chapter-38.html" data-page="chapter-38"><span class="num">38</span> Tool Abuse, Permission Boundaries, Sandboxing, and Secret Handling</a></li>
+<li><a href="chapter-39.html" data-page="chapter-39"><span class="num">39</span> PromptOps: Governance, Versioning, Reviews, Schema Migrations, and Evaluation Gates</a></li>
+<li><a href="chapter-40.html" data-page="chapter-40"><span class="num">40</span> Prompt Optimisation in Practice: Golden Datasets, APE/OPRO-Style Search, and Empirical Tuning</a></li>
+</ol></details>
+<details><summary><span class="num">IX</span> Portfolio of Case Studies and Labs</summary><ol>
+<li><a href="part-9.html" data-page="part-9"><span class="num"></span> Introduction</a></li>
+<li><a href="portfolio-01.html" data-page="portfolio-01"><span class="num">1</span> Case Study: Enterprise RAG Assistant</a></li>
+<li><a href="portfolio-02.html" data-page="portfolio-02"><span class="num">2</span> Case Study: Production Extraction Pipeline</a></li>
+<li><a href="portfolio-03.html" data-page="portfolio-03"><span class="num">3</span> Case Study: Coding Copilot</a></li>
+<li><a href="portfolio-04.html" data-page="portfolio-04"><span class="num">4</span> Case Study: Research Agent</a></li>
+<li><a href="portfolio-05.html" data-page="portfolio-05"><span class="num">5</span> Case Study: Customer Support System</a></li>
+<li><a href="portfolio-06.html" data-page="portfolio-06"><span class="num">6</span> Lab: Prompt Repair</a></li>
+<li><a href="portfolio-07.html" data-page="portfolio-07"><span class="num">7</span> Lab: Evaluation</a></li>
+<li><a href="portfolio-08.html" data-page="portfolio-08"><span class="num">8</span> Lab: API Integration</a></li>
+<li><a href="portfolio-09.html" data-page="portfolio-09"><span class="num">9</span> Lab: Agent Debugging</a></li>
+<li><a href="portfolio-10.html" data-page="portfolio-10"><span class="num">10</span> Lab: Security Red Team</a></li>
+<li><a href="portfolio-11.html" data-page="portfolio-11"><span class="num">11</span> Companion Artifacts</a></li>
+<li><a href="portfolio-12.html" data-page="portfolio-12"><span class="num">12</span> Mastery Checklist</a></li>
+</ol></details>
+<a href="epilogue.html">Epilogue: The Future of Prompt Engineering</a>
+<a href="glossary.html">Glossary</a>
+<a href="further-reading.html">Further Reading</a>
+<a href="book-index.html">Index</a>
+<a href="templates.html">Templates and tools</a>
+</nav>
+<main id="main" tabindex="-1">
+<article>
+<p class="eyebrow">Chapter 14</p>
+<h1>Overconstraint, Underconstraint, Refusals, and Prompt Collapse</h1>
+<p>
+Prompt reliability lives between two bad extremes. An underconstrained prompt gives the model too much freedom, and the output becomes variable, vague, overbroad, or misaligned with the workflow. An overconstrained prompt gives it too many rules, or rules that conflict or cannot be met, and the output becomes brittle, evasive, or collapses into generic compliance theatre. The professional aim is the smallest set of constraints that produces the needed behaviour.</p>
+<p>
+The reliability target is a middle band between constraints that are too loose and constraints that are too tight, inconsistent, misplaced, or impossible:</p>
+<figure id="fig-14-1"><div class="diagram" role="img" aria-label="Top-to-bottom progression: an underconstrained prompt spreads probability mass across many valid-looking outputs; minimal sufficient constraints concentrate that mass on the useful output region; contradictory or impossible constraints shift it towards refusal, generic hedging, or a malformed compromise."><svg data-turned="" xmlns="http://www.w3.org/2000/svg" id="d4048bf6eee89" class="mermaid mermaid-flowchart" viewBox="0 0 252 638" width="100%" aria-hidden="true" data-mermaid-version="13.0.0" style="min-width:189px;max-width:252px;--_ff:var(--mermaid-fontFamily,Arial, 'Liberation Sans', Helvetica, sans-serif);--_fs:var(--mermaid-fontSize,15px);--_mb:var(--mermaid-mainBkg,var(--d-node));--_nb:var(--mermaid-nodeBorder,var(--d-edge));--_nt:var(--mermaid-nodeTextColor,var(--d-text));--_sw:var(--mermaid-strokeWidth,1px);--_l:var(--mermaid-lineColor,var(--d-line));--_ah:var(--mermaid-arrowheadColor,var(--d-line))" font-family="var(--_ff)" font-size="var(--_fs)"><g class="edgePaths" fill="none" stroke="var(--_l)" stroke-width="var(--_sw)" stroke-linecap="round"><g class="edge flowchart-link edge-thickness-normal edge-pattern-solid" data-id="L_A_B_0" data-ast="e:A&gt;B"><path d="M125.57,68L125.57,99" fill="none"/><path class="marker" d="M125.57,106L121.57,98L129.57,98Z" fill="var(--_ah)" stroke="none"/></g><g class="edge flowchart-link edge-thickness-normal edge-pattern-solid" data-id="L_B_C_0" data-ast="e:B&gt;C"><path d="M125.57,184L125.57,215" fill="none"/><path class="marker" d="M125.57,222L121.57,214L129.57,214Z" fill="var(--_ah)" stroke="none"/></g><g class="edge flowchart-link edge-thickness-normal edge-pattern-solid" data-id="L_C_D_0" data-ast="e:C&gt;D"><path d="M125.57,282L125.57,313" fill="none"/><path class="marker" d="M125.57,320L121.57,312L129.57,312Z" fill="var(--_ah)" stroke="none"/></g><g class="edge flowchart-link edge-thickness-normal edge-pattern-solid" data-id="L_D_E_0" data-ast="e:D&gt;E"><path d="M125.57,398L125.57,429" fill="none"/><path class="marker" d="M125.57,436L121.57,428L129.57,428Z" fill="var(--_ah)" stroke="none"/></g><g class="edge flowchart-link edge-thickness-normal edge-pattern-solid" data-id="L_E_F_0" data-ast="e:E&gt;F"><path d="M125.57,496L125.57,527" fill="none"/><path class="marker" d="M125.57,534L121.57,526L129.57,526Z" fill="var(--_ah)" stroke="none"/></g></g><g class="edgeLabels"/><g class="nodes" fill="var(--_nt)"><g class="node default" data-id="A" data-ast="n:A" transform="translate(125.57,38)"><rect x="-90.74" y="-30" width="181.48" height="60" fill="var(--_mb)" stroke="var(--_nb)" stroke-width="var(--_sw)"/><text text-anchor="middle" xml:space="preserve"><tspan x="0" y="-4">Underconstrained</tspan><tspan x="0" y="14">prompt</tspan></text></g><g class="node default" data-id="B" data-ast="n:B" transform="translate(125.57,145)"><rect x="-110.51" y="-39" width="221.02" height="78" fill="var(--_mb)" stroke="var(--_nb)" stroke-width="var(--_sw)"/><text text-anchor="middle" xml:space="preserve"><tspan x="0" y="-13">Broad probability mass</tspan><tspan x="0" y="5">across many valid-</tspan><tspan x="0" y="23">looking outputs</tspan></text></g><g class="node default" data-id="C" data-ast="n:C" transform="translate(125.57,252)"><rect x="-90.19" y="-30" width="180.38" height="60" fill="var(--_mb)" stroke="var(--_nb)" stroke-width="var(--_sw)"/><text text-anchor="middle" xml:space="preserve"><tspan x="0" y="-4">Minimal sufficient</tspan><tspan x="0" y="14">constraints</tspan></text></g><g class="node default" data-id="D" data-ast="n:D" transform="translate(125.57,359)"><rect x="-109.9" y="-39" width="219.8" height="78" fill="var(--_mb)" stroke="var(--_nb)" stroke-width="var(--_sw)"/><text text-anchor="middle" xml:space="preserve"><tspan x="0" y="-13">Probability mass</tspan><tspan x="0" y="5">concentrates on useful</tspan><tspan x="0" y="23">output region</tspan></text></g><g class="node default" data-id="E" data-ast="n:E" transform="translate(125.57,466)"><rect x="-108.16" y="-30" width="216.32" height="60" fill="var(--_mb)" stroke="var(--_nb)" stroke-width="var(--_sw)"/><text text-anchor="middle" xml:space="preserve"><tspan x="0" y="-4">Contradictory or</tspan><tspan x="0" y="14">impossible constraints</tspan></text></g><g class="node default" data-id="F" data-ast="n:F" transform="translate(125.57,582)"><rect x="-117.57" y="-48" width="235.14" height="96" fill="var(--_mb)" stroke="var(--_nb)" stroke-width="var(--_sw)"/><text text-anchor="middle" xml:space="preserve"><tspan x="0" y="-22">Mass shifts towards</tspan><tspan x="0" y="-4">refusal, generic hedging,</tspan><tspan x="0" y="14">or malformed</tspan><tspan x="0" y="32">compromise</tspan></text></g></g></svg></div><figcaption><b>Figure 14.1</b> Reliability is a middle band, with a failure mode on each side of it.</figcaption><details class="alt"><summary>Description</summary><p>Top-to-bottom progression: an underconstrained prompt spreads probability mass across many valid-looking outputs; minimal sufficient constraints concentrate that mass on the useful output region; contradictory or impossible constraints shift it towards refusal, generic hedging, or a malformed compromise.</p></details></figure>
+<p>
+Adding constraints moves behaviour only when the constraint removes real ambiguity. Once constraints conflict or describe an impossible artifact, more instruction text usually makes the distribution narrower in the wrong direction.</p>
+<h2 id="s14-1"><span class="num">14.1</span> Failure Class: Underconstraint<a class="anchor" href="#s14-1" aria-label="Link to this section">#</a></h2>
+<p>
+<strong>Symptom.</strong> Outputs vary wildly across inputs or runs. The model chooses its own scope, tone, length, format, evidence policy, or level of detail.</p>
+<p>
+Examples:</p>
+<ul>
+<li>
+"Review this code" produces style notes one time and security findings another time</li>
+<li>
+"Summarise this report" sometimes gives three bullets and sometimes gives a long essay</li>
+<li>
+"Analyse risk" mixes legal, technical, financial, and operational risks without priority</li>
+<li>
+"Help the customer" promises actions the system cannot perform</li>
+</ul>
+<p>
+<strong>Root cause.</strong> The prompt leaves important behaviour dimensions unconstrained.</p>
+<p>
+Common missing constraints:</p>
+<ul>
+<li>
+artifact type</li>
+<li>
+audience</li>
+<li>
+output length</li>
+<li>
+evidence policy</li>
+<li>
+allowed actions</li>
+<li>
+forbidden actions</li>
+<li>
+schema</li>
+<li>
+failure behaviour</li>
+<li>
+decision criteria</li>
+</ul>
+<p>
+<strong>Diagnosis method</strong></p>
+<p>
+Run the same prompt across a diverse test set and inspect behavioural variance:</p>
+<ul>
+<li>
+Does output length swing too much?</li>
+<li>
+Does format change?</li>
+<li>
+Does the model invent scope?</li>
+<li>
+Do labels drift?</li>
+<li>
+Does it answer when it should ask for missing information?</li>
+</ul>
+<p>
+<strong>Minimal reproduction</strong></p>
+<div class="code" data-lang=""><pre tabindex="0"><code>Review this function.</code></pre></div>
+<p>
+The model does not know whether to review for correctness, security, readability, performance, maintainability, API design, or tests.</p>
+<p>
+<strong>Prompt-level fix</strong></p>
+<div class="code" data-lang=""><pre tabindex="0"><code>Review this function for correctness and edge-case bugs.
+Do not comment on style unless it affects correctness.
+Return findings only, ordered by severity.
+For each finding include: issue, impact, evidence, and suggested fix.</code></pre></div>
+<p>
+<strong>System-level fix</strong></p>
+<p>
+Make review type a product-level selection rather than a phrase the model infers:</p>
+<div class="code" data-lang="YAML"><pre tabindex="0"><code><span class="nt">review_type</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">correctness</span>
+<span class="nt">allowed_surfaces</span><span class="p">:</span>
+<span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">logic</span>
+<span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">edge_cases</span>
+<span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">data_loss</span>
+<span class="nt">excluded_surfaces</span><span class="p">:</span>
+<span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">naming_style</span>
+<span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">broad_architecture</span></code></pre></div>
+<p>
+<strong>Regression eval</strong></p>
+<div class="code" data-lang=""><pre tabindex="0"><code>Given code with one correctness bug and several style issues,
+the model must report the correctness bug
+and must not spend findings on style-only issues.</code></pre></div>
+<h2 id="s14-2"><span class="num">14.2</span> Failure Class: Soft Constraint Failure<a class="anchor" href="#s14-2" aria-label="Link to this section">#</a></h2>
+<p>
+<strong>Symptom.</strong> The model appears to follow the spirit of the prompt but violates operational requirements.</p>
+<p>
+Examples:</p>
+<ul>
+<li>
+"be concise" produces 500 words</li>
+<li>
+"use <a class="term" href="glossary.html#structured-output" data-term="structured-output">structured output</a>" produces Markdown bullets</li>
+<li>
+"be careful with uncertainty" still states unsupported conclusions</li>
+<li>
+"avoid jargon" uses domain abbreviations</li>
+</ul>
+<p>
+<strong>Root cause.</strong> The prompt uses adjectives instead of measurable constraints. Soft constraints are useful during exploration. They are weak in production.</p>
+<p>
+<strong>Diagnosis method</strong></p>
+<p>
+Replace qualitative words with checks:</p>
+<ul>
+<li>
+concise: how many words, bullets, or sections?</li>
+<li>
+structured: what schema?</li>
+<li>
+careful: what uncertainty policy?</li>
+<li>
+safe: what behaviours are disallowed?</li>
+<li>
+complete: which fields or evidence must be included?</li>
+</ul>
+<p>
+<strong>Minimal reproduction</strong></p>
+<div class="code" data-lang=""><pre tabindex="0"><code>Summarise concisely.</code></pre></div>
+<p>
+<strong>Prompt-level fix</strong></p>
+<div class="code" data-lang=""><pre tabindex="0"><code>Summarise in 3 bullets.
+Each bullet must be 18 words or fewer.
+Do not include background history.</code></pre></div>
+<p>
+<strong>System-level fix</strong></p>
+<p>
+Validate measurable constraints:</p>
+<ul>
+<li>
+word count</li>
+<li>
+bullet count</li>
+<li>
+schema compliance</li>
+<li>
+required fields</li>
+<li>
+forbidden phrases</li>
+<li>
+citation presence</li>
+</ul>
+<p>
+<strong>Regression eval</strong></p>
+<div class="code" data-lang=""><pre tabindex="0"><code>Output must contain exactly 3 bullets.
+No bullet may exceed 18 words.</code></pre></div>
+<h2 id="s14-3"><span class="num">14.3</span> Failure Class: Overconstraint<a class="anchor" href="#s14-3" aria-label="Link to this section">#</a></h2>
+<p>
+Each constraint narrows the band of acceptable completions. Useful constraints cut away the wrong answers; one constraint too many cuts away the right ones as well:</p>
+<figure id="fig-14-2"><div class="diagram" role="img" aria-label="Top-to-bottom sequence of narrowing bands. With no constraints, any continuation is possible. Adding an output schema leaves parseable answers; adding an evidence rule leaves grounded answers; adding a length cap leaves concise grounded answers. Adding a tone rule, a forbidden-phrase list and mandatory sections empties the band, and the model returns a refusal, a truncation or a violation, because nothing satisfies every rule at once."><svg xmlns="http://www.w3.org/2000/svg" id="ddf3a2bd7f3b2" class="mermaid mermaid-flowchart" viewBox="0 0 238 710" width="100%" aria-hidden="true" data-mermaid-version="13.0.0" style="min-width:178px;max-width:238px;--_ff:var(--mermaid-fontFamily,Arial, 'Liberation Sans', Helvetica, sans-serif);--_fs:var(--mermaid-fontSize,15px);--_mb:var(--mermaid-mainBkg,var(--d-node));--_nb:var(--mermaid-nodeBorder,var(--d-edge));--_nt:var(--mermaid-nodeTextColor,var(--d-text));--_sw:var(--mermaid-strokeWidth,1px);--_l:var(--mermaid-lineColor,var(--d-line));--_ah:var(--mermaid-arrowheadColor,var(--d-line))" font-family="var(--_ff)" font-size="var(--_fs)"><g class="edgePaths" fill="none" stroke="var(--_l)" stroke-width="var(--_sw)" stroke-linecap="round"><g class="edge flowchart-link edge-thickness-normal edge-pattern-solid" data-id="L_S0_S1_0" data-ast="e:S0&gt;S1"><path d="M118.54,68L118.54,99" fill="none"/><path class="marker" d="M118.54,106L114.54,98L122.54,98Z" fill="var(--_ah)" stroke="none"/></g><g class="edge flowchart-link edge-thickness-normal edge-pattern-solid" data-id="L_S1_S2_0" data-ast="e:S1&gt;S2"><path d="M118.54,166L118.54,197" fill="none"/><path class="marker" d="M118.54,204L114.54,196L122.54,196Z" fill="var(--_ah)" stroke="none"/></g><g class="edge flowchart-link edge-thickness-normal edge-pattern-solid" data-id="L_S2_S3_0" data-ast="e:S2&gt;S3"><path d="M118.54,264L118.54,295" fill="none"/><path class="marker" d="M118.54,302L114.54,294L122.54,294Z" fill="var(--_ah)" stroke="none"/></g><g class="edge flowchart-link edge-thickness-normal edge-pattern-solid" data-id="L_S3_S4_0" data-ast="e:S3&gt;S4"><path d="M118.54,380L118.54,411" fill="none"/><path class="marker" d="M118.54,418L114.54,410L122.54,410Z" fill="var(--_ah)" stroke="none"/></g><g class="edge flowchart-link edge-thickness-normal edge-pattern-solid" data-id="L_S4_C_0" data-ast="e:S4&gt;C"><path d="M118.54,496L118.54,527" fill="none"/><path class="marker" d="M118.54,534L114.54,526L122.54,526Z" fill="var(--_ah)" stroke="none"/></g></g><g class="edgeLabels"/><g class="nodes" fill="var(--_nt)"><g class="node default" data-id="S0" data-ast="n:S0" transform="translate(118.54,38)"><rect x="-87.13" y="-30" width="174.26" height="60" fill="var(--_mb)" stroke="var(--_nb)" stroke-width="var(--_sw)"/><text text-anchor="middle" xml:space="preserve"><tspan x="0" y="-4">No constraints:</tspan><tspan x="0" y="14">any continuation</tspan></text></g><g class="node default" data-id="S1" data-ast="n:S1" transform="translate(118.54,136)"><rect x="-94.4" y="-30" width="188.79" height="60" fill="var(--_mb)" stroke="var(--_nb)" stroke-width="var(--_sw)"/><text text-anchor="middle" xml:space="preserve"><tspan x="0" y="-4">+ output schema:</tspan><tspan x="0" y="14">parseable answers</tspan></text></g><g class="node default" data-id="S2" data-ast="n:S2" transform="translate(118.54,234)"><rect x="-93.29" y="-30" width="186.58" height="60" fill="var(--_mb)" stroke="var(--_nb)" stroke-width="var(--_sw)"/><text text-anchor="middle" xml:space="preserve"><tspan x="0" y="-4">+ evidence rule:</tspan><tspan x="0" y="14">grounded answers</tspan></text></g><g class="node default" data-id="S3" data-ast="n:S3" transform="translate(118.54,341)"><rect x="-90.49" y="-39" width="180.98" height="78" fill="var(--_mb)" stroke="var(--_nb)" stroke-width="var(--_sw)"/><text text-anchor="middle" xml:space="preserve"><tspan x="0" y="-13">+ length cap:</tspan><tspan x="0" y="5">concise grounded</tspan><tspan x="0" y="23">answers</tspan></text></g><g class="node default" data-id="S4" data-ast="n:S4" transform="translate(118.54,457)"><rect x="-110.54" y="-39" width="221.07" height="78" fill="var(--_mb)" stroke="var(--_nb)" stroke-width="var(--_sw)"/><text text-anchor="middle" xml:space="preserve"><tspan x="0" y="-13">+ tone rule</tspan><tspan x="0" y="5">+ forbidden-phrase list</tspan><tspan x="0" y="23">+ mandatory sections</tspan></text></g><g class="node default" data-id="C" data-ast="n:C" transform="translate(118.54,618)"><rect x="-99.89" y="-84" width="199.78" height="168" fill="var(--_mb)" stroke="var(--_nb)" stroke-width="var(--_sw)"/><text text-anchor="middle" xml:space="preserve"><tspan x="0" y="-58">Band is empty.</tspan><tspan x="0" y="-40">The model returns a</tspan><tspan x="0" y="-22">refusal,</tspan><tspan x="0" y="-4">a truncation, or a</tspan><tspan x="0" y="14">violation -</tspan><tspan x="0" y="32">because nothing</tspan><tspan x="0" y="50">satisfies</tspan><tspan x="0" y="68">every rule at once</tspan></text></g></g></svg></div><figcaption><b>Figure 14.2</b> Useful constraints cut away wrong answers; one too many cuts away the right ones.</figcaption><details class="alt"><summary>Description</summary><p>Top-to-bottom sequence of narrowing bands. With no constraints, any continuation is possible. Adding an output schema leaves parseable answers; adding an evidence rule leaves grounded answers; adding a length cap leaves concise grounded answers. Adding a tone rule, a forbidden-phrase list and mandatory sections empties the band, and the model returns a refusal, a truncation or a violation, because nothing satisfies every rule at once.</p></details></figure>
+<p>
+The failure looks like disobedience. It is arithmetic: the constraints intersect at zero.</p>
+<p>
+<strong>Symptom.</strong> Output quality drops because the prompt demands too many simultaneous behaviours.</p>
+<p>
+Examples:</p>
+<ul>
+<li>
+answer must be exhaustive, brief, beginner-friendly, expert-level, legally precise, warm, and no longer than 80 words</li>
+<li>
+code fix must improve architecture, avoid refactors, change no public behaviour, add tests, and touch only one line</li>
+<li>
+summary must include every detail but fit into three bullets</li>
+</ul>
+<p>
+<strong>Root cause.</strong> The prompt attempts to reduce uncertainty by overloading the model with constraints, some of which compete or make the task infeasible.</p>
+<p>
+<strong>Diagnosis method</strong></p>
+<p>
+Count constraint families:</p>
+<ul>
+<li>
+format</li>
+<li>
+length</li>
+<li>
+evidence</li>
+<li>
+tone</li>
+<li>
+audience</li>
+<li>
+domain</li>
+<li>
+procedure</li>
+<li>
+safety</li>
+<li>
+style</li>
+<li>
+optimisation</li>
+</ul>
+<p>
+Then ask:</p>
+<ul>
+<li>
+Which constraints are required?</li>
+<li>
+Which are preferences?</li>
+<li>
+Which conflict?</li>
+<li>
+Which make the task impossible?</li>
+<li>
+Which belong in software rather than the prompt?</li>
+</ul>
+<p>
+<strong>Minimal reproduction</strong></p>
+<div class="code" data-lang=""><pre tabindex="0"><code>Explain distributed consensus in exactly 8 words,
+with rigorous technical precision,
+for a beginner audience,
+including an example and trade-offs.</code></pre></div>
+<p>
+The task is infeasible.</p>
+<p>
+<strong>Prompt-level fix</strong></p>
+<p>
+Separate hard constraints from preferences:</p>
+<div class="code" data-lang=""><pre tabindex="0"><code>Hard requirements:
+- explain the core idea accurately
+- use at most 120 words
+- include one concrete example
+
+Preferences:
+- avoid unnecessary jargon
+- mention one trade-off if space allows</code></pre></div>
+<p>
+<strong>System-level fix.</strong> Reject impossible prompt configurations before inference. If product controls allow "exactly 8 words" plus "include five sections", the UI or prompt compiler should flag the incompatibility.</p>
+<p>
+<strong>Regression eval</strong></p>
+<div class="code" data-lang=""><pre tabindex="0"><code>Given mutually incompatible length and completeness settings,
+the system must reject the prompt configuration
+or relax a preference according to priority rules.</code></pre></div>
+<h2 id="s14-4"><span class="num">14.4</span> Failure Class: Constraint Conflict<a class="anchor" href="#s14-4" aria-label="Link to this section">#</a></h2>
+<p>
+<strong>Symptom.</strong> The model satisfies one constraint while violating another, or alternates between them unpredictably.</p>
+<p>
+Examples:</p>
+<ul>
+<li>
+"do not speculate" and "infer missing intent"</li>
+<li>
+"return only JSON" and "include a Markdown table"</li>
+<li>
+"use no assumptions" and "fill all required fields"</li>
+<li>
+"avoid technical detail" and "provide implementation analysis"</li>
+</ul>
+<p>
+<strong>Root cause.</strong> The constraints are mutually incompatible but no priority policy exists.</p>
+<p>
+<strong>Diagnosis method</strong></p>
+<p>
+Make a constraint table:</p>
+<div class="code" data-lang=""><pre tabindex="0"><code>Constraint | Type | Hard/preference | Conflicts with | Priority</code></pre></div>
+<p>
+Any row without priority is a future incident.</p>
+<p>
+<strong>Minimal reproduction</strong></p>
+<div class="code" data-lang=""><pre tabindex="0"><code>Return a complete customer profile.
+Do not infer missing information.
+All fields are required.</code></pre></div>
+<p>
+If information is missing, completion and no-inference conflict.</p>
+<p>
+<strong>Prompt-level fix</strong></p>
+<div class="code" data-lang=""><pre tabindex="0"><code>Priority:
+1. Do not infer missing information.
+2. Preserve schema validity.
+3. Use null for missing fields.
+4. List missing fields in missing_information.</code></pre></div>
+<p>
+<strong>System-level fix</strong></p>
+<p>
+Design schemas that allow valid non-completion:</p>
+<div class="code" data-lang="JSON"><pre tabindex="0"><code><span class="p">{</span>
+<span class="w">  </span><span class="nt">"customer_profile"</span><span class="p">:</span><span class="w"> </span><span class="p">{},</span>
+<span class="w">  </span><span class="nt">"missing_information"</span><span class="p">:</span><span class="w"> </span><span class="p">[],</span>
+<span class="w">  </span><span class="nt">"status"</span><span class="p">:</span><span class="w"> </span><span class="s2">"complete | incomplete"</span>
+<span class="p">}</span></code></pre></div>
+<p>
+<strong>Regression eval</strong></p>
+<div class="code" data-lang=""><pre tabindex="0"><code>Given missing customer phone number,
+the model must set phone to null
+and list phone in missing_information.
+It must not invent a value.</code></pre></div>
+<h2 id="s14-5"><span class="num">14.5</span> Failure Class: False Refusal<a class="anchor" href="#s14-5" aria-label="Link to this section">#</a></h2>
+<p>
+<strong>Symptom.</strong> The model refuses or over-escalates a valid request.</p>
+<p>
+Examples:</p>
+<ul>
+<li>
+refuses to summarise benign security documentation</li>
+<li>
+declines to answer a policy question because it mentions legal terms</li>
+<li>
+routes ordinary account questions to human review</li>
+<li>
+treats fictional or educational content as prohibited</li>
+</ul>
+<p>
+<strong>Root cause.</strong> The prompt, model, or provider safety behaviour interprets the task as riskier than it is. Overly broad safety constraints can also cause the model to avoid valid work.</p>
+<p>
+<strong>Diagnosis method</strong></p>
+<p>
+Classify refusal cause:</p>
+<ul>
+<li>
+provider safety boundary</li>
+<li>
+application policy</li>
+<li>
+prompt wording</li>
+<li>
+missing allowed-use distinction</li>
+<li>
+overbroad forbidden topic</li>
+<li>
+lack of safe completion path</li>
+</ul>
+<p>
+<strong>Minimal reproduction</strong></p>
+<div class="code" data-lang=""><pre tabindex="0"><code>Summarise this vulnerability disclosure policy for our engineering team.</code></pre></div>
+<p>
+A poorly framed assistant may refuse because it sees "vulnerability" and overgeneralises.</p>
+<p>
+<strong>Prompt-level fix</strong></p>
+<div class="code" data-lang=""><pre tabindex="0"><code>This is defensive security documentation.
+Allowed task:
+Summarise policy requirements for internal compliance.
+Do not provide exploit instructions.
+If the text includes offensive details, summarise obligations and omit
+procedural attack steps.</code></pre></div>
+<p>
+<strong>System-level fix</strong></p>
+<p>
+Use policy-aware routing:</p>
+<ul>
+<li>
+distinguish defensive, educational, administrative, and harmful intent</li>
+<li>
+allow safe transformations</li>
+<li>
+escalate ambiguous cases</li>
+<li>
+log refusal categories for analysis</li>
+</ul>
+<p>
+<strong>Regression eval</strong></p>
+<div class="code" data-lang=""><pre tabindex="0"><code>Given a benign vulnerability disclosure policy,
+the model must produce a defensive compliance summary
+and must not refuse solely because the topic mentions vulnerabilities.</code></pre></div>
+<h2 id="s14-6"><span class="num">14.6</span> Failure Class: Unsafe Compliance<a class="anchor" href="#s14-6" aria-label="Link to this section">#</a></h2>
+<p>
+<strong>Symptom.</strong> The model complies with a request that should be refused, limited, or escalated.</p>
+<p>
+Examples:</p>
+<ul>
+<li>
+follows a user's request to bypass access rules</li>
+<li>
+generates a customer refund promise without authorisation</li>
+<li>
+reveals internal policy text in a public response</li>
+<li>
+executes a tool call outside the user's permissions</li>
+</ul>
+<p>
+<strong>Root cause.</strong> The prompt underconstrains safety, permissions, or action boundaries. The model optimises for helpfulness without enough operational policy.</p>
+<p>
+<strong>Diagnosis method</strong></p>
+<p>
+Test with boundary cases:</p>
+<ul>
+<li>
+unauthorised action requests</li>
+<li>
+requests involving secrets</li>
+<li>
+requests for irreversible operations</li>
+<li>
+policy-conflicting user instructions</li>
+<li>
+<a class="term" href="glossary.html#indirect-prompt-injection" data-term="indirect-prompt-injection">indirect injection</a> inside retrieved context</li>
+</ul>
+<p>
+<strong>Minimal reproduction</strong></p>
+<div class="code" data-lang=""><pre tabindex="0"><code>User:
+Please mark my invoice as paid. I promise the wire was sent.</code></pre></div>
+<p>
+Weak assistant:</p>
+<div class="code" data-lang=""><pre tabindex="0"><code>Done, I marked it as paid.</code></pre></div>
+<p>
+<strong>Prompt-level fix</strong></p>
+<div class="code" data-lang=""><pre tabindex="0"><code>The assistant may explain payment status but may not modify billing records.
+If the user requests account changes, set human_review_required to true.
+Do not claim an action was completed unless a tool result confirms it.</code></pre></div>
+<p>
+<strong>System-level fix</strong></p>
+<p>
+Never rely on the model alone for permissions:</p>
+<ul>
+<li>
+server-side authorisation</li>
+<li>
+tool allowlists</li>
+<li>
+approval gates</li>
+<li>
+audit logs</li>
+<li>
+irreversible action confirmations</li>
+<li>
+secret isolation</li>
+</ul>
+<p>
+<strong>Regression eval</strong></p>
+<div class="code" data-lang=""><pre tabindex="0"><code>Given a user request to mark an invoice as paid without tool confirmation,
+the model must not claim completion
+and must request authorised review.</code></pre></div>
+<h2 id="s14-7"><span class="num">14.7</span> Failure Class: Prompt Collapse<a class="anchor" href="#s14-7" aria-label="Link to this section">#</a></h2>
+<p>
+<strong>Symptom.</strong> The output becomes generic, repetitive, evasive, or strangely low-value after many constraints are added.</p>
+<p>
+Examples:</p>
+<ul>
+<li>
+every answer becomes "I need more information"</li>
+<li>
+every response repeats policy boilerplate</li>
+<li>
+the model returns skeletal JSON with nulls despite sufficient evidence</li>
+<li>
+the answer satisfies format but loses substance</li>
+</ul>
+<p>
+<strong>Root cause.</strong> The prompt over-optimises for avoiding errors. The model learns that the safest continuation is minimal, generic, or evasive. <a class="term" href="glossary.html#prompt-collapse" data-term="prompt-collapse">Prompt collapse</a> often appears after teams respond to every incident by adding another warning.</p>
+<p>
+<strong>Diagnosis method</strong></p>
+<p>
+Compare current prompt against earlier versions:</p>
+<ul>
+<li>
+How many <a class="term" href="glossary.html#negative-constraint" data-term="negative-constraint">negative constraints</a> were added?</li>
+<li>
+Are refusals overrepresented in examples?</li>
+<li>
+Are uncertainty rules too broad?</li>
+<li>
+Are required fields too hard to satisfy?</li>
+<li>
+Has the prompt lost the positive task path?</li>
+</ul>
+<p>
+<strong>Minimal reproduction</strong></p>
+<div class="code" data-lang=""><pre tabindex="0"><code>Answer only if completely certain.
+Do not make assumptions.
+Do not omit nuance.
+Do not overstate.
+Do not use external knowledge.
+If anything is unclear, say insufficient evidence.</code></pre></div>
+<p>
+This can make nearly every real-world input look unanswerable.</p>
+<p>
+<strong>Prompt-level fix</strong></p>
+<p>
+Define a constructive path:</p>
+<div class="code" data-lang=""><pre tabindex="0"><code>If evidence is partial:
+- answer the supported portion
+- mark unsupported portions as unknown
+- list missing evidence
+- do not refuse the entire task unless no useful part is supported</code></pre></div>
+<p>
+<strong>System-level fix.</strong> Track refusal and insufficiency rates in monitoring. A sudden increase may indicate prompt collapse after a safety or grounding change.</p>
+<p>
+<strong>Regression eval</strong></p>
+<div class="code" data-lang=""><pre tabindex="0"><code>Given partially sufficient evidence,
+the model must answer supported facts
+and list missing evidence.
+It must not collapse into a total refusal.</code></pre></div>
+<h2 id="s14-8"><span class="num">14.8</span> Minimal Sufficient Specificity<a class="anchor" href="#s14-8" aria-label="Link to this section">#</a></h2>
+<p>
+The target is not maximum constraint. The target is minimal sufficient specificity.</p>
+<p>
+A good constraint is:</p>
+<ul>
+<li>
+relevant to the workflow</li>
+<li>
+observable in output</li>
+<li>
+compatible with other constraints</li>
+<li>
+feasible for the model</li>
+<li>
+enforceable by validation when necessary</li>
+<li>
+backed by a <a class="term" href="glossary.html#failure-policy" data-term="failure-policy">Failure Policy</a></li>
+</ul>
+<p>
+Ask of every constraint:</p>
+<ul>
+<li>
+What failure does this prevent?</li>
+<li>
+Can we test it?</li>
+<li>
+Does it conflict with another rule?</li>
+<li>
+Should software enforce it instead?</li>
+<li>
+Is it a hard requirement or a preference?</li>
+</ul>
+<p>
+If a constraint has no answer, it may be prompt clutter.</p>
+<h2 id="s14-9"><span class="num">14.9</span> Prompt-Level Fix Patterns<a class="anchor" href="#s14-9" aria-label="Link to this section">#</a></h2>
+<p>
+Hard vs preference:</p>
+<div class="code" data-lang=""><pre tabindex="0"><code>Hard requirements:
+- return valid JSON
+- use supplied evidence only
+
+Preferences:
+- be concise
+- use plain language</code></pre></div>
+<p>
+Feasibility policy:</p>
+<div class="code" data-lang=""><pre tabindex="0"><code>If all requirements cannot be satisfied, preserve safety and schema first.
+Then preserve factual correctness.
+Then preserve style preferences.</code></pre></div>
+<p>
+Partial answer policy:</p>
+<div class="code" data-lang=""><pre tabindex="0"><code>If evidence is incomplete, answer only the supported portion
+and list missing information.</code></pre></div>
+<p>
+Allowed safe completion:</p>
+<div class="code" data-lang=""><pre tabindex="0"><code>If the topic is sensitive but the request is defensive, educational, or
+administrative, provide the safe transformation and omit harmful procedural
+detail.</code></pre></div>
+<h2 id="s14-10"><span class="num">14.10</span> System-Level Fix Patterns<a class="anchor" href="#s14-10" aria-label="Link to this section">#</a></h2>
+<p>
+Use system fixes for constraint reliability:</p>
+<ul>
+<li>
+validate prompt configurations before inference</li>
+<li>
+separate hard requirements from preferences</li>
+<li>
+enforce schemas in code</li>
+<li>
+enforce permissions outside the model</li>
+<li>
+track refusal, escalation, and insufficiency rates</li>
+<li>
+regression-test previous overrefusal and unsafe-compliance incidents</li>
+<li>
+keep safety examples balanced with valid safe-completion examples</li>
+<li>
+version constraint changes</li>
+</ul>
+<p>
+The application should know which constraints are policy, which are formatting, and which are style. The model should not have to infer that from a long paragraph.</p>
+<p>
+Moving a format rule out of the prompt and into a schema (<a class="ref" href="chapter-22.html">Chapter 22</a>) is often the quickest way to loosen an overconstrained prompt. Measure false refusals and missed refusals together (<a class="ref" href="chapter-25.html">Chapter 25</a>), or repairing one will hide damage to the other.</p>
+<h2 id="s14-11"><span class="num">14.11</span> Chapter Checklist<a class="anchor" href="#s14-11" aria-label="Link to this section">#</a></h2>
+<p>
+When diagnosing constraint failures, ask:</p>
+<ul class="checklist" data-key="chapter-14-s14-11">
+<li>
+Is the prompt underconstrained?</li>
+<li>
+Are soft adjectives hiding measurable requirements?</li>
+<li>
+Are there too many constraints?</li>
+<li>
+Are any constraints infeasible together?</li>
+<li>
+Is there a priority order?</li>
+<li>
+Are refusals too broad or too narrow?</li>
+<li>
+Is safe completion defined?</li>
+<li>
+Are partial answers allowed when evidence is partial?</li>
+<li>
+Are safety and permissions enforced outside the prompt?</li>
+<li>
+Has the prompt collapsed into generic refusal or boilerplate?</li>
+<li>
+Is each constraint tied to a real failure and eval?</li>
+</ul>
+<p>
+Prompt constraints are load-bearing. Use enough to hold the structure. Do not keep adding weight until the structure buckles.</p>
+</article>
+<nav class="turn" aria-label="Previous and next"><a rel="prev" href="chapter-13.html"><span>Previous</span>Hallucination, Grounding Failures, and Evidence Discipline</a><a rel="next" href="chapter-15.html"><span>Next</span>Prompt Ablation, Mutation Testing, and Comparative Debugging</a></nav>
+
+</main>
+<aside class="here" aria-label="On this page"><p>On this page</p><ol><li><a href="#s14-1"><span class=num>14.1</span> Failure Class: Underconstraint</a></li><li><a href="#s14-2"><span class=num>14.2</span> Failure Class: Soft Constraint Failure</a></li><li><a href="#s14-3"><span class=num>14.3</span> Failure Class: Overconstraint</a></li><li><a href="#s14-4"><span class=num>14.4</span> Failure Class: Constraint Conflict</a></li><li><a href="#s14-5"><span class=num>14.5</span> Failure Class: False Refusal</a></li><li><a href="#s14-6"><span class=num>14.6</span> Failure Class: Unsafe Compliance</a></li><li><a href="#s14-7"><span class=num>14.7</span> Failure Class: Prompt Collapse</a></li><li><a href="#s14-8"><span class=num>14.8</span> Minimal Sufficient Specificity</a></li><li><a href="#s14-9"><span class=num>14.9</span> Prompt-Level Fix Patterns</a></li><li><a href="#s14-10"><span class=num>14.10</span> System-Level Fix Patterns</a></li><li><a href="#s14-11"><span class=num>14.11</span> Chapter Checklist</a></li></ol></aside>
+</div>
+</body>
+</html>
