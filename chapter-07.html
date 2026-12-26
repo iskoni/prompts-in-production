@@ -295,7 +295,7 @@ one known historical failure</li>
 all using the exact target Output Contract</li>
 </ul>
 <p>
-Few-shot examples are expensive. Each example should earn its tokens.</p>
+Because every example is paid for on each call, keep only those that improve the results.</p>
 <h2 id="s7-6"><span class="num">7.6</span> Example Registries<a class="anchor" href="#s7-6" aria-label="Link to this section">#</a></h2>
 <p>
 In serious systems, examples should not live only as pasted text inside one prompt.</p>
@@ -534,7 +534,7 @@ Measure marginal value. The figures here are illustrative:</p>
 <span class="w">    </span><span class="nt">avg_input_tokens</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">1550</span>
 <span class="nt">decision</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">use_compressed_three_examples</span></code></pre></div>
 <p>
-The question is not "Did examples help?" The question is "Which examples help enough to justify their cost, latency, and context footprint?"</p>
+Even when examples help, check which of them help enough to justify their cost, latency, and context footprint.</p>
 <p>
 Useful pruning tests:</p>
 <ul>
@@ -554,7 +554,7 @@ An example that helps one edge case but worsens three common cases may belong in
 <h2 id="s7-14"><span class="num">7.14</span> Few-Shot Failure Modes<a class="anchor" href="#s7-14" aria-label="Link to this section">#</a></h2>
 <h3 id="example-contradiction">Example Contradiction<a class="anchor" href="#example-contradiction" aria-label="Link to this section">#</a></h3>
 <p>
-Written instruction says one thing. Examples show another.</p>
+The written instruction says one thing while the examples show another.</p>
 <p>
 Fix:</p>
 <ul>
@@ -706,7 +706,7 @@ compressed example set</li>
 edge-case-only example set</li>
 </ul>
 <p>
-The right number of examples is an empirical result, not a matter of taste.</p>
+The results of these comparisons tell you how many examples to keep.</p>
 <h2 id="s7-17"><span class="num">7.17</span> Chapter Checklist<a class="anchor" href="#s7-17" aria-label="Link to this section">#</a></h2>
 <p>
 Review few-shot examples against these questions:</p>

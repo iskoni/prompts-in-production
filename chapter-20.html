@@ -115,7 +115,7 @@
 <p class="eyebrow">Chapter 20</p>
 <h1>Long-Context, Tool-Aware, and Retrieval-Aware Prompting</h1>
 <p>
-Modern LLM applications rarely run on a single clean user message. They run on assembled worlds. A production request may include system instructions, developer policy, retrieved documents, chat history, examples, tool definitions, tool outputs, user-provided files, memory, schemas, and hidden operational state. The model is navigating a context environment, not merely answering a question.</p>
+Modern LLM applications rarely run on a single clean user message. They run on assembled worlds. A production request may include system instructions, developer policy, retrieved documents, chat history, examples, tool definitions, tool outputs, user-provided files, memory, schemas, and hidden operational state. The question is only a small part of what the model has to take into account.</p>
 <p>
 Part IV closes by connecting three architectural realities:</p>
 <ul>
@@ -150,7 +150,7 @@ resist malicious text</li>
 cite accurately</li>
 </ul>
 <p>
-Capacity is not judgement. The question is not only: Can this fit? The better question is: Should this influence the answer?</p>
+Even when a document fits in the window, ask whether it should influence the answer.</p>
 <p>
 For work that runs long enough to fill even a large window, <a class="ref" href="chapter-09.html#s9-11">Section 9.11</a> compares the ways to keep it usable.</p>
 <h2 id="s20-2"><span class="num">20.2</span> The Long-Context Failure Pattern<a class="anchor" href="#s20-2" aria-label="Link to this section">#</a></h2>
@@ -183,7 +183,7 @@ stale memory contradicted current state</li>
 the model had no source-priority rule</li>
 </ul>
 <p>
-Long context does not make these problems disappear. It makes them quieter.</p>
+A long context does not remove these problems and can make them harder to notice.</p>
 <h2 id="s20-3"><span class="num">20.3</span> Context Layering for Large Prompts<a class="anchor" href="#s20-3" aria-label="Link to this section">#</a></h2>
 <p>
 Large prompts need explicit layers.</p>
@@ -307,7 +307,7 @@ RAG is often described as:</p>
 Production RAG usually needs more structure:</p>
 <figure id="fig-20-2"><div class="diagram" role="img" aria-label="Top-to-bottom flow: a user question is rewritten as a query, candidates are retrieved, ranked and filtered, evidence is extracted, conflicts are resolved, an answer is produced with citations, and citation support is verified."><svg data-turned="" xmlns="http://www.w3.org/2000/svg" id="df2eb74275a41" class="mermaid mermaid-flowchart" viewBox="0 0 230 618" width="100%" aria-hidden="true" data-mermaid-version="13.0.0" style="min-width:172px;max-width:230px;--_ff:var(--mermaid-fontFamily,Arial, 'Liberation Sans', Helvetica, sans-serif);--_fs:var(--mermaid-fontSize,15px);--_mb:var(--mermaid-mainBkg,var(--d-node));--_nb:var(--mermaid-nodeBorder,var(--d-edge));--_nt:var(--mermaid-nodeTextColor,var(--d-text));--_sw:var(--mermaid-strokeWidth,1px);--_l:var(--mermaid-lineColor,var(--d-line));--_ah:var(--mermaid-arrowheadColor,var(--d-line))" font-family="var(--_ff)" font-size="var(--_fs)"><g class="edgePaths" fill="none" stroke="var(--_l)" stroke-width="var(--_sw)" stroke-linecap="round"><g class="edge flowchart-link edge-thickness-normal edge-pattern-solid" data-id="L_A_B_0" data-ast="e:A&gt;B"><path d="M114.95,50L114.95,81" fill="none"/><path class="marker" d="M114.95,88L110.95,80L118.95,80Z" fill="var(--_ah)" stroke="none"/></g><g class="edge flowchart-link edge-thickness-normal edge-pattern-solid" data-id="L_B_C_0" data-ast="e:B&gt;C"><path d="M114.95,130L114.95,161" fill="none"/><path class="marker" d="M114.95,168L110.95,160L118.95,160Z" fill="var(--_ah)" stroke="none"/></g><g class="edge flowchart-link edge-thickness-normal edge-pattern-solid" data-id="L_C_D_0" data-ast="e:C&gt;D"><path d="M114.95,210L114.95,241" fill="none"/><path class="marker" d="M114.95,248L110.95,240L118.95,240Z" fill="var(--_ah)" stroke="none"/></g><g class="edge flowchart-link edge-thickness-normal edge-pattern-solid" data-id="L_D_E_0" data-ast="e:D&gt;E"><path d="M114.95,290L114.95,321" fill="none"/><path class="marker" d="M114.95,328L110.95,320L118.95,320Z" fill="var(--_ah)" stroke="none"/></g><g class="edge flowchart-link edge-thickness-normal edge-pattern-solid" data-id="L_E_F_0" data-ast="e:E&gt;F"><path d="M114.95,370L114.95,401" fill="none"/><path class="marker" d="M114.95,408L110.95,400L118.95,400Z" fill="var(--_ah)" stroke="none"/></g><g class="edge flowchart-link edge-thickness-normal edge-pattern-solid" data-id="L_F_G_0" data-ast="e:F&gt;G"><path d="M114.95,450L114.95,481" fill="none"/><path class="marker" d="M114.95,488L110.95,480L118.95,480Z" fill="var(--_ah)" stroke="none"/></g><g class="edge flowchart-link edge-thickness-normal edge-pattern-solid" data-id="L_G_H_0" data-ast="e:G&gt;H"><path d="M114.95,530L114.95,561" fill="none"/><path class="marker" d="M114.95,568L110.95,560L118.95,560Z" fill="var(--_ah)" stroke="none"/></g></g><g class="edgeLabels"/><g class="nodes" fill="var(--_nt)"><g class="node default" data-id="A" data-ast="n:A" transform="translate(114.95,29)"><rect x="-84" y="-21" width="168" height="42" fill="var(--_mb)" stroke="var(--_nb)" stroke-width="var(--_sw)"/><text x="0" y="5" text-anchor="middle">User question</text></g><g class="node default" data-id="B" data-ast="n:B" transform="translate(114.95,109)"><rect x="-84" y="-21" width="168" height="42" fill="var(--_mb)" stroke="var(--_nb)" stroke-width="var(--_sw)"/><text x="0" y="5" text-anchor="middle">Query rewrite</text></g><g class="node default" data-id="C" data-ast="n:C" transform="translate(114.95,189)"><rect x="-98.78" y="-21" width="197.57" height="42" fill="var(--_mb)" stroke="var(--_nb)" stroke-width="var(--_sw)"/><text x="0" y="5" text-anchor="middle">Retrieve candidates</text></g><g class="node default" data-id="D" data-ast="n:D" transform="translate(114.95,269)"><rect x="-84" y="-21" width="168" height="42" fill="var(--_mb)" stroke="var(--_nb)" stroke-width="var(--_sw)"/><text x="0" y="5" text-anchor="middle">Rank and filter</text></g><g class="node default" data-id="E" data-ast="n:E" transform="translate(114.95,349)"><rect x="-87.25" y="-21" width="174.5" height="42" fill="var(--_mb)" stroke="var(--_nb)" stroke-width="var(--_sw)"/><text x="0" y="5" text-anchor="middle">Extract evidence</text></g><g class="node default" data-id="F" data-ast="n:F" transform="translate(114.95,429)"><rect x="-86.75" y="-21" width="173.5" height="42" fill="var(--_mb)" stroke="var(--_nb)" stroke-width="var(--_sw)"/><text x="0" y="5" text-anchor="middle">Resolve conflicts</text></g><g class="node default" data-id="G" data-ast="n:G" transform="translate(114.95,509)"><rect x="-104.32" y="-21" width="208.64" height="42" fill="var(--_mb)" stroke="var(--_nb)" stroke-width="var(--_sw)"/><text x="0" y="5" text-anchor="middle">Answer with citations</text></g><g class="node default" data-id="H" data-ast="n:H" transform="translate(114.95,589)"><rect x="-106.95" y="-21" width="213.9" height="42" fill="var(--_mb)" stroke="var(--_nb)" stroke-width="var(--_sw)"/><text x="0" y="5" text-anchor="middle">Verify citation support</text></g></g></svg></div><figcaption><b>Figure 20.2</b> Retrieval as a reasoning stage, ending in verification rather than in generation.</figcaption><details class="alt"><summary>Description</summary><p>Top-to-bottom flow: a user question is rewritten as a query, candidates are retrieved, ranked and filtered, evidence is extracted, conflicts are resolved, an answer is produced with citations, and citation support is verified.</p></details></figure>
 <p>
-The prompt should cooperate with this architecture. If the system already extracted evidence, the answer prompt should use that evidence rather than re-reading raw chunks casually. If the system has source authority metadata, the prompt should use it. If retrieval found conflicting documents, the prompt should not pretend the corpus is coherent. Retrieval units become reasoning units. Bad retrieval creates bad reasoning.</p>
+The prompt should cooperate with this architecture. If the system already extracted evidence, the answer prompt should use that evidence rather than re-reading raw chunks casually. If the system has source authority metadata, the prompt should use it. If retrieval found conflicting documents, the prompt should not pretend the corpus is coherent. The model reasons over whatever was retrieved, so its conclusions can be no better than the retrieved evidence.</p>
 <h2 id="s20-7"><span class="num">20.7</span> Tool-Aware Prompting<a class="anchor" href="#s20-7" aria-label="Link to this section">#</a></h2>
 <p>
 Tool-aware prompting teaches the model when actions are available, when they are appropriate, and how to handle results.</p>
@@ -322,7 +322,7 @@ Do not call tools for general explanations.
 Do not claim an action succeeded unless a tool result confirms it.
 If a tool fails, report the failure and follow the fallback policy.</code></pre></div>
 <p>
-Tools add capability. They also add risk.</p>
+Every tool that adds a capability also adds a risk.</p>
 <p>
 A tool-aware prompt needs:</p>
 <ul>
@@ -453,7 +453,7 @@ Before final answer:</p>
 <div class="code" data-lang=""><pre tabindex="0"><code>Final response must follow the JSON schema. Cite only source IDs that support
 claims.</code></pre></div>
 <p>
-Anchors are salience engineering, not repetition for its own sake.</p>
+An anchor repeats only the few rules that the model must still follow after reading a long context.</p>
 <h2 id="s20-12"><span class="num">20.12</span> Attention and Salience Tests<a class="anchor" href="#s20-12" aria-label="Link to this section">#</a></h2>
 <p>
 Long-context prompts need tests that check whether the model uses the right information, not merely whether the answer sounds good.</p>

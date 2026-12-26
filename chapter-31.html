@@ -120,7 +120,7 @@ There is a persistent fantasy in LLM development:</p>
 Step 2: retrieve chunks.
 Step 3: intelligence happens.</code></pre></div>
 <p>
-Reality is less cinematic. <a class="term" href="glossary.html#retrieval-augmented-generation-rag" data-term="retrieval-augmented-generation-rag">Retrieval-Augmented Generation</a>, usually shortened to RAG, is not "search, but with embeddings". It is a coupled system involving retrieval quality, source preparation, chunking, metadata, ranking, context construction, evidence governance, model behaviour, and failure management. You are not merely feeding documents into a model. You are designing an evidence supply chain for probabilistic reasoning.</p>
+Reality is less cinematic. <a class="term" href="glossary.html#retrieval-augmented-generation-rag" data-term="retrieval-augmented-generation-rag">Retrieval-Augmented Generation</a>, usually shortened to RAG, is often described as search with embeddings, although its results also depend on retrieval quality, source preparation, chunking, metadata, ranking, context construction, evidence governance, model behaviour, and failure management. You are not merely feeding documents into a model. You are designing an evidence supply chain for probabilistic reasoning.</p>
 <p>
 That distinction matters because retrieval failures often do not fail loudly. They fail politely. The model receives incomplete or irrelevant evidence and still produces fluent prose. It may even cite the wrong source with impressive confidence.</p>
 <p>
@@ -799,7 +799,7 @@ Different tasks need different k:</p>
 <span class="w">  </span><span class="nt">initial_retrieval_k</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">50</span>
 <span class="w">  </span><span class="nt">reranked_context_k</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">8</span></code></pre></div>
 <p>
-The question is not "How many chunks should we retrieve?" The question is "How much evidence is required for this task, and how much irrelevant material can the model tolerate?"</p>
+The number of chunks to retrieve depends on how much evidence the task requires and how much irrelevant material the model can tolerate.</p>
 <h2 id="s31-18"><span class="num">31.18</span> Multi-Hop Retrieval<a class="anchor" href="#s31-18" aria-label="Link to this section">#</a></h2>
 <p>
 Some questions require more than one retrieval step.</p>
@@ -877,7 +877,7 @@ Return:
 - configuration to inspect
 - exact error strings to search</code></pre></div>
 <p>
-Code RAG is where "vector database solves it" thinking breaks quickly. Repositories have structure. Use it.</p>
+Code RAG is where "vector database solves it" thinking breaks quickly. A repository has a structure that retrieval can use.</p>
 <h2 id="s31-20"><span class="num">31.20</span> Index Maintenance<a class="anchor" href="#s31-20" aria-label="Link to this section">#</a></h2>
 <p>
 RAG systems age. Documents change, policies expire, code moves, permissions are updated, runbooks are superseded, and the index drifts away from the truth.</p>

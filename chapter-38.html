@@ -467,7 +467,7 @@ Sandbox execution by default:</p>
 <span class="w">    </span><span class="nt">log_commands</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
 <span class="w">    </span><span class="nt">log_files_touched</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span></code></pre></div>
 <p>
-The sandbox should be enforced by infrastructure, not by asking the model to behave.</p>
+The infrastructure must enforce the sandbox, because a model can be talked out of any rule in its prompt.</p>
 <p>
 For higher-risk execution:</p>
 <ul>
@@ -489,7 +489,7 @@ record commands and outputs</li>
 require approval for destructive operations</li>
 </ul>
 <p>
-If the model can execute arbitrary code with production credentials, the problem is not prompt engineering. It is an incident waiting for a calendar invite.</p>
+If the model can execute arbitrary code with production credentials, a single successful injection is enough to cause an incident, however good the prompt is.</p>
 <h2 id="s38-7"><span class="num">38.7</span> Concrete Sandbox Architectures<a class="anchor" href="#s38-7" aria-label="Link to this section">#</a></h2>
 <p>
 Sandboxing is a set of isolation choices rather than one mechanism.</p>
@@ -688,7 +688,7 @@ Better:</p>
 <span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">paid_at</span>
 <span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">amount</span></code></pre></div>
 <p>
-The model does not need the credential. It needs the result.</p>
+The model needs only the result, so it should never see the credential.</p>
 <h2 id="s38-9"><span class="num">38.9</span> Data Egress Controls<a class="anchor" href="#s38-9" aria-label="Link to this section">#</a></h2>
 <p>
 Many tool-abuse failures are egress failures. The model sends data somewhere it should not go.</p>

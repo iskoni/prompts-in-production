@@ -117,7 +117,7 @@
 <p>
 Multi-agent systems are seductive. The architecture diagram looks grown-up. The demo feels alive. One agent plans, another researches, another critiques, another executes, another summarises, and somewhere in the middle everyone starts using words like "organisation", "society", and "emergence". Sometimes this is exactly the right architecture. Often it is an expensive way to hide an unclear workflow.</p>
 <p>
-A multi-agent system should exist because separate roles reduce complexity, improve reliability, isolate authority, or make review easier. It should not exist because a single prompt felt too ordinary. The production question is not "Can we make several agents talk?" The question is "Which responsibility boundaries deserve their own actor?"</p>
+A multi-agent system should exist because separate roles reduce complexity, improve reliability, isolate authority, or make review easier. It should not exist because a single prompt felt too ordinary. Before you add an agent, decide which responsibility is distinct enough to need one.</p>
 <h2 id="s36-1"><span class="num">36.1</span> What Multi-Agent Architecture Actually Buys You<a class="anchor" href="#s36-1" aria-label="Link to this section">#</a></h2>
 <p>
 Multi-agent design is useful when different parts of the task need different prompts, tools, permissions, evidence, models, or review criteria.</p>
@@ -156,7 +156,7 @@ no one wants to define a state machine</li>
 the team hopes agents will negotiate away missing requirements</li>
 </ul>
 <p>
-Multi-agent systems do not remove the need for contracts. They multiply it.</p>
+A multi-agent system needs more contracts than a single agent does.</p>
 <p>
 With several agents, each pillar has to hold for every agent and for the handoffs between them:</p>
 <div class="table" tabindex="0"><table>
@@ -249,7 +249,7 @@ Verifier gate:</p>
 This is often the most practical "multi-agent" system: one generator, one verifier, clear criteria.</p>
 <h2 id="s36-3"><span class="num">36.3</span> Roles Must Have Boundaries<a class="anchor" href="#s36-3" aria-label="Link to this section">#</a></h2>
 <p>
-A role is not a personality. It is a responsibility boundary.</p>
+Define each role by what it is responsible for and what it may not do, because a persona alone settles neither.</p>
 <p>
 Weak role definitions:</p>
 <div class="code" data-lang=""><pre tabindex="0"><code>You are the research agent.
@@ -339,7 +339,7 @@ Do not let agents pass raw hidden instructions, unfiltered retrieved documents, 
 When the other agent belongs to another team or another company, you do not control its prompts, its tools, or its release schedule, and you may never see them. <a class="term" href="glossary.html#agent2agent-a2a" data-term="agent2agent-a2a">Agent2Agent</a>, or A2A, is an open protocol for that case. Each agent publishes a card that describes its identity, its skills, and how to authenticate to it, and work is tracked as a task with defined states, one of which says that more input is required. Such a protocol settles discovery and the format of the exchange. It does not settle trust. The card is a claim by its author, and a signature on it proves who wrote it, not that it is true. A reply is untrusted content, however fluent. Send only the data the task needs, keep permission and approval on your side, and set a deadline and a budget, as you would for any outside service.</p>
 <h2 id="s36-5"><span class="num">36.5</span> The Supervisor Is a Control Plane<a class="anchor" href="#s36-5" aria-label="Link to this section">#</a></h2>
 <p>
-In a supervisor-worker architecture the supervisor is the control plane, not the most eloquent agent.</p>
+In a supervisor-worker architecture, the supervisor assigns the work, tracks it, and decides when it is finished.</p>
 <p>
 It should own:</p>
 <ul>
@@ -468,7 +468,7 @@ Define boundaries:</p>
 <a class="term" href="glossary.html#least-privilege" data-term="least-privilege">Least privilege</a> applies to agents. A worker should see the minimum context needed for its task and hold the minimum authority needed to act. <a class="ref" href="chapter-37.html">Chapters 37</a> and <a class="ref" href="chapter-38.html">38</a> will go deeper into <a class="term" href="glossary.html#prompt-injection" data-term="prompt-injection">prompt injection</a>, <a class="term" href="glossary.html#tool-abuse" data-term="tool-abuse">tool abuse</a>, secret handling, and sandboxing. The key point here is architectural: every agent-to-agent handoff is a possible security boundary, and lists like these are its <strong><a class="term" href="glossary.html#handoff-contract" data-term="handoff-contract">handoff contract</a></strong>.</p>
 <h2 id="s36-8"><span class="num">36.8</span> Conflict Handling<a class="anchor" href="#s36-8" aria-label="Link to this section">#</a></h2>
 <p>
-If multiple agents produce different conclusions, do not average vibes.</p>
+If multiple agents produce different conclusions, compare the evidence behind each conclusion before you choose one.</p>
 <p>
 Conflict needs a policy:</p>
 <div class="code" data-lang="YAML"><pre tabindex="0"><code><span class="nt">conflict_policy</span><span class="p">:</span>
@@ -538,7 +538,7 @@ A practical pattern:</p>
 <span class="w">  </span><span class="nt">timeout_seconds</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">45</span>
 <span class="w">  </span><span class="nt">missing_worker_policy</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">continue_with_limitations</span></code></pre></div>
 <p>
-Parallelism should be a latency optimisation, not a substitute for workflow design.</p>
+Run workers in parallel to save time, but only after you have settled how their results will be combined.</p>
 <h2 id="s36-10"><span class="num">36.10</span> When Not to Use Multi-Agent Systems<a class="anchor" href="#s36-10" aria-label="Link to this section">#</a></h2>
 <p>
 Do not use multi-agent systems for every serious task.</p>
@@ -646,7 +646,7 @@ cost per completed workflow</li>
 quality lift over simpler architecture</li>
 </ul>
 <p>
-That last metric matters. A multi-agent system should be compared against a simpler baseline. Several agents reading overlapping context will cost a multiple of one agent, and if the extra spending improves nothing measurable, it is not architecture. It is theatre with invoices.</p>
+That last metric matters. A multi-agent system should be compared against a simpler baseline. Several agents reading overlapping context will cost a multiple of one agent, and if the extra spending improves nothing measurable, use the single agent.</p>
 <p>
 Example eval:</p>
 <div class="code" data-lang="YAML"><pre tabindex="0"><code><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">id</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">security_ticket_multi_agent_escalation</span>

@@ -146,7 +146,7 @@ cost spike</li>
 fallback incompatibility</li>
 </ul>
 <p>
-These are system failures, not prompt failures. The application must define how each failure class behaves.</p>
+No prompt can prevent these failures, so the application must define how each class is handled.</p>
 <h2 id="s24-2"><span class="num">24.2</span> Reliability Targets and SLOs<a class="anchor" href="#s24-2" aria-label="Link to this section">#</a></h2>
 <p>
 An SLO is not a dashboard target. It decides what the workflow is allowed to contain:</p>
@@ -277,7 +277,7 @@ Example:</p>
 Retries should be observable. Log attempts, final status, and error class. If the system retries constantly, something upstream is wrong.</p>
 <h2 id="s24-5"><span class="num">24.5</span> Exponential Backoff with Jitter<a class="anchor" href="#s24-5" aria-label="Link to this section">#</a></h2>
 <p>
-Retry policy should be code, not vibes. This example separates retryable errors from request defects, preserves an <a class="term" href="glossary.html#idempotency-key" data-term="idempotency-key">idempotency key</a>, and routes to fallback providers when the primary is unhealthy.</p>
+Write the retry policy in code, so that it can be reviewed and tested. This example separates retryable errors from request defects, preserves an <a class="term" href="glossary.html#idempotency-key" data-term="idempotency-key">idempotency key</a>, and routes to fallback providers when the primary is unhealthy.</p>
 <div class="code" data-lang="Python"><pre tabindex="0"><code><span class="kn">from</span> <span class="nn">__future__</span> <span class="kn">import</span> <span class="n">annotations</span>
 
 <span class="kn">from</span> <span class="nn">dataclasses</span> <span class="kn">import</span> <span class="n">dataclass</span>
@@ -435,7 +435,7 @@ Application retries the whole model/tool workflow.</li>
 A second refund is created.</li>
 </ol>
 <p>
-That is not an AI problem. That is an idempotency problem.</p>
+The same thing happens in any system that retries a payment without an idempotency key.</p>
 <p>
 Use idempotency keys:</p>
 <div class="code" data-lang="YAML"><pre tabindex="0"><code><span class="nt">operation</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">create_refund</span>
@@ -460,7 +460,7 @@ never retry irreversible actions blindly</li>
 LLM-generated plans should not be trusted to solve idempotency. The application must own it.</p>
 <h2 id="s24-8"><span class="num">24.8</span> Rate Limits and Backpressure<a class="anchor" href="#s24-8" aria-label="Link to this section">#</a></h2>
 <p>
-Rate limits are normal. Design for them.</p>
+Design for rate limits, because every busy application will reach them.</p>
 <p>
 Strategies:</p>
 <ul>
@@ -482,12 +482,12 @@ batch where appropriate</li>
 precompute stable artifacts</li>
 </ul>
 <p>
-Limits are usually counted in more than one unit, such as requests per minute and tokens per minute, and you are stopped by whichever runs out first. A workflow with a long context can exhaust the token limit while making very few requests, so a limiter in your own system has to count both. When the provider's response says when to try again, use that value. It knows and you are guessing.</p>
+Limits are usually counted in more than one unit, such as requests per minute and tokens per minute, and you are stopped by whichever runs out first. A workflow with a long context can exhaust the token limit while making very few requests, so a limiter in your own system has to count both. When the provider's response says when to try again, use that value.</p>
 <p>
 Backpressure is the system saying:</p>
 <div class="code" data-lang=""><pre tabindex="0"><code>We cannot do everything at once safely.</code></pre></div>
 <p>
-That is a feature, not a failure. Without backpressure, systems convert traffic spikes into outages and surprise invoices.</p>
+Without backpressure, systems convert traffic spikes into outages and surprise invoices.</p>
 <h2 id="s24-9"><span class="num">24.9</span> Deadlines and Timeouts<a class="anchor" href="#s24-9" aria-label="Link to this section">#</a></h2>
 <p>
 Every inference workflow needs a deadline. Not just per-call timeout. Total workflow deadline.</p>
@@ -849,7 +849,7 @@ Which tool is timing out?</li>
 Which workflow burns budget?</li>
 </ul>
 <p>
-Without observability, cost and reliability problems become vibes with invoices attached.</p>
+Without observability, you find out about a cost problem from the invoice and cannot tell which prompt or retry caused it.</p>
 <h2 id="s24-18"><span class="num">24.18</span> Chapter Checklist<a class="anchor" href="#s24-18" aria-label="Link to this section">#</a></h2>
 <p>
 Production LLM workflows need this reliability review:</p>
@@ -886,7 +886,7 @@ Are cost budgets enforced?</li>
 Are reliability and cost metrics monitored?</li>
 </ul>
 <p>
-LLM reliability rests on all the unromantic machinery that keeps software alive under pressure, not only on better prompts.</p>
+LLM reliability depends on the same timeouts, retries, and limits that keep any other service running under load.</p>
 </article>
 <nav class="turn" aria-label="Previous and next"><a rel="prev" href="chapter-23.html"><span>Previous</span>Streaming, State, Conversation Memory, and Context Lifecycles</a><a rel="next" href="chapter-25.html"><span>Next</span>The Evaluation-First Development Workflow</a></nav>
 

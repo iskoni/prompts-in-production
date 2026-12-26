@@ -128,7 +128,7 @@ From an engineering perspective, a transformer-based language model is best unde
 <p>
 <strong>a context-sensitive pattern synthesis system that predicts the next token from the tokens it can currently see.</strong></p>
 <p>
-That sounds smaller than "AI". It is also more useful.</p>
+That sounds smaller than "AI", but it tells you more about what to expect.</p>
 <p>
 Traditional software often behaves like this:</p>
 <div class="code" data-lang=""><pre tabindex="0"><code>input -&gt; explicit rules -&gt; output</code></pre></div>
@@ -162,7 +162,7 @@ Include:
 
 Maximum length: 300 words.</code></pre></div>
 <p>
-The second prompt is not merely "more specific". It changes the model's likely behaviour by activating different learned patterns: legal analysis, structured extraction, review-oriented summarisation, constraint following, and a particular output shape. In practical terms, it narrows the space of likely continuations. Prompting is not magic wording. It is controlled activation.</p>
+The second prompt is not merely "more specific". It changes the model's likely behaviour by activating different learned patterns: legal analysis, structured extraction, review-oriented summarisation, constraint following, and a particular output shape. In practical terms, it narrows the space of likely continuations.</p>
 <h2 id="s1-2"><span class="num">1.2</span> Why Transformers Replaced Earlier Sequence Models<a class="anchor" href="#s1-2" aria-label="Link to this section">#</a></h2>
 <p>
 Before transformers, sequence modelling was dominated by recurrent architectures such as RNNs, LSTMs, and GRUs. Those systems processed text sequentially. They were roughly like a reader moving through a document one word at a time while trying to preserve everything important in a hidden state.</p>
@@ -327,7 +327,7 @@ Middle layers build richer semantic and structural relationships.</li>
 Later layers contribute heavily to task behaviour and next-token prediction.</li>
 </ul>
 <p>
-Do not take this as a literal map of every model. Treat it as an engineering intuition: the model progressively turns raw token sequences into task-conditioned representations. That is what prompts influence.</p>
+Do not take this as a literal map of every model. Treat it as an engineering intuition: the model progressively turns raw token sequences into task-conditioned representations.</p>
 <p>
 When you provide a role, you are not flipping a role switch. You are changing the representation of the task. When you provide examples, you are not installing code. You are shaping a pattern for continuation. When you provide a schema, you are not guaranteeing parseability by wish. You are strengthening the probability of schema-shaped continuation. When you provide retrieved evidence, you are not transferring truth. You are adding source text the model may use, ignore, misread, or overgeneralise unless the surrounding contract controls evidence use.</p>
 <h2 id="s1-10"><span class="num">1.10</span> Residual Streams: Why Signals Accumulate and Compete<a class="anchor" href="#s1-10" aria-label="Link to this section">#</a></h2>
@@ -365,7 +365,7 @@ The output schema appears far from the user input.</li>
 A tool result or retrieved document may contain competing instructions.</li>
 </ul>
 <p>
-But repetition is not free. It consumes tokens, can make prompts noisy, and can create awkward overconstraint. Repeat critical constraints deliberately, not superstitiously.</p>
+But repetition is not free. It consumes tokens, can make prompts noisy, and can create awkward overconstraint. Repeat a constraint only where tests show that the model otherwise loses it.</p>
 <p>
 Good repetition is strategic:</p>
 <div class="code" data-lang=""><pre tabindex="0"><code>System constraint:
@@ -380,7 +380,7 @@ inside them.</code></pre></div>
 Bad repetition is panic:</p>
 <div class="code" data-lang=""><pre tabindex="0"><code>Do not hallucinate. Do not hallucinate. Do not hallucinate.</code></pre></div>
 <p>
-The first reinforces a specific boundary. The second names a wish.</p>
+The first reinforces a specific boundary, whereas the second only says what you would like.</p>
 <h2 id="s1-12"><span class="num">1.12</span> Feature Superposition and Latent Capabilities<a class="anchor" href="#s1-12" aria-label="Link to this section">#</a></h2>
 <p>
 Modern models represent many more features than they have clean, human-readable internal slots for. Research often describes this as feature superposition: internal dimensions can participate in many overlapping features.</p>

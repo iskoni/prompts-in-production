@@ -117,7 +117,7 @@
 <p>
 "Summarise this" is one of the most deceptively weak prompts in professional software. It sounds clear because people use the word casually, yet it leaves almost everything open: for whom, to what length, and which details to keep or omit. Should the result be chronological, thematic, executive, technical, or legal? Should uncertainty stay visible, claims carry citations, and contradictions be reconciled, listed, or escalated? Should the model compress, synthesise, or recommend? Those are different tasks.</p>
 <p>
-Summarisation systems fail when they treat summary as a generic writing style. Production summarisation is not "make it shorter". It is controlled information selection under constraints.</p>
+Summarisation systems fail when they treat summary as a generic writing style. In production, a summary has to be specified by what it must keep, what it may drop, and who will read it.</p>
 <p>
 Three related but distinct patterns require separate treatment:</p>
 <ul>
@@ -247,7 +247,7 @@ Output:
 - open questions
 - next actions</code></pre></div>
 <p>
-The second prompt is longer because the task is real, not because it is wordy.</p>
+The second prompt is longer because it states decisions that the first one leaves to the model.</p>
 <h2 id="s27-2"><span class="num">27.2</span> The Three Modes: Compress, Synthesise, Generate<a class="anchor" href="#s27-2" aria-label="Link to this section">#</a></h2>
 <p>
 Many prompt failures happen because these modes are mixed together without being named.</p>
@@ -354,7 +354,7 @@ escalation criteria, and statements that must not be made.</code></pre></div>
 Audience is a relevance function. If the audience is vague, the model chooses a default. The default may be pleasant, but it may not be useful.</p>
 <h2 id="s27-5"><span class="num">27.5</span> Compression Budgets<a class="anchor" href="#s27-5" aria-label="Link to this section">#</a></h2>
 <p>
-"Concise" is not a requirement. It is a mood.</p>
+"Concise" means something different to every reader, so give a word limit if length matters.</p>
 <p>
 Use explicit budgets:</p>
 <div class="code" data-lang=""><pre tabindex="0"><code>- executive summary: &lt;= 120 words
@@ -470,7 +470,7 @@ assemble</li>
 polish within boundaries</li>
 </ul>
 <p>
-This is slower than a single call. It is also debuggable.</p>
+This is slower than a single call, but you can see which step went wrong.</p>
 <h2 id="s27-9"><span class="num">27.9</span> Section Contracts<a class="anchor" href="#s27-9" aria-label="Link to this section">#</a></h2>
 <p>
 Each report section should have its own contract.</p>
@@ -596,7 +596,7 @@ The claim table is the key artifact.</p>
 Now synthesis has something concrete to operate on. It can compare claims rather than blur documents together.</p>
 <h2 id="s27-13"><span class="num">27.13</span> Recommendations Need Permission<a class="anchor" href="#s27-13" aria-label="Link to this section">#</a></h2>
 <p>
-Many summaries drift into recommendations. Sometimes the user wants that. Sometimes it is a bug.</p>
+Many summaries drift into recommendations. Unless the user asked for recommendations, treat this as a bug.</p>
 <p>
 Separate these tasks:</p>
 <div class="code" data-lang=""><pre tabindex="0"><code>Summary:
@@ -777,7 +777,7 @@ Does evaluation measure omissions, unsupported claims, citation accuracy, and au
 Are report sections validated independently?</li>
 </ul>
 <p>
-A summary is a controlled information product for a specific reader, purpose, evidence boundary, and decision context. Once you treat summarisation that way, it becomes less magical and much more reliable.</p>
+A summary is a controlled information product for a specific reader, purpose, evidence boundary, and decision context. Once you treat summarisation that way, it becomes much more reliable.</p>
 </article>
 <nav class="turn" aria-label="Previous and next"><a rel="prev" href="chapter-26.html"><span>Previous</span>Extraction, Classification, and Transformation Systems</a><a rel="next" href="chapter-28.html"><span>Next</span>Coding Assistants and AI Development Workflows</a></nav>
 

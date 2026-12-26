@@ -284,7 +284,7 @@ Then answer only from supported evidence.</code></pre></div>
 Architecture:</p>
 <figure id="fig-17-2"><div class="diagram" role="img" aria-label="Top-to-bottom flow: a question leads to evidence extraction, conflict resolution, an answerability determination, answer generation, and source citation."><svg data-turned="" xmlns="http://www.w3.org/2000/svg" id="de4ba52e62154" class="mermaid mermaid-flowchart" viewBox="0 0 249 458" width="100%" aria-hidden="true" data-mermaid-version="13.0.0" style="min-width:187px;max-width:249px;--_ff:var(--mermaid-fontFamily,Arial, 'Liberation Sans', Helvetica, sans-serif);--_fs:var(--mermaid-fontSize,15px);--_mb:var(--mermaid-mainBkg,var(--d-node));--_nb:var(--mermaid-nodeBorder,var(--d-edge));--_nt:var(--mermaid-nodeTextColor,var(--d-text));--_sw:var(--mermaid-strokeWidth,1px);--_l:var(--mermaid-lineColor,var(--d-line));--_ah:var(--mermaid-arrowheadColor,var(--d-line))" font-family="var(--_ff)" font-size="var(--_fs)"><g class="edgePaths" fill="none" stroke="var(--_l)" stroke-width="var(--_sw)" stroke-linecap="round"><g class="edge flowchart-link edge-thickness-normal edge-pattern-solid" data-id="L_A_B_0" data-ast="e:A&gt;B"><path d="M124.11,50L124.11,81" fill="none"/><path class="marker" d="M124.11,88L120.11,80L128.11,80Z" fill="var(--_ah)" stroke="none"/></g><g class="edge flowchart-link edge-thickness-normal edge-pattern-solid" data-id="L_B_C_0" data-ast="e:B&gt;C"><path d="M124.11,130L124.11,161" fill="none"/><path class="marker" d="M124.11,168L120.11,160L128.11,160Z" fill="var(--_ah)" stroke="none"/></g><g class="edge flowchart-link edge-thickness-normal edge-pattern-solid" data-id="L_C_D_0" data-ast="e:C&gt;D"><path d="M124.11,210L124.11,241" fill="none"/><path class="marker" d="M124.11,248L120.11,240L128.11,240Z" fill="var(--_ah)" stroke="none"/></g><g class="edge flowchart-link edge-thickness-normal edge-pattern-solid" data-id="L_D_E_0" data-ast="e:D&gt;E"><path d="M124.11,290L124.11,321" fill="none"/><path class="marker" d="M124.11,328L120.11,320L128.11,320Z" fill="var(--_ah)" stroke="none"/></g><g class="edge flowchart-link edge-thickness-normal edge-pattern-solid" data-id="L_E_F_0" data-ast="e:E&gt;F"><path d="M124.11,370L124.11,401" fill="none"/><path class="marker" d="M124.11,408L120.11,400L128.11,400Z" fill="var(--_ah)" stroke="none"/></g></g><g class="edgeLabels"/><g class="nodes" fill="var(--_nt)"><g class="node default" data-id="A" data-ast="n:A" transform="translate(124.11,29)"><rect x="-84" y="-21" width="168" height="42" fill="var(--_mb)" stroke="var(--_nb)" stroke-width="var(--_sw)"/><text x="0" y="5" text-anchor="middle">Question</text></g><g class="node default" data-id="B" data-ast="n:B" transform="translate(124.11,109)"><rect x="-87.25" y="-21" width="174.5" height="42" fill="var(--_mb)" stroke="var(--_nb)" stroke-width="var(--_sw)"/><text x="0" y="5" text-anchor="middle">Extract evidence</text></g><g class="node default" data-id="C" data-ast="n:C" transform="translate(124.11,189)"><rect x="-86.75" y="-21" width="173.5" height="42" fill="var(--_mb)" stroke="var(--_nb)" stroke-width="var(--_sw)"/><text x="0" y="5" text-anchor="middle">Resolve conflicts</text></g><g class="node default" data-id="D" data-ast="n:D" transform="translate(124.11,269)"><rect x="-116.11" y="-21" width="232.23" height="42" fill="var(--_mb)" stroke="var(--_nb)" stroke-width="var(--_sw)"/><text x="0" y="5" text-anchor="middle">Determine answerability</text></g><g class="node default" data-id="E" data-ast="n:E" transform="translate(124.11,349)"><rect x="-88.5" y="-21" width="177" height="42" fill="var(--_mb)" stroke="var(--_nb)" stroke-width="var(--_sw)"/><text x="0" y="5" text-anchor="middle">Generate answer</text></g><g class="node default" data-id="F" data-ast="n:F" transform="translate(124.11,429)"><rect x="-84" y="-21" width="168" height="42" fill="var(--_mb)" stroke="var(--_nb)" stroke-width="var(--_sw)"/><text x="0" y="5" text-anchor="middle">Cite sources</text></g></g></svg></div><figcaption><b>Figure 17.2</b> Evidence first, so the reasoning has something to be wrong about.</figcaption><details class="alt"><summary>Description</summary><p>Top-to-bottom flow: a question leads to evidence extraction, conflict resolution, an answerability determination, answer generation, and source citation.</p></details></figure>
 <p>
-Evidence-first reasoning helps because it makes the model's decision substrate explicit. The model is less likely to answer from vibes when the prompt forces relevant evidence into the foreground. For high-risk systems, split this across stages rather than one prompt.</p>
+Evidence-first reasoning helps because it makes the model's decision substrate explicit. The model is less likely to guess when the prompt makes it state the relevant evidence first. For high-risk systems, split this across stages rather than one prompt.</p>
 <h2 id="s17-6"><span class="num">17.6</span> Decomposition as Reasoning<a class="anchor" href="#s17-6" aria-label="Link to this section">#</a></h2>
 <p>
 Many reasoning tasks improve more from decomposition than from chain-of-thought. Example: code debugging.</p>
@@ -342,7 +342,7 @@ If attempts disagree, identify the disagreement and return needs_review.</code><
 Do not use self-consistency as a magical confidence generator. Three wrong paths can agree. The method was designed around a sampler you could turn up to get varied attempts. Where the model fixes its sampling, repeated runs still differ, but by an amount you do not control, and each run now carries the cost of its own reasoning. Before paying for five attempts, compare them with one attempt at a higher effort on the same cases.</p>
 <h2 id="s17-8"><span class="num">17.8</span> Deliberation Budgets<a class="anchor" href="#s17-8" aria-label="Link to this section">#</a></h2>
 <p>
-Reasoning consumes resources. Budget it.</p>
+Since reasoning costs time and tokens, give it a budget.</p>
 <p>
 For simple tasks:</p>
 <div class="code" data-lang=""><pre tabindex="0"><code>Return the label only.</code></pre></div>
@@ -372,10 +372,8 @@ number of verification passes</li>
 human review threshold</li>
 </ul>
 <p>
-Production systems should decide reasoning depth based on task risk and complexity, not habit.</p>
+Production systems should set the reasoning depth according to the risk and complexity of the task.</p>
 <h2 id="s17-9"><span class="num">17.9</span> Reasoning Policies<a class="anchor" href="#s17-9" aria-label="Link to this section">#</a></h2>
-<p>
-Reasoning depth should be configured, not improvised.</p>
 <p>
 A reasoning policy defines how much deliberation is allowed for a task class:</p>
 <div class="code" data-lang="YAML"><pre tabindex="0"><code><span class="nt">reasoning_policy</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">policy_review.high_risk.v2</span>
@@ -499,7 +497,7 @@ Do not ask for free-form reasoning and strict machine parsing unless you provide
 <p>
 <strong>Schema collision.</strong> Reasoning text breaks a structured <a class="term" href="glossary.html#output-contract" data-term="output-contract">Output Contract</a>.</p>
 <p>
-These failures are why reasoning prompting must be evaluated, not trusted.</p>
+Because these failures are hard to see in a fluent answer, reasoning prompts need evaluations of their own.</p>
 <h2 id="s17-13"><span class="num">17.13</span> Reasoning Evaluations<a class="anchor" href="#s17-13" aria-label="Link to this section">#</a></h2>
 <p>
 Evaluate reasoning workflows by outcomes and intermediate artifacts.</p>

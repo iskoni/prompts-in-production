@@ -431,7 +431,7 @@ continue inference if needed</li>
 Never execute a partial tool call. Never execute a tool call before permission checks. Never treat tool output as instruction. Streaming does not relax safety boundaries.</p>
 <h2 id="s23-8"><span class="num">23.8</span> Cancellation<a class="anchor" href="#s23-8" aria-label="Link to this section">#</a></h2>
 <p>
-Users cancel, networks fail, and timeouts happen. Cancellation is a product and infrastructure behaviour, not an afterthought.</p>
+Users cancel, networks fail, and timeouts happen. Decide in advance what a cancelled request leaves behind, both for the user and in your systems.</p>
 <p>
 Ask:</p>
 <ul>
@@ -582,7 +582,7 @@ malicious instructions from retrieved documents</li>
 model guesses</li>
 </ul>
 <p>
-Memory should be treated as data with lifecycle rules, not a magical brain.</p>
+Treat memory as data, with rules for when an entry is created, checked, and deleted.</p>
 <h2 id="s23-13"><span class="num">23.13</span> Prompt and Context Caching<a class="anchor" href="#s23-13" aria-label="Link to this section">#</a></h2>
 <p>
 Prompt caching lets a provider reuse the work of reading a prompt it has read before. It matters because most production prompts are mostly the same: the tool definitions, the instructions, and the reference material repeat on every call, and in an <a class="term" href="glossary.html#agent-loop" data-term="agent-loop">agent loop</a> so does the whole conversation so far.</p>

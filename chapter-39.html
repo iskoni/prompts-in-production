@@ -356,7 +356,7 @@ safety policy</li>
 eval suite</li>
 </ul>
 <p>
-The point is not perfect naming. The point is reproducibility.</p>
+Any naming scheme will do if it lets you reproduce a release.</p>
 <h2 id="s39-5"><span class="num">39.5</span> Prompt Reviews<a class="anchor" href="#s39-5" aria-label="Link to this section">#</a></h2>
 <p>
 Prompt changes deserve review because they change production behaviour.</p>
@@ -408,7 +408,7 @@ Prompt <a class="term" href="glossary.html#approval-packet" data-term="approval-
 <span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">false_escalation_rate &gt; baseline + 2%</span>
 <span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">schema_validity &lt; 99.5%</span></code></pre></div>
 <p>
-Review should be evidence-based. "The new prompt feels better" is not a release argument. It is a note for the experiment log.</p>
+Review should be evidence-based. If the only argument for a new prompt is that it feels better, record that in the experiment log and run the evaluation before you release it.</p>
 <h2 id="s39-6"><span class="num">39.6</span> Evaluation Gates<a class="anchor" href="#s39-6" aria-label="Link to this section">#</a></h2>
 <p>
 <a class="ref" href="chapter-25.html">Chapter 25</a> introduced <a class="term" href="glossary.html#evaluation-first-development" data-term="evaluation-first-development">evaluation-first development</a>. PromptOps turns it into a deployment gate.</p>
@@ -554,7 +554,7 @@ Migration record, with illustrative numbers:</p>
 <span class="w">  </span><span class="nt">decision</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">canary</span>
 <span class="w">  </span><span class="nt">rationale</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">not worse on routing or injection, latency within budget</span></code></pre></div>
 <p>
-Do not copy a prompt, switch providers, and deploy. That is hope with a new endpoint.</p>
+Do not deploy a prompt on a new provider until it has passed the evaluation there.</p>
 <h2 id="s39-9"><span class="num">39.9</span> Deployment Records and Rollbacks<a class="anchor" href="#s39-9" aria-label="Link to this section">#</a></h2>
 <p>
 Every deployment should leave a record.</p>
@@ -574,7 +574,7 @@ Every deployment should leave a record.</p>
 <span class="w">  </span><span class="nt">rollback_to</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">3.2.0</span>
 <span class="w">  </span><span class="nt">gate_result</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">passed</span></code></pre></div>
 <p>
-Rollback must be tested. If the prompt rolls back but the schema migration does not, or the old prompt expects a tool that no longer exists, rollback is theatre.</p>
+Rollback must be tested. If the prompt rolls back but the schema migration does not, or the old prompt expects a tool that no longer exists, the rollback will not restore the old behaviour.</p>
 <p>
 Rollback plan:</p>
 <div class="code" data-lang="YAML"><pre tabindex="0"><code><span class="nt">rollback</span><span class="p">:</span>
@@ -698,7 +698,7 @@ Drift alert example:</p>
 <span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">inspect retrieval source distribution</span>
 <span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">compare prompt version and model fingerprint</span></code></pre></div>
 <p>
-The question is not whether drift will happen. It will. The question is whether you will notice before customers do.</p>
+Drift will happen, so set up monitoring that shows it to you before customers report it.</p>
 <h2 id="s39-12"><span class="num">39.12</span> Prompt Incident Runbooks<a class="anchor" href="#s39-12" aria-label="Link to this section">#</a></h2>
 <p>
 Incidents need runbooks before they happen.</p>
@@ -799,7 +799,7 @@ Ownership should be visible:</p>
 <span class="w">  </span><span class="nt">security_reviewer</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">appsec_ai_review</span>
 <span class="w">  </span><span class="nt">escalation_channel</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;#support-ai-prod&quot;</span></code></pre></div>
 <p>
-Without ownership, prompts become institutional folklore. Folklore is charming in novels. It is not a deployment strategy.</p>
+Without an owner, a prompt stays in use after everyone has forgotten why it was written that way.</p>
 <h2 id="s39-15"><span class="num">39.15</span> Governance for Agentic Systems<a class="anchor" href="#s39-15" aria-label="Link to this section">#</a></h2>
 <p>
 Agent systems require broader governance because behaviour depends on more than prompt text.</p>

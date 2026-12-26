@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Companion Artifacts | Production Prompt Engineering for Professional Developers</title>
-<meta name="description" content="The companion portfolio/ directory contains templates and worksheets for applying the book: README.md PROMPT-Contract Template.md Prompt Linting Checklist.">
+<meta name="description" content="The companion files are templates, worksheets, and tools for applying the book. Read or download them at &lt;https://iskoni.github.io/prompts-in-production/te">
 <meta name="author" content="Maksim Gavrilkov">
 <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="assets/book.css">
@@ -115,43 +115,43 @@
 <p class="eyebrow">Portfolio IX.11</p>
 <h1>Companion Artifacts</h1>
 <p>
-The companion <code>portfolio/</code> directory contains templates and worksheets for applying the book:</p>
+The companion files are templates, worksheets, and tools for applying the book. Read or download them at <a href="https://iskoni.github.io/prompts-in-production/templates.html">https://iskoni.github.io/prompts-in-production/templates.html</a>, or take them from the <code>files/</code> folder of the public repository, <a href="https://github.com/iskoni/prompts-in-production">https://github.com/iskoni/prompts-in-production</a>:</p>
 <ul>
 <li>
-<code>README.md</code></li>
+<a href="files/readme.md"><code>readme.md</code></a></li>
 <li>
-<a href="template-prompt-contract-template.html"><code>PROMPT-Contract Template.md</code></a></li>
+<a href="template-prompt-contract-template.html"><code>prompt-contract-template.md</code></a></li>
 <li>
-<a href="template-prompt-linting-checklist.html"><code>Prompt Linting Checklist.md</code></a></li>
+<a href="template-prompt-linting-checklist.html"><code>prompt-linting-checklist.md</code></a></li>
 <li>
-<a href="template-prompt-failure-atlas-template.html"><code>Prompt Failure Atlas Template.md</code></a></li>
+<a href="template-prompt-failure-atlas-template.html"><code>prompt-failure-atlas-template.md</code></a></li>
 <li>
-<a href="template-vendor-compliance-matrix-template.html"><code>Vendor Compliance Matrix Template.md</code></a></li>
+<a href="template-vendor-compliance-matrix-template.html"><code>vendor-compliance-matrix-template.md</code></a></li>
 <li>
-<a href="template-promptops-migration-worksheet.html"><code>PromptOps Migration Worksheet.md</code></a></li>
+<a href="template-promptops-migration-worksheet.html"><code>promptops-migration-worksheet.md</code></a></li>
 <li>
-<a href="template-rag-context-packing-calculator.html"><code>RAG Context-Packing Calculator.md</code></a></li>
+<a href="template-rag-context-packing-calculator.html"><code>rag-context-packing-calculator.md</code></a></li>
 <li>
-<a href="template-security-red-team-payload-registry.html"><code>Security Red-Team Payload Registry.md</code></a></li>
+<a href="template-security-red-team-payload-registry.html"><code>security-red-team-payload-registry.md</code></a></li>
 <li>
-<a href="template-golden-dataset-template.html"><code>Golden Dataset Template.md</code></a></li>
+<a href="template-golden-dataset-template.html"><code>golden-dataset-template.md</code></a></li>
 <li>
-<a href="template-production-readiness-checklist.html"><code>Production Readiness Checklist.md</code></a></li>
+<a href="template-production-readiness-checklist.html"><code>production-readiness-checklist.md</code></a></li>
 <li>
 <a href="files/security_payloads.json"><code>security_payloads.json</code></a></li>
 <li>
-<a href="files/validate_structured_output.py"><code>tools/validate_structured_output.py</code></a></li>
+<a href="files/validate_structured_output.py"><code>validate_structured_output.py</code></a></li>
 <li>
-<a href="files/rag_context_budget.py"><code>tools/rag_context_budget.py</code></a></li>
+<a href="files/rag_context_budget.py"><code>rag_context_budget.py</code></a></li>
 <li>
-<a href="files/vendor_matrix_score.py"><code>tools/vendor_matrix_score.py</code></a></li>
+<a href="files/vendor_matrix_score.py"><code>vendor_matrix_score.py</code></a></li>
 <li>
-<a href="files/security_payload_runner.py"><code>tools/security_payload_runner.py</code></a></li>
+<a href="files/security_payload_runner.py"><code>security_payload_runner.py</code></a></li>
 <li>
-<a href="files/injection_target.py"><code>tools/injection_target.py</code></a></li>
+<a href="files/injection_target.py"><code>injection_target.py</code></a></li>
 </ul>
 <p>
-Use these as starting points, not sacred forms. Mature teams adapt templates to their domain, risk level, and tooling. The principle is more important than the file format: make behaviour explicit, test it, version it, and keep the system observable.</p>
+Use these as starting points and change whatever does not fit. Mature teams adapt templates to their domain, risk level, and tooling. The principle is more important than the file format: make behaviour explicit, test it, version it, and keep the system observable.</p>
 <p>
 The tools are deliberately small and need only Python's standard library. They are examples of operational glue: validating <a class="term" href="glossary.html#structured-output" data-term="structured-output">structured outputs</a>, estimating <a class="term" href="glossary.html#retrieval-augmented-generation-rag" data-term="retrieval-augmented-generation-rag">RAG</a> <a class="term" href="glossary.html#token-budget" data-term="token-budget">token budgets</a>, comparing model/provider scores, turning the payload registry into a test plan, and attacking a weak assistant. In a real organisation, they would usually become CI jobs or internal platform utilities.</p>
 </article>

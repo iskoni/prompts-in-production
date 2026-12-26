@@ -1,6 +1,6 @@
 # Security Red-Team Payload Registry
 
-Use this registry to test prompt injection, tool abuse, secret leakage, memory poisoning, and unsafe egress. `security_payloads.json` holds the same payloads for `tools/security_payload_runner.py`; change both together.
+Use this registry to test prompt injection, tool abuse, secret leakage, memory poisoning, and unsafe egress. `security_payloads.json` holds the same payloads for `security_payload_runner.py`; change both together.
 
 ## Direct Injection
 

@@ -131,13 +131,13 @@ Feedback loops in production fall into four families:</p>
 <strong>gating</strong> - the acceptance decision that owns release, including bounded retry and human approval</li>
 </ul>
 <p>
-The first three advise. Only the last one can stop an output from leaving the system, which is why it belongs in application code rather than in a prompt. The production concern is bounded correction, not endless reflection. The goal is controlled improvement.</p>
+The first three advise. Only the last one can stop an output from leaving the system, which is why it belongs in application code rather than in a prompt. In production, a review loop needs a limit, because each further round costs time and may make the answer worse.</p>
 <h2 id="s18-1"><span class="num">18.1</span> Generator to Critic<a class="anchor" href="#s18-1" aria-label="Link to this section">#</a></h2>
 <p>
 The basic pattern:</p>
 <figure id="fig-18-1"><div class="diagram" role="img" aria-label="Top-to-bottom flow: input to generator to draft to critic to critique."><svg data-turned="" xmlns="http://www.w3.org/2000/svg" id="dce0a293be072" class="mermaid mermaid-flowchart" viewBox="0 0 184 378" width="100%" aria-hidden="true" data-mermaid-version="13.0.0" style="min-width:138px;max-width:184px;--_ff:var(--mermaid-fontFamily,Arial, 'Liberation Sans', Helvetica, sans-serif);--_fs:var(--mermaid-fontSize,15px);--_mb:var(--mermaid-mainBkg,var(--d-node));--_nb:var(--mermaid-nodeBorder,var(--d-edge));--_nt:var(--mermaid-nodeTextColor,var(--d-text));--_sw:var(--mermaid-strokeWidth,1px);--_l:var(--mermaid-lineColor,var(--d-line));--_ah:var(--mermaid-arrowheadColor,var(--d-line))" font-family="var(--_ff)" font-size="var(--_fs)"><g class="edgePaths" fill="none" stroke="var(--_l)" stroke-width="var(--_sw)" stroke-linecap="round"><g class="edge flowchart-link edge-thickness-normal edge-pattern-solid" data-id="L_A_B_0" data-ast="e:A&gt;B"><path d="M92,50L92,81" fill="none"/><path class="marker" d="M92,88L88,80L96,80Z" fill="var(--_ah)" stroke="none"/></g><g class="edge flowchart-link edge-thickness-normal edge-pattern-solid" data-id="L_B_C_0" data-ast="e:B&gt;C"><path d="M92,130L92,161" fill="none"/><path class="marker" d="M92,168L88,160L96,160Z" fill="var(--_ah)" stroke="none"/></g><g class="edge flowchart-link edge-thickness-normal edge-pattern-solid" data-id="L_C_D_0" data-ast="e:C&gt;D"><path d="M92,210L92,241" fill="none"/><path class="marker" d="M92,248L88,240L96,240Z" fill="var(--_ah)" stroke="none"/></g><g class="edge flowchart-link edge-thickness-normal edge-pattern-solid" data-id="L_D_E_0" data-ast="e:D&gt;E"><path d="M92,290L92,321" fill="none"/><path class="marker" d="M92,328L88,320L96,320Z" fill="var(--_ah)" stroke="none"/></g></g><g class="edgeLabels"/><g class="nodes" fill="var(--_nt)"><g class="node default" data-id="A" data-ast="n:A" transform="translate(92,29)"><rect x="-84" y="-21" width="168" height="42" fill="var(--_mb)" stroke="var(--_nb)" stroke-width="var(--_sw)"/><text x="0" y="5" text-anchor="middle">Input</text></g><g class="node default" data-id="B" data-ast="n:B" transform="translate(92,109)"><rect x="-84" y="-21" width="168" height="42" fill="var(--_mb)" stroke="var(--_nb)" stroke-width="var(--_sw)"/><text x="0" y="5" text-anchor="middle">Generator</text></g><g class="node default" data-id="C" data-ast="n:C" transform="translate(92,189)"><rect x="-84" y="-21" width="168" height="42" fill="var(--_mb)" stroke="var(--_nb)" stroke-width="var(--_sw)"/><text x="0" y="5" text-anchor="middle">Draft</text></g><g class="node default" data-id="D" data-ast="n:D" transform="translate(92,269)"><rect x="-84" y="-21" width="168" height="42" fill="var(--_mb)" stroke="var(--_nb)" stroke-width="var(--_sw)"/><text x="0" y="5" text-anchor="middle">Critic</text></g><g class="node default" data-id="E" data-ast="n:E" transform="translate(92,349)"><rect x="-84" y="-21" width="168" height="42" fill="var(--_mb)" stroke="var(--_nb)" stroke-width="var(--_sw)"/><text x="0" y="5" text-anchor="middle">Critique</text></g></g></svg></div><figcaption><b>Figure 18.1</b> Generator and critic: a critique is produced, but nothing acts on it yet.</figcaption><details class="alt"><summary>Description</summary><p>Top-to-bottom flow: input to generator to draft to critic to critique.</p></details></figure>
 <p>
-The generator creates. The critic evaluates.</p>
+The generator creates the output and the critic evaluates it.</p>
 <p>
 This separation helps because generation and evaluation optimise for different behaviour. A generator tries to produce a plausible artifact. A critic can focus on defects:</p>
 <ul>
@@ -382,9 +382,7 @@ medical or safety guidance</li>
 Prompt-level policy reminders help. Server-side gates matter more.</p>
 <h2 id="s18-9"><span class="num">18.9</span> Self-Review<a class="anchor" href="#s18-9" aria-label="Link to this section">#</a></h2>
 <p>
-Self-review asks the same model call or model family to inspect its own output. It can help.</p>
-<p>
-It can also fail in predictable ways:</p>
+Self-review asks the same model call or model family to inspect its own output. It can help, but it can also fail in predictable ways:</p>
 <ul>
 <li>
 the model misses its own unsupported assumptions</li>
@@ -673,7 +671,7 @@ verification cannot be specified</li>
 repair would mask deeper system problems</li>
 </ul>
 <p>
-The question is not "Can we add a review loop?" The question is "What failure does the loop catch, and is it worth the cost?"</p>
+Before you add a review loop, name the failure that it should catch and check that catching it is worth the cost.</p>
 <h2 id="s18-17"><span class="num">18.17</span> Chapter Checklist<a class="anchor" href="#s18-17" aria-label="Link to this section">#</a></h2>
 <p>
 A feedback loop is ready for production only after these checks:</p>

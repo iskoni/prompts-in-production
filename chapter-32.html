@@ -212,7 +212,7 @@ The document dump is the most common RAG anti-pattern.</p>
 Question:
 What is the refund policy?</code></pre></div>
 <p>
-This sometimes works. It is also fragile.</p>
+This sometimes works, although it breaks easily.</p>
 <p>
 It fails when:</p>
 <ul>
@@ -284,7 +284,7 @@ The reserve matters. Retrieval systems encounter unexpectedly large tables, verb
 <div class="widget" data-widget="budget"></div>
 <h2 id="s32-4"><span class="num">32.4</span> Needle-in-a-Haystack and Position Effects<a class="anchor" href="#s32-4" aria-label="Link to this section">#</a></h2>
 <p>
-Large context windows should be tested, not admired. <a class="term" href="glossary.html#needle-in-a-haystack" data-term="needle-in-a-haystack">Needle-in-a-Haystack</a> evaluations place a target fact inside a large body of other text and ask whether the model can find and use it. The target is moved through the window, and the results are plotted by position.</p>
+Before you rely on a large context window, test how well the model uses it. <a class="term" href="glossary.html#needle-in-a-haystack" data-term="needle-in-a-haystack">Needle-in-a-Haystack</a> evaluations place a target fact inside a large body of other text and ask whether the model can find and use it. The target is moved through the window, and the results are plotted by position.</p>
 <p>
 The best-known measurement is from 2023. Liu and colleagues found that several models of that time used information at the beginning and end of a long context better than information in the middle, which gives a <a class="term" href="glossary.html#lost-in-the-middle" data-term="lost-in-the-middle">U-shaped</a> curve and the name <strong>lost in the middle</strong>. The sketch below shows the shape. It is illustrative and not a plot of their data:</p>
 <div class="code" data-lang=""><pre tabindex="0"><code>Recall of a target fact, by its position in the context window
@@ -461,7 +461,7 @@ Evidence extraction produces a structured intermediate artifact:</p>
 <span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="s">&quot;Whether</span><span class="nv"> </span><span class="s">this</span><span class="nv"> </span><span class="s">customer&#39;s</span><span class="nv"> </span><span class="s">duplicate</span><span class="nv"> </span><span class="s">charge</span><span class="nv"> </span><span class="s">has</span><span class="nv"> </span><span class="s">processor</span><span class="nv"> </span><span class="s">confirmation.&quot;</span>
 <span class="nt">conflicts</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[]</span></code></pre></div>
 <p>
-Now generation can operate over evidence, not raw document fragments.</p>
+The generation step now receives evidence that has been selected and labelled.</p>
 <h2 id="s32-9"><span class="num">32.9</span> Answerability<a class="anchor" href="#s32-9" aria-label="Link to this section">#</a></h2>
 <p>
 RAG systems need an answerability decision.</p>
@@ -677,7 +677,7 @@ add answerability check</li>
 evaluate irrelevant-token ratio</li>
 </ul>
 <p>
-The useful target is sufficient evidence at useful density, not maximum recall inside the prompt.</p>
+Include enough evidence to answer the question, and leave out chunks that only repeat it.</p>
 <h2 id="s32-16"><span class="num">32.16</span> Structured Grounded Answers<a class="anchor" href="#s32-16" aria-label="Link to this section">#</a></h2>
 <p>
 For production RAG, <a class="term" href="glossary.html#structured-output" data-term="structured-output">structured output</a> is often safer than free-form prose.</p>
@@ -798,7 +798,7 @@ Does the output structure expose claims, missing evidence, and conflicts?</li>
 Are context packs logged for debugging?</li>
 </ul>
 <p>
-Grounded generation is not produced by adding citations to prose. It is produced by selecting evidence, labelling authority, checking answerability, binding claims to sources, and refusing unsupported certainty. RAG becomes reliable when the model is not asked to improvise the evidence discipline that the system failed to design.</p>
+An answer is grounded only if the system has done the work behind the citations: selecting evidence, labelling authority, checking answerability, binding claims to sources, and refusing unsupported certainty. RAG becomes reliable when the model is not asked to improvise the evidence discipline that the system failed to design.</p>
 </article>
 <nav class="turn" aria-label="Previous and next"><a rel="prev" href="chapter-31.html"><span>Previous</span>RAG Fundamentals: Embeddings, Chunking, Indexing, and Retrieval Strategy</a><a rel="next" href="chapter-33.html"><span>Next</span>RAG Evaluation, Failure Analysis, and Retrieval Security</a></nav>
 

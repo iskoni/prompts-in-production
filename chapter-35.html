@@ -275,7 +275,7 @@ Example:</p>
 <span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">conflicting_evidence</span>
 <span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">requested_action_outside_authority</span></code></pre></div>
 <p>
-This is how behaviour becomes inspectable.</p>
+With a specification like this, you can check what the agent did against what it was allowed to do.</p>
 <h3 id="s35-2-1"><span class="num">35.2.1</span> The Loop in Code<a class="anchor" href="#s35-2-1" aria-label="Link to this section">#</a></h3>
 <p>
 The contract becomes real in a short piece of code. The loop below uses the message and response classes of Section 21.4. It is small on purpose: what it refuses to do matters more than what it does.</p>
@@ -507,7 +507,7 @@ testable</li>
 scoped to the task</li>
 </ul>
 <p>
-The model can help update state, but the application should validate the update. A state update is an event in your system, not a diary entry.</p>
+The model can help update state, but the application should validate the update. Log every accepted update as an event, so that you can later see who changed the state and why.</p>
 <p>
 Typed state is the record. <a class="ref" href="chapter-09.html#s9-11">Section 9.11</a> covers the conversation around it: clearing, <a class="term" href="glossary.html#compaction" data-term="compaction">compaction</a>, notes, and <a class="term" href="glossary.html#sub-agent" data-term="sub-agent">sub-agents</a>.</p>
 <h2 id="s35-5"><span class="num">35.5</span> State Machines Prevent Agent Drift<a class="anchor" href="#s35-5" aria-label="Link to this section">#</a></h2>
@@ -721,7 +721,7 @@ Did it erase a risk flag?</li>
 The model may propose state updates. The system owns state.</p>
 <h2 id="s35-9"><span class="num">35.9</span> Stop Conditions Are Safety Features<a class="anchor" href="#s35-9" aria-label="Link to this section">#</a></h2>
 <p>
-An agent that cannot stop is not thoughtful. It is unfinished.</p>
+Do not release an agent until you have defined when it must stop.</p>
 <p>
 Stop conditions should be explicit and enforced:</p>
 <div class="code" data-lang="YAML"><pre tabindex="0"><code><span class="nt">stop_when</span><span class="p">:</span>
@@ -786,7 +786,7 @@ But the runtime should enforce:</p>
 <span class="w">  </span><span class="nt">max_runtime_seconds</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">60</span>
 <span class="w">  </span><span class="nt">max_estimated_cost_usd</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">0.50</span></code></pre></div>
 <p>
-Budgets are not only cost controls. They improve reasoning. A limited agent must choose.</p>
+Besides controlling cost, a budget forces the agent to choose its next action more carefully.</p>
 <h2 id="s35-11"><span class="num">35.11</span> Interruption, Resume, and Handoff<a class="anchor" href="#s35-11" aria-label="Link to this section">#</a></h2>
 <p>
 Real workflows do not run in a clean uninterrupted line. Users leave, approvals wait, tools go down, a reviewer edits the case, a new alert arrives, a policy changes. Design agents so they can be interrupted and resumed from state.</p>
@@ -863,7 +863,7 @@ Verifier output:</p>
 <span class="w">  </span><span class="nt">&quot;required_repair&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;downgrade confirmed outage to likely external dependency issue&quot;</span>
 <span class="p">}</span></code></pre></div>
 <p>
-Verification is a controlled check against the contract, not the model arguing with itself theatrically.</p>
+The verifier checks the output against the contract, so it needs the contract and the evidence as input.</p>
 <h2 id="s35-13"><span class="num">35.13</span> Common Agent Loop Failures<a class="anchor" href="#s35-13" aria-label="Link to this section">#</a></h2>
 <p>
 <strong>Loop without progress.</strong> The agent repeats searches, reformulates queries, or calls similar tools without new evidence. Fix this with completed-action state, no-repeat rules, and progress checks.</p>

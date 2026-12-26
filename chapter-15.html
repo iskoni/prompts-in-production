@@ -178,7 +178,7 @@ Missing:
 - user account type
 - schema version</code></pre></div>
 <p>
-This is not debuggable. It is folklore.</p>
+Nobody can debug the incident from this report, because it does not show what the model was given.</p>
 <p>
 <strong>Prompt-level fix.</strong> Add a <a class="term" href="glossary.html#failure-policy" data-term="failure-policy">Failure Policy</a> that exposes uncertainty and missing evidence, but recognise that this will not solve observability gaps by itself.</p>
 <p>
@@ -254,7 +254,7 @@ Use these five examples.
 Return strict JSON with a new schema.
 Use a different model.</code></pre></div>
 <p>
-Performance changed. Of course it did.</p>
+Performance changed, but nobody can say which of the edits was responsible.</p>
 <p>
 <strong>Prompt-level fix</strong></p>
 <p>
@@ -628,7 +628,7 @@ tool failures: correct tool rate, unnecessary tool-call rate</li>
 security: injection success rate, unauthorised action attempts</li>
 </ul>
 <p>
-Avoid a single "quality" score for debugging. Failures have anatomy. Metrics should preserve it.</p>
+Avoid a single "quality" score for debugging. Measure each kind of failure separately, so that you can see which one a change has affected.</p>
 <h2 id="s15-10"><span class="num">15.10</span> The Failure Record<a class="anchor" href="#s15-10" aria-label="Link to this section">#</a></h2>
 <p>
 Every serious prompt failure should become a record:</p>

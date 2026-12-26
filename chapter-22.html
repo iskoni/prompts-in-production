@@ -320,7 +320,7 @@ evidence errors should trigger retrieval or uncertainty handling</li>
 authorisation errors should never be "fixed" by asking the model again</li>
 </ul>
 <p>
-Typed errors also make incident review possible. A rising <code>schema_error</code> rate points towards prompt/schema drift. A rising <code>evidence_error</code> rate points towards retrieval quality. A rising <code>authorization_error</code> rate may indicate <a class="term" href="glossary.html#prompt-injection" data-term="prompt-injection">prompt injection</a>, tool misuse, or a broken policy boundary. Without typed errors, structured-output reliability is mostly vibes with prettier logs.</p>
+Typed errors also make incident review possible. A rising <code>schema_error</code> rate points towards prompt/schema drift. A rising <code>evidence_error</code> rate points towards retrieval quality. A rising <code>authorization_error</code> rate may indicate <a class="term" href="glossary.html#prompt-injection" data-term="prompt-injection">prompt injection</a>, tool misuse, or a broken policy boundary. Without typed errors, you can see that outputs fail but not why.</p>
 <h2 id="s22-7"><span class="num">22.7</span> Semantic Validation<a class="anchor" href="#s22-7" aria-label="Link to this section">#</a></h2>
 <p>
 Semantic validation checks whether fields make sense together.</p>
@@ -376,7 +376,7 @@ does amount exceed approval threshold?</li>
 does this require human approval?</li>
 </ul>
 <p>
-Never let a model-generated structured object bypass application authorisation. Structured output is not permission.</p>
+Never let a model-generated structured object bypass application authorisation.</p>
 <h2 id="s22-9"><span class="num">22.9</span> Repair Loops<a class="anchor" href="#s22-9" aria-label="Link to this section">#</a></h2>
 <p>
 A repair loop is a fallback. With constrained decoding it should rarely run. It earns its place with models that lack that feature, and for constraints the provider does not enforce. Repair loops are useful for narrow failures.</p>
@@ -446,7 +446,7 @@ Bound repair attempts:</p>
 <span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">evidence_error</span>
 <span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">authorization_error</span></code></pre></div>
 <p>
-Infinite repair loops are not reliability. They are uncertainty with a meter running.</p>
+The limit matters because each attempt costs money and may fail in the same way as the last.</p>
 <h2 id="s22-10"><span class="num">22.10</span> A Concrete Validation and Repair Loop<a class="anchor" href="#s22-10" aria-label="Link to this section">#</a></h2>
 <p>
 The following Python shows the control flow. It uses <code>jsonschema</code> for schema validation and keeps the model call abstract so the pattern is not tied to one provider SDK.</p>
@@ -818,7 +818,7 @@ provider-specific failure rates</li>
 latency impact from repairs</li>
 </ul>
 <p>
-Structured-output reliability is measurable. Measure it.</p>
+Track these figures in production, because they can change whenever the model or the schema does.</p>
 <h2 id="s22-17"><span class="num">22.17</span> Provider Differences<a class="anchor" href="#s22-17" aria-label="Link to this section">#</a></h2>
 <p>
 Different providers expose different structured-output mechanisms and vary in behaviour under schema pressure.</p>

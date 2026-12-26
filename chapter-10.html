@@ -122,7 +122,7 @@ Part II closes by turning the previous chapters into an engineering workflow. Th
 Reliability engineering asks: How do we keep all of that working when inputs change, models change, providers change, policies change, and users behave creatively?</p>
 <h2 id="s10-1"><span class="num">10.1</span> Reliability Is Behavioural Stability<a class="anchor" href="#s10-1" aria-label="Link to this section">#</a></h2>
 <p>
-In ordinary software, reliability often means the system returns the same result for the same input. With LLMs, reliability is subtler.</p>
+In ordinary software, reliability often means the system returns the same result for the same input. With LLMs, reliability has to be defined differently.</p>
 <p>
 You may not need byte-for-byte identical output. You usually need stable behaviour across acceptable variation:</p>
 <ul>
@@ -142,7 +142,7 @@ tone fits the product context</li>
 downstream software can consume the result</li>
 </ul>
 <p>
-Reliable prompts do not eliminate variation. They bound it.</p>
+Even a reliable prompt gives varying output, but the variation stays within limits that you have set.</p>
 <h2 id="s10-2"><span class="num">10.2</span> The Reliability Surface<a class="anchor" href="#s10-2" aria-label="Link to this section">#</a></h2>
 <p>
 A production prompt has many reliability surfaces:</p>
@@ -173,7 +173,7 @@ behaviour under missing information</li>
 behaviour under adversarial input</li>
 </ul>
 <p>
-If you optimise only one surface, you can damage another. For example, making instructions stricter may improve schema compliance but increase false refusals. Adding examples may improve label accuracy but increase cost and reduce room for retrieved evidence. Lowering temperature, on a model that allows it, may improve consistency but reduce robustness on open-ended synthesis. Reliability engineering is trade-off management.</p>
+If you optimise only one surface, you can damage another. For example, making instructions stricter may improve schema compliance but increase false refusals. Adding examples may improve label accuracy but increase cost and reduce room for retrieved evidence. Lowering temperature, on a model that allows it, may improve consistency but reduce robustness on open-ended synthesis.</p>
 <h2 id="s10-3"><span class="num">10.3</span> Reliability Budgets<a class="anchor" href="#s10-3" aria-label="Link to this section">#</a></h2>
 <p>
 A <a class="term" href="glossary.html#reliability-budget" data-term="reliability-budget">reliability budget</a> makes acceptable failure explicit.</p>
@@ -278,7 +278,7 @@ Better:</p>
 Unsupported claims must be listed in unsupported_claims instead of included in
 answer.</code></pre></div>
 <p>
-Good constraints are testable. They define observable behaviour. Bad constraints express wishes.</p>
+Good constraints are testable. They define behaviour that you can observe, whereas a bad constraint only expresses a wish.</p>
 <h2 id="s10-8"><span class="num">10.8</span> Negative Instructions and Positive Alternatives<a class="anchor" href="#s10-8" aria-label="Link to this section">#</a></h2>
 <p>
 Negative instructions tell the model what not to do. They are sometimes necessary, especially for safety and scope. But a prompt composed mostly of prohibitions often leaves the model without a clear path.</p>
@@ -394,7 +394,7 @@ schema edge cases</li>
 provider comparison cases</li>
 </ul>
 <p>
-Do not evaluate only on examples that motivated the latest change. That produces local improvement and global decay.</p>
+Do not evaluate only on examples that motivated the latest change. Otherwise you may fix those cases and make the others worse without noticing.</p>
 <h2 id="s10-12"><span class="num">10.12</span> Testing Beyond the Golden Path<a class="anchor" href="#s10-12" aria-label="Link to this section">#</a></h2>
 <p>
 Regression cases prove that known behaviour survives a change. Two further techniques probe something different: whether the prompt learned the task, or merely latched onto surface cues.</p>
@@ -464,7 +464,7 @@ hide product policy</li>
 weaken evaluation clarity</li>
 </ul>
 <p>
-The useful target is sufficient specification at acceptable cost, not minimal length.</p>
+Shorten a prompt only as long as it still specifies the behaviour you need.</p>
 <p>
 Measure marginal value:</p>
 <div class="code" data-lang=""><pre tabindex="0"><code>What reliability improvement does this section buy per additional 1,000 tokens?</code></pre></div>

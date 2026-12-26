@@ -116,7 +116,7 @@
 <p>
 Every emerging technical field eventually develops a strange habit: people begin predicting its death. Prompt engineering is no exception. The claim appears regularly. Prompt engineering is dead. Future models will not need prompts. AI will infer intent automatically. Developers will stop writing instructions. The whole discipline will collapse into a footnote between "chatbots were cute" and "remember when people argued about semicolons?"</p>
 <p>
-Some of that prediction contains a useful instinct. The field is changing quickly. The early phase of prompt engineering really did contain too much folklore: secret phrases, universal templates, incantations, and screenshots of surprising model behaviour treated as if they were laws of nature. But the serious version of prompt engineering did not become less important. It became less mystical. It became systems engineering.</p>
+Some of that prediction contains a useful instinct. The field is changing quickly. The early phase of prompt engineering really did contain too much folklore: secret phrases, universal templates, incantations, and screenshots of surprising model behaviour treated as if they were laws of nature. But serious prompt engineering is as important as before, although it now looks much more like systems engineering.</p>
 <h2 id="from-magic-spells-to-behavioural-interfaces">From Magic Spells to Behavioural Interfaces<a class="anchor" href="#from-magic-spells-to-behavioural-interfaces" aria-label="Link to this section">#</a></h2>
 <p>
 The first era treated prompts as magic spells. Practitioners discovered that phrasing mattered, roles mattered, examples mattered, and "think step by step" could change outputs. That discovery was real. The mythology around it was noisy.</p>
@@ -226,7 +226,7 @@ Can humans review the generated behaviour?</li>
 Can we explain and roll back the result?</li>
 </ul>
 <p>
-Automatic optimisation magnifies the quality of the evaluation system. A weak eval produces confidently optimised nonsense. A strong eval becomes leverage.</p>
+Automatic optimisation magnifies the quality of the evaluation system. If the evaluation is weak, the optimiser will improve the score without improving the product.</p>
 <h2 id="model-adaptation-changes-the-boundary">Model Adaptation Changes the Boundary<a class="anchor" href="#model-adaptation-changes-the-boundary" aria-label="Link to this section">#</a></h2>
 <p>
 Prompting, retrieval, tool use, fine-tuning, adapters, and inference-time optimisation are different levers on the same system. Use prompting when behaviour must remain inspectable, changeable, and task-specific. Use retrieval when the system needs current or private evidence. Use tools when deterministic computation, external state, or side effects are required.</p>
@@ -281,7 +281,7 @@ cognitive systems engineering</li>
 AI operations</li>
 </ul>
 <p>
-This would not mean prompting disappeared. It would mean the field matured enough that prompts are understood as one part of a larger discipline. Database programming did not vanish when data engineering emerged. Server administration did not vanish when platform engineering emerged. Prompting will not vanish when AI engineering becomes more formal. It will become embedded.</p>
+This would not mean prompting disappeared. It would mean the field matured enough that prompts are understood as one part of a larger discipline. Database programming did not vanish when data engineering emerged. Server administration did not vanish when platform engineering emerged. In the same way, prompting will remain a part of AI engineering when the field becomes more formal.</p>
 <h2 id="standards-will-matter-more-than-slogans">Standards Will Matter More Than Slogans<a class="anchor" href="#standards-will-matter-more-than-slogans" aria-label="Link to this section">#</a></h2>
 <p>
 As LLM systems become infrastructure, the industry will care less about clever prompt phrasing and more about standard interfaces.</p>
@@ -327,7 +327,7 @@ Is the failure mode acceptable?</li>
 Who is responsible if this acts incorrectly?</li>
 </ul>
 <p>
-Those questions do not disappear with better models. They become sharper.</p>
+Better models make these questions more important, because people will trust those models with more.</p>
 <h2 id="questions-still-open">Questions Still Open<a class="anchor" href="#questions-still-open" aria-label="Link to this section">#</a></h2>
 <p>
 A closing chapter should admit what it does not know. At the date this book was checked, these seemed to be the open questions that matter most to a working engineer:</p>
@@ -374,7 +374,7 @@ The models will improve. APIs will change. Vendors will rise, merge, rename mode
 <p>
 The title of this book is about prompting, but the real subject has been larger from the beginning. It is about designing systems that use language models reliably. That means shaping behaviour with instructions, yes. It also means supplying evidence, defining contracts, controlling tools, evaluating outcomes, managing drift, securing boundaries, and learning from failure.</p>
 <p>
-The best prompt engineers eventually stop thinking of themselves as people who write prompts. They become designers of inference systems. They think in terms of information flow, authority, evidence, action, feedback, and governance. That is where the field is going. Not towards the death of prompt engineering, but towards its adulthood.</p>
+The best prompt engineers eventually stop thinking of themselves as people who write prompts. They become designers of inference systems. They think in terms of information flow, authority, evidence, action, feedback, and governance. The whole field is moving in this direction, and although people keep predicting the end of prompt engineering, it is only now growing up.</p>
 </article>
 <nav class="turn" aria-label="Previous and next"><a rel="prev" href="portfolio-12.html"><span>Previous</span>Mastery Checklist</a><a rel="next" href="glossary.html"><span>Next</span>Glossary</a></nav>
 

@@ -115,7 +115,7 @@
 <p class="eyebrow">Chapter 21</p>
 <h1>Multi-Provider API Design and the Vendor Compliance Matrix</h1>
 <p>
-Production teams love asking: Which model is best? It is a tempting question because it sounds decisive. It is also usually the wrong question. The better question is: Which model-provider profile behaves most effectively for this workload, under these constraints, inside this architecture, at this cost and latency budget? Less dramatic. Much more useful.</p>
+Production teams love asking: Which model is best? It is a tempting question because it sounds decisive. It is also usually the wrong question. The better question is: Which model-provider profile behaves most effectively for this workload, under these constraints, inside this architecture, at this cost and latency budget?</p>
 <p>
 Part V moves from prompt design into application engineering. That transition matters because prompts do not live in isolation. They travel through APIs, message formats, schemas, streaming protocols, retry policies, tool interfaces, context packers, validators, and deployment pipelines.</p>
 <p>
@@ -160,7 +160,7 @@ observability</li>
 cost and latency accounting</li>
 </ul>
 <p>
-Those are the concepts professional developers should learn first. Client SDKs are useful wrappers. They are not the architecture.</p>
+Those are the concepts professional developers should learn first. Client SDKs are useful wrappers around these concepts, but they should not determine your architecture.</p>
 <h2 id="s21-2"><span class="num">21.2</span> Protocol-First Mental Model<a class="anchor" href="#s21-2" aria-label="Link to this section">#</a></h2>
 <p>
 Most LLM API calls can be understood as a structured request-response exchange:</p>
@@ -200,7 +200,7 @@ A conceptual request includes:</p>
 <span class="w">  </span><span class="p">}</span>
 <span class="p">}</span></code></pre></div>
 <p>
-No provider uses exactly this universal shape. That is not the point. The point is that your application should have an internal representation of what it is asking the model to do. Provider adapters translate that representation into provider-specific payloads.</p>
+No provider uses exactly this shape, but your application still needs its own representation of what it is asking the model to do. Provider adapters translate that representation into provider-specific payloads.</p>
 <h2 id="s21-3"><span class="num">21.3</span> Provider Adapters<a class="anchor" href="#s21-3" aria-label="Link to this section">#</a></h2>
 <p>
 Multi-provider systems should avoid scattering provider-specific code throughout product logic.</p>
@@ -903,7 +903,7 @@ Scoring rubric. A score is a judgement about fit for <em>this</em> workload, and
 2  fragile or expensive to control
 1  poor fit for this workload</code></pre></div>
 <p>
-Matrix. Each row names the measurement that produces its score, because a number with no method behind it is the vibe the rubric was supposed to replace:</p>
+Matrix. Each row names the measurement that produces its score, because a score without a method is only an opinion:</p>
 <div class="table" tabindex="0"><table>
 <thead>
 <tr>
@@ -1199,7 +1199,7 @@ rate limits, region, retention, availability history</td>
 </tbody>
 </table></div>
 <p>
-Scores are illustrative here; the rows and the methods are the transferable part. <a href="template-vendor-compliance-matrix-template.html"><code>portfolio/Vendor Compliance Matrix Template.md</code></a> carries this table in blank form, and <a href="files/vendor_matrix_score.py"><code>portfolio/tools/vendor_matrix_score.py</code></a> aggregates it - scoring each provider only on the capabilities you actually tested, and reporting coverage so a partially filled matrix cannot masquerade as a complete one.</p>
+Scores are illustrative here; the rows and the methods are the transferable part. The companion file <a href="template-vendor-compliance-matrix-template.html"><code>vendor-compliance-matrix-template.md</code></a> carries this table in blank form, and the companion tool <a href="files/vendor_matrix_score.py"><code>vendor_matrix_score.py</code></a> aggregates it - scoring each provider only on the capabilities you actually tested, and reporting coverage so a partially filled matrix cannot masquerade as a complete one.</p>
 <h2 id="s21-8"><span class="num">21.8</span> Compliance Dimensions<a class="anchor" href="#s21-8" aria-label="Link to this section">#</a></h2>
 <p>
 Evaluate provider behaviour along dimensions that matter to production systems.</p>
@@ -1445,7 +1445,7 @@ Internal event types:</p>
 <span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">response_completed</span>
 <span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">error</span></code></pre></div>
 <p>
-This matters because streaming is application state, not just UI polish.</p>
+This matters because the application has to know at every moment whether the response is complete.</p>
 <p>
 Streaming affects:</p>
 <ul>

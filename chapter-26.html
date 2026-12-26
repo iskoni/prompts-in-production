@@ -668,7 +668,7 @@ Return JSON with:
 - unresolved_questions
 - source_quotes</code></pre></div>
 <p>
-This is a semantic preservation contract, not style guidance.</p>
+These rules protect the meaning of the text, so the application can check whether they were followed.</p>
 <h2 id="s26-11"><span class="num">26.11</span> Transformation Failure Modes<a class="anchor" href="#s26-11" aria-label="Link to this section">#</a></h2>
 <p>
 Common transformation failures include:</p>
@@ -704,7 +704,7 @@ Customer was charged twice and needs a refund.
 Good transformation:
 Customer reports a possible duplicate charge. Account data was not available.</code></pre></div>
 <p>
-The bad version is shorter and more decisive. It is also wrong.</p>
+The bad version reads better because it is shorter and more decisive, but it is wrong.</p>
 <p>
 For transformation systems, evaluate preservation:</p>
 <ul>
@@ -814,7 +814,7 @@ Typical starting point:</p>
 <div class="code" data-lang="YAML"><pre tabindex="0"><code><span class="nt">temperature</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">0</span>
 <span class="nt">top_p</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">1</span></code></pre></div>
 <p>
-Use these where the model accepts them. Many <a class="term" href="glossary.html#reasoning-model" data-term="reasoning-model">reasoning models</a> do not, and there stability comes from constrained output, closed enumerations, a pinned model, and a fixed <a class="term" href="glossary.html#reasoning-effort" data-term="reasoning-effort">effort level</a> (<a class="ref" href="chapter-03.html#s3-10">Section 3.10</a>). The production target is stable mapping from input to output, not creative diversity. There are exceptions. A transformation system that generates several alternative rewrites for human selection may use a higher temperature. A classifier should not. A financial extraction system should not. A <a class="term" href="glossary.html#schema-migration" data-term="schema-migration">schema migration</a> assistant should usually not.</p>
+Use these where the model accepts them. Many <a class="term" href="glossary.html#reasoning-model" data-term="reasoning-model">reasoning models</a> do not, and there stability comes from constrained output, closed enumerations, a pinned model, and a fixed <a class="term" href="glossary.html#reasoning-effort" data-term="reasoning-effort">effort level</a> (<a class="ref" href="chapter-03.html#s3-10">Section 3.10</a>). In production, the same input should give the same output as far as possible. There are exceptions. A transformation system that generates several alternative rewrites for human selection may use a higher temperature. A classifier should not. A financial extraction system should not. A <a class="term" href="glossary.html#schema-migration" data-term="schema-migration">schema migration</a> assistant should usually not.</p>
 <p>
 Do not use one global generation policy across an application. Different stages need different decoding policies:</p>
 <div class="code" data-lang="YAML"><pre tabindex="0"><code><span class="nt">entity_extraction</span><span class="p">:</span>

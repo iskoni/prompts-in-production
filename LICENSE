@@ -5,9 +5,10 @@ differently.
    Developers" are Copyright (c) 2026 Maksim Gavrilkov. All rights reserved.
 
 2. The code is under the MIT License below. That covers the code examples,
-   prompts, schemas and configuration shown in the book's code blocks, and
-   everything in portfolio/ and qa/, except the drawings in qa/web/diagrams/,
-   which are figures of the book.
+   prompts, schemas and configuration shown in the book's code blocks, the
+   companion templates and tools, and the scripts and style sheets that build,
+   check and display the book. It does not cover the drawings, which are
+   figures of the book.
 
 ------------------------------------------------------------------------------
 

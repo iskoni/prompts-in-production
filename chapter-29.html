@@ -115,7 +115,7 @@
 <p class="eyebrow">Chapter 29</p>
 <h1>Copilots, Human-in-the-Loop Interfaces, and Workflow Automation</h1>
 <p>
-Most valuable LLM products are copilots rather than autonomous systems. They help a human decide, draft, inspect, route, repair, summarise, approve, or execute. They may automate pieces of a workflow, but the human remains part of the control system. This distinction matters. A copilot is not a weaker agent. It is a different architecture.</p>
+Most valuable LLM products are copilots rather than autonomous systems. They help a human decide, draft, inspect, route, repair, summarise, approve, or execute. They may automate pieces of a workflow, but the human remains part of the control system. This distinction matters because a copilot needs a different architecture from an agent, with the human's decisions designed into it.</p>
 <p>
 An agent tries to complete a goal by choosing actions. A copilot helps a person complete a goal by making the next useful action easier, safer, faster, or more informed.</p>
 <p>
@@ -190,7 +190,7 @@ Ask for confirmation, refuse forbidden actions, or escalate to a human owner.</t
 </table></div>
 <h2 id="s29-1"><span class="num">29.1</span> Copilot, Assistant, Agent, Automation<a class="anchor" href="#s29-1" aria-label="Link to this section">#</a></h2>
 <p>
-These terms are often blurred. Separate them.</p>
+These terms are often confused, so it helps to define them.</p>
 <p>
 A passive assistant answers or drafts on request.</p>
 <div class="code" data-lang=""><pre tabindex="0"><code>User asks for a summary.
@@ -227,7 +227,7 @@ High-risk:</p>
 notices, or modify production systems without deterministic policy checks
 and human approval.</code></pre></div>
 <p>
-This is system design, not user-experience pessimism.</p>
+Although this looks restrictive, it lets people use the copilot without having to fear what it might send.</p>
 <h2 id="s29-3"><span class="num">29.3</span> The Human-in-the-Loop Contract<a class="anchor" href="#s29-3" aria-label="Link to this section">#</a></h2>
 <p>
 Human review should not be vague. "A human will look at it" is not a control.</p>
@@ -305,7 +305,7 @@ For a support workflow:</p>
 <span class="w">  </span><span class="nt">&quot;forbidden_actions&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="s2">&quot;Do not promise refund before verification.&quot;</span><span class="p">]</span>
 <span class="p">}</span></code></pre></div>
 <p>
-Good review packets reduce human cognitive load without hiding uncertainty. They separate facts from recommendations. They make approval meaningful. Bad review packets make wrong answers look polished.</p>
+Good review packets reduce human cognitive load without hiding uncertainty. They separate facts from recommendations. They make approval meaningful. A bad review packet can make a wrong answer look so polished that the reviewer approves it.</p>
 <h2 id="s29-5"><span class="num">29.5</span> Workflow State<a class="anchor" href="#s29-5" aria-label="Link to this section">#</a></h2>
 <p>
 Copilots operate across time. They need workflow state. State should not live only in the conversation transcript. It should be explicit.</p>
@@ -329,7 +329,7 @@ Copilots operate across time. They need workflow state. State should not live on
 <span class="w">    </span><span class="nt">can_send_replies</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">false</span>
 <span class="w">    </span><span class="nt">can_issue_refunds</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">false</span></code></pre></div>
 <p>
-This is the difference between "the model remembers" and "the application has state". The latter is inspectable, testable, and enforceable.</p>
+Because the application holds this state, you can inspect it, test it, and enforce rules on it, which you cannot do with what the model remembers.</p>
 <h2 id="s29-6"><span class="num">29.6</span> Suggest, Stage, Execute<a class="anchor" href="#s29-6" aria-label="Link to this section">#</a></h2>
 <p>
 A useful automation design pattern is suggest-stage-execute.</p>
@@ -396,7 +396,7 @@ Return an approval packet with evidence, risk flags, and the proposed action.</c
 The prompt should align the model's behaviour with the workflow contract.</p>
 <h2 id="s29-9"><span class="num">29.9</span> Human Edits Are Signal<a class="anchor" href="#s29-9" aria-label="Link to this section">#</a></h2>
 <p>
-<a class="term" href="glossary.html#human-in-the-loop-hitl" data-term="human-in-the-loop-hitl">Human-in-the-loop</a> systems produce valuable data. When reviewers edit drafts, reject recommendations, override routes, or request more information, they are generating feedback. Capture it.</p>
+<a class="term" href="glossary.html#human-in-the-loop-hitl" data-term="human-in-the-loop-hitl">Human-in-the-loop</a> systems produce valuable data. When reviewers edit drafts, reject recommendations, override routes, or request more information, they are generating feedback that you should record.</p>
 <p>
 Useful signals:</p>
 <ul>
@@ -537,8 +537,6 @@ Rules:
 The action list should map to real system capabilities. Open-ended action names invite imaginary automation.</p>
 <h2 id="s29-13"><span class="num">29.13</span> Permission Boundaries<a class="anchor" href="#s29-13" aria-label="Link to this section">#</a></h2>
 <p>
-The model does not grant permission. The system does.</p>
-<p>
 A workflow automation system needs a permission layer outside the prompt:</p>
 <div class="code" data-lang="YAML"><pre tabindex="0"><code><span class="nt">permissions</span><span class="p">:</span>
 <span class="w">  </span><span class="nt">support_copilot</span><span class="p">:</span>
@@ -585,7 +583,7 @@ automation bypasses permissions</li>
 escalation path unclear</li>
 </ul>
 <p>
-The cure is rarely "write a stronger prompt". It is usually better workflow design.</p>
+A stronger prompt rarely helps here, because the cause usually lies in the design of the workflow.</p>
 <h2 id="s29-15"><span class="num">29.15</span> Evaluation for Copilots<a class="anchor" href="#s29-15" aria-label="Link to this section">#</a></h2>
 <p>
 Copilot evaluation should include both model behaviour and human workflow behaviour.</p>
@@ -729,7 +727,7 @@ Are stop conditions explicit?</li>
 Does evaluation measure the full human-model workflow?</li>
 </ul>
 <p>
-Copilots are not half-agents. They are human-centred control systems where prompts, UI, state, permissions, evidence, and approvals share responsibility for safe action. Design the loop, not just the prompt.</p>
+In a copilot, safe action depends on the UI, state, permissions, evidence, and approvals as much as on the prompt, so design them together.</p>
 </article>
 <nav class="turn" aria-label="Previous and next"><a rel="prev" href="chapter-28.html"><span>Previous</span>Coding Assistants and AI Development Workflows</a><a rel="next" href="chapter-30.html"><span>Next</span>Customer Support, Internal Knowledge, and Operational Assistants</a></nav>
 

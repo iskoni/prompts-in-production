@@ -293,7 +293,7 @@ Tokens are not all priced alike, and a cost model with one input price and one o
 <p>
 Every LLM architecture eventually becomes a token-budgeting architecture. At prototype scale, waste is invisible. At production scale, waste is an invoice. Suppose an application handles 10 million requests per month. If each request carries 6,000 input tokens and produces 1,000 output tokens, the system processes roughly 70 billion tokens per month. Saving even a few hundred tokens per request can matter. But cost is not the only issue.</p>
 <p>
-Uncontrolled token growth also creates reliability problems. In a long prompt, important instructions are easier to bury, retrieved documents compete with each other, conversation history pollutes output style, and tool outputs can crowd out the user's current request. Token waste becomes behaviour risk.</p>
+Uncontrolled token growth also creates reliability problems. In a long prompt, important instructions are easier to bury, retrieved documents compete with each other, conversation history pollutes output style, and tool outputs can crowd out the user's current request.</p>
 <h2 id="s2-7"><span class="num">2.7</span> Context Windows Are Capacity, Not Understanding<a class="anchor" href="#s2-7" aria-label="Link to this section">#</a></h2>
 <p>
 A context window defines how many tokens the model can receive or retain for a generation step. It does not guarantee that the model will use every token equally well.</p>
@@ -419,7 +419,7 @@ The model receives more text but not necessarily more relevant evidence. Importa
 Better pipeline:</p>
 <div class="code" data-lang=""><pre tabindex="0"><code>retrieve -&gt; re-rank -&gt; filter -&gt; compress -&gt; pack -&gt; answer</code></pre></div>
 <p>
-The production concern is not maximum context. The goal is maximum relevant evidence per token.</p>
+In production, add a passage to the context only if its evidence is worth the tokens it takes up.</p>
 <h3 id="instruction-competition">Instruction Competition<a class="anchor" href="#instruction-competition" aria-label="Link to this section">#</a></h3>
 <p>
 Long prompts often contain conflicting behavioural signals.</p>
@@ -511,7 +511,7 @@ Output allowance</td>
 </tbody>
 </table></div>
 <p>
-The exact numbers depend on the application. The discipline matters more than the example. Without budgets, context construction tends to accrete. Every team adds "just one more" instruction, example, memory block, or retrieved field. Eventually the prompt becomes a landfill with a schema at the bottom. Budgeting forces trade-offs into the open.</p>
+The exact numbers depend on the application. The discipline matters more than the example. Without budgets, context construction tends to accrete. Every team adds "just one more" instruction, example, memory block, or retrieved field. With a budget, whoever wants to add something has to say what should be removed.</p>
 <h2 id="s2-11"><span class="num">2.11</span> Compression Techniques<a class="anchor" href="#s2-11" aria-label="Link to this section">#</a></h2>
 <p>
 Compression is not merely shortening text. Good compression preserves decision-relevant information while removing tokens that do not change behaviour.</p>
@@ -536,7 +536,7 @@ Use rolling summaries or state objects:</p>
 - Resolved: API authentication issue.
 - Open issue: streaming parser emits partial JSON.</code></pre></div>
 <p>
-The state must be maintained carefully. Bad summaries can become durable lies.</p>
+The state must be maintained carefully, because an error in a summary is carried into every later turn.</p>
 <h3 id="retrieval-compression">Retrieval Compression<a class="anchor" href="#retrieval-compression" aria-label="Link to this section">#</a></h3>
 <p>
 Raw retrieval often contains entire sections when only a clause matters.</p>
@@ -618,7 +618,7 @@ Long-context performance may differ even when capacity looks similar.</li>
 Output length controls may behave differently.</li>
 </ul>
 <p>
-Treat provider migration as an engineering project, not a string copy.</p>
+Plan a change of provider as an engineering project, because a prompt that is copied unchanged may behave differently.</p>
 <p>
 Measure:</p>
 <ul>
@@ -685,7 +685,7 @@ Which tasks produce long outputs?</li>
 Which model has the best cost per passing evaluation?</li>
 </ul>
 <p>
-Token observability turns optimisation from superstition into engineering.</p>
+Once you can see where the tokens go, you can decide what to cut.</p>
 <h2 id="s2-16"><span class="num">2.16</span> Chapter Mental Model Summary<a class="anchor" href="#s2-16" aria-label="Link to this section">#</a></h2>
 <p>
 Tokens are the resource units of LLM systems, and context windows are capacity limits, not guarantees of attention or reasoning. Because long context brings <a class="term" href="glossary.html#lost-in-the-middle" data-term="lost-in-the-middle">lost-in-the-middle</a> behaviour, dilution, and instruction competition, good systems budget, compress, measure, and route context deliberately.</p>

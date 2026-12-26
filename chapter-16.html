@@ -120,7 +120,7 @@ At some point, prompt engineering stops looking like copywriting and starts look
 The result is often unstable, and the fault lies in the architecture rather than the model. Many production LLM failures are decomposition failures wearing a wording failure's clothes: one inference call is doing too many jobs with too little intermediate control. <a class="term" href="glossary.html#multi-stage-prompting" data-term="multi-stage-prompting">Multi-stage prompting</a> replaces the single overloaded call with a workflow of smaller inference problems connected by explicit interfaces.</p>
 <h2 id="s16-1"><span class="num">16.1</span> From Prompt to Workflow<a class="anchor" href="#s16-1" aria-label="Link to this section">#</a></h2>
 <p>
-A single prompt is an instruction. A prompt architecture is a workflow. The difference matters.</p>
+A single prompt is an instruction, whereas a prompt architecture is a workflow with several steps.</p>
 <p>
 Direct prompting looks like this:</p>
 <figure id="fig-16-1"><div class="diagram" role="img" aria-label="Left-to-right flow with three nodes: input, model, output."><svg xmlns="http://www.w3.org/2000/svg" id="df29395e0a17c" class="mermaid mermaid-flowchart" viewBox="0 0 596 58" width="100%" aria-hidden="true" data-mermaid-version="13.0.0" style="min-width:447px;max-width:596px;--_ff:var(--mermaid-fontFamily,Arial, 'Liberation Sans', Helvetica, sans-serif);--_fs:var(--mermaid-fontSize,15px);--_mb:var(--mermaid-mainBkg,var(--d-node));--_nb:var(--mermaid-nodeBorder,var(--d-edge));--_nt:var(--mermaid-nodeTextColor,var(--d-text));--_sw:var(--mermaid-strokeWidth,1px);--_l:var(--mermaid-lineColor,var(--d-line));--_ah:var(--mermaid-arrowheadColor,var(--d-line))" font-family="var(--_ff)" font-size="var(--_fs)"><g class="edgePaths" fill="none" stroke="var(--_l)" stroke-width="var(--_sw)" stroke-linecap="round"><g class="edge flowchart-link edge-thickness-normal edge-pattern-solid" data-id="L_A_B_0" data-ast="e:A&gt;B"><path d="M176,29L207,29" fill="none"/><path class="marker" d="M214,29L206,33L206,25Z" fill="var(--_ah)" stroke="none"/></g><g class="edge flowchart-link edge-thickness-normal edge-pattern-solid" data-id="L_B_C_0" data-ast="e:B&gt;C"><path d="M382,29L413,29" fill="none"/><path class="marker" d="M420,29L412,33L412,25Z" fill="var(--_ah)" stroke="none"/></g></g><g class="edgeLabels"/><g class="nodes" fill="var(--_nt)"><g class="node default" data-id="A" data-ast="n:A" transform="translate(92,29)"><rect x="-84" y="-21" width="168" height="42" fill="var(--_mb)" stroke="var(--_nb)" stroke-width="var(--_sw)"/><text x="0" y="5" text-anchor="middle">Input</text></g><g class="node default" data-id="B" data-ast="n:B" transform="translate(298,29)"><rect x="-84" y="-21" width="168" height="42" fill="var(--_mb)" stroke="var(--_nb)" stroke-width="var(--_sw)"/><text x="0" y="5" text-anchor="middle">Model</text></g><g class="node default" data-id="C" data-ast="n:C" transform="translate(504,29)"><rect x="-84" y="-21" width="168" height="42" fill="var(--_mb)" stroke="var(--_nb)" stroke-width="var(--_sw)"/><text x="0" y="5" text-anchor="middle">Output</text></g></g></svg></div><figcaption><b>Figure 16.1</b> Direct prompting: one call, one output, nothing between them to inspect.</figcaption><details class="alt"><summary>Description</summary><p>Left-to-right flow with three nodes: input, model, output.</p></details></figure>
@@ -178,7 +178,7 @@ Several high-level objectives compete. Financial reasoning, legal caution, marke
 <p>
 <strong>Error propagation.</strong> An early mistaken assumption silently contaminates later output. If classification, extraction, and recommendation happen in one pass, you may not see which step went wrong.</p>
 <p>
-<strong>Poor observability.</strong> When a giant prompt fails, debugging becomes guesswork. You cannot easily inspect intermediate state because no intermediate state exists. The fix is not always a longer prompt. Often the fix is a better workflow.</p>
+<strong>Poor observability.</strong> When a giant prompt fails, debugging becomes guesswork. You cannot easily inspect intermediate state because no intermediate state exists. Splitting the task into steps often helps more than making the prompt longer.</p>
 <h2 id="s16-3"><span class="num">16.3</span> The Decomposition Principle<a class="anchor" href="#s16-3" aria-label="Link to this section">#</a></h2>
 <p>
 Complex tasks often improve when decomposed into:</p>
@@ -391,7 +391,7 @@ state must be logged</li>
 <a class="term" href="glossary.html#schema-migration" data-term="schema-migration">schema migration</a> matters</li>
 </ul>
 <p>
-A stage output is an internal API. Treat it like one.</p>
+Treat the output of a stage like an internal API, because the next stage depends on its format.</p>
 <h2 id="s16-9"><span class="num">16.9</span> Stage Ownership and Contracts<a class="anchor" href="#s16-9" aria-label="Link to this section">#</a></h2>
 <p>
 Every stage should have an owner and a contract.</p>
@@ -658,7 +658,7 @@ Are stage outputs logged for debugging?</li>
 Could a simpler direct prompt pass the same evals?</li>
 </ul>
 <p>
-Prompt architecture is workflow architecture. The unit of production reliability is often not the prompt. It is the chain.</p>
+Prompt architecture is workflow architecture. In production, measure the reliability of the whole chain, since a good prompt cannot make up for a weak stage before it.</p>
 </article>
 <nav class="turn" aria-label="Previous and next"><a rel="prev" href="part-4.html"><span>Previous</span>Part IV: Advanced Prompt Architectures</a><a rel="next" href="chapter-17.html"><span>Next</span>Reasoning Prompting and Structured Deliberation</a></nav>
 

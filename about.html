@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>About this book | Production Prompt Engineering for Professional Developers</title>
-<meta name="description" content="The Python in Chapters 21, 22, 24, 25, and 35 is executed, and the main claims that the surrounding prose makes about it are tested. The broken adapter in ">
+<meta name="description" content="Most prompt engineering advice teaches people how to ask a model for a better answer. This book is about something harder and more useful: how to make LLM ">
 <meta name="author" content="Maksim Gavrilkov">
 <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="assets/book.css">
@@ -113,43 +113,18 @@
 <main id="main" tabindex="-1">
 <article>
 <h1>About this book</h1>
-<h2 id="how-this-book-was-tested">How This Book Was Tested<a class="anchor" href="#how-this-book-was-tested" aria-label="Link to this section">#</a></h2>
-<p>
-The Python in <a class="ref" href="chapter-21.html">Chapters 21</a>, <a class="ref" href="chapter-22.html">22</a>, <a class="ref" href="chapter-24.html">24</a>, <a class="ref" href="chapter-25.html">25</a>, and <a class="ref" href="chapter-35.html">35</a> is executed, and the main claims that the
-surrounding prose makes about it are tested. The broken adapter in Part IX, Lab 8, is
-only parsed, since being wrong is its job. Every JSON, YAML, and JSON Schema block
-parses. Every full schema declares draft 2020-12 and rejects unplanned fields, and
-each one is run against known-bad inputs that it must refuse.</p>
-<p>
-A release gate checks each of these statements. The manuscript is
-generated from its chapter sources by <code>qa/assemble.py</code>, and <code>qa/check.py</code> blocks a
-release on twenty-four checks covering structure, section numbering, code and schema
-validity, terminology, cross-reference validity, house style, figure captions and
-alt text, index integrity, line width, the behaviour of the book's own adapter code, and the
-accuracy of the sentence you are reading. One check blocks the return of statements
-that an earlier version of the book got wrong.</p>
-<p>
-The gate has a limit, and you should know where it is. It can show that the book is
-consistent with itself. It cannot show that the book is right about the world. Claims
-about protocols, vendors, laws, and published research were compared with their sources
-by hand, on the date given above, and the last section of Further Reading lists the
-ones most likely to have changed since. The code is tested against simulated providers,
-not live ones.</p>
-<p>
-A book about evaluation should be evaluated. If an example here is wrong, the gate
-was insufficient, and that is a defect worth reporting.</p>
 <h2 id="preface">Preface<a class="anchor" href="#preface" aria-label="Link to this section">#</a></h2>
 <p>
 Most prompt engineering advice teaches people how to ask a model for a better answer.</p>
 <p>
 This book is about something harder and more useful: how to make LLM behaviour reliable enough to ship.</p>
 <p>
-Professional developers do not merely need clever prompts. They need prompts that behave like production assets: specified, reviewed, versioned, evaluated, monitored, secured, and migrated across models without turning every release into folklore. They need to understand why a prompt fails, how to reproduce that failure, how to decide whether the fix belongs in wording, context, retrieval, schema validation, tool policy, or architecture, and how to prevent the same class of failure from returning.</p>
+Professional developers do not merely need clever prompts. They need prompts that behave like production assets: specified, reviewed, versioned, evaluated, monitored, secured, and migrated across models without losing track of what changed and why. They need to understand why a prompt fails, how to reproduce that failure, how to decide whether the fix belongs in wording, context, retrieval, schema validation, tool policy, or architecture, and how to prevent the same class of failure from returning.</p>
 <h2 id="who-this-book-is-for">Who This Book Is For<a class="anchor" href="#who-this-book-is-for" aria-label="Link to this section">#</a></h2>
 <p>
 This book is written for professional software engineers, AI engineers, staff engineers, technical leads, and systems architects who build or review applications powered by large language models.</p>
 <p>
-You do not need to be a machine learning researcher. You should be comfortable with software systems, APIs, JSON, tests, logs, deployment risk, and the unpleasant fact that demos and production are different planets.</p>
+You do not need to be a machine learning researcher. You should be comfortable with software systems, APIs, JSON, tests, logs, deployment risk, and the fact that a working demo says little about production.</p>
 <p>
 The ideal reader has already discovered that:</p>
 <ul>
@@ -191,7 +166,7 @@ A production prompt is not a string.</p>
 <p>
 It is a contract between an application and a probabilistic model, supported by context, schemas, tools, evaluation data, permissions, logs, and operational policy.</p>
 <p>
-The same prompt can behave differently across providers, context layouts, sampling settings, retrieval payloads, tool definitions, and Output Contracts. That means professional prompt engineering is not about finding a perfect phrase. It is about designing a controlled inference environment.</p>
+The same prompt can behave differently across providers, context layouts, sampling settings, retrieval payloads, tool definitions, and Output Contracts. Professional prompt engineering therefore means controlling the whole environment in which the model works, because the wording is only one of the things that change its behaviour.</p>
 <p>
 This book treats that environment as an engineering surface.</p>
 <h2 id="signature-frameworks">Signature Frameworks<a class="anchor" href="#signature-frameworks" aria-label="Link to this section">#</a></h2>
@@ -240,7 +215,7 @@ System-Level Fix</li>
 Regression Eval</li>
 </ul>
 <p>
-The point is not merely to fix one broken prompt. The point is to make the failure class visible and testable.</p>
+Recording failures this way lets you test for the whole class of failure after you have fixed the prompt that exposed it.</p>
 <h3 id="vendor-compliance-matrix">Vendor Compliance Matrix<a class="anchor" href="#vendor-compliance-matrix" aria-label="Link to this section">#</a></h3>
 <p>
 Model differences are treated as architectural trade-offs, not brand preferences.</p>
@@ -267,7 +242,7 @@ Coding workflow behaviour</li>
 Latency and cost</li>
 </ul>
 <p>
-The goal is to choose models based on compliance profiles, not vibes.</p>
+The matrix lets you choose a model by how it behaves on your own tasks.</p>
 <h3 id="evaluation-first-development-workflow">Evaluation-First Development Workflow<a class="anchor" href="#evaluation-first-development-workflow" aria-label="Link to this section">#</a></h3>
 <p>
 A prompt change without an evaluation run is an unreviewed production deployment.</p>
@@ -330,7 +305,7 @@ Read Part VII when retrieval quality and grounding become the main problem.</p>
 <p>
 Read Part VIII before giving models tools, memory, permissions, or production responsibility.</p>
 <p>
-Use Part IX as a field manual: five case studies carried from scenario to production notes, five labs that hand you something broken, and the companion artifacts in <code>portfolio/</code> - templates, checklists, a red-team payload registry, and five small tools without dependencies.</p>
+Use Part IX as a field manual: five case studies carried from scenario to production notes, five labs that hand you something broken, and the companion files - templates, checklists, a red-team payload registry, and five small tools without dependencies. They can be read and downloaded at <a href="https://iskoni.github.io/prompts-in-production/templates.html">https://iskoni.github.io/prompts-in-production/templates.html</a>.</p>
 <p>
 The Glossary defines every term the book reuses and names the chapter that develops it. The Index points to the sections that discuss a term, and leaves out those that only mention it.</p>
 <p>
@@ -339,14 +314,19 @@ Material that dates quickly is kept in one place, at the end of Further Reading.
 <p>
 This book was written with AI systems, and a book on this subject should say how.</p>
 <p>
-The first five chapters were drafted in conversation with ChatGPT on the web. The later chapters were drafted with Codex. Gemini then reviewed the manuscript, and Codex made corrections. Claude carried out further reviews, wrote the automated checks described above, and made the finishing revisions for this edition, including new sections, corrected claims, and the web version. The author directed the work and is responsible for the result.</p>
+The first five chapters were drafted in conversation with ChatGPT on the web. The later chapters were drafted with Codex. Gemini then reviewed the manuscript, and Codex made corrections. Claude carried out further reviews, wrote the automated checks described below, and made the finishing revisions for this edition, including new sections, corrected claims, and the web version. The author directed the work and is responsible for the result.</p>
 <p>
 The reviews found real errors, some of them in text that read well and had already passed an earlier review. That is the best argument in the book for its own method. If you find another, please report it. In the web edition, select the text and press Ctrl+Enter, or use the button in the corner of any page. From the PDF or the EPUB, write to <a href="https://github.com/iskoni/prompts-in-production/issues">https://github.com/iskoni/prompts-in-production/issues</a>. Reports are public, and you need a GitHub account to send one.</p>
+<h2 id="how-this-book-was-tested">How This Book Was Tested<a class="anchor" href="#how-this-book-was-tested" aria-label="Link to this section">#</a></h2>
+<p>
+An automated gate runs before every release. It executes the book's Python code, except the adapter in Lab 8, which is broken on purpose, and tests the main claims made about that code. Where the code calls a model, a simulated provider answers. The gate also runs the five companion tools, parses every JSON and YAML block, and gives every full schema inputs that the schema must refuse. With its checks on structure, references, and terminology, the gate blocks a release on twenty-four checks in all.</p>
+<p>
+No automated check can tell whether a statement about a protocol, a vendor, a law, or published research is true. Those statements were compared with their sources by hand, up to the date on the title page. The end of Further Reading lists the ones most likely to have changed since.</p>
 </article>
 <nav class="turn" aria-label="Previous and next"><a rel="next" href="part-1.html"><span>Next</span>Part I: LLM Foundations for Developers</a></nav>
 
 </main>
-<aside class="here" aria-label="On this page"><p>On this page</p><ol><li><a href="#how-this-book-was-tested">How This Book Was Tested</a></li><li><a href="#preface">Preface</a></li><li><a href="#who-this-book-is-for">Who This Book Is For</a></li><li><a href="#what-this-book-is-not">What This Book Is Not</a></li><li><a href="#the-book-s-core-idea">The Book's Core Idea</a></li><li><a href="#signature-frameworks">Signature Frameworks</a></li><li><a href="#how-to-use-this-book">How to Use This Book</a></li><li><a href="#how-this-book-was-made">How This Book Was Made</a></li></ol></aside>
+<aside class="here" aria-label="On this page"><p>On this page</p><ol><li><a href="#preface">Preface</a></li><li><a href="#who-this-book-is-for">Who This Book Is For</a></li><li><a href="#what-this-book-is-not">What This Book Is Not</a></li><li><a href="#the-book-s-core-idea">The Book's Core Idea</a></li><li><a href="#signature-frameworks">Signature Frameworks</a></li><li><a href="#how-to-use-this-book">How to Use This Book</a></li><li><a href="#how-this-book-was-made">How This Book Was Made</a></li><li><a href="#how-this-book-was-tested">How This Book Was Tested</a></li></ol></aside>
 </div>
 </body>
 </html>
