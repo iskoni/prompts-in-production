@@ -4,7 +4,6 @@ Design, evaluate, debug, secure, and operate LLM behaviour as a production softw
 A book by Maksim Gavrilkov. First web edition, December 2026.
 
 - **Read it:** <https://iskoni.github.io/prompts-in-production/>
-- **Download:** [PDF](files/production-prompt-engineering.pdf), [EPUB](files/production-prompt-engineering.epub)
 - **Templates and tools:** <https://iskoni.github.io/prompts-in-production/templates.html>
 
 ## Found a mistake?
