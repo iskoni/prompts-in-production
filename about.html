@@ -115,16 +115,14 @@
 <h1>About this book</h1>
 <h2 id="preface">Preface<a class="anchor" href="#preface" aria-label="Link to this section">#</a></h2>
 <p>
-Most prompt engineering advice teaches people how to ask a model for a better answer.</p>
+Most prompt engineering advice teaches people how to ask a model for a better answer. This book is about something harder and more useful: how to make LLM behaviour reliable enough to ship.</p>
 <p>
-This book is about something harder and more useful: how to make LLM behaviour reliable enough to ship.</p>
-<p>
-Professional developers do not merely need clever prompts. They need prompts that behave like production assets: specified, reviewed, versioned, evaluated, monitored, secured, and migrated across models without losing track of what changed and why. They need to understand why a prompt fails, how to reproduce that failure, how to decide whether the fix belongs in wording, context, retrieval, schema validation, tool policy, or architecture, and how to prevent the same class of failure from returning.</p>
+Professional developers need prompts that behave like production assets: specified, reviewed, versioned, evaluated, monitored, secured, and migrated across models without losing track of what changed and why. They need to understand why a prompt fails, how to reproduce that failure, how to decide whether the fix belongs in wording, context, retrieval, schema validation, tool policy, or architecture, and how to prevent the same class of failure from returning.</p>
 <h2 id="who-this-book-is-for">Who This Book Is For<a class="anchor" href="#who-this-book-is-for" aria-label="Link to this section">#</a></h2>
 <p>
 This book is written for professional software engineers, AI engineers, staff engineers, technical leads, and systems architects who build or review applications powered by large language models.</p>
 <p>
-You do not need to be a machine learning researcher. You should be comfortable with software systems, APIs, JSON, tests, logs, deployment risk, and the fact that a working demo says little about production.</p>
+You do not need to be a machine learning researcher, but you should be comfortable with software systems, APIs, JSON, tests, logs, deployment risk, and the fact that a working demo says little about production.</p>
 <p>
 The ideal reader has already discovered that:</p>
 <ul>
@@ -145,30 +143,16 @@ SDK syntax changes faster than engineering principles.</li>
 If those sentences feel painfully familiar, this book is for you.</p>
 <h2 id="what-this-book-is-not">What This Book Is Not<a class="anchor" href="#what-this-book-is-not" aria-label="Link to this section">#</a></h2>
 <p>
-This is not a beginner's guide to chatting with AI.</p>
+This is not a beginner's guide to chatting with AI, and it offers no collection of magic prompt recipes. It is also not a LangChain cookbook or an SDK tutorial that spends pages showing how to initialise clients for every provider.</p>
 <p>
-It is not a collection of magic prompt recipes.</p>
+It is not an academic survey, although it borrows the discipline of careful taxonomy. It does not cover voice, image generation, or running your own model servers. Documents and page images appear only as input to a text workflow.</p>
 <p>
-It is not a LangChain cookbook.</p>
-<p>
-It is not an SDK tutorial that spends pages showing how to initialise clients for every provider.</p>
-<p>
-It does not cover voice, image generation, or running your own model servers. Documents and page images appear only as input to a text workflow.</p>
-<p>
-It is not an academic survey, although it borrows the discipline of careful taxonomy.</p>
-<p>
-This book sells mental models, failure analysis, architecture, and operating practice. Syntax appears only when it clarifies a durable engineering pattern.</p>
+The book concentrates on mental models, failure analysis, architecture, and operating practice. Syntax appears only when it clarifies a durable engineering pattern.</p>
 <h2 id="the-book-s-core-idea">The Book's Core Idea<a class="anchor" href="#the-book-s-core-idea" aria-label="Link to this section">#</a></h2>
 <p>
-Prompt engineering becomes valuable when it stops being prompt writing and becomes behaviour engineering.</p>
-<p>
-A production prompt is not a string.</p>
-<p>
-It is a contract between an application and a probabilistic model, supported by context, schemas, tools, evaluation data, permissions, logs, and operational policy.</p>
+Prompt engineering becomes valuable when it is treated as the engineering of behaviour. A production prompt is a contract between an application and a probabilistic model, supported by context, schemas, tools, evaluation data, permissions, logs, and operational policy.</p>
 <p>
 The same prompt can behave differently across providers, context layouts, sampling settings, retrieval payloads, tool definitions, and Output Contracts. Professional prompt engineering therefore means controlling the whole environment in which the model works, because the wording is only one of the things that change its behaviour.</p>
-<p>
-This book treats that environment as an engineering surface.</p>
 <h2 id="signature-frameworks">Signature Frameworks<a class="anchor" href="#signature-frameworks" aria-label="Link to this section">#</a></h2>
 <p>
 The book uses five recurring frameworks.</p>
@@ -218,9 +202,7 @@ Regression Eval</li>
 Recording failures this way lets you test for the whole class of failure after you have fixed the prompt that exposed it.</p>
 <h3 id="vendor-compliance-matrix">Vendor Compliance Matrix<a class="anchor" href="#vendor-compliance-matrix" aria-label="Link to this section">#</a></h3>
 <p>
-Model differences are treated as architectural trade-offs, not brand preferences.</p>
-<p>
-The matrix compares model families by behaviour:</p>
+Model differences are treated as architectural trade-offs, not brand preferences. The matrix compares model families by behaviour:</p>
 <ul>
 <li>
 XML boundary adherence</li>
@@ -242,12 +224,10 @@ Coding workflow behaviour</li>
 Latency and cost</li>
 </ul>
 <p>
-The matrix lets you choose a model by how it behaves on your own tasks.</p>
+With it, you can choose a model by how it behaves on your own tasks.</p>
 <h3 id="evaluation-first-development-workflow">Evaluation-First Development Workflow<a class="anchor" href="#evaluation-first-development-workflow" aria-label="Link to this section">#</a></h3>
 <p>
-A prompt change without an evaluation run is an unreviewed production deployment.</p>
-<p>
-The book uses a practical loop:</p>
+A prompt change without an evaluation run is an unreviewed production deployment. To avoid that, the book uses a practical loop:</p>
 <ol>
 <li>
 Define the PROMPT-Contract.</li>
@@ -288,22 +268,26 @@ Incident reviews</li>
 Audit logs</li>
 </ul>
 <p>
-This is the operational layer that turns prompt engineering into production engineering.</p>
+These practices turn prompt engineering into production engineering.</p>
 <h2 id="how-to-use-this-book">How to Use This Book<a class="anchor" href="#how-to-use-this-book" aria-label="Link to this section">#</a></h2>
 <p>
-Read Parts I and II if you need the conceptual foundation.</p>
-<p>
-Read Part III when something works in a demo and fails in production.</p>
-<p>
-Read Part IV when a single prompt is no longer enough.</p>
-<p>
-Read Part V when you are connecting model behaviour to APIs, schemas, streaming, state, and evaluation.</p>
-<p>
-Read Part VI when you need application blueprints.</p>
-<p>
-Read Part VII when retrieval quality and grounding become the main problem.</p>
-<p>
-Read Part VIII before giving models tools, memory, permissions, or production responsibility.</p>
+You can read the parts in order or start with the one you need:</p>
+<ul>
+<li>
+Parts I and II give the conceptual foundation.</li>
+<li>
+Part III helps when something works in a demo and fails in production.</li>
+<li>
+Part IV is for the point where a single prompt is no longer enough.</li>
+<li>
+Part V connects model behaviour to APIs, schemas, streaming, state, and evaluation.</li>
+<li>
+Part VI contains application blueprints.</li>
+<li>
+Part VII is for systems in which retrieval quality and grounding have become the main problem.</li>
+<li>
+Part VIII should be read before you give models tools, memory, permissions, or production responsibility.</li>
+</ul>
 <p>
 Use Part IX as a field manual: five case studies carried from scenario to production notes, five labs that hand you something broken, and the companion files - templates, checklists, a red-team payload registry, and five small tools without dependencies. They can be read and downloaded at <a href="https://iskoni.github.io/prompts-in-production/templates.html">https://iskoni.github.io/prompts-in-production/templates.html</a>.</p>
 <p>

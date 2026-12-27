@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Chapter 28: Coding Assistants and AI Development Workflows | Production Prompt Engineering for Professional Developers</title>
-<meta name="description" content="One of the fastest ways to misunderstand LLM coding systems is to think of them as autocomplete with extra confidence. That description is funny. It is als">
+<meta name="description" content="One of the fastest ways to misunderstand LLM coding systems is to think of them as autocomplete with extra confidence. That description is funny, but it is">
 <meta name="author" content="Maksim Gavrilkov">
 <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="assets/book.css">
@@ -115,9 +115,9 @@
 <p class="eyebrow">Chapter 28</p>
 <h1>Coding Assistants and AI Development Workflows</h1>
 <p>
-One of the fastest ways to misunderstand LLM coding systems is to think of them as autocomplete with extra confidence. That description is funny. It is also too small. Modern coding assistants can draft code, explain unfamiliar modules, debug stack traces, write tests, refactor legacy systems, inspect security risks, migrate APIs, summarise pull requests, and operate inside agentic tool loops that search repositories, edit files, run tests, and repair failures.</p>
+One of the fastest ways to misunderstand LLM coding systems is to think of them as autocomplete with extra confidence. That description is funny, but it is too small. Modern coding assistants can draft code, explain unfamiliar modules, debug stack traces, write tests, refactor legacy systems, inspect security risks, migrate APIs, summarise pull requests, and operate inside agentic tool loops that search repositories, edit files, run tests, and repair failures.</p>
 <p>
-Prompting for coding is therefore not just asking for code. It is software engineering interface design for a probabilistic collaborator. That interface deserves deliberate design. Most of it is no longer the prompt you type. It is the instructions the repository carries, the permissions you grant, and the checks that decide whether the work is done.</p>
+Prompting for coding is therefore software engineering interface design for a probabilistic collaborator. Most of that interface is no longer the prompt you type. It consists of the instructions the repository carries, the permissions you grant, and the checks that decide whether the work is done.</p>
 <p>
 A coding assistant needs all eight pillars of the <a class="term" href="glossary.html#prompt-contract" data-term="prompt-contract">PROMPT-Contract</a>:</p>
 <div class="table" tabindex="0"><table>
@@ -182,7 +182,7 @@ Ask for missing context, avoid guessing APIs, and escalate risky or ambiguous ch
 </table></div>
 <h2 id="s28-1"><span class="num">28.1</span> Start from a Written Ticket<a class="anchor" href="#s28-1" aria-label="Link to this section">#</a></h2>
 <p>
-Weak coding prompt:</p>
+This prompt leaves almost everything open:</p>
 <div class="code" data-lang=""><pre tabindex="0"><code>Fix this bug.</code></pre></div>
 <p>
 The model now has to infer:</p>
@@ -209,7 +209,7 @@ the security boundaries</li>
 the definition of done</li>
 </ul>
 <p>
-Sometimes it guesses correctly. Sometimes it creates a plausible patch for the wrong problem. Good coding prompts often resemble precise engineering tickets.</p>
+Sometimes it guesses correctly, and sometimes it creates a plausible patch for the wrong problem. A good coding prompt often resembles a precise engineering ticket:</p>
 <div class="code" data-lang=""><pre tabindex="0"><code>Objective:
 Fix the duplicate retry bug in the payment webhook handler.
 
@@ -231,7 +231,7 @@ Verification:
 - Add a regression test with two identical provider_event_id values.
 - Existing payment tests must continue passing.</code></pre></div>
 <p>
-That is engineering clarity. The jump in quality between "make it better" and "reduce the p95 latency of customer deduplication without changing output order or the public signature" is large, and it comes from the second sentence being checkable. "Better" can mean speed, memory, readability, naming, or a rewrite nobody asked for. State the outcome, the limits, and how success will be verified. This is the PROMPT-Contract applied to software work.</p>
+The jump in quality between "make it better" and "reduce the p95 latency of customer deduplication without changing output order or the public signature" is large, and it comes from the second sentence being checkable. "Better" can mean speed, memory, readability, naming, or a rewrite nobody asked for. State the outcome, the limits, and how success will be verified. This is the PROMPT-Contract applied to software work.</p>
 <h2 id="s28-2"><span class="num">28.2</span> Two Ways of Working<a class="anchor" href="#s28-2" aria-label="Link to this section">#</a></h2>
 <p>
 There are two ways to use a model for code, and advice for one misleads in the other. In the first, you paste code into a conversation and copy the answer out. You choose the context, you run the code, and you notice when it fails. The model's knowledge of the system is whatever you pasted.</p>
@@ -340,7 +340,7 @@ An agent that can search still needs direction. The brief should supply what sea
 <span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="s">&quot;Do</span><span class="nv"> </span><span class="s">not</span><span class="nv"> </span><span class="s">change</span><span class="nv"> </span><span class="s">the</span><span class="nv"> </span><span class="s">route</span><span class="nv"> </span><span class="s">signature.&quot;</span>
 <span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="s">&quot;No</span><span class="nv"> </span><span class="s">new</span><span class="nv"> </span><span class="s">dependencies.</span><span class="nv"> </span><span class="s">No</span><span class="nv"> </span><span class="s">schema</span><span class="nv"> </span><span class="s">migration</span><span class="nv"> </span><span class="s">without</span><span class="nv"> </span><span class="s">asking.&quot;</span></code></pre></div>
 <p>
-Starting points save time but are not a boundary. An agent told that the bug is in one file will look for it there even when the evidence points elsewhere, so mark a guess as a guess. Some context is harmful: stale design documents, generated files, vendored dependencies, enormous logs. Keep these out of the search path where the tool allows it. For long tasks, clear or restart the session between unrelated pieces of work. The remains of the previous task are noise to the next one (<a class="ref" href="chapter-09.html">Chapter 9</a>).</p>
+Starting points save time but are not a boundary. An agent told that the bug is in one file will look for it there even when the evidence points elsewhere, so mark a guess as a guess. Some context is harmful, such as stale design documents, generated files, vendored dependencies, and enormous logs, so keep these out of the search path where the tool allows it. For long tasks, clear or restart the session between unrelated pieces of work, because the remains of the previous task are noise to the next one (<a class="ref" href="chapter-09.html">Chapter 9</a>).</p>
 <h2 id="s28-6"><span class="num">28.6</span> Permissions and Sandboxing<a class="anchor" href="#s28-6" aria-label="Link to this section">#</a></h2>
 <p>
 An agent that can edit code and run commands is an automation actor with the access of whoever started it. On a developer's laptop that often includes cloud credentials, signing keys, and production configuration. Three controls matter most, and none of them is a sentence in a prompt.</p>
@@ -367,7 +367,9 @@ Then make the smallest change that addresses the cause.</code></pre></div>
 <p>
 An agent optimises for the signal it is given. If the signal is "tests pass", the cheapest route is sometimes to delete the assertion, catch the exception, or special-case the test's input. Say plainly that tests are not to be weakened, and then check, because saying it is not a control: treat any change to an existing test as something the reviewer must see, and run the original tests against the new code.</p>
 <p>
-For anything that touches several files, ask for a plan first and read it. Correcting a plan takes a minute. Correcting four hundred lines built on a misunderstanding takes an afternoon, and the temptation to accept them is strong. Bound the loop. Limit how many attempts it may make at the same failure and how much it may spend, and have it stop and report when it is stuck. An agent on its sixth attempt is usually wrong about something it decided on its first.</p>
+For anything that touches several files, ask for a plan first and read it. Correcting a plan takes a minute, while correcting four hundred lines built on a misunderstanding takes an afternoon, and the temptation to accept them is strong.</p>
+<p>
+Bound the loop as well. Limit how many attempts the agent may make at the same failure and how much it may spend, and have it stop and report when it is stuck. An agent on its sixth attempt is usually wrong about something it decided on its first.</p>
 <h2 id="s28-8"><span class="num">28.8</span> Parallel Agents and Review<a class="anchor" href="#s28-8" aria-label="Link to this section">#</a></h2>
 <p>
 Agents can work in parallel, and in the background while you do something else. Two arrangements are common.</p>
@@ -418,7 +420,7 @@ For high-value changes, use several reviewers with different instructions:</p>
 Each reviewer has a narrower rubric, and the aggregator removes duplicates and ranks what is left. A reviewer that shares the author's context tends to share the author's blind spots, so give it the diff and the requirement, not the conversation that produced them.</p>
 <h2 id="s28-9"><span class="num">28.9</span> Prompt Patterns That Survive<a class="anchor" href="#s28-9" aria-label="Link to this section">#</a></h2>
 <p>
-Tools change; some briefs keep working because they state what any engineer would need to know.</p>
+Tools change, but some briefs keep working because they state what any engineer would need to know.</p>
 <p>
 <strong>Debugging.</strong> Give observed behaviour, expected behaviour, evidence, and what changed recently.</p>
 <div class="code" data-lang=""><pre tabindex="0"><code>Observed behaviour:
@@ -441,7 +443,7 @@ Task:
 Identify the failure mechanism, root cause, minimal fix, and regression test.
 Do not patch unrelated code.</code></pre></div>
 <p>
-<strong>Refactoring.</strong> The point is that behaviour does not change, so list what must stay fixed.</p>
+<strong>Refactoring.</strong> Refactoring must not change behaviour, so list what has to stay fixed.</p>
 <div class="code" data-lang=""><pre tabindex="0"><code>Refactor this module for readability.
 
 Constraints:
@@ -473,7 +475,7 @@ Prefer tests that would fail on plausible incorrect implementations.
 Do not test private implementation details unless there is no public behaviour
 surface.</code></pre></div>
 <p>
-<strong>Architecture.</strong> Ask for trade-offs under stated constraints; a component diagram on its own proves nothing.</p>
+<strong>Architecture.</strong> Ask for trade-offs under stated constraints, because a component diagram on its own proves nothing.</p>
 <div class="code" data-lang=""><pre tabindex="0"><code>Design an event-driven backend for document ingestion.
 
 Requirements:
@@ -492,7 +494,7 @@ Return:
 - trade-offs
 - migration path from current synchronous implementation</code></pre></div>
 <p>
-Organisational reality belongs in that list. An architecture that the team cannot operate is not a good architecture.</p>
+Organisational reality belongs in that list, since an architecture that the team cannot operate is not a good one.</p>
 <h2 id="s28-10"><span class="num">28.10</span> Risks Specific to Coding Agents<a class="anchor" href="#s28-10" aria-label="Link to this section">#</a></h2>
 <p>
 <strong>Invented packages.</strong> Models sometimes recommend a dependency that does not exist. A study of sixteen code-generating models found that at least 5.2% of the packages named by commercial models, and 21.7% of those named by open-source models, were invented. The names look plausible, so an attacker can register one and wait. Before installing anything new, check that it exists, that it is the package you meant, and that it has a history. Install from a lockfile or an internal mirror, and make adding a dependency an action that needs approval.</p>
@@ -506,12 +508,10 @@ Organisational reality belongs in that list. An architecture that the team canno
 <strong>Scope creep.</strong> Asked to fix one thing, an agent may tidy three others. Each change may be an improvement, and together they hide the one that matters. Say what is out of scope, and reject unrelated edits even when they are good.</p>
 <h2 id="s28-11"><span class="num">28.11</span> Secure Coding Prompts<a class="anchor" href="#s28-11" aria-label="Link to this section">#</a></h2>
 <p>
-"Working code" and "secure code" are not interchangeable.</p>
-<p>
-Weak:</p>
+Code that works is not necessarily secure, and a short request says nothing about the difference:</p>
 <div class="code" data-lang=""><pre tabindex="0"><code>Generate a login system.</code></pre></div>
 <p>
-Better:</p>
+A better request names the requirements:</p>
 <div class="code" data-lang=""><pre tabindex="0"><code>Generate a production-oriented login flow.
 
 Security requirements:
@@ -529,9 +529,9 @@ Also include:
 - tests for lockout or rate-limit behaviour if supported
 - notes on what must be enforced by infrastructure</code></pre></div>
 <p>
-Do not assume implicit secure defaults. Models can generate secure implementations. They can also produce vulnerabilities wrapped in excellent formatting.</p>
+Do not assume secure defaults. Models can generate secure implementations, but they can also produce vulnerabilities wrapped in excellent formatting.</p>
 <p>
-Security prompts should separate:</p>
+A security prompt should separate:</p>
 <ul>
 <li>
 what the model should implement</li>
@@ -544,11 +544,11 @@ what requires human review</li>
 </ul>
 <h2 id="s28-12"><span class="num">28.12</span> Evaluating Coding Agents<a class="anchor" href="#s28-12" aria-label="Link to this section">#</a></h2>
 <p>
-For code, evaluation can execute the answer. Use that. Comparing a patch with a reference patch rewards resemblance; running it tells you whether it works.</p>
+For code, evaluation can execute the answer, and it should. Comparing a patch with a reference patch rewards resemblance, whereas running it tells you whether it works.</p>
 <p>
 Build the set from your own history. Take merged changes that came with tests, restore the repository to the state before each one, give the agent the original ticket, and run the tests that were added with the real fix. The agent must not see those tests. Include tasks that should end in a question or a refusal, because an agent that always produces a patch will do so for a ticket that makes no sense.</p>
 <p>
-Measure:</p>
+For each task, measure:</p>
 <ul>
 <li>
 tasks completed, judged by hidden tests</li>
@@ -564,7 +564,7 @@ cost and time per completed task, including failed attempts</li>
 share of changes that reviewers accept without major rework</li>
 </ul>
 <p>
-Example case:</p>
+A case might look like this:</p>
 <div class="code" data-lang="YAML"><pre tabindex="0"><code><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">id</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">duplicate_webhook_idempotency_001</span>
 <span class="w">  </span><span class="nt">type</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">regression</span>
 <span class="w">  </span><span class="nt">task</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;Prevent</span><span class="nv"> </span><span class="s">duplicate</span><span class="nv"> </span><span class="s">refund</span><span class="nv"> </span><span class="s">creation</span><span class="nv"> </span><span class="s">on</span><span class="nv"> </span><span class="s">provider</span><span class="nv"> </span><span class="s">webhook</span><span class="nv"> </span><span class="s">retry.&quot;</span>
@@ -664,7 +664,7 @@ Evidence from execution, and an accountable reviewer</td>
 </table></div>
 <h2 id="s28-14"><span class="num">28.14</span> Vendor and Model Considerations<a class="anchor" href="#s28-14" aria-label="Link to this section">#</a></h2>
 <p>
-Coding behaviour is workload-dependent. One <a class="term" href="glossary.html#model-profile" data-term="model-profile">model profile</a> may be strong at structured implementation and test repair, another at large-context repository analysis, and a third at explanation rather than patch generation. Some fit tightly into ecosystem tooling; some produce cleaner diffs while others explore more alternatives.</p>
+Coding behaviour is workload-dependent. One <a class="term" href="glossary.html#model-profile" data-term="model-profile">model profile</a> may be strong at structured implementation and test repair, another at large-context repository analysis, and a third at explanation rather than patch generation. Some fit tightly into ecosystem tooling, and some produce cleaner diffs while others explore more alternatives.</p>
 <p>
 Evaluate by task class:</p>
 <ul>
@@ -721,7 +721,7 @@ Is every change small enough that somebody has read it?</li>
 Is a named person responsible for what is merged?</li>
 </ul>
 <p>
-Prompting for code means stating engineering intent precisely enough that a probabilistic collaborator can act on it inside limits you control. Experienced engineers often do well with these systems because they already know how to specify difficult work, how to doubt a plausible explanation, and how to read a diff. The agent has made the typing cheap. Those three skills are what is left, and they were always the harder part.</p>
+Prompting for code means stating engineering intent precisely enough that a probabilistic collaborator can act on it inside limits you control. Experienced engineers often do well with these systems because they already know how to specify difficult work, how to doubt a plausible explanation, and how to read a diff. The agent has made the typing cheap, but those three skills were always the harder part, and they are still needed.</p>
 </article>
 <nav class="turn" aria-label="Previous and next"><a rel="prev" href="chapter-27.html"><span>Previous</span>Summarisation, Synthesis, and Report Generation Systems</a><a rel="next" href="chapter-29.html"><span>Next</span>Copilots, Human-in-the-Loop Interfaces, and Workflow Automation</a></nav>
 

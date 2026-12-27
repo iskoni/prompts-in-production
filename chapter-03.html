@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Chapter 3: Autoregressive Generation, Sampling Theory, and Decoding Control | Production Prompt Engineering for Professional Developers</title>
-<meta name="description" content="Prompts do not produce answers directly. They produce probability distributions, and a decoder turns those into text: the model predicts a next token, a de">
+<meta name="description" content="Prompts do not produce answers directly. They produce probability distributions, and a decoder turns those into text: the model predicts a next token, the ">
 <meta name="author" content="Maksim Gavrilkov">
 <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="assets/book.css">
@@ -115,14 +115,12 @@
 <p class="eyebrow">Chapter 3</p>
 <h1>Autoregressive Generation, Sampling Theory, and Decoding Control</h1>
 <p>
-Prompts do not produce answers directly. They produce probability distributions, and a decoder turns those into text: the model predicts a next token, a decoder chooses a token, the chosen token is appended to the context, and the process repeats until the response ends. That loop is the source of both the model's fluency and many of its failure modes.</p>
+Prompts do not produce answers directly. They produce probability distributions, and a decoder turns those into text: the model predicts a next token, the decoder chooses one, the chosen token is appended to the context, and the process repeats until the response ends. That loop is the source of both the model's fluency and many of its failure modes.</p>
 <p>
 If you understand only the prompt text and ignore decoding, you will misdiagnose production behaviour. A good prompt can still produce unstable output if sampling settings, output constraints, <a class="term" href="glossary.html#stop-condition-stop-sequence" data-term="stop-condition-stop-sequence">stop conditions</a>, or schema enforcement are poorly designed.</p>
 <h2 id="s3-1"><span class="num">3.1</span> The Autoregressive Loop<a class="anchor" href="#s3-1" aria-label="Link to this section">#</a></h2>
 <p>
-Language models generate text autoregressively.</p>
-<p>
-At each step:</p>
+Language models generate text autoregressively, which means that each step builds on the one before:</p>
 <ol>
 <li>
 The model reads the current context.</li>
@@ -136,16 +134,16 @@ That token is appended to the context.</li>
 The loop repeats.</li>
 </ol>
 <p>
-Conceptually:</p>
+In outline:</p>
 <div class="code" data-lang=""><pre tabindex="0"><code>context -&gt; probability distribution -&gt; chosen token
         -&gt; updated context -&gt; repeat</code></pre></div>
 <p>
-This means early output tokens matter. Once the model emits the beginning of a JSON object, a bullet list, a refusal, or a conversational preamble, the remaining generation is conditioned on that path. A response is a trajectory. Prompting helps choose the starting conditions. Decoding controls how the trajectory moves.</p>
+Early output tokens therefore have a lasting effect. Once the model has emitted the beginning of a JSON object, a bullet list, a refusal, or a conversational preamble, the rest of the generation is conditioned on it. The prompt sets the starting conditions, and decoding controls how the response develops from there.</p>
 <h2 id="s3-2"><span class="num">3.2</span> Generation Is Not the Same as Thinking<a class="anchor" href="#s3-2" aria-label="Link to this section">#</a></h2>
 <p>
-Models can perform reasoning-like behaviour. But generation itself is not a clean symbolic reasoning engine. The model is always producing the next token under uncertainty. Sometimes that token is part of a correct derivation. Sometimes it is part of a plausible explanation that drifts away from evidence. Sometimes it is part of a formatting pattern that began well and collapsed halfway through. This matters because developers often mistake fluent continuation for verified cognition. Professional systems do not rely on fluency alone.</p>
+Models can behave as if they were reasoning, but generation itself is not a clean symbolic reasoning engine. The model is always producing the next token under uncertainty. That token may be part of a correct derivation, part of a plausible explanation that drifts away from the evidence, or part of a formatting pattern that began well and collapsed halfway through. Developers often mistake such fluent continuation for verified thinking.</p>
 <p>
-Professional systems add:</p>
+Because fluency alone proves nothing, professional systems add:</p>
 <ul>
 <li>
 explicit task contracts</li>
@@ -168,7 +166,7 @@ human approval for high-risk actions</li>
 Whatever the model generates, the system still has to verify.</p>
 <h2 id="s3-3"><span class="num">3.3</span> Logits and Softmax<a class="anchor" href="#s3-3" aria-label="Link to this section">#</a></h2>
 <p>
-Before a decoder chooses a token, the model produces a vector of raw scores over the vocabulary. Those raw scores are called <strong>logits</strong>. If the vocabulary has 100,000 tokens, the model produces roughly 100,000 logits for the next position. A higher logit means the model currently assigns stronger support to that token under the current context. Logits are not probabilities yet.</p>
+Before a decoder chooses a token, the model produces a vector of raw scores over the vocabulary, which are called <strong>logits</strong>. If the vocabulary has 100,000 tokens, the model produces roughly 100,000 logits for the next position. A higher logit means that the model currently assigns stronger support to that token in the current context, but logits are not probabilities yet.</p>
 <p>
 <a class="term" href="glossary.html#softmax" data-term="softmax">Softmax</a> converts logits into a probability distribution:</p>
 <div class="code" data-lang=""><pre tabindex="0"><code>P(t_i) = exp(z_i) / sum_j exp(z_j)</code></pre></div>
@@ -183,15 +181,15 @@ where:</p>
 the denominator normalises all token scores so probabilities sum to 1</li>
 </ul>
 <p>
-Conceptually:</p>
+The whole step looks like this:</p>
 <figure id="fig-3-1"><div class="diagram" role="img" aria-label="Top-to-bottom flow: the context hidden state produces logits over the vocabulary, temperature and sampling controls are applied, softmax turns the result into probabilities, and the decoder chooses a token."><svg data-turned="" xmlns="http://www.w3.org/2000/svg" id="ded6daf315c09" class="mermaid mermaid-flowchart" viewBox="0 0 243 396" width="100%" aria-hidden="true" data-mermaid-version="13.0.0" style="min-width:182px;max-width:243px;--_ff:var(--mermaid-fontFamily,Arial, 'Liberation Sans', Helvetica, sans-serif);--_fs:var(--mermaid-fontSize,15px);--_mb:var(--mermaid-mainBkg,var(--d-node));--_nb:var(--mermaid-nodeBorder,var(--d-edge));--_nt:var(--mermaid-nodeTextColor,var(--d-text));--_sw:var(--mermaid-strokeWidth,1px);--_l:var(--mermaid-lineColor,var(--d-line));--_ah:var(--mermaid-arrowheadColor,var(--d-line))" font-family="var(--_ff)" font-size="var(--_fs)"><g class="edgePaths" fill="none" stroke="var(--_l)" stroke-width="var(--_sw)" stroke-linecap="round"><g class="edge flowchart-link edge-thickness-normal edge-pattern-solid" data-id="L_A_B_0" data-ast="e:A&gt;B"><path d="M121.06,50L121.06,81" fill="none"/><path class="marker" d="M121.06,88L117.06,80L125.06,80Z" fill="var(--_ah)" stroke="none"/></g><g class="edge flowchart-link edge-thickness-normal edge-pattern-solid" data-id="L_B_C_0" data-ast="e:B&gt;C"><path d="M121.06,130L121.06,161" fill="none"/><path class="marker" d="M121.06,168L117.06,160L125.06,160Z" fill="var(--_ah)" stroke="none"/></g><g class="edge flowchart-link edge-thickness-normal edge-pattern-solid" data-id="L_C_D_0" data-ast="e:C&gt;D"><path d="M121.06,228L121.06,259" fill="none"/><path class="marker" d="M121.06,266L117.06,258L125.06,258Z" fill="var(--_ah)" stroke="none"/></g><g class="edge flowchart-link edge-thickness-normal edge-pattern-solid" data-id="L_D_E_0" data-ast="e:D&gt;E"><path d="M121.06,308L121.06,339" fill="none"/><path class="marker" d="M121.06,346L117.06,338L125.06,338Z" fill="var(--_ah)" stroke="none"/></g></g><g class="edgeLabels"/><g class="nodes" fill="var(--_nt)"><g class="node default" data-id="A" data-ast="n:A" transform="translate(121.06,29)"><rect x="-102.87" y="-21" width="205.75" height="42" fill="var(--_mb)" stroke="var(--_nb)" stroke-width="var(--_sw)"/><text x="0" y="5" text-anchor="middle">Context hidden state</text></g><g class="node default" data-id="B" data-ast="n:B" transform="translate(121.06,109)"><rect x="-109.28" y="-21" width="218.57" height="42" fill="var(--_mb)" stroke="var(--_nb)" stroke-width="var(--_sw)"/><text x="0" y="5" text-anchor="middle">Logits over vocabulary</text></g><g class="node default" data-id="C" data-ast="n:C" transform="translate(121.06,198)"><rect x="-113.06" y="-30" width="226.11" height="60" fill="var(--_mb)" stroke="var(--_nb)" stroke-width="var(--_sw)"/><text text-anchor="middle" xml:space="preserve"><tspan x="0" y="-4">Temperature / sampling</tspan><tspan x="0" y="14">controls</tspan></text></g><g class="node default" data-id="D" data-ast="n:D" transform="translate(121.06,287)"><rect x="-103.71" y="-21" width="207.41" height="42" fill="var(--_mb)" stroke="var(--_nb)" stroke-width="var(--_sw)"/><text x="0" y="5" text-anchor="middle">Softmax probabilities</text></g><g class="node default" data-id="E" data-ast="n:E" transform="translate(121.06,367)"><rect x="-111.78" y="-21" width="223.57" height="42" fill="var(--_mb)" stroke="var(--_nb)" stroke-width="var(--_sw)"/><text x="0" y="5" text-anchor="middle">Decoder chooses token</text></g></g></svg></div><figcaption><b>Figure 3.1</b> Temperature rescales the logits; top-k and top-p then limit which tokens may be drawn.</figcaption><details class="alt"><summary>Description</summary><p>Top-to-bottom flow: the context hidden state produces logits over the vocabulary, temperature and sampling controls are applied, softmax turns the result into probabilities, and the decoder chooses a token.</p></details></figure>
 <p>
-This matters because decoding settings do not change the prompt. They change how the next-token distribution is transformed and sampled. Two systems can send identical prompts to the same model and get different behaviour because their decoding layer is different.</p>
+Decoding settings leave the prompt as it is and change how the next-token distribution is transformed and sampled. Two systems can therefore send identical prompts to the same model and get different behaviour, because their decoding layers differ.</p>
 <h2 id="s3-4"><span class="num">3.4</span> Temperature<a class="anchor" href="#s3-4" aria-label="Link to this section">#</a></h2>
 <p>
-Temperature changes how sharply or broadly the decoder samples from the model's probability distribution. Low temperature makes high-probability tokens more dominant. Output usually becomes more stable, more repetitive, and more conservative. Higher temperature flattens the distribution. Lower-probability tokens become more likely. Output usually becomes more diverse, more surprising, and less predictable.</p>
+Temperature changes how sharply or broadly the decoder samples from the model's probability distribution. A low temperature makes high-probability tokens more dominant, so the output usually becomes more stable, more repetitive, and more conservative. A higher temperature flattens the distribution and makes lower-probability tokens more likely, so the output usually becomes more diverse, more surprising, and less predictable.</p>
 <p>
-Simple intuition:</p>
+In simple terms:</p>
 <div class="code" data-lang=""><pre tabindex="0"><code>Low temperature:
 most likely tokens dominate
 
@@ -241,9 +239,9 @@ Raising the temperature makes the output more random, which can look like creati
 Mathematically, temperature rescales logits before softmax:</p>
 <div class="code" data-lang=""><pre tabindex="0"><code>P(t_i) = exp(z_i / T) / sum_j exp(z_j / T)</code></pre></div>
 <p>
-where <code>T</code> is temperature. When <code>T &lt; 1</code>, high logits become more dominant after scaling. When <code>T &gt; 1</code>, the distribution flattens. As <code>T</code> approaches zero, decoding approaches argmax or greedy decoding: choose the highest-scoring token.</p>
+where <code>T</code> is temperature. When <code>T &lt; 1</code>, high logits become more dominant after scaling, and when <code>T &gt; 1</code>, the distribution flattens. As <code>T</code> approaches zero, decoding approaches argmax or greedy decoding, which always chooses the highest-scoring token.</p>
 <p>
-Illustrative distribution, with all three columns produced by applying the formula above to a single set of logits:</p>
+The following distribution is illustrative, with all three columns produced by applying the formula above to a single set of logits:</p>
 <div class="code" data-lang=""><pre tabindex="0"><code>Candidate token probabilities after temperature scaling
 
 Token      T=0.2     T=0.7     T=1.5
@@ -253,7 +251,7 @@ Token      T=0.2     T=0.7     T=1.5
 "no"       0.011     0.149     0.210
 "other"    0.001     0.063     0.140</code></pre></div>
 <p>
-Lower temperature concentrates probability mass; higher temperature spreads it. Note what does not happen: <code>&quot;other&quot;</code> never reaches zero. Temperature rescales the distribution, so a token the model considers unlikely becomes less likely without becoming impossible. Removing candidates outright is a different mechanism, and it belongs to the truncation controls in the next section.</p>
+Lower temperature concentrates probability mass, and higher temperature spreads it. Note that <code>&quot;other&quot;</code> never reaches zero. Temperature rescales the distribution, so a token the model considers unlikely becomes less likely without becoming impossible. Removing candidates outright is a different mechanism, and it belongs to the truncation controls in the next section.</p>
 <div class="widget" data-widget="sampling"></div>
 <h2 id="s3-5"><span class="num">3.5</span> Top-p and Top-k Sampling<a class="anchor" href="#s3-5" aria-label="Link to this section">#</a></h2>
 <p>
@@ -261,7 +259,7 @@ Temperature is not the only sampling control. <a class="term" href="glossary.htm
 <p>
 These controls reduce the chance that the decoder selects very low-probability tokens. They can improve coherence, but they are not substitutes for good prompting or validation.</p>
 <p>
-Simple visual:</p>
+The difference is easiest to see side by side:</p>
 <figure id="fig-3-2"><div class="diagram" role="img" aria-label="Top-to-bottom flow. Raw logits pass through temperature scaling into a decision node on distribution shape. Low temperature gives a sharp distribution where one token dominates; high temperature gives a flat one where more tokens are plausible. Both paths sort by probability, after which a top-k boundary keeps the first k tokens and a top-p boundary keeps the smallest prefix whose mass exceeds p. Either retained set is sampled from."><svg data-turned="" xmlns="http://www.w3.org/2000/svg" id="d31c2f734b7db" class="mermaid mermaid-flowchart" viewBox="0 0 470 774" width="100%" aria-hidden="true" data-mermaid-version="13.0.0" style="min-width:352px;max-width:470px;--_ff:var(--mermaid-fontFamily,Arial, 'Liberation Sans', Helvetica, sans-serif);--_fs:var(--mermaid-fontSize,15px);--_mb:var(--mermaid-mainBkg,var(--d-node));--_nb:var(--mermaid-nodeBorder,var(--d-edge));--_nt:var(--mermaid-nodeTextColor,var(--d-text));--_sw:var(--mermaid-strokeWidth,1px);--_l:var(--mermaid-lineColor,var(--d-line));--_ah:var(--mermaid-arrowheadColor,var(--d-line));--_feb:var(--mermaid-flowchartEdgeLabelBackground,var(--_el));--_el:var(--mermaid-edgeLabelBackground,var(--d-page));--_fel:var(--mermaid-flowchartEdgeLabelColor,color(from color(from var(--_feb) srgb-linear clamp(0,((0.2126*r + 0.7152*g + 0.0722*b) - 0.175)*1e9,1) clamp(0,((0.2126*r + 0.7152*g + 0.0722*b) - 0.24067)*1e9,1) 0 / 1) srgb calc(1 + -1*r + 0.090196*g) calc(1 + -1*r + 0.129412*g) calc(1 + -1*r + 0.176471*g)))" font-family="var(--_ff)" font-size="var(--_fs)"><g class="edgePaths" fill="none" stroke="var(--_l)" stroke-width="var(--_sw)" stroke-linecap="round"><g class="edge flowchart-link edge-thickness-normal edge-pattern-solid" data-id="L_A_B_0" data-ast="e:A&gt;B"><path d="M234.15,50L234.15,81" fill="none"/><path class="marker" d="M234.15,88L230.15,80L238.15,80Z" fill="var(--_ah)" stroke="none"/></g><g class="edge flowchart-link edge-thickness-normal edge-pattern-solid" data-id="L_B_C_0" data-ast="e:B&gt;C"><path d="M234.15,130L234.15,161" fill="none"/><path class="marker" d="M234.15,168L230.15,160L238.15,160Z" fill="var(--_ah)" stroke="none"/></g><g class="edge flowchart-link edge-thickness-normal edge-pattern-solid" data-id="L_C_D_0" data-ast="e:C&gt;D"><path d="M220.29,333.68C220.29,348.36 123.42,348.36 123.42,363.04L123.42,413.54" fill="none"/><path class="marker" d="M123.42,420.54L119.42,412.54L127.42,412.54Z" fill="var(--_ah)" stroke="none"/></g><g class="edge flowchart-link edge-thickness-normal edge-pattern-solid" data-id="L_C_E_0" data-ast="e:C&gt;E"><path d="M248.01,333.68C248.01,348.36 344.88,348.36 344.88,363.04L344.88,404.54" fill="none"/><path class="marker" d="M344.88,411.54L340.88,403.54L348.88,403.54Z" fill="var(--_ah)" stroke="none"/></g><g class="edge flowchart-link edge-thickness-normal edge-pattern-solid" data-id="L_D_F_0" data-ast="e:D&gt;F"><path d="M123.42,462.54C123.42,479.54 192.79,479.54 192.79,496.54L192.79,502.54" fill="none"/><path class="marker" d="M192.79,509.54L188.79,501.54L196.79,501.54Z" fill="var(--_ah)" stroke="none"/></g><g class="edge flowchart-link edge-thickness-normal edge-pattern-solid" data-id="L_E_F_0" data-ast="e:E&gt;F"><path d="M344.88,471.54C344.88,484.04 275.51,484.04 275.51,496.54L275.51,502.54" fill="none"/><path class="marker" d="M275.51,509.54L271.51,501.54L279.51,501.54Z" fill="var(--_ah)" stroke="none"/></g><g class="edge flowchart-link edge-thickness-normal edge-pattern-solid" data-id="L_F_G_0" data-ast="e:F&gt;G"><path d="M192.79,551.54C192.79,568.54 112.26,568.54 112.26,585.54L112.26,591.54" fill="none"/><path class="marker" d="M112.26,598.54L108.26,590.54L116.26,590.54Z" fill="var(--_ah)" stroke="none"/></g><g class="edge flowchart-link edge-thickness-normal edge-pattern-solid" data-id="L_F_H_0" data-ast="e:F&gt;H"><path d="M275.51,551.54C275.51,564.04 356.04,564.04 356.04,576.54L356.04,582.54" fill="none"/><path class="marker" d="M356.04,589.54L352.04,581.54L360.04,581.54Z" fill="var(--_ah)" stroke="none"/></g><g class="edge flowchart-link edge-thickness-normal edge-pattern-solid" data-id="L_G_I_0" data-ast="e:G&gt;I"><path d="M112.26,658.54C112.26,675.54 180.52,675.54 180.52,692.54L180.52,698.54" fill="none"/><path class="marker" d="M180.52,705.54L176.52,697.54L184.52,697.54Z" fill="var(--_ah)" stroke="none"/></g><g class="edge flowchart-link edge-thickness-normal edge-pattern-solid" data-id="L_H_I_0" data-ast="e:H&gt;I"><path d="M356.04,667.54C356.04,680.04 287.77,680.04 287.77,692.54L287.77,698.54" fill="none"/><path class="marker" d="M287.77,705.54L283.77,697.54L291.77,697.54Z" fill="var(--_ah)" stroke="none"/></g></g><g class="edgeLabels"><g class="edgeLabel" data-id="L_C_D_0"><rect x="93.68" y="363.04" width="59.47" height="26" rx="6" fill="var(--_feb)" stroke="var(--_l)" stroke-width="1"/><text fill="var(--_fel)" x="123.42" y="381.04" text-anchor="middle">Low T</text></g><g class="edgeLabel" data-id="L_C_E_0"><rect x="312.68" y="363.04" width="64.41" height="26" rx="6" fill="var(--_feb)" stroke="var(--_l)" stroke-width="1"/><text fill="var(--_fel)" x="344.88" y="381.04" text-anchor="middle">High T</text></g></g><g class="nodes" fill="var(--_nt)"><g class="node default" data-id="A" data-ast="n:A" transform="translate(234.15,29)"><rect x="-84" y="-21" width="168" height="42" fill="var(--_mb)" stroke="var(--_nb)" stroke-width="var(--_sw)"/><text x="0" y="5" text-anchor="middle">Raw logits</text></g><g class="node default" data-id="B" data-ast="n:B" transform="translate(234.15,109)"><rect x="-100.2" y="-21" width="200.4" height="42" fill="var(--_mb)" stroke="var(--_nb)" stroke-width="var(--_sw)"/><text x="0" y="5" text-anchor="middle">Temperature scaling</text></g><g class="node default" data-id="C" data-ast="n:C" transform="translate(234.15,257.77)"><polygon points="0,-89.77 89.77,0 0,89.77 -89.77,0" fill="var(--_mb)" stroke="var(--_nb)" stroke-width="var(--_sw)"/><text x="0" y="5" text-anchor="middle">Distribution shape</text></g><g class="node default" data-id="D" data-ast="n:D" transform="translate(123.42,441.54)"><rect x="-97.93" y="-21" width="195.86" height="42" fill="var(--_mb)" stroke="var(--_nb)" stroke-width="var(--_sw)"/><text x="0" y="5" text-anchor="middle">Sharp: A dominates</text></g><g class="node default" data-id="E" data-ast="n:E" transform="translate(344.88,441.54)"><rect x="-89.54" y="-30" width="179.07" height="60" fill="var(--_mb)" stroke="var(--_nb)" stroke-width="var(--_sw)"/><text text-anchor="middle" xml:space="preserve"><tspan x="0" y="-4">Flat: more tokens</tspan><tspan x="0" y="14">plausible</tspan></text></g><g class="node default" data-id="F" data-ast="n:F" transform="translate(234.15,530.54)"><rect x="-93.36" y="-21" width="186.71" height="42" fill="var(--_mb)" stroke="var(--_nb)" stroke-width="var(--_sw)"/><text x="0" y="5" text-anchor="middle">Sort by probability</text></g><g class="node default" data-id="G" data-ast="n:G" transform="translate(112.26,628.54)"><rect x="-104.26" y="-30" width="208.51" height="60" fill="var(--_mb)" stroke="var(--_nb)" stroke-width="var(--_sw)"/><text text-anchor="middle" xml:space="preserve"><tspan x="0" y="-4">Top-k boundary: keep</tspan><tspan x="0" y="14">first k tokens</tspan></text></g><g class="node default" data-id="H" data-ast="n:H" transform="translate(356.04,628.54)"><rect x="-105.53" y="-39" width="211.07" height="78" fill="var(--_mb)" stroke="var(--_nb)" stroke-width="var(--_sw)"/><text text-anchor="middle" xml:space="preserve"><tspan x="0" y="-13">Top-p boundary: keep</tspan><tspan x="0" y="5">smallest prefix over p</tspan><tspan x="0" y="23">mass</tspan></text></g><g class="node default" data-id="I" data-ast="n:I" transform="translate(234.15,735.54)"><rect x="-105.62" y="-30" width="211.25" height="60" fill="var(--_mb)" stroke="var(--_nb)" stroke-width="var(--_sw)"/><text text-anchor="middle" xml:space="preserve"><tspan x="0" y="-4">Sample from retained</tspan><tspan x="0" y="14">set</tspan></text></g></g></svg></div><figcaption><b>Figure 3.2</b> Temperature reshapes the distribution; top-k and top-p then cut it in different places.</figcaption><details class="alt"><summary>Description</summary><p>Top-to-bottom flow. Raw logits pass through temperature scaling into a decision node on distribution shape. Low temperature gives a sharp distribution where one token dominates; high temperature gives a flat one where more tokens are plausible. Both paths sort by probability, after which a top-k boundary keeps the first k tokens and a top-p boundary keeps the smallest prefix whose mass exceeds p. Either retained set is sampled from.</p></details></figure>
 <div class="code" data-lang=""><pre tabindex="0"><code>Sorted token probabilities after temperature scaling:
 
@@ -271,9 +269,9 @@ prob:       .42   .21   .13   .08   .05   .03   .02
 top_k = 3 keeps:   A B C
 top_p = .80 keeps: A B C D   (.42+.21+.13+.08 = .84)</code></pre></div>
 <p>
-Top-k draws a hard boundary by count. Top-p draws a boundary by cumulative probability mass.</p>
+Top-k draws a hard boundary by count, while top-p draws one by cumulative probability mass.</p>
 <p>
-General guidance:</p>
+In general:</p>
 <ul>
 <li>
 For reliable production tasks, avoid tuning many randomness controls at once.</li>
@@ -285,25 +283,23 @@ Treat sampling settings as part of prompt versioning.</li>
 Re-evaluate settings after <a class="term" href="glossary.html#model-migration" data-term="model-migration">model migration</a>.</li>
 </ul>
 <p>
-Parameter portability is not guaranteed. The same temperature value can behave differently across model families.</p>
+The same temperature value can behave differently across model families, so do not expect these parameters to be portable.</p>
 <h2 id="s3-6"><span class="num">3.6</span> Beam Search and Mirostat<a class="anchor" href="#s3-6" aria-label="Link to this section">#</a></h2>
 <p>
-Not every decoding algorithm is a simple one-token sample.</p>
+Not every decoding algorithm samples one token at a time.</p>
 <p>
-<strong><a class="term" href="glossary.html#beam-search" data-term="beam-search">Beam search</a></strong> keeps multiple candidate sequences alive at each generation step. With beam width <code>B</code>, the decoder tracks the <code>B</code> highest-scoring partial completions, extends them, and keeps the best new candidates.</p>
-<p>
-Conceptually:</p>
+<strong><a class="term" href="glossary.html#beam-search" data-term="beam-search">Beam search</a></strong> keeps multiple candidate sequences alive at each generation step. With beam width <code>B</code>, the decoder tracks the <code>B</code> highest-scoring partial completions, extends them, and keeps the best new candidates:</p>
 <div class="code" data-lang=""><pre tabindex="0"><code>step 1: keep top B first-token candidates
 step 2: extend each candidate, keep top B sequences
 step 3: repeat until stop condition</code></pre></div>
 <p>
-Beam search can improve sequence-level likelihood for tasks like constrained translation or classical sequence generation. It can also make outputs bland, reduce diversity, and become expensive. Many interactive LLM APIs do not expose beam search because chat, tool use, and creative generation usually benefit from other decoding controls plus validation.</p>
+Beam search can improve sequence-level likelihood for tasks like constrained translation or classical sequence generation, but it can also make outputs bland, reduce diversity, and become expensive. Many interactive LLM APIs do not expose it, because chat, tool use, and creative generation usually benefit from other decoding controls plus validation.</p>
 <p>
-<strong><a class="term" href="glossary.html#mirostat" data-term="mirostat">Mirostat</a></strong> is a decoding strategy designed to control the surprise or perplexity of generated text. Instead of using a fixed temperature or top-k threshold, it dynamically adjusts sampling to target a desired entropy/cross-entropy level. In plain engineering terms, it tries to keep generation from becoming either too predictable or too chaotic.</p>
+<strong><a class="term" href="glossary.html#mirostat" data-term="mirostat">Mirostat</a></strong> is a decoding strategy designed to control the surprise or perplexity of generated text. Instead of using a fixed temperature or top-k threshold, it dynamically adjusts sampling to target a desired entropy/cross-entropy level, so that the text becomes neither too predictable nor too chaotic.</p>
 <p>
 Mirostat is more common in local/open model tooling than in many hosted frontier APIs. Even when it is unavailable, the concept is useful, because it shows that a decoder can adjust itself to hold uncertainty near a target while the text is being generated.</p>
 <p>
-Production advice:</p>
+In production:</p>
 <ul>
 <li>
 Know which decoding controls your provider actually exposes.</li>
@@ -314,9 +310,7 @@ Treat algorithm changes as behaviour changes requiring evals.</li>
 </ul>
 <h2 id="s3-7"><span class="num">3.7</span> Decoding Profiles<a class="anchor" href="#s3-7" aria-label="Link to this section">#</a></h2>
 <p>
-Most teams should not tune decoding parameters from scratch for every prompt.</p>
-<p>
-Define a small set of named profiles:</p>
+Rather than tuning decoding parameters from scratch for every prompt, most teams should define a small set of named profiles:</p>
 <div class="code" data-lang="YAML"><pre tabindex="0"><code><span class="c1"># For models that expose their sampler. See Section 3.10 for those that do not.</span>
 <span class="nt">decoding_profiles</span><span class="p">:</span>
 <span class="w">  </span><span class="nt">deterministic_extraction</span><span class="p">:</span>
@@ -346,7 +340,7 @@ Define a small set of named profiles:</p>
 <span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">naming</span>
 <span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">exploratory alternatives</span></code></pre></div>
 <p>
-The exact numbers are less important than the discipline:</p>
+The exact numbers are less important than the way the profiles are managed:</p>
 <ul>
 <li>
 profile names are reviewed</li>
@@ -360,14 +354,14 @@ profile changes trigger <a class="term" href="glossary.html#regression-testing" 
 product surfaces do not silently invent new settings</li>
 </ul>
 <p>
-When decoding settings have a name and a version, teams can reuse them and discuss changes to them. When a developer asks, "Can we increase temperature for this assistant?" the answer should be, "Which evaluated profile are we moving to, and what behaviour are we trying to buy?"</p>
+When decoding settings have a name and a version, teams can reuse them and discuss changes to them. If a developer asks, "Can we increase temperature for this assistant?" the team can answer with another question: "Which evaluated profile are we moving to, and what behaviour are we trying to buy?"</p>
 <p>
 The output caps assume a model whose whole output is the answer. On a model that reasons first, the same 800 tokens may be spent before the answer begins.</p>
 <h2 id="s3-8"><span class="num">3.8</span> Max Tokens and Length Control<a class="anchor" href="#s3-8" aria-label="Link to this section">#</a></h2>
 <p>
-Maximum output tokens are a behaviour setting as much as a cost setting. If the limit is too low, the model may truncate before closing a JSON object, finishing a citation, or completing a final step. If the limit is too high, the model may ramble, over-explain, or spend budget on low-value text.</p>
+Maximum output tokens affect behaviour as much as cost. If the limit is too low, the model may stop before closing a JSON object, finishing a citation, or completing a final step. If it is too high, the model may ramble, over-explain, or spend budget on low-value text.</p>
 <p>
-Use different length strategies by task:</p>
+The right length strategy depends on the task:</p>
 <ul>
 <li>
 extraction: tight cap, schema validation, repair on truncation</li>
@@ -381,7 +375,7 @@ code generation: enough room for patch plus tests, with explicit scope</li>
 reports: staged generation by section instead of one huge call</li>
 </ul>
 <p>
-Detect truncation explicitly:</p>
+Truncation has to be detected explicitly:</p>
 <div class="code" data-lang="YAML"><pre tabindex="0"><code><span class="nt">completion_check</span><span class="p">:</span>
 <span class="w">  </span><span class="nt">finish_reason_allowed</span><span class="p">:</span>
 <span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">stop</span>
@@ -392,12 +386,10 @@ Detect truncation explicitly:</p>
 <span class="w">  </span><span class="nt">on_length</span><span class="p">:</span>
 <span class="w">    </span><span class="nt">action</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">mark_incomplete_and_retry_with_smaller_scope</span></code></pre></div>
 <p>
-Never treat a length-truncated output as complete just because it parses visually. For structured output, a length finish reason should usually fail validation even if the partial object looks plausible.</p>
+Never treat an output that was cut off by the length limit as complete just because it looks complete. For structured output, a length finish reason should usually fail validation, even if the partial object is plausible.</p>
 <h2 id="s3-9"><span class="num">3.9</span> Determinism Is Usually Relative<a class="anchor" href="#s3-9" aria-label="Link to this section">#</a></h2>
 <p>
-Developers understandably want deterministic LLM behaviour.</p>
-<p>
-But determinism in LLM systems is layered:</p>
+Developers understandably want LLM behaviour to be deterministic, but determinism depends on many layers:</p>
 <ul>
 <li>
 model weights</li>
@@ -419,9 +411,9 @@ conversation state</li>
 model version updates</li>
 </ul>
 <p>
-Setting temperature to zero or near zero may reduce variation, but it does not automatically make the whole system deterministic. On models that no longer accept a temperature, it is not an option at all.</p>
+Setting temperature to zero or near zero may reduce variation, but it does not make the whole system deterministic, and on models that no longer accept a temperature it is not an option at all.</p>
 <p>
-For production, aim for controlled repeatability:</p>
+In production, aim for controlled repeatability instead:</p>
 <ul>
 <li>
 pin model versions where possible</li>
@@ -439,51 +431,41 @@ run regression suites</li>
 monitor drift</li>
 </ul>
 <p>
-Determinism is an operational property assembled from many parts, not a single parameter.</p>
+No single parameter provides this. It is a property of the operation as a whole, assembled from all of these parts.</p>
 <h2 id="s3-10"><span class="num">3.10</span> When the Sampler Is Not Yours<a class="anchor" href="#s3-10" aria-label="Link to this section">#</a></h2>
 <p>
-Everything so far assumes that the model exposes its sampler. Many current models do not. They have a separate reasoning phase, in which they generate working that you do not see or see only in summary, and then an answer. On such a <strong><a class="term" href="glossary.html#reasoning-model" data-term="reasoning-model">reasoning model</a></strong>, the provider may fix the sampling settings, ignore them, or reject a request that contains them. A request that carried <code>temperature: 0.2</code> for two years becomes an error on the day of a migration.</p>
+Everything so far assumes that the model exposes its sampler, but many current models do not. They have a separate reasoning phase, in which they generate working that you do not see or see only in summary, and then an answer. On such a <strong><a class="term" href="glossary.html#reasoning-model" data-term="reasoning-model">reasoning model</a></strong>, the provider may fix the sampling settings, ignore them, or reject a request that contains them. A request that carried <code>temperature: 0.2</code> for two years becomes an error on the day of a migration.</p>
 <p>
-The control you get instead is <strong><a class="term" href="glossary.html#reasoning-effort" data-term="reasoning-effort">reasoning effort</a></strong>: a setting that trades depth of reasoning against time and cost. It is not temperature under a new name. Temperature changes how a token is drawn from a distribution; effort changes how much work is done before the answer starts. Raising it can improve a hard diagnosis and does nothing for a one-word classification except delay it. Three consequences follow.</p>
+The control you get instead is <strong><a class="term" href="glossary.html#reasoning-effort" data-term="reasoning-effort">reasoning effort</a></strong>, a setting that trades depth of reasoning against time and cost. It works differently from temperature. Temperature changes how a token is drawn from a distribution, whereas effort changes how much work is done before the answer starts. Raising it can improve a hard diagnosis but only delays a one-word classification. Three consequences follow.</p>
 <p>
 <strong>Reasoning spends the output budget.</strong> The working is billed as output and usually counts against the output cap, although you may never see it. If the cap is too small, the model can use all of it while reasoning and return a truncated answer, or none, having charged you in full. Set the cap to cover reasoning plus answer, alert on length-limited responses, and do not carry a cap over from a model that did not reason.</p>
 <p>
-<strong>Stability has to come from somewhere else.</strong> Without a temperature to lower, you reduce variation by reducing what may vary: constrained output, closed enumerations instead of free text, a pinned model version, and a fixed effort level. Then you measure what remains by running the same cases several times (<a class="ref" href="chapter-25.html#s25-7">Section 25.7</a>). This is better practice on every model. Temperature zero encouraged teams to assume repeatability; repeated runs measure it.</p>
+<strong>Stability has to come from somewhere else.</strong> Without a temperature to lower, you reduce variation by reducing what may vary: constrained output, closed enumerations instead of free text, a pinned model version, and a fixed effort level. Then you measure what remains by running the same cases several times (<a class="ref" href="chapter-25.html#s25-7">Section 25.7</a>). This is better practice on every model, since temperature zero encouraged teams to assume repeatability without measuring it.</p>
 <p>
-<strong>Confidence signals may disappear.</strong> Some of these models do not return token log probabilities, so a routing rule built on them, like the one in <a class="ref" href="chapter-03.html#s3-15">Section 3.15</a>, needs an alternative before you migrate. Three work: an explicit confidence label checked against real outcomes, agreement across repeated runs, or a separate verifier.</p>
+<strong>Confidence signals may disappear.</strong> Some of these models do not return token log probabilities, so a routing rule built on them, like the one in <a class="ref" href="chapter-03.html#s3-15">Section 3.15</a>, needs an alternative before you migrate. Three alternatives work: an explicit confidence label checked against real outcomes, agreement across repeated runs, or a separate verifier.</p>
 <p>
-Treat the effort level as you would any other setting that changes behaviour. It belongs in the versioned configuration, it is chosen by evaluation, and changing it is a release.</p>
+Treat the effort level as you would any other setting that changes behaviour: keep it in the versioned configuration, choose it by evaluation, and handle a change to it as a release.</p>
 <h2 id="s3-11"><span class="num">3.11</span> Early Token Anchoring<a class="anchor" href="#s3-11" aria-label="Link to this section">#</a></h2>
 <p>
-The first few generated tokens often anchor the rest of the response.</p>
-<p>
-If the model begins:</p>
+The first few generated tokens often anchor the rest of the response. If the model begins with these words, it is on the path to a conversational reply:</p>
 <div class="code" data-lang=""><pre tabindex="0"><code>Sure, here's...</code></pre></div>
 <p>
-it is now on a conversational assistant path.</p>
-<p>
-If it begins:</p>
+This character leads to a JSON object:</p>
 <div class="code" data-lang=""><pre tabindex="0"><code>{</code></pre></div>
 <p>
-it is now on a JSON path.</p>
-<p>
-If it begins:</p>
+And this opening leads to a refusal:</p>
 <div class="code" data-lang=""><pre tabindex="0"><code>I cannot...</code></pre></div>
 <p>
-it is now on a refusal path.</p>
-<p>
-Prompt and output-contract design can exploit this:</p>
+The design of the prompt and the <a class="term" href="glossary.html#output-contract" data-term="output-contract">Output Contract</a> can use this effect:</p>
 <div class="code" data-lang=""><pre tabindex="0"><code>Return only valid JSON. The response must begin with "{".
 Do not include Markdown or commentary.</code></pre></div>
 <p>
-Where available, schema-constrained generation is stronger than asking politely. Without it, anchoring the opening structure can improve compliance.</p>
+Where schema-constrained generation is available, it is stronger than any instruction. Without it, anchoring the opening structure can improve compliance.</p>
 <p>
-A stronger form of the same idea was once common: the application wrote the first characters of the assistant's reply itself and let the model continue. Several current model families reject a request that ends with a partial assistant turn, so treat this <a class="term" href="glossary.html#response-priming" data-term="response-priming">response priming</a> as a technique for models known to support it, and constrained output as its replacement. (It is sometimes called prefilling, which has nothing to do with the prefill phase of inference in Section 1.7.)</p>
+A stronger form of the same idea was once common, in which the application wrote the first characters of the assistant's reply itself and let the model continue. Several current model families reject a request that ends with a partial assistant turn, so treat this <a class="term" href="glossary.html#response-priming" data-term="response-priming">response priming</a> as a technique for models known to support it, and constrained output as its replacement. (It is sometimes called prefilling, which has nothing to do with the prefill phase of inference in Section 1.7.)</p>
 <h2 id="s3-12"><span class="num">3.12</span> Structured Generation Control<a class="anchor" href="#s3-12" aria-label="Link to this section">#</a></h2>
 <p>
-Structured outputs are a bridge between probabilistic generation and deterministic software.</p>
-<p>
-There are several levels:</p>
+Structured outputs connect probabilistic generation with deterministic software. They can be enforced at several levels:</p>
 <div class="table" tabindex="0"><table>
 <thead>
 <tr>
@@ -539,16 +521,14 @@ Strongest where available</td>
 </tbody>
 </table></div>
 <p>
-The professional pattern is layered:</p>
+A professional system combines several of these in layers:</p>
 <div class="code" data-lang=""><pre tabindex="0"><code>PROMPT-Contract -&gt; schema -&gt; model generation
     -&gt; parser validation -&gt; repair or failure policy</code></pre></div>
 <p>
-Do not treat the prompt as the parser. If parseability matters, validate.</p>
+Do not treat the prompt as the parser. If the output has to be parseable, validate it.</p>
 <h2 id="s3-13"><span class="num">3.13</span> Stop Conditions and Output Boundaries<a class="anchor" href="#s3-13" aria-label="Link to this section">#</a></h2>
 <p>
-Stop conditions define where generation should end.</p>
-<p>
-They are useful when:</p>
+Stop conditions define where generation should end. They are useful for:</p>
 <ul>
 <li>
 generating records in a repeated format</li>
@@ -562,12 +542,12 @@ cutting off unwanted commentary</li>
 separating assistant output from synthetic prompt text</li>
 </ul>
 <p>
-But stop sequences can be brittle. If the chosen stop text appears naturally inside content, generation may end too early. If it never appears, it may not help at all. Use stop conditions as one boundary layer, not the only one. For structured outputs, schema validation is usually more important.</p>
+But stop sequences can be brittle. If the chosen text appears naturally inside the content, generation may end too early, and if it never appears, it may not help at all. Use stop conditions as one boundary among several. For structured outputs, schema validation is usually more important.</p>
 <h2 id="s3-14"><span class="num">3.14</span> Frequency and Presence Penalties<a class="anchor" href="#s3-14" aria-label="Link to this section">#</a></h2>
 <p>
-Some APIs expose penalties that affect repetition. <a class="term" href="glossary.html#frequency-penalty" data-term="frequency-penalty">Frequency penalties</a> reduce the likelihood of tokens that have already appeared often. <a class="term" href="glossary.html#presence-penalty" data-term="presence-penalty">Presence penalties</a> reduce the likelihood of tokens that have appeared at all. These controls are useful in creative or conversational settings where repetition is a problem. They can be harmful in structured tasks where repeated keys, labels, or terminology are required.</p>
+Some APIs expose penalties that affect repetition. <a class="term" href="glossary.html#frequency-penalty" data-term="frequency-penalty">Frequency penalties</a> reduce the likelihood of tokens that have already appeared often, while <a class="term" href="glossary.html#presence-penalty" data-term="presence-penalty">presence penalties</a> reduce the likelihood of tokens that have appeared at all. These controls are useful in creative or conversational settings where repetition is a problem, but they can be harmful in structured tasks where repeated keys, labels, or terminology are required.</p>
 <p>
-Do not apply repetition penalties blindly to:</p>
+Do not apply them blindly to:</p>
 <ul>
 <li>
 JSON generation</li>
@@ -581,10 +561,10 @@ citation-heavy answers</li>
 table outputs</li>
 </ul>
 <p>
-The model may need repetition to satisfy the contract.</p>
+In such outputs, the model may need repetition to satisfy the contract.</p>
 <h2 id="s3-15"><span class="num">3.15</span> Logprobs and Confidence Signals<a class="anchor" href="#s3-15" aria-label="Link to this section">#</a></h2>
 <p>
-Some systems expose token log probabilities. Check before you design around them: on several current reasoning models they are unavailable. A log probability is the logarithm of a token probability. Log space is convenient because sequence probabilities multiply, while log probabilities add.</p>
+Some systems expose token log probabilities, but check before you design around them, because on several current reasoning models they are unavailable. A log probability is the logarithm of a token probability. Log space is convenient because sequence probabilities multiply, while log probabilities add.</p>
 <p>
 For a generated sequence <code>S</code>, a simplified sequence-level score is:</p>
 <div class="code" data-lang=""><pre tabindex="0"><code>log P(S) = sum_t log P(t | t_&lt;t)</code></pre></div>
@@ -607,7 +587,7 @@ deciding when to escalate to human review</li>
 detecting low-confidence spans inside a structured answer</li>
 </ul>
 <p>
-Example:</p>
+For a classification, the candidates and their scores might look like this:</p>
 <div class="code" data-lang="YAML"><pre tabindex="0"><code><span class="nt">classification_candidates</span><span class="p">:</span>
 <span class="w">  </span><span class="nt">billing</span><span class="p">:</span>
 <span class="w">    </span><span class="nt">logprob</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">-0.18</span>
@@ -619,9 +599,9 @@ Example:</p>
 <span class="w">  </span><span class="nt">label</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">billing</span>
 <span class="w">  </span><span class="nt">margin_to_runner_up</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">1.92</span></code></pre></div>
 <p>
-A wide margin may support automation. A narrow margin may trigger clarification or human review.</p>
+A wide margin may support automation, while a narrow one may trigger clarification or human review.</p>
 <p>
-For span-level validation:</p>
+The same idea works for a single field:</p>
 <div class="code" data-lang="YAML"><pre tabindex="0"><code><span class="nt">generated_field</span><span class="p">:</span>
 <span class="w">  </span><span class="nt">field</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">refund_decision</span>
 <span class="w">  </span><span class="nt">value</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">approved</span>
@@ -630,9 +610,9 @@ For span-level validation:</p>
 <span class="w">    </span><span class="nt">if_avg_logprob_below</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">-2.5</span>
 <span class="w">    </span><span class="nt">action</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">require_verifier_or_human_review</span></code></pre></div>
 <p>
-This signals that the model found the continuation relatively unlikely under the current context. It is not proof of correctness.</p>
+This signals that the model found the continuation relatively unlikely in the current context, but it does not prove that the value is wrong.</p>
 <p>
-Use <a class="term" href="glossary.html#logprob" data-term="logprob">logprobs</a> carefully:</p>
+<a class="term" href="glossary.html#logprob" data-term="logprob">Logprobs</a> need care:</p>
 <ul>
 <li>
 Calibrate thresholds on real eval data.</li>
@@ -646,13 +626,13 @@ Do not compare raw sequence logprobs without considering length.</li>
 Use margins between constrained choices when possible.</li>
 </ul>
 <p>
-A confident hallucination can still be wrong. Use logprobs as one signal in a validation system, not the judge.</p>
+A hallucination can have a high probability and still be wrong, so use logprobs as one signal among several in a validation system.</p>
 <h2 id="s3-16"><span class="num">3.16</span> Decoding Failure Modes<a class="anchor" href="#s3-16" aria-label="Link to this section">#</a></h2>
 <p>
-Several production failures are decoding-related.</p>
+Several production failures come from decoding.</p>
 <h3 id="temperature-mismatch">Temperature Mismatch<a class="anchor" href="#temperature-mismatch" aria-label="Link to this section">#</a></h3>
 <p>
-Symptoms:</p>
+The symptoms of a temperature that does not suit the task are:</p>
 <ul>
 <li>
 inconsistent classification</li>
@@ -664,7 +644,7 @@ varied JSON shape</li>
 different answers across retries</li>
 </ul>
 <p>
-Fix:</p>
+To fix them:</p>
 <ul>
 <li>
 lower randomness for deterministic tasks</li>
@@ -675,7 +655,7 @@ add evals for retry stability</li>
 </ul>
 <h3 id="verbosity-drift">Verbosity Drift<a class="anchor" href="#verbosity-drift" aria-label="Link to this section">#</a></h3>
 <p>
-Symptoms:</p>
+Here the output gradually grows longer:</p>
 <ul>
 <li>
 responses grow longer over time</li>
@@ -685,7 +665,7 @@ summaries become essays</li>
 JSON string fields contain unnecessary explanation</li>
 </ul>
 <p>
-Fix:</p>
+To fix this:</p>
 <ul>
 <li>
 define field-level length constraints</li>
@@ -698,7 +678,7 @@ validate and reject overlong fields</li>
 </ul>
 <h3 id="formatting-collapse">Formatting Collapse<a class="anchor" href="#formatting-collapse" aria-label="Link to this section">#</a></h3>
 <p>
-Symptoms:</p>
+Here the model starts in the right format and then loses it:</p>
 <ul>
 <li>
 starts as JSON, ends as prose</li>
@@ -710,7 +690,7 @@ extra Markdown fences</li>
 enum values mutate</li>
 </ul>
 <p>
-Fix:</p>
+To fix this:</p>
 <ul>
 <li>
 use native structured output where available</li>
@@ -723,7 +703,7 @@ repair with bounded retries</li>
 </ul>
 <h3 id="random-tool-misfires">Random Tool Misfires<a class="anchor" href="#random-tool-misfires" aria-label="Link to this section">#</a></h3>
 <p>
-Symptoms:</p>
+Here the model calls tools at the wrong moment or in the wrong way:</p>
 <ul>
 <li>
 tool called when no tool is needed</li>
@@ -733,7 +713,7 @@ wrong tool selected</li>
 plausible but invalid arguments</li>
 </ul>
 <p>
-Fix:</p>
+To fix this:</p>
 <ul>
 <li>
 define <a class="term" href="glossary.html#tool-policy" data-term="tool-policy">tool policy</a></li>
@@ -748,17 +728,15 @@ log tool-call eval cases</li>
 </ul>
 <h2 id="s3-17"><span class="num">3.17</span> Decoding Settings Are Part of the Contract<a class="anchor" href="#s3-17" aria-label="Link to this section">#</a></h2>
 <p>
-Prompt versions should include decoding settings.</p>
-<p>
-If a prompt was evaluated with:</p>
+Prompt versions should include decoding settings. If a prompt was evaluated with:</p>
 <div class="code" data-lang=""><pre tabindex="0"><code>temperature: 0.1
 top_p: 1.0
 max_output_tokens: 800
 structured_output: enabled</code></pre></div>
 <p>
-then changing those settings changes the behaviour contract.</p>
+then changing those settings also changes the contract for its behaviour.</p>
 <p>
-Treat decoding configuration like code configuration:</p>
+Treat the decoding configuration as you treat code:</p>
 <ul>
 <li>
 version it</li>
@@ -773,10 +751,10 @@ monitor it</li>
 On a reasoning model the equivalent entries are the effort level and an output cap that allows for reasoning. Versioning these settings matters most during model migration, because a prompt and decoder configuration that works well on one provider may not behave identically on another.</p>
 <h2 id="s3-18"><span class="num">3.18</span> Chapter Mental Model Summary<a class="anchor" href="#s3-18" aria-label="Link to this section">#</a></h2>
 <p>
-Generation is a loop:</p>
+Generation is a loop in which every token becomes part of the context for the next:</p>
 <div class="code" data-lang=""><pre tabindex="0"><code>context -&gt; probability distribution -&gt; token choice -&gt; updated context</code></pre></div>
 <p>
-Sampling settings control how tokens are selected from that distribution. Low randomness improves stability but does not guarantee correctness. High randomness increases diversity but can damage reliability. Structured generation requires layers: <a class="term" href="glossary.html#prompt-contract" data-term="prompt-contract">PROMPT-Contract</a>, schema, validation, repair, and <a class="term" href="glossary.html#failure-policy" data-term="failure-policy">Failure Policy</a>. Sampling settings therefore travel with the prompt version, not with whoever last edited the config.</p>
+Sampling settings control how tokens are selected from that distribution. Low randomness improves stability but does not guarantee correctness, while high randomness increases diversity but can damage reliability. Structured generation needs several layers: <a class="term" href="glossary.html#prompt-contract" data-term="prompt-contract">PROMPT-Contract</a>, schema, validation, repair, and <a class="term" href="glossary.html#failure-policy" data-term="failure-policy">Failure Policy</a>. The sampling settings should be stored with the prompt version, so that they do not depend on who last edited the configuration.</p>
 <p>
 <a class="ref" href="chapter-04.html">Chapter 4</a> turns to the other half of the inference environment: the stack of instructions and evidence assembled before any of this begins.</p>
 </article>

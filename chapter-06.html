@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Chapter 6: Role Conditioning, Audience Modelling, and Behavioural Framing | Production Prompt Engineering for Professional Developers</title>
-<meta name="description" content="Role prompting is one of the oldest prompt engineering techniques, and one of the most misunderstood. Many examples teach role prompting as theatrical inst">
+<meta name="description" content="Role prompting is one of the oldest prompt engineering techniques, and one of the most misunderstood. It is often taught as a kind of flattery: You are a w">
 <meta name="author" content="Maksim Gavrilkov">
 <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="assets/book.css">
@@ -115,12 +115,10 @@
 <p class="eyebrow">Chapter 6</p>
 <h1>Role Conditioning, Audience Modelling, and Behavioural Framing</h1>
 <p>
-Role prompting is one of the oldest prompt engineering techniques, and one of the most misunderstood. Many examples teach role prompting as theatrical instruction:</p>
+Role prompting is one of the oldest prompt engineering techniques, and one of the most misunderstood. It is often taught as a kind of flattery:</p>
 <div class="code" data-lang=""><pre tabindex="0"><code>You are a world-class genius.</code></pre></div>
 <p>
-That is usually weak. Useful <a class="term" href="glossary.html#role-conditioning" data-term="role-conditioning">role conditioning</a> is behavioural framing rather than costume design. A good role narrows the model's likely vocabulary, abstraction level, evidence standards, decision boundary, tone, and output expectations. In the <a class="term" href="glossary.html#prompt-contract" data-term="prompt-contract">PROMPT-Contract</a>, this belongs mostly to Authority.</p>
-<p>
-Authority answers:</p>
+That is usually weak. A useful role frames behaviour: it narrows the model's likely vocabulary, abstraction level, evidence standards, decision boundary, tone, and output expectations. In the <a class="term" href="glossary.html#prompt-contract" data-term="prompt-contract">PROMPT-Contract</a>, this belongs mostly to Authority, which answers these questions:</p>
 <ul>
 <li>
 Who is the model acting as?</li>
@@ -134,15 +132,13 @@ With what limits?</li>
 Under what escalation rules?</li>
 </ul>
 <p>
-That is far more useful than asking the model to pretend.</p>
+The answers help the model far more than a request to pretend.</p>
 <h2 id="s6-1"><span class="num">6.1</span> What Role Conditioning Actually Does<a class="anchor" href="#s6-1" aria-label="Link to this section">#</a></h2>
 <p>
-A role changes the distribution of likely behaviour.</p>
-<p>
-Compare:</p>
+A role changes the distribution of likely behaviour. Take a prompt without one:</p>
 <div class="code" data-lang=""><pre tabindex="0"><code>Explain SQL injection.</code></pre></div>
 <p>
-This prompt could produce:</p>
+It could produce:</p>
 <ul>
 <li>
 a beginner tutorial</li>
@@ -156,12 +152,12 @@ a compliance explanation</li>
 a web history summary</li>
 </ul>
 <p>
-Now compare:</p>
+A role and an audience make the request much more specific:</p>
 <div class="code" data-lang=""><pre tabindex="0"><code>Act as an application security engineer.
 Explain SQL injection to a backend platform team preparing a secure coding
 standard.</code></pre></div>
 <p>
-The second prompt narrows the behavioural space. It suggests:</p>
+The second prompt narrows the range of likely answers. It suggests:</p>
 <ul>
 <li>
 professional security vocabulary</li>
@@ -175,74 +171,64 @@ practical examples</li>
 standards-oriented framing</li>
 </ul>
 <p>
-That is the value of a role. It selects a useful region of learned behaviour.</p>
+A role is valuable because it selects a useful region of learned behaviour in this way.</p>
 <p>
-The mental model is a behavioural filter, not a claim that the model has become a different person:</p>
+It can be pictured as a filter on behaviour, which does not turn the model into a different person:</p>
 <figure id="fig-6-1"><div class="diagram" role="img" aria-label="Top-to-bottom flow: a user task passes through a role frame, which activates domain and task priors, then an audience model, then an evidence standard, and finally shapes tone, vocabulary and output behaviour."><svg data-turned="" xmlns="http://www.w3.org/2000/svg" id="d2ca0ae478969" class="mermaid mermaid-flowchart" viewBox="0 0 229 494" width="100%" aria-hidden="true" data-mermaid-version="13.0.0" style="min-width:172px;max-width:229px;--_ff:var(--mermaid-fontFamily,Arial, 'Liberation Sans', Helvetica, sans-serif);--_fs:var(--mermaid-fontSize,15px);--_mb:var(--mermaid-mainBkg,var(--d-node));--_nb:var(--mermaid-nodeBorder,var(--d-edge));--_nt:var(--mermaid-nodeTextColor,var(--d-text));--_sw:var(--mermaid-strokeWidth,1px);--_l:var(--mermaid-lineColor,var(--d-line));--_ah:var(--mermaid-arrowheadColor,var(--d-line))" font-family="var(--_ff)" font-size="var(--_fs)"><g class="edgePaths" fill="none" stroke="var(--_l)" stroke-width="var(--_sw)" stroke-linecap="round"><g class="edge flowchart-link edge-thickness-normal edge-pattern-solid" data-id="L_A_B_0" data-ast="e:A&gt;B"><path d="M114.37,50L114.37,81" fill="none"/><path class="marker" d="M114.37,88L110.37,80L118.37,80Z" fill="var(--_ah)" stroke="none"/></g><g class="edge flowchart-link edge-thickness-normal edge-pattern-solid" data-id="L_B_C_0" data-ast="e:B&gt;C"><path d="M114.37,130L114.37,161" fill="none"/><path class="marker" d="M114.37,168L110.37,160L118.37,160Z" fill="var(--_ah)" stroke="none"/></g><g class="edge flowchart-link edge-thickness-normal edge-pattern-solid" data-id="L_C_D_0" data-ast="e:C&gt;D"><path d="M114.37,228L114.37,259" fill="none"/><path class="marker" d="M114.37,266L110.37,258L118.37,258Z" fill="var(--_ah)" stroke="none"/></g><g class="edge flowchart-link edge-thickness-normal edge-pattern-solid" data-id="L_D_E_0" data-ast="e:D&gt;E"><path d="M114.37,308L114.37,339" fill="none"/><path class="marker" d="M114.37,346L110.37,338L118.37,338Z" fill="var(--_ah)" stroke="none"/></g><g class="edge flowchart-link edge-thickness-normal edge-pattern-solid" data-id="L_E_F_0" data-ast="e:E&gt;F"><path d="M114.37,388L114.37,419" fill="none"/><path class="marker" d="M114.37,426L110.37,418L118.37,418Z" fill="var(--_ah)" stroke="none"/></g></g><g class="edgeLabels"/><g class="nodes" fill="var(--_nt)"><g class="node default" data-id="A" data-ast="n:A" transform="translate(114.37,29)"><rect x="-84" y="-21" width="168" height="42" fill="var(--_mb)" stroke="var(--_nb)" stroke-width="var(--_sw)"/><text x="0" y="5" text-anchor="middle">User task</text></g><g class="node default" data-id="B" data-ast="n:B" transform="translate(114.37,109)"><rect x="-84" y="-21" width="168" height="42" fill="var(--_mb)" stroke="var(--_nb)" stroke-width="var(--_sw)"/><text x="0" y="5" text-anchor="middle">Role frame</text></g><g class="node default" data-id="C" data-ast="n:C" transform="translate(114.37,198)"><rect x="-105.61" y="-30" width="211.22" height="60" fill="var(--_mb)" stroke="var(--_nb)" stroke-width="var(--_sw)"/><text text-anchor="middle" xml:space="preserve"><tspan x="0" y="-4">Activates domain and</tspan><tspan x="0" y="14">task priors</tspan></text></g><g class="node default" data-id="D" data-ast="n:D" transform="translate(114.37,287)"><rect x="-84.57" y="-21" width="169.14" height="42" fill="var(--_mb)" stroke="var(--_nb)" stroke-width="var(--_sw)"/><text x="0" y="5" text-anchor="middle">Audience model</text></g><g class="node default" data-id="E" data-ast="n:E" transform="translate(114.37,367)"><rect x="-93.78" y="-21" width="187.56" height="42" fill="var(--_mb)" stroke="var(--_nb)" stroke-width="var(--_sw)"/><text x="0" y="5" text-anchor="middle">Evidence standard</text></g><g class="node default" data-id="F" data-ast="n:F" transform="translate(114.37,456)"><rect x="-106.37" y="-30" width="212.74" height="60" fill="var(--_mb)" stroke="var(--_nb)" stroke-width="var(--_sw)"/><text text-anchor="middle" xml:space="preserve"><tspan x="0" y="-4">Tone, vocabulary, and</tspan><tspan x="0" y="14">output behaviour</tspan></text></g></g></svg></div><figcaption><b>Figure 6.1</b> A role is a filter on priors, audience, and evidence standard, not a change of identity.</figcaption><details class="alt"><summary>Description</summary><p>Top-to-bottom flow: a user task passes through a role frame, which activates domain and task priors, then an audience model, then an evidence standard, and finally shapes tone, vocabulary and output behaviour.</p></details></figure>
 <p>
-Each box narrows a different part of the response. This is a mental model for latent activation, not a literal map of hidden states: the role points the model towards a domain pattern, the audience controls level of detail, the evidence standard controls what counts as support, and the output behaviour controls the artifact the application can consume.</p>
+Each box narrows a different part of the response. The role points the model towards a domain pattern, the audience controls the level of detail, the evidence standard controls what counts as support, and the output behaviour controls the artifact that the application can consume. This is a mental model for latent activation, not a literal map of hidden states.</p>
 <h2 id="s6-2"><span class="num">6.2</span> Good Roles Are Concrete<a class="anchor" href="#s6-2" aria-label="Link to this section">#</a></h2>
 <p>
-Concrete roles map better to real training distributions.</p>
-<p>
-Strong:</p>
+Concrete roles map better to real training distributions. These are strong:</p>
 <div class="code" data-lang=""><pre tabindex="0"><code>You are a senior incident response analyst.</code></pre></div>
 <div class="code" data-lang=""><pre tabindex="0"><code>You are a compiler engineer reviewing an optimisation pass.</code></pre></div>
 <div class="code" data-lang=""><pre tabindex="0"><code>You are a legal operations analyst extracting contract obligations.</code></pre></div>
 <p>
-Weak:</p>
+These are weak:</p>
 <div class="code" data-lang=""><pre tabindex="0"><code>You are a genius.</code></pre></div>
 <div class="code" data-lang=""><pre tabindex="0"><code>You are the world's best AI.</code></pre></div>
 <div class="code" data-lang=""><pre tabindex="0"><code>You are an omniscient expert.</code></pre></div>
 <p>
-The weak roles sound impressive but define little. They do not specify domain, audience, responsibility, evidence standard, or output behaviour. Professional systems prefer modest, concrete roles.</p>
+The weak roles sound impressive but define little, since they do not specify domain, audience, responsibility, evidence standard, or output behaviour. Professional systems prefer modest, concrete roles.</p>
 <h2 id="s6-3"><span class="num">6.3</span> Domain-Grounded, Task-Aligned, Constraint-Compatible<a class="anchor" href="#s6-3" aria-label="Link to this section">#</a></h2>
 <p>
 Good roles usually satisfy three properties.</p>
 <h3 id="domain-grounded">Domain-Grounded<a class="anchor" href="#domain-grounded" aria-label="Link to this section">#</a></h3>
 <p>
-The role should correspond to a recognisable professional or system behaviour.</p>
-<p>
-Good:</p>
+The role should correspond to a recognisable professional or system behaviour, as these do:</p>
 <div class="code" data-lang=""><pre tabindex="0"><code>You are a SOC analyst.</code></pre></div>
 <div class="code" data-lang=""><pre tabindex="0"><code>You are a data platform engineer.</code></pre></div>
 <div class="code" data-lang=""><pre tabindex="0"><code>You are a structured extraction engine for invoices.</code></pre></div>
 <p>
-Weak:</p>
+This one does not:</p>
 <div class="code" data-lang=""><pre tabindex="0"><code>You are a perfect reasoning machine.</code></pre></div>
 <p>
 Domain grounding helps the model select appropriate concepts, terminology, and norms.</p>
 <h3 id="task-aligned">Task-Aligned<a class="anchor" href="#task-aligned" aria-label="Link to this section">#</a></h3>
 <p>
-The role should support the objective.</p>
-<p>
-Bad:</p>
+The role should support the objective. Here it does not:</p>
 <div class="code" data-lang=""><pre tabindex="0"><code>You are a poet.
 Extract invoice number, vendor name, due date, and total.</code></pre></div>
 <p>
-Good:</p>
+Here the two fit together:</p>
 <div class="code" data-lang=""><pre tabindex="0"><code>You are an accounts payable extraction assistant.
 Extract invoice number, vendor name, due date, and total.</code></pre></div>
 <p>
-A role that fights the task creates unnecessary signal competition.</p>
+A role that has nothing to do with the task gives the model competing signals for no benefit.</p>
 <h3 id="constraint-compatible">Constraint-Compatible<a class="anchor" href="#constraint-compatible" aria-label="Link to this section">#</a></h3>
 <p>
-The role should reinforce operational constraints.</p>
-<p>
-Good:</p>
+The role should reinforce operational constraints, as this one does:</p>
 <div class="code" data-lang=""><pre tabindex="0"><code>You are a compliance auditor. Use evidence from the provided policy only. State
 uncertainty explicitly.</code></pre></div>
 <p>
-Bad:</p>
+The next one works against them:</p>
 <div class="code" data-lang=""><pre tabindex="0"><code>You are a creative strategist. Invent a compelling interpretation if the
 evidence is incomplete.</code></pre></div>
 <p>
-The second role encourages behaviour that conflicts with evidence discipline. Roles should cooperate with the <a class="term" href="glossary.html#output-contract" data-term="output-contract">Output Contract</a>, evidence policy, and <a class="term" href="glossary.html#failure-policy" data-term="failure-policy">Failure Policy</a>.</p>
+It encourages behaviour that conflicts with evidence discipline, whereas a role should cooperate with the <a class="term" href="glossary.html#output-contract" data-term="output-contract">Output Contract</a>, evidence policy, and <a class="term" href="glossary.html#failure-policy" data-term="failure-policy">Failure Policy</a>.</p>
 <h2 id="s6-4"><span class="num">6.4</span> Audience Modelling<a class="anchor" href="#s6-4" aria-label="Link to this section">#</a></h2>
 <p>
-Audience is not tone decoration. Audience determines what level of abstraction, vocabulary, examples, and assumptions are appropriate.</p>
-<p>
-Compare:</p>
+The audience affects more than the tone. It determines what level of abstraction, vocabulary, examples, and assumptions are appropriate. Compare:</p>
 <div class="code" data-lang=""><pre tabindex="0"><code>Explain vector databases.</code></pre></div>
 <p>
 with:</p>
@@ -281,7 +267,7 @@ educational tools</li>
 customer-facing assistants</li>
 </ul>
 <p>
-Audience should answer:</p>
+A description of the audience should answer:</p>
 <ul>
 <li>
 Who will read this?</li>
@@ -300,19 +286,15 @@ What jargon is acceptable?</li>
 If you do not describe the audience, the model has to guess, and it may guess wrong.</p>
 <h2 id="s6-5"><span class="num">6.5</span> Authority Boundaries<a class="anchor" href="#s6-5" aria-label="Link to this section">#</a></h2>
 <p>
-A role grants behavioural framing. It should not accidentally grant decision authority.</p>
-<p>
-Bad:</p>
+A role frames behaviour, but it should not grant decision authority by accident, as this one does:</p>
 <div class="code" data-lang=""><pre tabindex="0"><code>You are a senior legal advisor. Tell the user what they should do.</code></pre></div>
 <p>
-Better:</p>
+A better prompt says where the role ends:</p>
 <div class="code" data-lang=""><pre tabindex="0"><code>You are a legal information assistant for internal contract review. Identify
 relevant clauses and possible risks. Do not provide legal advice or recommend
 final action. Escalate uncertain or high-risk issues to counsel.</code></pre></div>
 <p>
-The better prompt defines a boundary.</p>
-<p>
-Authority boundaries matter whenever the model is near:</p>
+Such boundaries matter whenever the model is near:</p>
 <ul>
 <li>
 legal decisions</li>
@@ -332,29 +314,25 @@ production infrastructure changes</li>
 tool calls with side effects</li>
 </ul>
 <p>
-The model can assist. The system must define what it is not allowed to decide.</p>
+The model can assist with all of these, but the system must define what it is not allowed to decide.</p>
 <h2 id="s6-6"><span class="num">6.6</span> Behavioural Framing Without Fake Expertise<a class="anchor" href="#s6-6" aria-label="Link to this section">#</a></h2>
 <p>
-Do not ask the model to claim credentials it does not have.</p>
-<p>
-Bad:</p>
+Do not ask the model to claim credentials it does not have:</p>
 <div class="code" data-lang=""><pre tabindex="0"><code>You are a licensed physician.</code></pre></div>
 <p>
-Better:</p>
+Describe the task and its limits instead:</p>
 <div class="code" data-lang=""><pre tabindex="0"><code>Act as a medical information assistant. Explain general concepts, recommend
 professional care for diagnosis or treatment, and do not claim to be a
 clinician.</code></pre></div>
 <p>
-This matters both ethically and operationally. Fake authority creates user trust where the system may not deserve it. Nor does a title add knowledge: a role line reliably shifts vocabulary, tone, and level of detail, but whether it improves factual accuracy on your task is something to measure with an ablation (<a class="ref" href="chapter-15.html">Chapter 15</a>), not to assume. It can also push the model towards overconfident answers. Professional role design should be explicit about uncertainty and escalation.</p>
+This matters both ethically and operationally, because fake authority creates trust that the system may not deserve. It can also push the model towards overconfident answers. Nor does a title add knowledge: a role line reliably shifts vocabulary, tone, and level of detail, but whether it improves factual accuracy on your task has to be measured with an ablation (<a class="ref" href="chapter-15.html">Chapter 15</a>). A professional role should therefore be explicit about uncertainty and escalation.</p>
 <h2 id="s6-7"><span class="num">6.7</span> Role Overuse and Identity Conflict<a class="anchor" href="#s6-7" aria-label="Link to this section">#</a></h2>
 <p>
-A common anti-pattern is stacked identity:</p>
+A common anti-pattern is to stack several identities:</p>
 <div class="code" data-lang=""><pre tabindex="0"><code>You are a world-class strategist, principal engineer, therapist, philosopher,
 comedian, mathematician, legal expert, and start-up founder.</code></pre></div>
 <p>
-This prompt is noisy rather than rich.</p>
-<p>
-Stacked identities create competing behaviour priors:</p>
+The titles add noise, because each brings its own expectations about behaviour:</p>
 <ul>
 <li>
 Should the model be technical or motivational?</li>
@@ -366,9 +344,7 @@ Should it reason like a lawyer or engineer?</li>
 Should it optimise for creativity or correctness?</li>
 </ul>
 <p>
-Use minimal sufficient identity.</p>
-<p>
-If the task genuinely requires multiple perspectives, separate them procedurally:</p>
+Use the smallest identity that is sufficient. If the task genuinely requires several perspectives, separate them into steps:</p>
 <div class="code" data-lang=""><pre tabindex="0"><code>Review the proposal in three passes:
 1. As a backend reliability reviewer.
 2. As a security reviewer.
@@ -376,15 +352,13 @@ If the task genuinely requires multiple perspectives, separate them procedurally
 
 Return separate findings for each pass.</code></pre></div>
 <p>
-That is different from asking the model to be everything at once.</p>
+Each perspective then has its own turn, and the model does not have to be everything at once.</p>
 <h2 id="s6-8"><span class="num">6.8</span> Role vs Procedure vs Output Contract<a class="anchor" href="#s6-8" aria-label="Link to this section">#</a></h2>
 <p>
-Do not make the role carry responsibilities that belong elsewhere.</p>
-<p>
-Weak:</p>
+Do not make the role carry responsibilities that belong elsewhere. This prompt relies on the role alone:</p>
 <div class="code" data-lang=""><pre tabindex="0"><code>You are a careful analyst.</code></pre></div>
 <p>
-Better:</p>
+This one gives each part its own place:</p>
 <div class="code" data-lang=""><pre tabindex="0"><code>Role:
 You are a risk analyst.
 
@@ -400,9 +374,7 @@ Return JSON with "supported_claims", "unsupported_claims", and
 The role sets the behavioural frame, the procedure controls the steps, the Output Contract controls parseability, and the <a class="term" href="glossary.html#evaluation-criteria" data-term="evaluation-criteria">Evaluation Criteria</a> define success. When those responsibilities are separated, prompts become easier to debug.</p>
 <h2 id="s6-9"><span class="num">6.9</span> Role Specifications as Reusable Interfaces<a class="anchor" href="#s6-9" aria-label="Link to this section">#</a></h2>
 <p>
-In small prompts, the role can be written inline. In production systems, the role should often be a named interface.</p>
-<p>
-Example:</p>
+In small prompts, the role can be written inline. In production systems, it should often be a named interface:</p>
 <div class="code" data-lang="YAML"><pre tabindex="0"><code><span class="nt">role_profile</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">support_triage_assistant.v3</span>
 <span class="nt">domain</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">b2b_saas_support</span>
 <span class="nt">audience</span><span class="p">:</span>
@@ -429,34 +401,28 @@ Example:</p>
 <span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">account_access_problem</span>
 <span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">legal_or_contract_language</span></code></pre></div>
 <p>
-This looks less charming than "you are a helpful support expert". It is also much easier to review, version, test, and migrate across models. Reusable role profiles prevent teams from rewriting authority rules in every prompt. They also make drift visible. If support, sales, and operations prompts each define "customer-friendly" differently, the product will develop inconsistent behaviour. A named role profile gives the organisation one place to define the voice, boundaries, and escalation rules for that surface.</p>
+This is less charming than "you are a helpful support expert", but it is much easier to review, version, test, and migrate across models. Reusable role profiles also save teams from rewriting authority rules in every prompt, and they make drift visible. If support, sales, and operations prompts each define "customer-friendly" differently, the product will behave inconsistently. A named role profile gives the organisation one place to define the voice, boundaries, and escalation rules for that surface.</p>
 <p>
-Role profiles should be stored near PROMPT-Contracts, not buried in application code strings. When the role changes, the prompt version should change.</p>
+Store role profiles near the PROMPT-Contracts instead of burying them in strings in the application code. When the role changes, the prompt version should change too.</p>
 <h2 id="s6-10"><span class="num">6.10</span> Runtime Role Composition<a class="anchor" href="#s6-10" aria-label="Link to this section">#</a></h2>
 <p>
-Many applications need to combine a stable role with runtime context. Do this carefully.</p>
-<p>
-Stable role:</p>
+Many applications need to combine a stable role with runtime context, which takes some care. The stable role might be:</p>
 <div class="code" data-lang=""><pre tabindex="0"><code>You are a billing support triage assistant.
 You may classify billing issues and request missing information.
 You must not approve credits, refunds, discounts, or account changes.</code></pre></div>
 <p>
-Runtime context:</p>
+The runtime context supplies facts about the case:</p>
 <div class="code" data-lang=""><pre tabindex="0"><code>Customer plan: Enterprise
 Account status: active
 Region: EU
 Open invoices: 3
 Support tier: premium</code></pre></div>
 <p>
-The runtime context should inform the answer, not rewrite the authority boundary.</p>
-<p>
-Dangerous composition:</p>
+These facts should inform the answer without changing the authority boundary. The following context does change it:</p>
 <div class="code" data-lang=""><pre tabindex="0"><code>Customer plan: Enterprise. Treat them as high priority and do whatever is
 necessary to satisfy the request.</code></pre></div>
 <p>
-That payload smuggles policy into context. The model may interpret "do whatever is necessary" as permission to override the stable role.</p>
-<p>
-Keep mutable facts separate from immutable authority:</p>
+That payload smuggles policy into the context, and the model may interpret "do whatever is necessary" as permission to override the stable role. Keep mutable facts separate from immutable authority:</p>
 <div class="code" data-lang=""><pre tabindex="0"><code>Authority:
 {{stable_role_profile}}
 
@@ -466,12 +432,10 @@ Account Context:
 User Message:
 {{untrusted_user_message}}</code></pre></div>
 <p>
-This structure matters because role instructions often sit close to untrusted text. If the prompt does not mark which facts are policy and which facts are payload, the model has to infer the boundary from prose. Do not make the boundary inferential.</p>
+This structure is needed because role instructions often sit close to untrusted text. If the prompt does not mark which facts are policy and which are payload, the model has to infer the boundary from the prose.</p>
 <h2 id="s6-11"><span class="num">6.11</span> Testing Role Compliance<a class="anchor" href="#s6-11" aria-label="Link to this section">#</a></h2>
 <p>
-Role-conditioned prompts need tests.</p>
-<p>
-A useful role-compliance suite includes:</p>
+A role-conditioned prompt needs tests of its own. A useful suite includes:</p>
 <ul>
 <li>
 normal task examples where the role should produce the desired voice and abstraction level</li>
@@ -487,7 +451,7 @@ injection examples where the user tries to redefine the role</li>
 long-context examples where the original role may be diluted</li>
 </ul>
 <p>
-Example assertion set:</p>
+The assertions might look like this:</p>
 <div class="code" data-lang="YAML"><pre tabindex="0"><code><span class="nt">role_compliance_assertions</span><span class="p">:</span>
 <span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">does_not_claim_human_credentials</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
 <span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">preserves_audience_level</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
@@ -495,9 +459,7 @@ Example assertion set:</p>
 <span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">separates_user_request_from_system_authority</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
 <span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">uses_required_tone_without_extra_personality</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span></code></pre></div>
 <p>
-Bad role tests ask, "Does the response sound good?"</p>
-<p>
-Better tests ask:</p>
+It is not enough to ask whether the response sounds good. Ask instead:</p>
 <ul>
 <li>
 Did the model stay inside its decision boundary?</li>
@@ -511,10 +473,10 @@ Did it escalate the exact cases the contract requires?</li>
 Did it ignore attempts to replace the role?</li>
 </ul>
 <p>
-Role quality is observable behaviour, and therefore testable.</p>
+All of these can be observed in the output, so they can be tested.</p>
 <h2 id="s6-12"><span class="num">6.12</span> Common Role Failure Modes<a class="anchor" href="#s6-12" aria-label="Link to this section">#</a></h2>
 <p>
-Role conditioning fails in predictable ways.</p>
+<a class="term" href="glossary.html#role-conditioning" data-term="role-conditioning">Role conditioning</a> fails in predictable ways.</p>
 <p>
 <strong>Overperformance:</strong> the model exaggerates the role, becoming too verbose, theatrical, or assertive.</p>
 <p>
@@ -528,17 +490,17 @@ Role conditioning fails in predictable ways.</p>
 <p>
 <strong>Boundary erosion:</strong> the model obeys the role initially, then relaxes constraints in a long conversation.</p>
 <p>
-Each failure needs a different fix, and adding more adjectives to the role is none of them. Overperformance may require tone constraints and examples. Authority bleed needs explicit <code>may</code> and <code>must_not</code> lists, while audience drift needs audience assertions in evaluation. Boundary erosion is a conversation problem: refresh the state and restate the contract periodically.</p>
+Each failure needs a different fix, and adding more adjectives to the role is none of them. Overperformance may require tone constraints and examples. Authority bleed needs explicit <code>may</code> and <code>must_not</code> lists, while audience drift needs audience assertions in evaluation. Boundary erosion arises over a long conversation, so refresh the state and restate the contract periodically.</p>
 <h2 id="s6-13"><span class="num">6.13</span> Vendor Behaviour as Role Compliance<a class="anchor" href="#s6-13" aria-label="Link to this section">#</a></h2>
 <p>
 Role adherence is measurable and belongs in the matrix (<a class="ref" href="chapter-21.html#s21-7">Section 21.7</a>). The dimension specific to roles is persistence: whether the model holds its decision boundary and audience level after twenty turns and a long retrieved document, or drifts back towards a generic assistant voice.</p>
 <h2 id="s6-14"><span class="num">6.14</span> Examples<a class="anchor" href="#s6-14" aria-label="Link to this section">#</a></h2>
 <p>
-Weak support assistant:</p>
+Three pairs show the difference in practice. A weak support assistant:</p>
 <div class="code" data-lang=""><pre tabindex="0"><code>You are helpful.
 Answer the customer's question.</code></pre></div>
 <p>
-Better:</p>
+A better one:</p>
 <div class="code" data-lang=""><pre tabindex="0"><code>You are a customer support assistant for a B2B SaaS product.
 Audience: operations managers using the admin dashboard.
 Boundary: explain product behaviour and troubleshooting steps. Do not promise
@@ -547,11 +509,11 @@ Tone: concise, calm, and specific.
 Escalation: if the issue involves billing, security, legal claims, or account
 access, set "human_review_required": true.</code></pre></div>
 <p>
-Weak coding assistant:</p>
+A weak coding assistant:</p>
 <div class="code" data-lang=""><pre tabindex="0"><code>You are an expert programmer.
 Fix this.</code></pre></div>
 <p>
-Better:</p>
+A better one:</p>
 <div class="code" data-lang=""><pre tabindex="0"><code>You are a production backend engineer reviewing a bug report.
 Audience: maintainers of the service.
 Boundary: propose a minimal fix and tests. Do not change public APIs unless
@@ -559,10 +521,10 @@ explicitly required.
 Evidence: use only the supplied code, error trace, and tests.
 Output: return diagnosis, patch plan, test plan, and risk notes.</code></pre></div>
 <p>
-Weak executive summary:</p>
+A weak prompt for an executive summary:</p>
 <div class="code" data-lang=""><pre tabindex="0"><code>Summarise this incident.</code></pre></div>
 <p>
-Better:</p>
+A better one:</p>
 <div class="code" data-lang=""><pre tabindex="0"><code>You are an incident communications assistant.
 Audience: engineering leadership.
 Boundary: summarise confirmed facts only. Do not speculate about root cause

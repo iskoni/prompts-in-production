@@ -115,14 +115,14 @@
 <p class="eyebrow">Chapter 16</p>
 <h1>Multi-Stage Prompting, Chaining, and Decomposition</h1>
 <p>
-At some point, prompt engineering stops looking like copywriting and starts looking like software architecture. That point usually arrives when a team tries to solve a complex production task with one enormous prompt. The prompt grows by accretion: more instructions, more examples, a schema, a safety block, retrieved context, special cases, and a paragraph explaining what went wrong in last week's incident. Eventually the model is asked to classify, extract, reason, verify, cite, format, refuse, explain, and optimise cost in one pass.</p>
+At some point, prompt engineering stops looking like copywriting and starts looking like software architecture. That point usually arrives when a team tries to solve a complex production task with one enormous prompt. The prompt grows with every change: more instructions, more examples, a schema, a safety block, retrieved context, special cases, and a paragraph explaining what went wrong in last week's incident. Eventually the model is asked to classify, extract, reason, verify, cite, format, refuse, explain, and optimise cost in one pass.</p>
 <p>
-The result is often unstable, and the fault lies in the architecture rather than the model. Many production LLM failures are decomposition failures wearing a wording failure's clothes: one inference call is doing too many jobs with too little intermediate control. <a class="term" href="glossary.html#multi-stage-prompting" data-term="multi-stage-prompting">Multi-stage prompting</a> replaces the single overloaded call with a workflow of smaller inference problems connected by explicit interfaces.</p>
+The result is often unstable, and the fault lies in the architecture rather than the model. Many production failures that look like bad wording are really failures of decomposition, in which one inference call does too many jobs with too little control in between. <a class="term" href="glossary.html#multi-stage-prompting" data-term="multi-stage-prompting">Multi-stage prompting</a> replaces the single overloaded call with a workflow of smaller inference problems connected by explicit interfaces.</p>
 <h2 id="s16-1"><span class="num">16.1</span> From Prompt to Workflow<a class="anchor" href="#s16-1" aria-label="Link to this section">#</a></h2>
 <p>
 A single prompt is an instruction, whereas a prompt architecture is a workflow with several steps.</p>
 <p>
-Direct prompting looks like this:</p>
+Direct prompting has only one:</p>
 <figure id="fig-16-1"><div class="diagram" role="img" aria-label="Left-to-right flow with three nodes: input, model, output."><svg xmlns="http://www.w3.org/2000/svg" id="df29395e0a17c" class="mermaid mermaid-flowchart" viewBox="0 0 596 58" width="100%" aria-hidden="true" data-mermaid-version="13.0.0" style="min-width:447px;max-width:596px;--_ff:var(--mermaid-fontFamily,Arial, 'Liberation Sans', Helvetica, sans-serif);--_fs:var(--mermaid-fontSize,15px);--_mb:var(--mermaid-mainBkg,var(--d-node));--_nb:var(--mermaid-nodeBorder,var(--d-edge));--_nt:var(--mermaid-nodeTextColor,var(--d-text));--_sw:var(--mermaid-strokeWidth,1px);--_l:var(--mermaid-lineColor,var(--d-line));--_ah:var(--mermaid-arrowheadColor,var(--d-line))" font-family="var(--_ff)" font-size="var(--_fs)"><g class="edgePaths" fill="none" stroke="var(--_l)" stroke-width="var(--_sw)" stroke-linecap="round"><g class="edge flowchart-link edge-thickness-normal edge-pattern-solid" data-id="L_A_B_0" data-ast="e:A&gt;B"><path d="M176,29L207,29" fill="none"/><path class="marker" d="M214,29L206,33L206,25Z" fill="var(--_ah)" stroke="none"/></g><g class="edge flowchart-link edge-thickness-normal edge-pattern-solid" data-id="L_B_C_0" data-ast="e:B&gt;C"><path d="M382,29L413,29" fill="none"/><path class="marker" d="M420,29L412,33L412,25Z" fill="var(--_ah)" stroke="none"/></g></g><g class="edgeLabels"/><g class="nodes" fill="var(--_nt)"><g class="node default" data-id="A" data-ast="n:A" transform="translate(92,29)"><rect x="-84" y="-21" width="168" height="42" fill="var(--_mb)" stroke="var(--_nb)" stroke-width="var(--_sw)"/><text x="0" y="5" text-anchor="middle">Input</text></g><g class="node default" data-id="B" data-ast="n:B" transform="translate(298,29)"><rect x="-84" y="-21" width="168" height="42" fill="var(--_mb)" stroke="var(--_nb)" stroke-width="var(--_sw)"/><text x="0" y="5" text-anchor="middle">Model</text></g><g class="node default" data-id="C" data-ast="n:C" transform="translate(504,29)"><rect x="-84" y="-21" width="168" height="42" fill="var(--_mb)" stroke="var(--_nb)" stroke-width="var(--_sw)"/><text x="0" y="5" text-anchor="middle">Output</text></g></g></svg></div><figcaption><b>Figure 16.1</b> Direct prompting: one call, one output, nothing between them to inspect.</figcaption><details class="alt"><summary>Description</summary><p>Left-to-right flow with three nodes: input, model, output.</p></details></figure>
 <p>
 For many tasks, this is enough:</p>
@@ -139,9 +139,9 @@ low-risk rewriting</li>
 direct question answering over obvious context</li>
 </ul>
 <p>
-If direct generation works reliably, do not add architecture for aesthetic reasons. Every stage adds cost, latency, observability burden, and failure surfaces.</p>
+If direct generation works reliably, leave it as it is, because every stage adds cost, latency, more to monitor, and more ways to fail.</p>
 <p>
-But some tasks naturally contain multiple operations:</p>
+Other tasks naturally contain several operations:</p>
 <ul>
 <li>
 gather evidence</li>
@@ -161,24 +161,24 @@ validate output</li>
 repair failures</li>
 </ul>
 <p>
-When these operations are merged into one prompt, the model must infer internal boundaries. Multi-stage design makes those boundaries explicit.</p>
+When these operations are merged into one prompt, the model must infer the boundaries between them. Multi-stage design makes those boundaries explicit.</p>
 <h2 id="s16-2"><span class="num">16.2</span> Why Monolithic Prompts Fail<a class="anchor" href="#s16-2" aria-label="Link to this section">#</a></h2>
 <p>
-Monolithic prompts fail for predictable reasons.</p>
+Monolithic prompts fail for five predictable reasons.</p>
 <p>
-<strong>Objective competition.</strong> For example:</p>
+<strong>Objective competition.</strong> Several high-level objectives compete in a prompt like this one:</p>
 <div class="code" data-lang=""><pre tabindex="0"><code>Analyse this company, estimate valuation, compare competitors,
 identify legal risk, propose GTM strategy, and generate an investor memo.</code></pre></div>
 <p>
-Several high-level objectives compete. Financial reasoning, legal caution, market analysis, and persuasive writing all want different output shapes.</p>
+Financial reasoning, legal caution, market analysis, and persuasive writing all call for different kinds of output.</p>
 <p>
 <strong><a class="term" href="glossary.html#context-dilution" data-term="context-dilution">Context dilution</a>.</strong> Critical rules become less salient when buried under thousands of tokens of mixed instructions, examples, retrieved documents, and exceptions.</p>
 <p>
 <strong>Evaluation ambiguity.</strong> When one output contains several jobs, it becomes harder to tell which part succeeded. Did the model fail because the analysis was wrong, the evidence was missing, the memo format was poor, or the legal risk section was underdeveloped?</p>
 <p>
-<strong>Error propagation.</strong> An early mistaken assumption silently contaminates later output. If classification, extraction, and recommendation happen in one pass, you may not see which step went wrong.</p>
+<strong>Error propagation.</strong> An early mistaken assumption contaminates everything that follows. If classification, extraction, and recommendation happen in one pass, you may not see which step went wrong.</p>
 <p>
-<strong>Poor observability.</strong> When a giant prompt fails, debugging becomes guesswork. You cannot easily inspect intermediate state because no intermediate state exists. Splitting the task into steps often helps more than making the prompt longer.</p>
+<strong>Poor observability.</strong> When a giant prompt fails, there is no intermediate state to inspect, so debugging becomes guesswork. Splitting the task into steps often helps more than making the prompt longer.</p>
 <h2 id="s16-3"><span class="num">16.3</span> The Decomposition Principle<a class="anchor" href="#s16-3" aria-label="Link to this section">#</a></h2>
 <p>
 Complex tasks often improve when decomposed into:</p>
@@ -195,49 +195,43 @@ validation between stages</li>
 focused evaluations per stage</li>
 </ul>
 <p>
-The software analogy is direct.</p>
-<p>
-Weak architecture:</p>
+The same principle applies in software. A weak architecture hides everything in one function:</p>
 <div class="code" data-lang=""><pre tabindex="0"><code>do_everything(input) -&gt; output</code></pre></div>
 <p>
-Stronger architecture:</p>
+A stronger one gives each step its own:</p>
 <div class="code" data-lang=""><pre tabindex="0"><code>classify(input) -&gt; category
 extract(input, category) -&gt; facts
 evaluate(facts, policy) -&gt; decision
 render(decision) -&gt; response
 validate(response) -&gt; final</code></pre></div>
 <p>
-Each stage has a narrower job, a clearer contract, and a smaller failure surface.</p>
+Each stage has a narrower job, a clearer contract, and fewer ways to fail.</p>
 <h2 id="s16-4"><span class="num">16.4</span> Sequential Chaining<a class="anchor" href="#s16-4" aria-label="Link to this section">#</a></h2>
 <p>
-Sequential chaining sends the output of one stage into the next.</p>
+Sequential chaining sends the output of one stage into the next:</p>
 <figure id="fig-16-2"><div class="diagram" role="img" aria-label="Top-to-bottom chain in which an input passes through five stages: classify, extract, decide, generate response, and validate."><svg data-turned="" xmlns="http://www.w3.org/2000/svg" id="d268beb81f897" class="mermaid mermaid-flowchart" viewBox="0 0 211 458" width="100%" aria-hidden="true" data-mermaid-version="13.0.0" style="min-width:158px;max-width:211px;--_ff:var(--mermaid-fontFamily,Arial, 'Liberation Sans', Helvetica, sans-serif);--_fs:var(--mermaid-fontSize,15px);--_mb:var(--mermaid-mainBkg,var(--d-node));--_nb:var(--mermaid-nodeBorder,var(--d-edge));--_nt:var(--mermaid-nodeTextColor,var(--d-text));--_sw:var(--mermaid-strokeWidth,1px);--_l:var(--mermaid-lineColor,var(--d-line));--_ah:var(--mermaid-arrowheadColor,var(--d-line))" font-family="var(--_ff)" font-size="var(--_fs)"><g class="edgePaths" fill="none" stroke="var(--_l)" stroke-width="var(--_sw)" stroke-linecap="round"><g class="edge flowchart-link edge-thickness-normal edge-pattern-solid" data-id="L_A_B_0" data-ast="e:A&gt;B"><path d="M105.43,50L105.43,81" fill="none"/><path class="marker" d="M105.43,88L101.43,80L109.43,80Z" fill="var(--_ah)" stroke="none"/></g><g class="edge flowchart-link edge-thickness-normal edge-pattern-solid" data-id="L_B_C_0" data-ast="e:B&gt;C"><path d="M105.43,130L105.43,161" fill="none"/><path class="marker" d="M105.43,168L101.43,160L109.43,160Z" fill="var(--_ah)" stroke="none"/></g><g class="edge flowchart-link edge-thickness-normal edge-pattern-solid" data-id="L_C_D_0" data-ast="e:C&gt;D"><path d="M105.43,210L105.43,241" fill="none"/><path class="marker" d="M105.43,248L101.43,240L109.43,240Z" fill="var(--_ah)" stroke="none"/></g><g class="edge flowchart-link edge-thickness-normal edge-pattern-solid" data-id="L_D_E_0" data-ast="e:D&gt;E"><path d="M105.43,290L105.43,321" fill="none"/><path class="marker" d="M105.43,328L101.43,320L109.43,320Z" fill="var(--_ah)" stroke="none"/></g><g class="edge flowchart-link edge-thickness-normal edge-pattern-solid" data-id="L_E_F_0" data-ast="e:E&gt;F"><path d="M105.43,370L105.43,401" fill="none"/><path class="marker" d="M105.43,408L101.43,400L109.43,400Z" fill="var(--_ah)" stroke="none"/></g></g><g class="edgeLabels"/><g class="nodes" fill="var(--_nt)"><g class="node default" data-id="A" data-ast="n:A" transform="translate(105.43,29)"><rect x="-84" y="-21" width="168" height="42" fill="var(--_mb)" stroke="var(--_nb)" stroke-width="var(--_sw)"/><text x="0" y="5" text-anchor="middle">Input</text></g><g class="node default" data-id="B" data-ast="n:B" transform="translate(105.43,109)"><rect x="-84" y="-21" width="168" height="42" fill="var(--_mb)" stroke="var(--_nb)" stroke-width="var(--_sw)"/><text x="0" y="5" text-anchor="middle">Classify</text></g><g class="node default" data-id="C" data-ast="n:C" transform="translate(105.43,189)"><rect x="-84" y="-21" width="168" height="42" fill="var(--_mb)" stroke="var(--_nb)" stroke-width="var(--_sw)"/><text x="0" y="5" text-anchor="middle">Extract</text></g><g class="node default" data-id="D" data-ast="n:D" transform="translate(105.43,269)"><rect x="-84" y="-21" width="168" height="42" fill="var(--_mb)" stroke="var(--_nb)" stroke-width="var(--_sw)"/><text x="0" y="5" text-anchor="middle">Decide</text></g><g class="node default" data-id="E" data-ast="n:E" transform="translate(105.43,349)"><rect x="-97.43" y="-21" width="194.87" height="42" fill="var(--_mb)" stroke="var(--_nb)" stroke-width="var(--_sw)"/><text x="0" y="5" text-anchor="middle">Generate Response</text></g><g class="node default" data-id="F" data-ast="n:F" transform="translate(105.43,429)"><rect x="-84" y="-21" width="168" height="42" fill="var(--_mb)" stroke="var(--_nb)" stroke-width="var(--_sw)"/><text x="0" y="5" text-anchor="middle">Validate</text></g></g></svg></div><figcaption><b>Figure 16.2</b> Sequential chaining, where each stage narrows what the next one has to decide.</figcaption><details class="alt"><summary>Description</summary><p>Top-to-bottom chain in which an input passes through five stages: classify, extract, decide, generate response, and validate.</p></details></figure>
 <p>
-Consider support automation.</p>
-<p>
-Stage 1: classify issue type.</p>
+In support automation, for example, stage 1 classifies the type of issue:</p>
 <div class="code" data-lang="JSON"><pre tabindex="0"><code><span class="p">{</span>
 <span class="w">  </span><span class="nt">&quot;category&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;billing&quot;</span><span class="p">,</span>
 <span class="w">  </span><span class="nt">&quot;confidence&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;medium&quot;</span>
 <span class="p">}</span></code></pre></div>
 <p>
-Stage 2: extract relevant fields.</p>
+Stage 2 extracts the relevant fields:</p>
 <div class="code" data-lang="JSON"><pre tabindex="0"><code><span class="p">{</span>
 <span class="w">  </span><span class="nt">&quot;invoice_id&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;INV-8842&quot;</span><span class="p">,</span>
 <span class="w">  </span><span class="nt">&quot;reported_issue&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;duplicate_charge&quot;</span><span class="p">,</span>
 <span class="w">  </span><span class="nt">&quot;missing_information&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="s2">&quot;payment_processor_transaction_id&quot;</span><span class="p">]</span>
 <span class="p">}</span></code></pre></div>
 <p>
-Stage 3: apply policy.</p>
+Stage 3 applies the policy:</p>
 <div class="code" data-lang="JSON"><pre tabindex="0"><code><span class="p">{</span>
 <span class="w">  </span><span class="nt">&quot;policy_status&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;possibly_eligible&quot;</span><span class="p">,</span>
 <span class="w">  </span><span class="nt">&quot;required_next_step&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;request_transaction_id&quot;</span><span class="p">,</span>
 <span class="w">  </span><span class="nt">&quot;human_review_required&quot;</span><span class="p">:</span><span class="w"> </span><span class="kc">false</span>
 <span class="p">}</span></code></pre></div>
 <p>
-Stage 4: generate the customer response.</p>
-<p>
-Each prompt is simpler than the monolithic version, and each stage can be tested independently.</p>
+Stage 4 then generates the customer response. Each prompt is simpler than the monolithic version, and each stage can be tested independently.</p>
 <p>
 Sequential chaining is useful when:</p>
 <ul>
@@ -253,15 +247,13 @@ failures should be localised</li>
 validation can occur between steps</li>
 </ul>
 <p>
-The trade-off is latency. Four model calls cost more than one.</p>
+The price is latency and cost, since four model calls take longer and cost more than one.</p>
 <h2 id="s16-5"><span class="num">16.5</span> Parallel Decomposition<a class="anchor" href="#s16-5" aria-label="Link to this section">#</a></h2>
 <p>
-<a class="term" href="glossary.html#parallel-decomposition" data-term="parallel-decomposition">Parallel decomposition</a> runs independent analyses separately and combines them later.</p>
+<a class="term" href="glossary.html#parallel-decomposition" data-term="parallel-decomposition">Parallel decomposition</a> runs independent analyses separately and combines them later:</p>
 <figure id="fig-16-3"><div class="diagram" role="img" aria-label="Top-to-bottom fan. One input runs five independent reviews in parallel - security, performance, reliability, cost and maintainability - and all five feed a single aggregator."><svg xmlns="http://www.w3.org/2000/svg" id="d4ab9ce7e9f1f" class="mermaid mermaid-flowchart" viewBox="0 0 1086 278" width="100%" aria-hidden="true" data-mermaid-version="13.0.0" style="min-width:814px;max-width:1086px;--_ff:var(--mermaid-fontFamily,Arial, 'Liberation Sans', Helvetica, sans-serif);--_fs:var(--mermaid-fontSize,15px);--_mb:var(--mermaid-mainBkg,var(--d-node));--_nb:var(--mermaid-nodeBorder,var(--d-edge));--_nt:var(--mermaid-nodeTextColor,var(--d-text));--_sw:var(--mermaid-strokeWidth,1px);--_l:var(--mermaid-lineColor,var(--d-line));--_ah:var(--mermaid-arrowheadColor,var(--d-line))" font-family="var(--_ff)" font-size="var(--_fs)"><g class="edgePaths" fill="none" stroke="var(--_l)" stroke-width="var(--_sw)" stroke-linecap="round"><g class="edge flowchart-link edge-thickness-normal edge-pattern-solid" data-id="L_A_B_0" data-ast="e:A&gt;B"><path d="M495.13,50C495.13,67.36 418.53,78 293.56,78C168.59,78 92,88.26 92,105L92,111" fill="none"/><path class="marker" d="M92,118L88,110L96,110Z" fill="var(--_ah)" stroke="none"/></g><g class="edge flowchart-link edge-thickness-normal edge-pattern-solid" data-id="L_A_C_0" data-ast="e:A&gt;C"><path d="M511.13,50C511.13,74.8 473.04,90 410.9,90C348.76,90 310.67,95.99 310.67,105.75L310.67,111" fill="none"/><path class="marker" d="M310.67,118L306.67,110L314.67,110Z" fill="var(--_ah)" stroke="none"/></g><g class="edge flowchart-link edge-thickness-normal edge-pattern-solid" data-id="L_A_D_0" data-ast="e:A&gt;D"><path d="M535.13,50L535.13,111" fill="none"/><path class="marker" d="M535.13,118L531.13,110L539.13,110Z" fill="var(--_ah)" stroke="none"/></g><g class="edge flowchart-link edge-thickness-normal edge-pattern-solid" data-id="L_A_E_0" data-ast="e:A&gt;E"><path d="M559.13,50C559.13,74.8 594.05,90 651.02,90C707.99,90 742.91,95.99 742.91,105.75L742.91,111" fill="none"/><path class="marker" d="M742.91,118L738.91,110L746.91,110Z" fill="var(--_ah)" stroke="none"/></g><g class="edge flowchart-link edge-thickness-normal edge-pattern-solid" data-id="L_A_M_0" data-ast="e:A&gt;M"><path d="M575.13,50C575.13,67.36 650.02,78 772.22,78C894.42,78 969.32,88.26 969.32,105L969.32,111" fill="none"/><path class="marker" d="M969.32,118L965.32,110L973.32,110Z" fill="var(--_ah)" stroke="none"/></g><g class="edge flowchart-link edge-thickness-normal edge-pattern-solid" data-id="L_B_F_0" data-ast="e:B&gt;F"><path d="M92,160C92,184.8 168.59,200 293.56,200C418.53,200 495.13,205.99 495.13,215.75L495.13,221" fill="none"/><path class="marker" d="M495.13,228L491.13,220L499.13,220Z" fill="var(--_ah)" stroke="none"/></g><g class="edge flowchart-link edge-thickness-normal edge-pattern-solid" data-id="L_C_F_0" data-ast="e:C&gt;F"><path d="M310.67,160C310.67,177.36 348.76,188 410.9,188C473.04,188 511.13,198.26 511.13,215L511.13,221" fill="none"/><path class="marker" d="M511.13,228L507.13,220L515.13,220Z" fill="var(--_ah)" stroke="none"/></g><g class="edge flowchart-link edge-thickness-normal edge-pattern-solid" data-id="L_D_F_0" data-ast="e:D&gt;F"><path d="M535.13,160L535.13,221" fill="none"/><path class="marker" d="M535.13,228L531.13,220L539.13,220Z" fill="var(--_ah)" stroke="none"/></g><g class="edge flowchart-link edge-thickness-normal edge-pattern-solid" data-id="L_E_F_0" data-ast="e:E&gt;F"><path d="M742.91,160C742.91,177.36 707.99,188 651.02,188C594.05,188 559.13,198.26 559.13,215L559.13,221" fill="none"/><path class="marker" d="M559.13,228L555.13,220L563.13,220Z" fill="var(--_ah)" stroke="none"/></g><g class="edge flowchart-link edge-thickness-normal edge-pattern-solid" data-id="L_M_F_0" data-ast="e:M&gt;F"><path d="M969.32,160C969.32,184.8 894.42,200 772.22,200C650.02,200 575.13,205.99 575.13,215.75L575.13,221" fill="none"/><path class="marker" d="M575.13,228L571.13,220L579.13,220Z" fill="var(--_ah)" stroke="none"/></g></g><g class="edgeLabels"/><g class="nodes" fill="var(--_nt)"><g class="node default" data-id="A" data-ast="n:A" transform="translate(535.13,29)"><rect x="-84" y="-21" width="168" height="42" fill="var(--_mb)" stroke="var(--_nb)" stroke-width="var(--_sw)"/><text x="0" y="5" text-anchor="middle">Input</text></g><g class="node default" data-id="B" data-ast="n:B" transform="translate(92,139)"><rect x="-84" y="-21" width="168" height="42" fill="var(--_mb)" stroke="var(--_nb)" stroke-width="var(--_sw)"/><text x="0" y="5" text-anchor="middle">Security Review</text></g><g class="node default" data-id="C" data-ast="n:C" transform="translate(310.67,139)"><rect x="-100.67" y="-21" width="201.34" height="42" fill="var(--_mb)" stroke="var(--_nb)" stroke-width="var(--_sw)"/><text x="0" y="5" text-anchor="middle">Performance Review</text></g><g class="node default" data-id="D" data-ast="n:D" transform="translate(535.13,139)"><rect x="-89.79" y="-21" width="179.57" height="42" fill="var(--_mb)" stroke="var(--_nb)" stroke-width="var(--_sw)"/><text x="0" y="5" text-anchor="middle">Reliability Review</text></g><g class="node default" data-id="E" data-ast="n:E" transform="translate(742.91,139)"><rect x="-84" y="-21" width="168" height="42" fill="var(--_mb)" stroke="var(--_nb)" stroke-width="var(--_sw)"/><text x="0" y="5" text-anchor="middle">Cost Review</text></g><g class="node default" data-id="M" data-ast="n:M" transform="translate(969.32,139)"><rect x="-108.41" y="-21" width="216.82" height="42" fill="var(--_mb)" stroke="var(--_nb)" stroke-width="var(--_sw)"/><text x="0" y="5" text-anchor="middle">Maintainability Review</text></g><g class="node default" data-id="F" data-ast="n:F" transform="translate(535.13,249)"><rect x="-84" y="-21" width="168" height="42" fill="var(--_mb)" stroke="var(--_nb)" stroke-width="var(--_sw)"/><text x="0" y="5" text-anchor="middle">Aggregator</text></g></g></svg></div><figcaption><b>Figure 16.3</b> Parallel decomposition, for analyses that do not depend on one another.</figcaption><details class="alt"><summary>Description</summary><p>Top-to-bottom fan. One input runs five independent reviews in parallel - security, performance, reliability, cost and maintainability - and all five feed a single aggregator.</p></details></figure>
 <p>
-Example: architecture review.</p>
-<p>
-Instead of asking one model call to review every dimension, run separate reviewers:</p>
+In an architecture review, for example, one model call could be asked to cover every dimension, but it is better to run separate reviewers for:</p>
 <ul>
 <li>
 security</li>
@@ -275,7 +267,7 @@ cost</li>
 maintainability</li>
 </ul>
 <p>
-Then aggregate findings. Parallel decomposition reduces objective conflict. Each reviewer has a specialised <a class="term" href="glossary.html#prompt-contract" data-term="prompt-contract">PROMPT-Contract</a>. The aggregator can deduplicate and rank findings.</p>
+Each reviewer has a specialised <a class="term" href="glossary.html#prompt-contract" data-term="prompt-contract">PROMPT-Contract</a>, so their objectives do not compete, and an aggregator can then deduplicate and rank the findings.</p>
 <p>
 Use parallel decomposition when:</p>
 <ul>
@@ -304,30 +296,28 @@ the task is too simple to justify orchestration</li>
 </ul>
 <h2 id="s16-6"><span class="num">16.6</span> Hierarchical Decomposition<a class="anchor" href="#s16-6" aria-label="Link to this section">#</a></h2>
 <p>
-<a class="term" href="glossary.html#hierarchical-decomposition" data-term="hierarchical-decomposition">Hierarchical decomposition</a> uses a planner or coordinator to break a task into subtasks.</p>
+<a class="term" href="glossary.html#hierarchical-decomposition" data-term="hierarchical-decomposition">Hierarchical decomposition</a> uses a planner or coordinator to break a task into subtasks:</p>
 <figure id="fig-16-4"><div class="diagram" role="img" aria-label="Top-to-bottom tree. A user goal goes to a planner, which produces three subtasks. All three feed an aggregator, which produces the final output."><svg xmlns="http://www.w3.org/2000/svg" id="d5b2afacc2cc7" class="mermaid mermaid-flowchart" viewBox="0 0 588 378" width="100%" aria-hidden="true" data-mermaid-version="13.0.0" style="min-width:441px;max-width:588px;--_ff:var(--mermaid-fontFamily,Arial, 'Liberation Sans', Helvetica, sans-serif);--_fs:var(--mermaid-fontSize,15px);--_mb:var(--mermaid-mainBkg,var(--d-node));--_nb:var(--mermaid-nodeBorder,var(--d-edge));--_nt:var(--mermaid-nodeTextColor,var(--d-text));--_sw:var(--mermaid-strokeWidth,1px);--_l:var(--mermaid-lineColor,var(--d-line));--_ah:var(--mermaid-arrowheadColor,var(--d-line))" font-family="var(--_ff)" font-size="var(--_fs)"><g class="edgePaths" fill="none" stroke="var(--_l)" stroke-width="var(--_sw)" stroke-linecap="round"><g class="edge flowchart-link edge-thickness-normal edge-pattern-solid" data-id="L_A_B_0" data-ast="e:A&gt;B"><path d="M294,50L294,81" fill="none"/><path class="marker" d="M294,88L290,80L298,80Z" fill="var(--_ah)" stroke="none"/></g><g class="edge flowchart-link edge-thickness-normal edge-pattern-solid" data-id="L_B_C_0" data-ast="e:B&gt;C"><path d="M262,130C262,142.5 92,142.5 92,155L92,161" fill="none"/><path class="marker" d="M92,168L88,160L96,160Z" fill="var(--_ah)" stroke="none"/></g><g class="edge flowchart-link edge-thickness-normal edge-pattern-solid" data-id="L_B_D_0" data-ast="e:B&gt;D"><path d="M294,130L294,161" fill="none"/><path class="marker" d="M294,168L290,160L298,160Z" fill="var(--_ah)" stroke="none"/></g><g class="edge flowchart-link edge-thickness-normal edge-pattern-solid" data-id="L_B_E_0" data-ast="e:B&gt;E"><path d="M326,130C326,142.5 496,142.5 496,155L496,161" fill="none"/><path class="marker" d="M496,168L492,160L500,160Z" fill="var(--_ah)" stroke="none"/></g><g class="edge flowchart-link edge-thickness-normal edge-pattern-solid" data-id="L_C_F_0" data-ast="e:C&gt;F"><path d="M92,210C92,222.5 262,222.5 262,235L262,241" fill="none"/><path class="marker" d="M262,248L258,240L266,240Z" fill="var(--_ah)" stroke="none"/></g><g class="edge flowchart-link edge-thickness-normal edge-pattern-solid" data-id="L_D_F_0" data-ast="e:D&gt;F"><path d="M294,210L294,241" fill="none"/><path class="marker" d="M294,248L290,240L298,240Z" fill="var(--_ah)" stroke="none"/></g><g class="edge flowchart-link edge-thickness-normal edge-pattern-solid" data-id="L_E_F_0" data-ast="e:E&gt;F"><path d="M496,210C496,222.5 326,222.5 326,235L326,241" fill="none"/><path class="marker" d="M326,248L322,240L330,240Z" fill="var(--_ah)" stroke="none"/></g><g class="edge flowchart-link edge-thickness-normal edge-pattern-solid" data-id="L_F_G_0" data-ast="e:F&gt;G"><path d="M294,290L294,321" fill="none"/><path class="marker" d="M294,328L290,320L298,320Z" fill="var(--_ah)" stroke="none"/></g></g><g class="edgeLabels"/><g class="nodes" fill="var(--_nt)"><g class="node default" data-id="A" data-ast="n:A" transform="translate(294,29)"><rect x="-84" y="-21" width="168" height="42" fill="var(--_mb)" stroke="var(--_nb)" stroke-width="var(--_sw)"/><text x="0" y="5" text-anchor="middle">User Goal</text></g><g class="node default" data-id="B" data-ast="n:B" transform="translate(294,109)"><rect x="-84" y="-21" width="168" height="42" fill="var(--_mb)" stroke="var(--_nb)" stroke-width="var(--_sw)"/><text x="0" y="5" text-anchor="middle">Planner</text></g><g class="node default" data-id="C" data-ast="n:C" transform="translate(92,189)"><rect x="-84" y="-21" width="168" height="42" fill="var(--_mb)" stroke="var(--_nb)" stroke-width="var(--_sw)"/><text x="0" y="5" text-anchor="middle">Subtask 1</text></g><g class="node default" data-id="D" data-ast="n:D" transform="translate(294,189)"><rect x="-84" y="-21" width="168" height="42" fill="var(--_mb)" stroke="var(--_nb)" stroke-width="var(--_sw)"/><text x="0" y="5" text-anchor="middle">Subtask 2</text></g><g class="node default" data-id="E" data-ast="n:E" transform="translate(496,189)"><rect x="-84" y="-21" width="168" height="42" fill="var(--_mb)" stroke="var(--_nb)" stroke-width="var(--_sw)"/><text x="0" y="5" text-anchor="middle">Subtask 3</text></g><g class="node default" data-id="F" data-ast="n:F" transform="translate(294,269)"><rect x="-84" y="-21" width="168" height="42" fill="var(--_mb)" stroke="var(--_nb)" stroke-width="var(--_sw)"/><text x="0" y="5" text-anchor="middle">Aggregator</text></g><g class="node default" data-id="G" data-ast="n:G" transform="translate(294,349)"><rect x="-84" y="-21" width="168" height="42" fill="var(--_mb)" stroke="var(--_nb)" stroke-width="var(--_sw)"/><text x="0" y="5" text-anchor="middle">Final Output</text></g></g></svg></div><figcaption><b>Figure 16.4</b> Hierarchical decomposition, where the plan itself is a model output.</figcaption><details class="alt"><summary>Description</summary><p>Top-to-bottom tree. A user goal goes to a planner, which produces three subtasks. All three feed an aggregator, which produces the final output.</p></details></figure>
 <p>
-Example: research report.</p>
-<p>
-Planner:</p>
+For a research report, the planner might receive this prompt:</p>
 <div class="code" data-lang=""><pre tabindex="0"><code>Identify the research questions needed to answer the user's request.
 Return a list of subtasks with required evidence types.</code></pre></div>
 <p>
-Workers:</p>
+Each worker handles one subtask:</p>
 <div class="code" data-lang=""><pre tabindex="0"><code>For this subtask, retrieve and summarise relevant evidence.
 Do not answer the full user question.</code></pre></div>
 <p>
-Aggregator:</p>
+The aggregator combines the results:</p>
 <div class="code" data-lang=""><pre tabindex="0"><code>Combine subtask findings into a final report.
 Preserve source IDs and unresolved conflicts.</code></pre></div>
 <p>
-This is powerful, but it requires discipline. Planner output must be constrained, subtasks need schemas, and aggregation must preserve uncertainty. Without those controls, hierarchical decomposition becomes an expensive way to create more failure modes.</p>
+This pattern is powerful but needs control. The planner's output must be constrained, the subtasks need schemas, and the aggregation must preserve uncertainty. Otherwise, hierarchical decomposition is an expensive way to create more failure modes.</p>
 <h2 id="s16-7"><span class="num">16.7</span> Iterative Refinement<a class="anchor" href="#s16-7" aria-label="Link to this section">#</a></h2>
 <p>
-Iterative refinement improves an artifact over multiple passes.</p>
+Iterative refinement improves an artifact over several passes:</p>
 <figure id="fig-16-5"><div class="diagram" role="img" aria-label="Top-to-bottom loop: a draft is critiqued, revised and validated. If it needs work, control returns to the critique step; if it passes, the result is final."><svg data-turned="" xmlns="http://www.w3.org/2000/svg" id="dca4bc8fc2266" class="mermaid mermaid-flowchart" viewBox="0 0 314 404" width="100%" aria-hidden="true" data-mermaid-version="13.0.0" style="min-width:236px;max-width:314px;--_ff:var(--mermaid-fontFamily,Arial, 'Liberation Sans', Helvetica, sans-serif);--_fs:var(--mermaid-fontSize,15px);--_mb:var(--mermaid-mainBkg,var(--d-node));--_nb:var(--mermaid-nodeBorder,var(--d-edge));--_nt:var(--mermaid-nodeTextColor,var(--d-text));--_sw:var(--mermaid-strokeWidth,1px);--_l:var(--mermaid-lineColor,var(--d-line));--_ah:var(--mermaid-arrowheadColor,var(--d-line));--_feb:var(--mermaid-flowchartEdgeLabelBackground,var(--_el));--_el:var(--mermaid-edgeLabelBackground,var(--d-page));--_fel:var(--mermaid-flowchartEdgeLabelColor,color(from color(from var(--_feb) srgb-linear clamp(0,((0.2126*r + 0.7152*g + 0.0722*b) - 0.175)*1e9,1) clamp(0,((0.2126*r + 0.7152*g + 0.0722*b) - 0.24067)*1e9,1) 0 / 1) srgb calc(1 + -1*r + 0.090196*g) calc(1 + -1*r + 0.129412*g) calc(1 + -1*r + 0.176471*g)))" font-family="var(--_ff)" font-size="var(--_fs)"><g class="edgePaths" fill="none" stroke="var(--_l)" stroke-width="var(--_sw)" stroke-linecap="round"><g class="edge flowchart-link edge-thickness-normal edge-pattern-solid" data-id="L_A_B_0" data-ast="e:A&gt;B"><path d="M173.09,50L173.09,81" fill="none"/><path class="marker" d="M173.09,88L169.09,80L177.09,80Z" fill="var(--_ah)" stroke="none"/></g><g class="edge flowchart-link edge-thickness-normal edge-pattern-solid" data-id="L_B_C_0" data-ast="e:B&gt;C"><path d="M141.09,130C141.09,142.5 92,142.5 92,155L92,161" fill="none"/><path class="marker" d="M92,168L88,160L96,160Z" fill="var(--_ah)" stroke="none"/></g><g class="edge flowchart-link edge-thickness-normal edge-pattern-solid" data-id="L_C_D_0" data-ast="e:C&gt;D"><path d="M92,210C92,222.5 141.09,222.5 141.09,235L141.09,241" fill="none"/><path class="marker" d="M141.09,248L137.09,240L145.09,240Z" fill="var(--_ah)" stroke="none"/></g><g class="edge flowchart-link edge-thickness-normal edge-pattern-solid" data-id="L_D_B_0" data-ast="e:D&gt;B"><path d="M205.09,248C205.09,229 254.18,229 254.18,210L254.18,168C254.18,155.5 205.09,155.5 205.09,143L205.09,137" fill="none"/><path class="marker" d="M205.09,130L209.09,138L201.09,138Z" fill="var(--_ah)" stroke="none"/></g><g class="edge flowchart-link edge-thickness-normal edge-pattern-solid" data-id="L_D_E_0" data-ast="e:D&gt;E"><path d="M173.09,290L173.09,347" fill="none"/><path class="marker" d="M173.09,354L169.09,346L177.09,346Z" fill="var(--_ah)" stroke="none"/></g></g><g class="edgeLabels"><g class="edgeLabel" data-id="L_D_B_0"><rect x="203" y="176" width="102.37" height="26" rx="6" fill="var(--_feb)" stroke="var(--_l)" stroke-width="1"/><text fill="var(--_fel)" x="254.18" y="194" text-anchor="middle">needs work</text></g><g class="edgeLabel" data-id="L_D_E_0"><rect x="139.4" y="305.5" width="67.39" height="26" rx="6" fill="var(--_feb)" stroke="var(--_l)" stroke-width="1"/><text fill="var(--_fel)" x="173.09" y="323.5" text-anchor="middle">passes</text></g></g><g class="nodes" fill="var(--_nt)"><g class="node default" data-id="A" data-ast="n:A" transform="translate(173.09,29)"><rect x="-84" y="-21" width="168" height="42" fill="var(--_mb)" stroke="var(--_nb)" stroke-width="var(--_sw)"/><text x="0" y="5" text-anchor="middle">Draft</text></g><g class="node default" data-id="B" data-ast="n:B" transform="translate(173.09,109)"><rect x="-84" y="-21" width="168" height="42" fill="var(--_mb)" stroke="var(--_nb)" stroke-width="var(--_sw)"/><text x="0" y="5" text-anchor="middle">Critique</text></g><g class="node default" data-id="C" data-ast="n:C" transform="translate(92,189)"><rect x="-84" y="-21" width="168" height="42" fill="var(--_mb)" stroke="var(--_nb)" stroke-width="var(--_sw)"/><text x="0" y="5" text-anchor="middle">Revise</text></g><g class="node default" data-id="D" data-ast="n:D" transform="translate(173.09,269)"><rect x="-84" y="-21" width="168" height="42" fill="var(--_mb)" stroke="var(--_nb)" stroke-width="var(--_sw)"/><text x="0" y="5" text-anchor="middle">Validate</text></g><g class="node default" data-id="E" data-ast="n:E" transform="translate(173.09,375)"><rect x="-84" y="-21" width="168" height="42" fill="var(--_mb)" stroke="var(--_nb)" stroke-width="var(--_sw)"/><text x="0" y="5" text-anchor="middle">Final</text></g></g></svg></div><figcaption><b>Figure 16.5</b> Iterative refinement: the validator decides when the draft is good enough, and a pass limit, not shown, ends a loop that never gets there.</figcaption><details class="alt"><summary>Description</summary><p>Top-to-bottom loop: a draft is critiqued, revised and validated. If it needs work, control returns to the critique step; if it passes, the result is final.</p></details></figure>
 <p>
-Example:</p>
+A typical sequence is:</p>
 <ol>
 <li>
 Generate a first draft.</li>
@@ -355,15 +345,13 @@ code explanations</li>
 customer communications</li>
 </ul>
 <p>
-The key is to prevent infinite polish loops. Set a maximum iteration count and clear stopping criteria.</p>
+Set a maximum number of iterations and clear stopping criteria, because a loop of this kind can otherwise go on polishing without end.</p>
 <h2 id="s16-8"><span class="num">16.8</span> Interfaces Between Stages<a class="anchor" href="#s16-8" aria-label="Link to this section">#</a></h2>
 <p>
-Stage boundaries are only useful if the interfaces are explicit.</p>
-<p>
-Bad interface:</p>
+A stage boundary is useful only if the interface is explicit. This one is not:</p>
 <div class="code" data-lang=""><pre tabindex="0"><code>Here is what the previous step said. Continue.</code></pre></div>
 <p>
-Better interface:</p>
+This one is:</p>
 <div class="code" data-lang="JSON"><pre tabindex="0"><code><span class="p">{</span>
 <span class="w">  </span><span class="nt">&quot;stage&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;evidence_extraction&quot;</span><span class="p">,</span>
 <span class="w">  </span><span class="nt">&quot;source_ids&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="s2">&quot;policy_2026_05&quot;</span><span class="p">,</span><span class="w"> </span><span class="s2">&quot;contract_8842&quot;</span><span class="p">],</span>
@@ -394,9 +382,7 @@ state must be logged</li>
 Treat the output of a stage like an internal API, because the next stage depends on its format.</p>
 <h2 id="s16-9"><span class="num">16.9</span> Stage Ownership and Contracts<a class="anchor" href="#s16-9" aria-label="Link to this section">#</a></h2>
 <p>
-Every stage should have an owner and a contract.</p>
-<p>
-Example:</p>
+Every stage should have an owner and a contract:</p>
 <div class="code" data-lang="YAML"><pre tabindex="0"><code><span class="nt">stage_contract</span><span class="p">:</span>
 <span class="w">  </span><span class="nt">stage_id</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">policy_evidence_extraction</span>
 <span class="w">  </span><span class="nt">owner</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">knowledge_platform</span>
@@ -413,9 +399,9 @@ Example:</p>
 <span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">policy_decision_stage</span>
 <span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">citation_verifier</span></code></pre></div>
 <p>
-This may feel bureaucratic for a prototype. It becomes essential when a pipeline has five stages owned by three teams.</p>
+This may feel bureaucratic for a prototype, but it becomes essential when a pipeline has five stages owned by three teams.</p>
 <p>
-Stage ownership answers:</p>
+Ownership answers questions such as:</p>
 <ul>
 <li>
 who changes the prompt?</li>
@@ -431,12 +417,10 @@ who maintains eval cases?</li>
 who coordinates downstream breaking changes?</li>
 </ul>
 <p>
-Without ownership, pipeline failures bounce between teams: the extractor blames retrieval, the generator blames extraction, and the verifier blames the schema. Meanwhile the user sees a bad answer.</p>
+Without ownership, a failure bounces between teams, with the extractor blaming retrieval, the generator blaming extraction, and the verifier blaming the schema. Meanwhile the user sees a bad answer.</p>
 <h2 id="s16-10"><span class="num">16.10</span> Trace Design<a class="anchor" href="#s16-10" aria-label="Link to this section">#</a></h2>
 <p>
-Multi-stage systems need traces that connect the whole workflow.</p>
-<p>
-Trace record:</p>
+Multi-stage systems need traces that connect the whole workflow:</p>
 <div class="code" data-lang="JSON"><pre tabindex="0"><code><span class="p">{</span>
 <span class="w">  </span><span class="nt">&quot;workflow_id&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;support_CASE-1931&quot;</span><span class="p">,</span>
 <span class="w">  </span><span class="nt">&quot;prompt_contract&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;support_resolution.v4&quot;</span><span class="p">,</span>
@@ -458,7 +442,7 @@ Trace record:</p>
 <span class="w">  </span><span class="p">]</span>
 <span class="p">}</span></code></pre></div>
 <p>
-Trace design should let an engineer answer:</p>
+From such a trace, an engineer should be able to answer:</p>
 <ul>
 <li>
 which stage first failed?</li>
@@ -474,12 +458,10 @@ did the workflow continue after a warning?</li>
 how much cost and latency came from each stage?</li>
 </ul>
 <p>
-A pipeline without stage traces is a monolith wearing a workflow costume.</p>
+Without stage traces, a pipeline is as hard to debug as the single prompt it replaced.</p>
 <h2 id="s16-11"><span class="num">16.11</span> State Transfer<a class="anchor" href="#s16-11" aria-label="Link to this section">#</a></h2>
 <p>
-Multi-stage systems must decide what state moves forward. Do not blindly pass everything.</p>
-<p>
-Pass:</p>
+Multi-stage systems must decide what state moves forward, because passing on everything repeats the problem of the overloaded prompt. Pass on:</p>
 <ul>
 <li>
 decisions</li>
@@ -497,7 +479,7 @@ validation results</li>
 tool results</li>
 </ul>
 <p>
-Avoid passing:</p>
+Leave out:</p>
 <ul>
 <li>
 irrelevant chain chatter</li>
@@ -511,9 +493,7 @@ raw retrieved chunks when summaries suffice</li>
 intermediate guesses as confirmed facts</li>
 </ul>
 <p>
-State transfer is where many prompt pipelines quietly go wrong. If Stage 1 guesses and Stage 2 receives that guess as fact, the pipeline becomes confidently wrong.</p>
-<p>
-Use fields like:</p>
+Many prompt pipelines go wrong at this point without anybody noticing. If Stage 1 guesses and Stage 2 receives that guess as fact, the pipeline becomes confidently wrong. Separate fields prevent this:</p>
 <div class="code" data-lang="JSON"><pre tabindex="0"><code><span class="p">{</span>
 <span class="w">  </span><span class="nt">&quot;confirmed&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[],</span>
 <span class="w">  </span><span class="nt">&quot;inferred&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[],</span>
@@ -521,12 +501,10 @@ Use fields like:</p>
 <span class="w">  </span><span class="nt">&quot;requires_review&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[]</span>
 <span class="p">}</span></code></pre></div>
 <p>
-This keeps uncertainty alive through the workflow.</p>
+With them, the uncertainty is still visible at the end of the workflow.</p>
 <h2 id="s16-12"><span class="num">16.12</span> Error Handling Between Stages<a class="anchor" href="#s16-12" aria-label="Link to this section">#</a></h2>
 <p>
-A pipeline needs failure behaviour.</p>
-<p>
-What happens if:</p>
+A pipeline needs a defined behaviour for its failures. Decide in advance what should happen in these cases. What if:</p>
 <ul>
 <li>
 classification confidence is low?</li>
@@ -542,18 +520,16 @@ a tool call fails?</li>
 the verifier rejects the draft?</li>
 </ul>
 <p>
-Weak pipeline:</p>
+A weak pipeline ignores the failure:</p>
 <div class="code" data-lang=""><pre tabindex="0"><code>Stage fails -&gt; continue anyway</code></pre></div>
 <p>
-Production pipeline:</p>
+A production pipeline handles it:</p>
 <figure id="fig-16-6"><div class="diagram" role="img" aria-label="Top-to-bottom branch. A stage output is validated. Passing goes to the next stage; a repairable result goes to repair; missing evidence triggers further retrieval; anything unsafe or unclear goes to human review."><svg data-turned="" xmlns="http://www.w3.org/2000/svg" id="d46c5fb444f38" class="mermaid mermaid-flowchart" viewBox="0 0 790 297" width="100%" aria-hidden="true" data-mermaid-version="13.0.0" style="min-width:592px;max-width:790px;--_ff:var(--mermaid-fontFamily,Arial, 'Liberation Sans', Helvetica, sans-serif);--_fs:var(--mermaid-fontSize,15px);--_mb:var(--mermaid-mainBkg,var(--d-node));--_nb:var(--mermaid-nodeBorder,var(--d-edge));--_nt:var(--mermaid-nodeTextColor,var(--d-text));--_sw:var(--mermaid-strokeWidth,1px);--_l:var(--mermaid-lineColor,var(--d-line));--_ah:var(--mermaid-arrowheadColor,var(--d-line));--_feb:var(--mermaid-flowchartEdgeLabelBackground,var(--_el));--_el:var(--mermaid-edgeLabelBackground,var(--d-page));--_fel:var(--mermaid-flowchartEdgeLabelColor,color(from color(from var(--_feb) srgb-linear clamp(0,((0.2126*r + 0.7152*g + 0.0722*b) - 0.175)*1e9,1) clamp(0,((0.2126*r + 0.7152*g + 0.0722*b) - 0.24067)*1e9,1) 0 / 1) srgb calc(1 + -1*r + 0.090196*g) calc(1 + -1*r + 0.129412*g) calc(1 + -1*r + 0.176471*g)))" font-family="var(--_ff)" font-size="var(--_fs)"><g class="edgePaths" fill="none" stroke="var(--_l)" stroke-width="var(--_sw)" stroke-linecap="round"><g class="edge flowchart-link edge-thickness-normal edge-pattern-solid" data-id="L_A_B_0" data-ast="e:A&gt;B"><path d="M395,50L395,81" fill="none"/><path class="marker" d="M395,88L391,80L399,80Z" fill="var(--_ah)" stroke="none"/></g><g class="edge flowchart-link edge-thickness-normal edge-pattern-solid" data-id="L_B_C_0" data-ast="e:B&gt;C"><path d="M355,130C355,147.36 305.03,158 223.5,158C141.97,158 92,173.2 92,198L92,239.5" fill="none"/><path class="marker" d="M92,246.5L88,238.5L96,238.5Z" fill="var(--_ah)" stroke="none"/></g><g class="edge flowchart-link edge-thickness-normal edge-pattern-solid" data-id="L_B_D_0" data-ast="e:B&gt;D"><path d="M371,130C371,154.8 356.37,170 332.5,170C308.63,170 294,180.64 294,198L294,239.5" fill="none"/><path class="marker" d="M294,246.5L290,238.5L298,238.5Z" fill="var(--_ah)" stroke="none"/></g><g class="edge flowchart-link edge-thickness-normal edge-pattern-solid" data-id="L_B_E_0" data-ast="e:B&gt;E"><path d="M419,130C419,154.8 433.63,170 457.5,170C481.37,170 496,180.64 496,198L496,239.5" fill="none"/><path class="marker" d="M496,246.5L492,238.5L500,238.5Z" fill="var(--_ah)" stroke="none"/></g><g class="edge flowchart-link edge-thickness-normal edge-pattern-solid" data-id="L_B_F_0" data-ast="e:B&gt;F"><path d="M435,130C435,147.36 484.97,158 566.5,158C648.03,158 698,173.2 698,198L698,239.5" fill="none"/><path class="marker" d="M698,246.5L694,238.5L702,238.5Z" fill="var(--_ah)" stroke="none"/></g></g><g class="edgeLabels"><g class="edgeLabel" data-id="L_B_C_0"><rect x="66.83" y="198" width="50.34" height="26" rx="6" fill="var(--_feb)" stroke="var(--_l)" stroke-width="1"/><text fill="var(--_fel)" x="92" y="216" text-anchor="middle">pass</text></g><g class="edgeLabel" data-id="L_B_D_0"><rect x="247.89" y="198" width="92.22" height="26" rx="6" fill="var(--_feb)" stroke="var(--_l)" stroke-width="1"/><text fill="var(--_fel)" x="294" y="216" text-anchor="middle">repairable</text></g><g class="edgeLabel" data-id="L_B_E_0"><rect x="422.81" y="198" width="146.38" height="26" rx="6" fill="var(--_feb)" stroke="var(--_l)" stroke-width="1"/><text fill="var(--_fel)" x="496" y="216" text-anchor="middle">missing evidence</text></g><g class="edgeLabel" data-id="L_B_F_0"><rect x="624.29" y="198" width="147.43" height="26" rx="6" fill="var(--_feb)" stroke="var(--_l)" stroke-width="1"/><text fill="var(--_fel)" x="698" y="216" text-anchor="middle">unsafe or unclear</text></g></g><g class="nodes" fill="var(--_nt)"><g class="node default" data-id="A" data-ast="n:A" transform="translate(395,29)"><rect x="-84" y="-21" width="168" height="42" fill="var(--_mb)" stroke="var(--_nb)" stroke-width="var(--_sw)"/><text x="0" y="5" text-anchor="middle">Stage Output</text></g><g class="node default" data-id="B" data-ast="n:B" transform="translate(395,109)"><rect x="-84" y="-21" width="168" height="42" fill="var(--_mb)" stroke="var(--_nb)" stroke-width="var(--_sw)"/><text x="0" y="5" text-anchor="middle">Validate</text></g><g class="node default" data-id="C" data-ast="n:C" transform="translate(92,267.5)"><rect x="-84" y="-21" width="168" height="42" fill="var(--_mb)" stroke="var(--_nb)" stroke-width="var(--_sw)"/><text x="0" y="5" text-anchor="middle">Next Stage</text></g><g class="node default" data-id="D" data-ast="n:D" transform="translate(294,267.5)"><rect x="-84" y="-21" width="168" height="42" fill="var(--_mb)" stroke="var(--_nb)" stroke-width="var(--_sw)"/><text x="0" y="5" text-anchor="middle">Repair</text></g><g class="node default" data-id="E" data-ast="n:E" transform="translate(496,267.5)"><rect x="-84" y="-21" width="168" height="42" fill="var(--_mb)" stroke="var(--_nb)" stroke-width="var(--_sw)"/><text x="0" y="5" text-anchor="middle">Retrieve More</text></g><g class="node default" data-id="F" data-ast="n:F" transform="translate(698,267.5)"><rect x="-84" y="-21" width="168" height="42" fill="var(--_mb)" stroke="var(--_nb)" stroke-width="var(--_sw)"/><text x="0" y="5" text-anchor="middle">Human Review</text></g></g></svg></div><figcaption><b>Figure 16.6</b> Four distinct outcomes at a stage boundary, only one of which is "continue".</figcaption><details class="alt"><summary>Description</summary><p>Top-to-bottom branch. A stage output is validated. Passing goes to the next stage; a repairable result goes to repair; missing evidence triggers further retrieval; anything unsafe or unclear goes to human review.</p></details></figure>
 <p>
-Error handling should be designed before deployment, not improvised by the model.</p>
+Design this before deployment, so that the model does not have to improvise.</p>
 <h2 id="s16-13"><span class="num">16.13</span> When Not to Decompose<a class="anchor" href="#s16-13" aria-label="Link to this section">#</a></h2>
 <p>
-Decomposition is not free.</p>
-<p>
-It can increase:</p>
+Decomposition can increase:</p>
 <ul>
 <li>
 latency</li>
@@ -583,15 +559,13 @@ intermediate state adds no value</li>
 the pipeline would be harder to evaluate than the original task</li>
 </ul>
 <p>
-Architectural restraint is a professional skill. Do not build a multi-stage cathedral for a two-sentence classification task.</p>
+It is a professional skill to leave a simple task simple. A two-sentence classification does not need a multi-stage pipeline.</p>
 <h2 id="s16-14"><span class="num">16.14</span> Vendor Considerations<a class="anchor" href="#s16-14" aria-label="Link to this section">#</a></h2>
 <p>
 In a staged workflow, benchmark per stage rather than per product. One model family may plan well and extract poorly; the reverse is also common. Score planning quality and schema compliance separately in the matrix (<a class="ref" href="chapter-21.html#s21-7">Section 21.7</a>) before assuming one model should run every stage.</p>
 <h2 id="s16-15"><span class="num">16.15</span> Evaluation for Multi-Stage Systems<a class="anchor" href="#s16-15" aria-label="Link to this section">#</a></h2>
 <p>
-Evaluate both stages and whole workflows.</p>
-<p>
-Stage metrics:</p>
+Evaluate both the stages and the whole workflow. For the stages, measure:</p>
 <ul>
 <li>
 classification accuracy</li>
@@ -607,7 +581,7 @@ answerability detection</li>
 verifier precision</li>
 </ul>
 <p>
-Workflow metrics:</p>
+For the workflow, measure:</p>
 <ul>
 <li>
 final answer correctness</li>
@@ -625,9 +599,7 @@ human escalation rate</li>
 failure localisation quality</li>
 </ul>
 <p>
-Important principle:</p>
-<p>
-A correct final answer with broken intermediate state is a warning sign. The system may have succeeded by accident.</p>
+Treat a correct final answer with broken intermediate state as a warning sign, because the system may have succeeded by accident.</p>
 <h2 id="s16-16"><span class="num">16.16</span> Chapter Checklist<a class="anchor" href="#s16-16" aria-label="Link to this section">#</a></h2>
 <p>
 Before decomposing a prompt into stages, ask:</p>
@@ -658,7 +630,7 @@ Are stage outputs logged for debugging?</li>
 Could a simpler direct prompt pass the same evals?</li>
 </ul>
 <p>
-Prompt architecture is workflow architecture. In production, measure the reliability of the whole chain, since a good prompt cannot make up for a weak stage before it.</p>
+In production, measure the reliability of the whole chain, since a good prompt cannot make up for a weak stage before it.</p>
 </article>
 <nav class="turn" aria-label="Previous and next"><a rel="prev" href="part-4.html"><span>Previous</span>Part IV: Advanced Prompt Architectures</a><a rel="next" href="chapter-17.html"><span>Next</span>Reasoning Prompting and Structured Deliberation</a></nav>
 

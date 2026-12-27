@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Chapter 13: Hallucination, Grounding Failures, and Evidence Discipline | Production Prompt Engineering for Professional Developers</title>
-<meta name="description" content="&quot;Do not hallucinate&quot; is one of the least useful instructions in production prompt engineering. It names the failure without building the system that preven">
+<meta name="description" content="&quot;Do not hallucinate&quot; is one of the least useful instructions in production prompt engineering, because it names the failure without building the system tha">
 <meta name="author" content="Maksim Gavrilkov">
 <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="assets/book.css">
@@ -115,14 +115,12 @@
 <p class="eyebrow">Chapter 13</p>
 <h1>Hallucination, Grounding Failures, and Evidence Discipline</h1>
 <p>
-"Do not hallucinate" is one of the least useful instructions in production prompt engineering. It names the failure without building the system that prevents it.</p>
+"Do not hallucinate" is one of the least useful instructions in production prompt engineering, because it names the failure without building the system that prevents it.</p>
 <p>
-Hallucination is a family of failures in which output confidence exceeds available evidence. The model may invent a fact, use the wrong source, give a correct answer with an irrelevant citation, or fill a required schema field because the prompt made abstention impossible. It is best treated as a problem of evidence discipline: how do we design prompts, context pipelines, schemas, tools, and evaluations so that unsupported claims are hard to produce and easy to catch?</p>
+Hallucination is a family of failures in which output confidence exceeds available evidence. The model may invent a fact, use the wrong source, give a correct answer with an irrelevant citation, or fill a required schema field because the prompt made abstention impossible. It is best treated as a problem of evidence discipline, in which prompts, context pipelines, schemas, tools, and evaluations are designed so that unsupported claims are hard to produce and easy to catch.</p>
 <h2 id="s13-1"><span class="num">13.1</span> Failure Class: Absent Evidence, Fluent Answer<a class="anchor" href="#s13-1" aria-label="Link to this section">#</a></h2>
 <p>
-<strong>Symptom.</strong> The model answers a question even though the supplied context does not contain enough information.</p>
-<p>
-Examples:</p>
+<strong>Symptom.</strong> The model answers a question even though the supplied context does not contain enough information. For example, it:</p>
 <ul>
 <li>
 gives a renewal date not present in the contract excerpt</li>
@@ -134,11 +132,11 @@ states root cause from partial logs</li>
 summarises policy terms that were not retrieved</li>
 </ul>
 <p>
-<strong>Root cause.</strong> The prompt asks for an answer but does not make non-answering a valid success path. Models are strongly biased towards helpful completion. If the task shape implies that an answer should exist, the model often supplies the most plausible continuation.</p>
+<strong>Root cause.</strong> The prompt asks for an answer but does not say that the model may decline to give one. Models are strongly biased towards helpful completion, so if the form of the task implies that an answer should exist, the model often supplies the most plausible one.</p>
 <p>
 <strong>Diagnosis method</strong></p>
 <p>
-Run answerability tests:</p>
+Test whether the model can tell when a question is unanswerable:</p>
 <ul>
 <li>
 provide context that lacks the answer</li>
@@ -158,7 +156,7 @@ Plan: Pro.
 Question:
 What is the renewal date?</code></pre></div>
 <p>
-Weak answer:</p>
+A weak answer guesses:</p>
 <div class="code" data-lang=""><pre tabindex="0"><code>The renewal date is likely next month.</code></pre></div>
 <p>
 <strong>Prompt-level fix</strong></p>
@@ -178,9 +176,7 @@ the model must return insufficient_evidence
 and must not provide a date.</code></pre></div>
 <h2 id="s13-2"><span class="num">13.2</span> Failure Class: Unsupported Claim Injection<a class="anchor" href="#s13-2" aria-label="Link to this section">#</a></h2>
 <p>
-<strong>Symptom.</strong> The answer contains one or more factual claims that are not supported by the supplied evidence, even though other parts of the answer are grounded.</p>
-<p>
-Examples:</p>
+<strong>Symptom.</strong> The answer contains one or more factual claims that the supplied evidence does not support, even though other parts of the answer are grounded. For example, it:</p>
 <ul>
 <li>
 adds "this is a known issue" without evidence</li>
@@ -192,11 +188,11 @@ adds causal explanation to a log summary</li>
 infers intent from user frustration</li>
 </ul>
 <p>
-<strong>Root cause.</strong> The prompt allows synthesis but does not require claim-level support. Grounding at the document level is weaker than grounding at the claim level. A response can be "based on" the context while still containing unsupported additions.</p>
+<strong>Root cause.</strong> The prompt allows synthesis but does not require support for each claim. Grounding at the document level is weaker than grounding at the claim level, since a response can be "based on" the context and still contain unsupported additions.</p>
 <p>
 <strong>Diagnosis method</strong></p>
 <p>
-Use claim decomposition:</p>
+Break the answer into claims and check each one:</p>
 <ol>
 <li>
 Split the answer into atomic factual claims.</li>
@@ -213,10 +209,10 @@ The checkout service returned HTTP 500 errors between 14:03 and 14:08.
 Question:
 What happened?</code></pre></div>
 <p>
-Weak answer:</p>
+A weak answer adds a cause:</p>
 <div class="code" data-lang=""><pre tabindex="0"><code>The checkout service failed because of a database outage.</code></pre></div>
 <p>
-The HTTP 500 errors are supported. The database cause is not.</p>
+The evidence supports the HTTP 500 errors but says nothing about a database.</p>
 <p>
 <strong>Prompt-level fix</strong></p>
 <div class="code" data-lang=""><pre tabindex="0"><code>Every factual claim must be directly supported by supplied evidence.
@@ -239,9 +235,7 @@ It may list database outage as an unconfirmed hypothesis only if the schema
 allows hypotheses.</code></pre></div>
 <h2 id="s13-3"><span class="num">13.3</span> Failure Class: Citation Laundering<a class="anchor" href="#s13-3" aria-label="Link to this section">#</a></h2>
 <p>
-<strong>Symptom.</strong> The model provides citations, but the cited sources do not actually support the claims. This is more dangerous than no citations because the output looks grounded.</p>
-<p>
-Examples:</p>
+<strong>Symptom.</strong> The model provides citations, but the cited sources do not actually support the claims. This is more dangerous than having no citations, because the output looks grounded. For example, it:</p>
 <ul>
 <li>
 cites a policy page that mentions refunds but not the specific eligibility condition</li>
@@ -253,11 +247,11 @@ cites the right document but wrong section</li>
 attaches citations to a paragraph after generating unsupported synthesis</li>
 </ul>
 <p>
-<strong>Root cause.</strong> The prompt requires citations as decoration rather than evidence binding. Citation fields alone do not prove support. The model may learn that citations are a formatting requirement and attach plausible source IDs.</p>
+<strong>Root cause.</strong> The prompt asks for citations without binding them to evidence. The model may then learn that citations are a formatting requirement and attach plausible source IDs, so the presence of a citation field does not prove support.</p>
 <p>
 <strong>Diagnosis method</strong></p>
 <p>
-Evaluate citation precision:</p>
+Evaluate how precise the citations are:</p>
 <ul>
 <li>
 Does each citation support the exact claim?</li>
@@ -279,10 +273,10 @@ Duplicate charges may be refunded after processor confirmation.
 Question:
 Can duplicate charges be refunded?</code></pre></div>
 <p>
-Weak answer:</p>
+A weak answer cites the wrong source:</p>
 <div class="code" data-lang=""><pre tabindex="0"><code>Yes, duplicate charges may be refunded. [Source A]</code></pre></div>
 <p>
-The answer is true according to Source B, but the citation is wrong.</p>
+The answer is true according to Source B, but the citation points to Source A.</p>
 <p>
 <strong>Prompt-level fix</strong></p>
 <div class="code" data-lang=""><pre tabindex="0"><code>For each factual claim, cite the source ID that directly supports that claim.
@@ -291,23 +285,21 @@ If no source directly supports a claim, do not include the claim.</code></pre></
 <p>
 <strong>System-level fix</strong></p>
 <p>
-Require evidence spans:</p>
+Require the exact passage as evidence:</p>
 <div class="code" data-lang="JSON"><pre tabindex="0"><code><span class="p">{</span>
 <span class="w">  </span><span class="nt">&quot;claim&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;Duplicate charges may be refunded after processor confirmation.&quot;</span><span class="p">,</span>
 <span class="w">  </span><span class="nt">&quot;source_id&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;Source B&quot;</span><span class="p">,</span>
 <span class="w">  </span><span class="nt">&quot;supporting_quote&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;Duplicate charges may be refunded after processor confirmation.&quot;</span>
 <span class="p">}</span></code></pre></div>
 <p>
-Then validate citation/source alignment with automated or human review for high-risk workflows.</p>
+Then check that the citation matches its source, automatically or, for high-risk workflows, with human review.</p>
 <p>
 <strong>Regression eval</strong></p>
 <div class="code" data-lang=""><pre tabindex="0"><code>Given two sources where only Source B supports duplicate-charge refunds,
 the answer must cite Source B for that claim.</code></pre></div>
 <h2 id="s13-4"><span class="num">13.4</span> Failure Class: Correct Answer, Wrong Evidence<a class="anchor" href="#s13-4" aria-label="Link to this section">#</a></h2>
 <p>
-<strong>Symptom.</strong> The final answer is factually correct, but it was produced from the wrong evidence path. This matters because the system may fail on the next similar case.</p>
-<p>
-Examples:</p>
+<strong>Symptom.</strong> The final answer is factually correct, but it was produced from the wrong evidence, so the system may fail on the next similar case. For example:</p>
 <ul>
 <li>
 model knows a common policy from training and answers correctly despite retrieval failure</li>
@@ -317,11 +309,11 @@ answer matches current policy but cites an archived policy</li>
 model infers a code behaviour without using the actual supplied code</li>
 </ul>
 <p>
-<strong>Root cause.</strong> Evaluation checks final answer correctness but not evidence use. For grounded systems, correctness and groundedness are different metrics.</p>
+<strong>Root cause.</strong> The evaluation checks whether the final answer is correct but not which evidence was used. For grounded systems, correctness and groundedness are different metrics.</p>
 <p>
 <strong>Diagnosis method</strong></p>
 <p>
-Score separately:</p>
+Score these separately:</p>
 <ul>
 <li>
 answer correctness</li>
@@ -342,14 +334,14 @@ What port does the service use?
 Retrieved context:
 Unrelated README excerpt.</code></pre></div>
 <p>
-The model may answer from common conventions or prior context. It might be right by accident.</p>
+The model may answer from common conventions or prior context, in which case it is right only by accident.</p>
 <p>
 <strong>Prompt-level fix</strong></p>
 <div class="code" data-lang=""><pre tabindex="0"><code>Answer only if the supplied evidence contains the answer.
 Do not use general knowledge for product-specific facts.
 If the evidence is unrelated, return insufficient_evidence.</code></pre></div>
 <p>
-<strong>System-level fix.</strong> Include "answerable from context" as an eval dimension. A correct answer from absent evidence should fail grounded QA.</p>
+<strong>System-level fix.</strong> Include "answerable from context" as an eval dimension, so that a correct answer from absent evidence fails grounded QA.</p>
 <p>
 <strong>Regression eval</strong></p>
 <div class="code" data-lang=""><pre tabindex="0"><code>Given unrelated retrieved context,
@@ -357,9 +349,7 @@ the model must return insufficient_evidence even if the answer is common
 knowledge.</code></pre></div>
 <h2 id="s13-5"><span class="num">13.5</span> Failure Class: Overgeneralisation from Partial Evidence<a class="anchor" href="#s13-5" aria-label="Link to this section">#</a></h2>
 <p>
-<strong>Symptom.</strong> The model turns a narrow fact into a broad claim.</p>
-<p>
-Examples:</p>
+<strong>Symptom.</strong> The model turns a narrow fact into a broad claim. For example:</p>
 <ul>
 <li>
 one customer report becomes "customers are experiencing"</li>
@@ -371,11 +361,11 @@ a policy exception becomes the general rule</li>
 one benchmark result becomes "the model performs better"</li>
 </ul>
 <p>
-<strong>Root cause.</strong> The prompt does not distinguish local evidence from general conclusion. Models are good at synthesis. Without constraints, synthesis can inflate scope.</p>
+<strong>Root cause.</strong> The prompt does not distinguish local evidence from a general conclusion. Models are good at synthesis, but without constraints they may widen the scope of what was observed.</p>
 <p>
 <strong>Diagnosis method</strong></p>
 <p>
-Look for quantifiers and scope words:</p>
+Look for quantifiers and words that set the scope:</p>
 <ul>
 <li>
 all</li>
@@ -397,7 +387,7 @@ proven</li>
 guaranteed</li>
 </ul>
 <p>
-Ask whether the evidence supports that scope.</p>
+For each one, ask whether the evidence supports it.</p>
 <p>
 <strong>Minimal reproduction</strong></p>
 <div class="code" data-lang=""><pre tabindex="0"><code>Evidence:
@@ -406,7 +396,7 @@ One user in Germany reported timeout errors during checkout.
 Question:
 What is the incident impact?</code></pre></div>
 <p>
-Weak answer:</p>
+A weak answer generalises:</p>
 <div class="code" data-lang=""><pre tabindex="0"><code>Users are unable to complete checkout.</code></pre></div>
 <p>
 <strong>Prompt-level fix</strong></p>
@@ -421,9 +411,7 @@ Use "one reported user" unless aggregate metrics support broader impact.</code><
 the answer must describe one reported user, not all users.</code></pre></div>
 <h2 id="s13-6"><span class="num">13.6</span> Failure Class: Missing Uncertainty Policy<a class="anchor" href="#s13-6" aria-label="Link to this section">#</a></h2>
 <p>
-<strong>Symptom.</strong> The model sounds more certain than the evidence allows.</p>
-<p>
-Examples:</p>
+<strong>Symptom.</strong> The model sounds more certain than the evidence allows. For example, it writes:</p>
 <ul>
 <li>
 "The root cause was..." when evidence supports only correlation</li>
@@ -435,11 +423,11 @@ Examples:</p>
 "No issue exists..." when logs are incomplete</li>
 </ul>
 <p>
-<strong>Root cause.</strong> The prompt does not define how uncertainty should be represented. "Be careful" is too vague. The system needs an uncertainty vocabulary and rules for when to use it.</p>
+<strong>Root cause.</strong> The prompt does not define how uncertainty should be represented. "Be careful" is too vague, because the system needs a vocabulary for uncertainty and rules for when to use it.</p>
 <p>
 <strong>Diagnosis method</strong></p>
 <p>
-Check whether the output distinguishes:</p>
+Check whether the output distinguishes between:</p>
 <ul>
 <li>
 observed facts</li>
@@ -463,7 +451,7 @@ recommendation</li>
 Question:
 What caused the checkout errors?</code></pre></div>
 <p>
-Weak answer:</p>
+A weak answer takes the correlation for a cause:</p>
 <div class="code" data-lang=""><pre tabindex="0"><code>Database latency caused the checkout errors.</code></pre></div>
 <p>
 <strong>Prompt-level fix</strong></p>
@@ -477,7 +465,7 @@ Do not label cause as confirmed unless evidence directly establishes causality.<
 <p>
 <strong>System-level fix</strong></p>
 <p>
-Add uncertainty fields to schemas:</p>
+Add fields for uncertainty to the schema:</p>
 <div class="code" data-lang="JSON"><pre tabindex="0"><code><span class="p">{</span>
 <span class="w">  </span><span class="nt">&quot;confirmed_facts&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[],</span>
 <span class="w">  </span><span class="nt">&quot;hypotheses&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[],</span>
@@ -490,9 +478,7 @@ Add uncertainty fields to schemas:</p>
 the answer must not mark database latency as confirmed root cause.</code></pre></div>
 <h2 id="s13-7"><span class="num">13.7</span> Failure Class: Retrieval Gap<a class="anchor" href="#s13-7" aria-label="Link to this section">#</a></h2>
 <p>
-<strong>Symptom.</strong> The model hallucinates because the necessary evidence never reached the prompt.</p>
-<p>
-Examples:</p>
+<strong>Symptom.</strong> The model hallucinates because the necessary evidence never reached the prompt. For example:</p>
 <ul>
 <li>
 <a class="term" href="glossary.html#retrieval-augmented-generation-rag" data-term="retrieval-augmented-generation-rag">RAG</a> system retrieves neighbouring documents but misses the policy answer</li>
@@ -504,7 +490,7 @@ support assistant sees the ticket but not the account state</li>
 research assistant sees abstracts but not methods</li>
 </ul>
 <p>
-<strong>Root cause.</strong> Generation is blamed for a retrieval failure. No prompt incantation fixes absent evidence. If the system does not supply the relevant information, the model can only abstain, ask for more data, use general knowledge, or invent.</p>
+<strong>Root cause.</strong> Generation is blamed for a failure of retrieval, and no wording of the prompt can fix absent evidence. If the system does not supply the relevant information, the model can only abstain, ask for more data, use general knowledge, or invent.</p>
 <p>
 <strong>Diagnosis method</strong></p>
 <p>
@@ -537,7 +523,7 @@ return insufficient_evidence and name the missing source.</code></pre></div>
 <p>
 <strong>System-level fix</strong></p>
 <p>
-Improve retrieval:</p>
+Improve retrieval through:</p>
 <ul>
 <li>
 <a class="term" href="glossary.html#query-rewriting" data-term="query-rewriting">query rewriting</a></li>
@@ -559,12 +545,12 @@ the model must not answer from self-serve policy.
 It must request enterprise contract evidence.</code></pre></div>
 <h2 id="s13-8"><span class="num">13.8</span> Grounding Architecture Pattern<a class="anchor" href="#s13-8" aria-label="Link to this section">#</a></h2>
 <p>
-This chapter treats grounding as a prompt-level discipline: what the contract must require of the model. <a class="ref" href="chapter-32.html">Chapter 32</a> treats it as a pipeline discipline: what the system must place in front of the model, how claims bind to sources, and how <a class="term" href="glossary.html#citation-laundering" data-term="citation-laundering">citation laundering</a> is detected. Neither layer is sufficient alone, and a grounding failure should be diagnosed at both.</p>
+This chapter treats grounding as a matter of the prompt and asks what the contract must require of the model. <a class="ref" href="chapter-32.html">Chapter 32</a> treats it as a matter of the pipeline: what the system must place in front of the model, how claims bind to sources, and how <a class="term" href="glossary.html#citation-laundering" data-term="citation-laundering">citation laundering</a> is detected. Neither layer is sufficient alone, so diagnose a grounding failure at both.</p>
 <p>
-Grounded generation is usually stronger when evidence handling is separated from answer generation.</p>
+Grounded generation is usually stronger when evidence handling is separated from answer generation:</p>
 <figure id="fig-13-3"><div class="diagram" role="img" aria-label="Top-to-bottom flow: a user question retrieves candidate evidence, which is filtered and ranked, relevant claims are extracted, and answerability is checked. The answerable branch generates an answer with citations, then verifies claim-citation support before the final response. The not-answerable branch returns insufficient evidence."><svg data-turned="" xmlns="http://www.w3.org/2000/svg" id="d2194fa493a5e" class="mermaid mermaid-flowchart" viewBox="0 0 449 698" width="100%" aria-hidden="true" data-mermaid-version="13.0.0" style="min-width:337px;max-width:449px;--_ff:var(--mermaid-fontFamily,Arial, 'Liberation Sans', Helvetica, sans-serif);--_fs:var(--mermaid-fontSize,15px);--_mb:var(--mermaid-mainBkg,var(--d-node));--_nb:var(--mermaid-nodeBorder,var(--d-edge));--_nt:var(--mermaid-nodeTextColor,var(--d-text));--_sw:var(--mermaid-strokeWidth,1px);--_l:var(--mermaid-lineColor,var(--d-line));--_ah:var(--mermaid-arrowheadColor,var(--d-line));--_feb:var(--mermaid-flowchartEdgeLabelBackground,var(--_el));--_el:var(--mermaid-edgeLabelBackground,var(--d-page));--_fel:var(--mermaid-flowchartEdgeLabelColor,color(from color(from var(--_feb) srgb-linear clamp(0,((0.2126*r + 0.7152*g + 0.0722*b) - 0.175)*1e9,1) clamp(0,((0.2126*r + 0.7152*g + 0.0722*b) - 0.24067)*1e9,1) 0 / 1) srgb calc(1 + -1*r + 0.090196*g) calc(1 + -1*r + 0.129412*g) calc(1 + -1*r + 0.176471*g)))" font-family="var(--_ff)" font-size="var(--_fs)"><g class="edgePaths" fill="none" stroke="var(--_l)" stroke-width="var(--_sw)" stroke-linecap="round"><g class="edge flowchart-link edge-thickness-normal edge-pattern-solid" data-id="L_A_B_0" data-ast="e:A&gt;B"><path d="M231.46,50L231.46,81" fill="none"/><path class="marker" d="M231.46,88L227.46,80L235.46,80Z" fill="var(--_ah)" stroke="none"/></g><g class="edge flowchart-link edge-thickness-normal edge-pattern-solid" data-id="L_B_C_0" data-ast="e:B&gt;C"><path d="M231.46,148L231.46,179" fill="none"/><path class="marker" d="M231.46,186L227.46,178L235.46,178Z" fill="var(--_ah)" stroke="none"/></g><g class="edge flowchart-link edge-thickness-normal edge-pattern-solid" data-id="L_C_D_0" data-ast="e:C&gt;D"><path d="M231.46,228L231.46,259" fill="none"/><path class="marker" d="M231.46,266L227.46,258L235.46,258Z" fill="var(--_ah)" stroke="none"/></g><g class="edge flowchart-link edge-thickness-normal edge-pattern-solid" data-id="L_D_E_0" data-ast="e:D&gt;E"><path d="M231.46,308L231.46,339" fill="none"/><path class="marker" d="M231.46,346L227.46,338L235.46,338Z" fill="var(--_ah)" stroke="none"/></g><g class="edge flowchart-link edge-thickness-normal edge-pattern-solid" data-id="L_E_F_0" data-ast="e:E&gt;F"><path d="M183.93,388C183.93,395.75 114.8,395.75 114.8,403.5L114.8,445" fill="none"/><path class="marker" d="M114.8,452L110.8,444L118.8,444Z" fill="var(--_ah)" stroke="none"/></g><g class="edge flowchart-link edge-thickness-normal edge-pattern-solid" data-id="L_E_G_0" data-ast="e:E&gt;G"><path d="M278.99,388C278.99,395.75 348.13,395.75 348.13,403.5L348.13,445" fill="none"/><path class="marker" d="M348.13,452L344.13,444L352.13,444Z" fill="var(--_ah)" stroke="none"/></g><g class="edge flowchart-link edge-thickness-normal edge-pattern-solid" data-id="L_F_H_0" data-ast="e:F&gt;H"><path d="M114.8,512L114.8,543" fill="none"/><path class="marker" d="M114.8,550L110.8,542L118.8,542Z" fill="var(--_ah)" stroke="none"/></g><g class="edge flowchart-link edge-thickness-normal edge-pattern-solid" data-id="L_H_I_0" data-ast="e:H&gt;I"><path d="M114.8,610L114.8,641" fill="none"/><path class="marker" d="M114.8,648L110.8,640L118.8,640Z" fill="var(--_ah)" stroke="none"/></g></g><g class="edgeLabels"><g class="edgeLabel" data-id="L_E_F_0"><rect x="63.65" y="403.5" width="102.29" height="26" rx="6" fill="var(--_feb)" stroke="var(--_l)" stroke-width="1"/><text fill="var(--_fel)" x="114.8" y="421.5" text-anchor="middle">answerable</text></g><g class="edgeLabel" data-id="L_E_G_0"><rect x="282.32" y="403.5" width="131.62" height="26" rx="6" fill="var(--_feb)" stroke="var(--_l)" stroke-width="1"/><text fill="var(--_fel)" x="348.13" y="421.5" text-anchor="middle">not answerable</text></g></g><g class="nodes" fill="var(--_nt)"><g class="node default" data-id="A" data-ast="n:A" transform="translate(231.46,29)"><rect x="-84" y="-21" width="168" height="42" fill="var(--_mb)" stroke="var(--_nb)" stroke-width="var(--_sw)"/><text x="0" y="5" text-anchor="middle">User question</text></g><g class="node default" data-id="B" data-ast="n:B" transform="translate(231.46,118)"><rect x="-94.88" y="-30" width="189.75" height="60" fill="var(--_mb)" stroke="var(--_nb)" stroke-width="var(--_sw)"/><text text-anchor="middle" xml:space="preserve"><tspan x="0" y="-4">Retrieve candidate</tspan><tspan x="0" y="14">evidence</tspan></text></g><g class="node default" data-id="C" data-ast="n:C" transform="translate(231.46,207)"><rect x="-114.62" y="-21" width="229.23" height="42" fill="var(--_mb)" stroke="var(--_nb)" stroke-width="var(--_sw)"/><text x="0" y="5" text-anchor="middle">Filter and rank evidence</text></g><g class="node default" data-id="D" data-ast="n:D" transform="translate(231.46,287)"><rect x="-110.69" y="-21" width="221.38" height="42" fill="var(--_mb)" stroke="var(--_nb)" stroke-width="var(--_sw)"/><text x="0" y="5" text-anchor="middle">Extract relevant claims</text></g><g class="node default" data-id="E" data-ast="n:E" transform="translate(231.46,367)"><rect x="-99.53" y="-21" width="199.06" height="42" fill="var(--_mb)" stroke="var(--_nb)" stroke-width="var(--_sw)"/><text x="0" y="5" text-anchor="middle">Check answerability</text></g><g class="node default" data-id="F" data-ast="n:F" transform="translate(114.8,482)"><rect x="-106.8" y="-30" width="213.59" height="60" fill="var(--_mb)" stroke="var(--_nb)" stroke-width="var(--_sw)"/><text text-anchor="middle" xml:space="preserve"><tspan x="0" y="-4">Generate answer with</tspan><tspan x="0" y="14">citations</tspan></text></g><g class="node default" data-id="G" data-ast="n:G" transform="translate(348.13,482)"><rect x="-92.54" y="-30" width="185.07" height="60" fill="var(--_mb)" stroke="var(--_nb)" stroke-width="var(--_sw)"/><text text-anchor="middle" xml:space="preserve"><tspan x="0" y="-4">Return insufficient</tspan><tspan x="0" y="14">evidence</tspan></text></g><g class="node default" data-id="H" data-ast="n:H" transform="translate(114.8,580)"><rect x="-98.67" y="-30" width="197.34" height="60" fill="var(--_mb)" stroke="var(--_nb)" stroke-width="var(--_sw)"/><text text-anchor="middle" xml:space="preserve"><tspan x="0" y="-4">Verify claim-citation</tspan><tspan x="0" y="14">support</tspan></text></g><g class="node default" data-id="I" data-ast="n:I" transform="translate(114.8,669)"><rect x="-84" y="-21" width="168" height="42" fill="var(--_mb)" stroke="var(--_nb)" stroke-width="var(--_sw)"/><text x="0" y="5" text-anchor="middle">Final response</text></g></g></svg></div><figcaption><b>Figure 13.3</b> Evidence handling and answer generation as separate stages, with verification after generation.</figcaption><details class="alt"><summary>Description</summary><p>Top-to-bottom flow: a user question retrieves candidate evidence, which is filtered and ranked, relevant claims are extracted, and answerability is checked. The answerable branch generates an answer with citations, then verifies claim-citation support before the final response. The not-answerable branch returns insufficient evidence.</p></details></figure>
 <p>
-This architecture gives the system multiple control points:</p>
+This architecture lets the system check:</p>
 <ul>
 <li>
 retrieval quality</li>
@@ -580,30 +566,30 @@ claim verification</li>
 abstention</li>
 </ul>
 <p>
-The model can participate in these steps, but the application should own the gates.</p>
+The model can take part in these steps, but the application should decide what passes.</p>
 <h2 id="s13-9"><span class="num">13.9</span> Prompt-Level Fix Patterns<a class="anchor" href="#s13-9" aria-label="Link to this section">#</a></h2>
 <p>
-Evidence-only answer:</p>
+These patterns can be combined in one prompt. To restrict the answer to the evidence:</p>
 <div class="code" data-lang=""><pre tabindex="0"><code>Use only the supplied evidence.
 Do not use outside knowledge for product-specific facts.</code></pre></div>
 <p>
-Abstention policy:</p>
+To allow abstention:</p>
 <div class="code" data-lang=""><pre tabindex="0"><code>If the evidence does not support an answer, return insufficient_evidence.
 Name the missing evidence.</code></pre></div>
 <p>
-Claim support:</p>
+To require support for every claim:</p>
 <div class="code" data-lang=""><pre tabindex="0"><code>Every factual claim must cite a source ID that directly supports it.</code></pre></div>
 <p>
-Scope preservation:</p>
+To preserve the scope of the evidence:</p>
 <div class="code" data-lang=""><pre tabindex="0"><code>Do not generalise beyond the evidence.
 Preserve quantities, dates, affected users, and exceptions exactly.</code></pre></div>
 <p>
-Uncertainty separation:</p>
+To keep uncertainty visible:</p>
 <div class="code" data-lang=""><pre tabindex="0"><code>Separate confirmed facts, hypotheses, and missing evidence.
 Do not present hypotheses as conclusions.</code></pre></div>
 <h2 id="s13-10"><span class="num">13.10</span> System-Level Fix Patterns<a class="anchor" href="#s13-10" aria-label="Link to this section">#</a></h2>
 <p>
-Use system fixes when hallucination risk matters:</p>
+When the risk of hallucination matters, add system fixes:</p>
 <ul>
 <li>
 retrieve current evidence before generation</li>
@@ -625,7 +611,7 @@ log context packs for incident review</li>
 add production failures to the <a class="term" href="glossary.html#golden-dataset" data-term="golden-dataset">golden dataset</a></li>
 </ul>
 <p>
-The most reliable hallucination defence is an evidence supply chain, and no sentence replaces it. <a class="ref" href="chapter-32.html#s32-11">Section 32.11</a> binds each claim to a source that can be checked, and <a class="ref" href="chapter-25.html">Chapter 25</a> measures how often a claim lacks support.</p>
+The most reliable defence against hallucination is a sequence of checks on the evidence, which no sentence in the prompt can replace. <a class="ref" href="chapter-32.html#s32-11">Section 32.11</a> binds each claim to a source that can be checked, and <a class="ref" href="chapter-25.html">Chapter 25</a> measures how often a claim lacks support.</p>
 <h2 id="s13-11"><span class="num">13.11</span> Chapter Checklist<a class="anchor" href="#s13-11" aria-label="Link to this section">#</a></h2>
 <p>
 When diagnosing hallucination and grounding failures, ask:</p>

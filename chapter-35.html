@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Chapter 35: Agent Loops, Action Policies, State Machines, and Memory | Production Prompt Engineering for Professional Developers</title>
-<meta name="description" content="An agent is not a model with a longer prompt. In production engineering, an agent is a system that repeatedly chooses actions, observes results, updates st">
+<meta name="description" content="In production engineering, an agent is a system that repeatedly chooses actions, observes results, updates state, and decides whether to continue. The mode">
 <meta name="author" content="Maksim Gavrilkov">
 <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="assets/book.css">
@@ -115,13 +115,11 @@
 <p class="eyebrow">Chapter 35</p>
 <h1>Agent Loops, Action Policies, State Machines, and Memory</h1>
 <p>
-An agent is not a model with a longer prompt. In production engineering, an agent is a system that repeatedly chooses actions, observes results, updates state, and decides whether to continue. The model may be the reasoning core, but the agent is the loop around it: tools, memory, permissions, state transitions, budgets, <a class="term" href="glossary.html#stop-condition-stop-sequence" data-term="stop-condition-stop-sequence">stop conditions</a>, logs, and escalation paths.</p>
+In production engineering, an agent is a system that repeatedly chooses actions, observes results, updates state, and decides whether to continue. The model may be the reasoning core, but the agent is the loop around it: tools, memory, permissions, state transitions, budgets, <a class="term" href="glossary.html#stop-condition-stop-sequence" data-term="stop-condition-stop-sequence">stop conditions</a>, logs, and escalation paths.</p>
 <p>
-This distinction matters because most agent failures are caused by an underspecified loop rather than a bad sentence in the prompt. The model searches again because nothing says enough evidence has been collected. It calls a tool twice because previous actions were stored only in prose. It answers from stale memory because the runtime did not refresh state. It keeps decomposing a task because there is no maximum step budget. It performs a risky action because "help the user" was treated as stronger than the <a class="term" href="glossary.html#action-policy" data-term="action-policy">action policy</a>.</p>
+This distinction matters because most agent failures are caused by an underspecified loop rather than a bad sentence in the prompt. The model searches again because nothing says that enough evidence has been collected, or calls a tool twice because previous actions were stored only in prose. It answers from stale memory because the runtime did not refresh state. It keeps decomposing a task because there is no maximum step budget, and it performs a risky action because "help the user" was treated as stronger than the <a class="term" href="glossary.html#action-policy" data-term="action-policy">action policy</a>.</p>
 <p>
-Agent design is loop design.</p>
-<p>
-A loop changes what each pillar of the <a class="term" href="glossary.html#prompt-contract" data-term="prompt-contract">PROMPT-Contract</a> has to say:</p>
+Agent design is therefore loop design, and a loop changes what each pillar of the <a class="term" href="glossary.html#prompt-contract" data-term="prompt-contract">PROMPT-Contract</a> has to say:</p>
 <div class="table" tabindex="0"><table>
 <thead>
 <tr>
@@ -187,7 +185,7 @@ Stop on budget exhaustion, denied permission, uncertainty, or verifier failure.<
 A tool-enabled assistant may call one tool and answer. An agentic system can continue across multiple turns of internal work:</p>
 <figure id="fig-35-1"><div class="diagram" role="img" aria-label="Top-to-bottom loop. From a goal, observe the current state, choose the next action, and validate it against the action policy. Disallowed actions are repaired, asked about or escalated. Allowed actions execute, the observation is recorded, and working state is updated. If the stop condition is not met the loop returns to observing; if it is, the agent returns a result or a handoff packet."><svg xmlns="http://www.w3.org/2000/svg" id="d91e5f4b29375" class="mermaid mermaid-flowchart" viewBox="0 0 538 1119" width="100%" aria-hidden="true" data-mermaid-version="13.0.0" style="min-width:404px;max-width:538px;--_ff:var(--mermaid-fontFamily,Arial, 'Liberation Sans', Helvetica, sans-serif);--_fs:var(--mermaid-fontSize,15px);--_mb:var(--mermaid-mainBkg,var(--d-node));--_nb:var(--mermaid-nodeBorder,var(--d-edge));--_nt:var(--mermaid-nodeTextColor,var(--d-text));--_sw:var(--mermaid-strokeWidth,1px);--_l:var(--mermaid-lineColor,var(--d-line));--_ah:var(--mermaid-arrowheadColor,var(--d-line));--_feb:var(--mermaid-flowchartEdgeLabelBackground,var(--_el));--_el:var(--mermaid-edgeLabelBackground,var(--d-page));--_fel:var(--mermaid-flowchartEdgeLabelColor,color(from color(from var(--_feb) srgb-linear clamp(0,((0.2126*r + 0.7152*g + 0.0722*b) - 0.175)*1e9,1) clamp(0,((0.2126*r + 0.7152*g + 0.0722*b) - 0.24067)*1e9,1) 0 / 1) srgb calc(1 + -1*r + 0.090196*g) calc(1 + -1*r + 0.129412*g) calc(1 + -1*r + 0.176471*g)))" font-family="var(--_ff)" font-size="var(--_fs)"><g class="edgePaths" fill="none" stroke="var(--_l)" stroke-width="var(--_sw)" stroke-linecap="round"><g class="edge flowchart-link edge-thickness-normal edge-pattern-solid" data-id="L_A_B_0" data-ast="e:A&gt;B"><path d="M304.73,50L304.73,81" fill="none"/><path class="marker" d="M304.73,88L300.73,80L308.73,80Z" fill="var(--_ah)" stroke="none"/></g><g class="edge flowchart-link edge-thickness-normal edge-pattern-solid" data-id="L_B_C_0" data-ast="e:B&gt;C"><path d="M234.89,130L234.89,161" fill="none"/><path class="marker" d="M234.89,168L230.89,160L238.89,160Z" fill="var(--_ah)" stroke="none"/></g><g class="edge flowchart-link edge-thickness-normal edge-pattern-solid" data-id="L_C_D_0" data-ast="e:C&gt;D"><path d="M234.89,210L234.89,241" fill="none"/><path class="marker" d="M234.89,248L230.89,240L238.89,240Z" fill="var(--_ah)" stroke="none"/></g><g class="edge flowchart-link edge-thickness-normal edge-pattern-solid" data-id="L_D_E_0" data-ast="e:D&gt;E"><path d="M234.89,290L234.89,321" fill="none"/><path class="marker" d="M234.89,328L230.89,320L238.89,320Z" fill="var(--_ah)" stroke="none"/></g><g class="edge flowchart-link edge-thickness-normal edge-pattern-solid" data-id="L_E_F_0" data-ast="e:E&gt;F"><path d="M226.29,481.4C226.29,493.45 119.93,493.45 119.93,505.5L119.93,547" fill="none"/><path class="marker" d="M119.93,554L115.93,546L123.93,546Z" fill="var(--_ah)" stroke="none"/></g><g class="edge flowchart-link edge-thickness-normal edge-pattern-solid" data-id="L_E_G_0" data-ast="e:E&gt;G"><path d="M243.49,481.4C243.49,493.45 349.85,493.45 349.85,505.5L349.85,547" fill="none"/><path class="marker" d="M349.85,554L345.85,546L353.85,546Z" fill="var(--_ah)" stroke="none"/></g><g class="edge flowchart-link edge-thickness-normal edge-pattern-solid" data-id="L_G_H_0" data-ast="e:G&gt;H"><path d="M349.85,596L349.85,627" fill="none"/><path class="marker" d="M349.85,634L345.85,626L353.85,626Z" fill="var(--_ah)" stroke="none"/></g><g class="edge flowchart-link edge-thickness-normal edge-pattern-solid" data-id="L_H_I_0" data-ast="e:H&gt;I"><path d="M349.85,676L349.85,707" fill="none"/><path class="marker" d="M349.85,714L345.85,706L353.85,706Z" fill="var(--_ah)" stroke="none"/></g><g class="edge flowchart-link edge-thickness-normal edge-pattern-solid" data-id="L_I_J_0" data-ast="e:I&gt;J"><path d="M349.85,756C349.85,777.4 397.89,777.4 397.89,798.8L397.89,804.8" fill="none"/><path class="marker" d="M397.89,811.8L393.89,803.8L401.89,803.8Z" fill="var(--_ah)" stroke="none"/></g><g class="edge flowchart-link edge-thickness-normal edge-pattern-solid" data-id="L_J_B_0" data-ast="e:J&gt;B"><path d="M433.49,811.8C433.49,783.9 481.53,783.9 481.53,756L481.53,168C481.53,155.5 358.87,155.5 358.87,143L358.87,137" fill="none"/><path class="marker" d="M358.87,130L362.87,138L354.87,138Z" fill="var(--_ah)" stroke="none"/></g><g class="edge flowchart-link edge-thickness-normal edge-pattern-solid" data-id="L_J_K_0" data-ast="e:J&gt;K"><path d="M415.69,986.67L415.69,1043.67" fill="none"/><path class="marker" d="M415.69,1050.67L411.69,1042.67L419.69,1042.67Z" fill="var(--_ah)" stroke="none"/></g></g><g class="edgeLabels"><g class="edgeLabel" data-id="L_E_F_0"><rect x="102.59" y="505.5" width="34.68" height="26" rx="6" fill="var(--_feb)" stroke="var(--_l)" stroke-width="1"/><text fill="var(--_fel)" x="119.93" y="523.5" text-anchor="middle">no</text></g><g class="edgeLabel" data-id="L_E_G_0"><rect x="328.89" y="505.5" width="41.92" height="26" rx="6" fill="var(--_feb)" stroke="var(--_l)" stroke-width="1"/><text fill="var(--_fel)" x="349.85" y="523.5" text-anchor="middle">yes</text></g><g class="edgeLabel" data-id="L_J_B_0"><rect x="464.19" y="562" width="34.68" height="26" rx="6" fill="var(--_feb)" stroke="var(--_l)" stroke-width="1"/><text fill="var(--_fel)" x="481.53" y="580" text-anchor="middle">no</text></g><g class="edgeLabel" data-id="L_J_K_0"><rect x="394.73" y="1002.17" width="41.92" height="26" rx="6" fill="var(--_feb)" stroke="var(--_l)" stroke-width="1"/><text fill="var(--_fel)" x="415.69" y="1020.17" text-anchor="middle">yes</text></g></g><g class="nodes" fill="var(--_nt)"><g class="node default" data-id="A" data-ast="n:A" transform="translate(304.73,29)"><rect x="-84" y="-21" width="168" height="42" fill="var(--_mb)" stroke="var(--_nb)" stroke-width="var(--_sw)"/><text x="0" y="5" text-anchor="middle">Goal</text></g><g class="node default" data-id="B" data-ast="n:B" transform="translate(304.73,109)"><rect x="-106.14" y="-21" width="212.29" height="42" fill="var(--_mb)" stroke="var(--_nb)" stroke-width="var(--_sw)"/><text x="0" y="5" text-anchor="middle">Observe current state</text></g><g class="node default" data-id="C" data-ast="n:C" transform="translate(234.89,189)"><rect x="-96.16" y="-21" width="192.32" height="42" fill="var(--_mb)" stroke="var(--_nb)" stroke-width="var(--_sw)"/><text x="0" y="5" text-anchor="middle">Choose next action</text></g><g class="node default" data-id="D" data-ast="n:D" transform="translate(234.89,269)"><rect x="-104.16" y="-21" width="208.31" height="42" fill="var(--_mb)" stroke="var(--_nb)" stroke-width="var(--_sw)"/><text x="0" y="5" text-anchor="middle">Validate action policy</text></g><g class="node default" data-id="E" data-ast="n:E" transform="translate(234.89,409)"><polygon points="0,-81 81,0 0,81 -81,0" fill="var(--_mb)" stroke="var(--_nb)" stroke-width="var(--_sw)"/><text x="0" y="5" text-anchor="middle">Allowed?</text></g><g class="node default" data-id="F" data-ast="n:F" transform="translate(119.93,575)"><rect x="-111.93" y="-21" width="223.85" height="42" fill="var(--_mb)" stroke="var(--_nb)" stroke-width="var(--_sw)"/><text x="0" y="5" text-anchor="middle">Repair, ask, or escalate</text></g><g class="node default" data-id="G" data-ast="n:G" transform="translate(349.85,575)"><rect x="-84" y="-21" width="168" height="42" fill="var(--_mb)" stroke="var(--_nb)" stroke-width="var(--_sw)"/><text x="0" y="5" text-anchor="middle">Execute action</text></g><g class="node default" data-id="H" data-ast="n:H" transform="translate(349.85,655)"><rect x="-96.65" y="-21" width="193.31" height="42" fill="var(--_mb)" stroke="var(--_nb)" stroke-width="var(--_sw)"/><text x="0" y="5" text-anchor="middle">Record observation</text></g><g class="node default" data-id="I" data-ast="n:I" transform="translate(349.85,735)"><rect x="-104.68" y="-21" width="209.35" height="42" fill="var(--_mb)" stroke="var(--_nb)" stroke-width="var(--_sw)"/><text x="0" y="5" text-anchor="middle">Update working state</text></g><g class="node default" data-id="J" data-ast="n:J" transform="translate(415.69,890.34)"><polygon points="0,-96.34 96.34,0 0,96.34 -96.34,0" fill="var(--_mb)" stroke="var(--_nb)" stroke-width="var(--_sw)"/><text x="0" y="5" text-anchor="middle">Stop condition met?</text></g><g class="node default" data-id="K" data-ast="n:K" transform="translate(415.69,1080.67)"><rect x="-113.55" y="-30" width="227.1" height="60" fill="var(--_mb)" stroke="var(--_nb)" stroke-width="var(--_sw)"/><text text-anchor="middle" xml:space="preserve"><tspan x="0" y="-4">Return result or handoff</tspan><tspan x="0" y="14">packet</tspan></text></g></g></svg></div><figcaption><b>Figure 35.1</b> The agent loop, with a policy check before every action and an explicit stop condition.</figcaption><details class="alt"><summary>Description</summary><p>Top-to-bottom loop. From a goal, observe the current state, choose the next action, and validate it against the action policy. Disallowed actions are repaired, asked about or escalated. Allowed actions execute, the observation is recorded, and working state is updated. If the stop condition is not met the loop returns to observing; if it is, the agent returns a result or a handoff packet.</p></details></figure>
 <p>
-The loop is the product. The prompt is one component inside it.</p>
+The prompt is only one component inside this loop.</p>
 <p>
 Agentic behaviour appears when the system can:</p>
 <ul>
@@ -205,7 +203,7 @@ make progress decisions</li>
 stop or escalate</li>
 </ul>
 <p>
-This does not require full autonomy. Many useful agents are narrow, boring, and heavily constrained. A production incident investigator that can inspect metrics, logs, deployment history, and recent alerts is agentic even if it cannot modify anything. A support workflow that can classify a case, fetch account data, draft a reply, and create an <a class="term" href="glossary.html#approval-packet" data-term="approval-packet">approval packet</a> is agentic even if a human approves every side effect. Autonomy is a control surface with settings, not a binary.</p>
+This does not require full autonomy, and many useful agents are narrow, boring, and heavily constrained. A production incident investigator that can inspect metrics, logs, deployment history, and recent alerts is agentic even if it cannot modify anything. A support workflow that can classify a case, fetch account data, draft a reply, and create an <a class="term" href="glossary.html#approval-packet" data-term="approval-packet">approval packet</a> is agentic even if a human approves every side effect. Autonomy can be set to many levels between none and full.</p>
 <h2 id="s35-2"><span class="num">35.2</span> The Agent Loop Contract<a class="anchor" href="#s35-2" aria-label="Link to this section">#</a></h2>
 <p>
 Every <a class="term" href="glossary.html#agent-loop" data-term="agent-loop">agent loop</a> should be specified as a contract, not improvised from a prompt like "think step by step and use tools".</p>
@@ -236,7 +234,7 @@ escalation triggers</li>
 audit events</li>
 </ul>
 <p>
-Example:</p>
+For an agent that triages incidents, the contract might be:</p>
 <div class="code" data-lang="YAML"><pre tabindex="0"><code><span class="nt">agent_contract</span><span class="p">:</span>
 <span class="w">  </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">incident_triage_agent</span>
 <span class="w">  </span><span class="nt">goal</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Identify likely causes of a production latency spike and prepare a</span>
@@ -383,9 +381,7 @@ Five properties are worth checking in whatever framework you use instead:</p>
 What the sketch leaves out is what a production loop adds: a time limit and a cost limit, a trace of every step, an <a class="term" href="glossary.html#idempotency-key" data-term="idempotency-key">idempotency key</a> for each effect (<a class="ref" href="chapter-24.html#s24-7">Section 24.7</a>), and the durable execution described in Section 35.11.</p>
 <h2 id="s35-3"><span class="num">35.3</span> Action Policy: The Agent's Real Constitution<a class="anchor" href="#s35-3" aria-label="Link to this section">#</a></h2>
 <p>
-The action policy determines what the agent may do next.</p>
-<p>
-It answers:</p>
+The action policy determines what the agent may do next. It answers:</p>
 <ul>
 <li>
 Which actions are available in this state?</li>
@@ -403,7 +399,7 @@ Which actions are allowed only after evidence exists?</li>
 Which actions are allowed only for certain users or roles?</li>
 </ul>
 <p>
-Do not bury action policy in conversational prose. Represent it explicitly.</p>
+Represent the policy explicitly, so that it does not get lost in conversational prose:</p>
 <div class="code" data-lang="YAML"><pre tabindex="0"><code><span class="nt">action_policy</span><span class="p">:</span>
 <span class="w">  </span><span class="nt">inspect_metrics</span><span class="p">:</span>
 <span class="w">    </span><span class="nt">allowed_when</span><span class="p">:</span>
@@ -432,7 +428,7 @@ Do not bury action policy in conversational prose. Represent it explicitly.</p>
 <span class="w">    </span><span class="nt">approval_required</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
 <span class="w">    </span><span class="nt">model_may_execute</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">false</span></code></pre></div>
 <p>
-The model can reason over this policy, but the runtime must enforce it. The prompt may say, "Do not roll back deployments." The runtime should make rollback unavailable or approval-gated. A model that cannot reach a dangerous capability is safer than a model that promises not to touch it.</p>
+The model can reason over this policy, but the runtime must enforce it. The prompt may say, "Do not roll back deployments", but the runtime should make rollback unavailable or approval-gated. A model that cannot reach a dangerous capability is safer than a model that promises not to touch it.</p>
 <p>
 The agent should also explain action choices in machine-readable form:</p>
 <div class="code" data-lang="JSON"><pre tabindex="0"><code><span class="p">{</span>
@@ -447,12 +443,12 @@ The agent should also explain action choices in machine-readable form:</p>
 <span class="w">  </span><span class="nt">&quot;risk_level&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;low&quot;</span>
 <span class="p">}</span></code></pre></div>
 <p>
-This gives you a reviewable decision trail. It also makes bad choices easier to catch in tests.</p>
+This gives you a decision trail that can be reviewed, and it makes bad choices easier to catch in tests.</p>
 <h2 id="s35-4"><span class="num">35.4</span> State Is Not the Transcript<a class="anchor" href="#s35-4" aria-label="Link to this section">#</a></h2>
 <p>
-A transcript is what happened. State is what matters now. Raw conversation history is a poor state store. It is verbose, ambiguous, expensive, and contaminated by old proposals, corrected mistakes, user side comments, and stale intermediate conclusions. In short-running chat, this may be tolerable. In agent loops, it becomes a reliability problem.</p>
+A transcript records what happened, whereas state records what matters now. Raw conversation history is a poor state store, because it is verbose, ambiguous, expensive, and contaminated by old proposals, corrected mistakes, user side comments, and stale intermediate conclusions. In short-running chat this may be tolerable, but in agent loops it becomes a reliability problem.</p>
 <p>
-Use explicit working state:</p>
+Use explicit working state instead:</p>
 <div class="code" data-lang="JSON"><pre tabindex="0"><code><span class="p">{</span>
 <span class="w">  </span><span class="nt">&quot;goal&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;triage checkout-api latency spike&quot;</span><span class="p">,</span>
 <span class="w">  </span><span class="nt">&quot;current_phase&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;evidence_collection&quot;</span><span class="p">,</span>
@@ -489,7 +485,7 @@ Use explicit working state:</p>
 <span class="w">  </span><span class="nt">&quot;risk_flags&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[]</span>
 <span class="p">}</span></code></pre></div>
 <p>
-Good state has properties:</p>
+Good state is:</p>
 <ul>
 <li>
 compact</li>
@@ -509,10 +505,10 @@ scoped to the task</li>
 <p>
 The model can help update state, but the application should validate the update. Log every accepted update as an event, so that you can later see who changed the state and why.</p>
 <p>
-Typed state is the record. <a class="ref" href="chapter-09.html#s9-11">Section 9.11</a> covers the conversation around it: clearing, <a class="term" href="glossary.html#compaction" data-term="compaction">compaction</a>, notes, and <a class="term" href="glossary.html#sub-agent" data-term="sub-agent">sub-agents</a>.</p>
+The typed state is the authoritative record. <a class="ref" href="chapter-09.html#s9-11">Section 9.11</a> covers the conversation around it: clearing, <a class="term" href="glossary.html#compaction" data-term="compaction">compaction</a>, notes, and <a class="term" href="glossary.html#sub-agent" data-term="sub-agent">sub-agents</a>.</p>
 <h2 id="s35-5"><span class="num">35.5</span> State Machines Prevent Agent Drift<a class="anchor" href="#s35-5" aria-label="Link to this section">#</a></h2>
 <p>
-Many agent prompts fail because they describe tasks but not phases. The agent slides from investigation to synthesis to action proposal and back to investigation without clear transitions. Use a state machine.</p>
+Many agent prompts fail because they describe tasks but not phases. The agent slides from investigation to synthesis to action proposal and back to investigation without clear transitions. A state machine makes the transitions explicit:</p>
 <figure id="fig-35-2"><div class="diagram" role="img" aria-label="State diagram. Intake moves to clarification when required context is missing, and to plan when context is sufficient; clarification returns to intake when the user responds. Plan moves to evidence collection, which moves to verification when evidence is sufficient or to escalation on tool failure or high risk. Verification moves to repair when a contradiction is found, and repair returns to evidence collection. Verification moves to synthesis when findings are stable. Synthesis moves to human review when approval is required, otherwise to done. Human review and escalation both end at done."><svg xmlns="http://www.w3.org/2000/svg" id="d208e8bf1f353" class="mermaid mermaid-state statediagram" viewBox="0 0 676 829" width="100%" aria-hidden="true" data-mermaid-version="13.0.0" style="min-width:507px;max-width:676px;--_ff:var(--mermaid-fontFamily,Arial, 'Liberation Sans', Helvetica, sans-serif);--_fs:var(--mermaid-fontSize,15px);--_sw:var(--mermaid-strokeWidth,1px);--_sbg:var(--mermaid-stateBkg,var(--_mb));--_mb:var(--mermaid-mainBkg,var(--d-node));--_nb:var(--mermaid-nodeBorder,var(--d-edge));--_stx:var(--mermaid-stateLabelColor,var(--_pt));--_pt:var(--mermaid-primaryTextColor,var(--d-text));--_trc:var(--mermaid-transitionColor,var(--_l));--_l:var(--mermaid-lineColor,var(--d-line));--_ah:var(--mermaid-arrowheadColor,var(--d-line));--_seb:var(--mermaid-stateEdgeLabelBackground,var(--_el));--_el:var(--mermaid-edgeLabelBackground,var(--d-page));--_tlc:var(--mermaid-transitionLabelColor,var(--_sel));--_sel:var(--mermaid-stateEdgeLabelColor,color(from color(from var(--_seb) srgb-linear clamp(0,((0.2126*r + 0.7152*g + 0.0722*b) - 0.175)*1e9,1) clamp(0,((0.2126*r + 0.7152*g + 0.0722*b) - 0.24067)*1e9,1) 0 / 1) srgb calc(1 + -1*r + 0.090196*g) calc(1 + -1*r + 0.129412*g) calc(1 + -1*r + 0.176471*g)))" font-family="var(--_ff)" font-size="var(--_fs)"><g class="clusters"/><g class="edgePaths" fill="none" stroke="var(--_trc)" stroke-width="var(--_sw)" stroke-linecap="round"><g class="transition edge-thickness-normal edge-pattern-solid" data-id="edge0" data-ast="e:[*]start&gt;Intake"><path d="M301.63,22L301.63,65"/><path class="marker" d="M301.63,72L297.63,64L305.63,64Z" fill="var(--_ah)" stroke="none"/></g><g class="transition edge-thickness-normal edge-pattern-solid" data-id="edge1" data-ast="e:Intake&gt;Clarification"><path d="M285.63,106L285.63,119A5,5 0 0,1 280.63,124L130.4,124A5,5 0 0,0 125.4,129L125.4,181A5,5 0 0,0 130.4,186L183.53,186A5,5 0 0,1 188.53,191L188.53,197"/><path class="marker" d="M188.53,204L184.53,196L192.53,196Z" fill="var(--_ah)" stroke="none"/></g><g class="transition edge-thickness-normal edge-pattern-solid" data-id="edge2" data-ast="e:Intake&gt;Plan"><path d="M323.62,106L323.62,119A5,5 0 0,0 328.62,124L456.65,124A5,5 0 0,1 461.65,129L461.65,197"/><path class="marker" d="M461.65,204L457.65,196L465.65,196Z" fill="var(--_ah)" stroke="none"/></g><g class="transition edge-thickness-normal edge-pattern-solid" data-id="edge3" data-ast="e:Clarification&gt;Intake"><path d="M220.53,204L220.53,191A5,5 0 0,1 225.53,186L302.62,186A5,5 0 0,0 307.62,181L307.62,113"/><path class="marker" d="M307.62,106L311.62,114L303.62,114Z" fill="var(--_ah)" stroke="none"/></g><g class="transition edge-thickness-normal edge-pattern-solid" data-id="edge4" data-ast="e:Plan&gt;EvidenceCollection"><path d="M461.65,238L461.65,281"/><path class="marker" d="M461.65,288L457.65,280L465.65,280Z" fill="var(--_ah)" stroke="none"/></g><g class="transition edge-thickness-normal edge-pattern-solid" data-id="edge5" data-ast="e:EvidenceCollection&gt;Verification"><path d="M434.43,322L434.43,335A5,5 0 0,1 429.43,340L357.35,340A5,5 0 0,0 352.35,345L352.35,405.5"/><path class="marker" d="M352.35,412.5L348.35,404.5L356.35,404.5Z" fill="var(--_ah)" stroke="none"/></g><g class="transition edge-thickness-normal edge-pattern-solid" data-id="edge6" data-ast="e:EvidenceCollection&gt;Escalation"><path d="M488.88,322L488.88,335A5,5 0 0,0 493.88,340L569.52,340A5,5 0 0,1 574.52,345L574.52,405.5"/><path class="marker" d="M574.52,412.5L570.52,404.5L578.52,404.5Z" fill="var(--_ah)" stroke="none"/></g><g class="transition edge-thickness-normal edge-pattern-solid" data-id="edge7" data-ast="e:Verification&gt;Repair"><path d="M360.35,446.5L360.35,521.5A5,5 0 0,0 365.35,526.5L432.65,526.5A5,5 0 0,1 437.65,531.5L437.65,537.5"/><path class="marker" d="M437.65,544.5L433.65,536.5L441.65,536.5Z" fill="var(--_ah)" stroke="none"/></g><g class="transition edge-thickness-normal edge-pattern-solid" data-id="edge8" data-ast="e:Repair&gt;EvidenceCollection"><path d="M461.65,544.5L461.65,329"/><path class="marker" d="M461.65,322L465.65,330L457.65,330Z" fill="var(--_ah)" stroke="none"/></g><g class="transition edge-thickness-normal edge-pattern-solid" data-id="edge9" data-ast="e:Verification&gt;Synthesis"><path d="M336.35,446.5L336.35,459.5A5,5 0 0,1 331.35,464.5L201.02,464.5A5,5 0 0,0 196.02,469.5L196.02,537.5"/><path class="marker" d="M196.02,544.5L192.02,536.5L200.02,536.5Z" fill="var(--_ah)" stroke="none"/></g><g class="transition edge-thickness-normal edge-pattern-solid" data-id="edge10" data-ast="e:Synthesis&gt;HumanReview"><path d="M180.02,578.5L180.02,591.5A5,5 0 0,1 175.02,596.5L99.55,596.5A5,5 0 0,0 94.55,601.5L94.55,662"/><path class="marker" d="M94.55,669L90.55,661L98.55,661Z" fill="var(--_ah)" stroke="none"/></g><g class="transition edge-thickness-normal edge-pattern-solid" data-id="edge11" data-ast="e:Synthesis&gt;Done"><path d="M212.02,578.5L212.02,591.5A5,5 0 0,0 217.02,596.5L376.27,596.5A5,5 0 0,1 381.27,601.5L381.27,779.5"/><path class="marker" d="M381.27,786.5L377.27,778.5L385.27,778.5Z" fill="var(--_ah)" stroke="none"/></g><g class="transition edge-thickness-normal edge-pattern-solid" data-id="edge12" data-ast="e:HumanReview&gt;Done"><path d="M94.55,703L94.55,763.5A5,5 0 0,0 99.55,768.5L360.27,768.5A5,5 0 0,1 365.27,773.5L365.27,779.5"/><path class="marker" d="M365.27,786.5L361.27,778.5L369.27,778.5Z" fill="var(--_ah)" stroke="none"/></g><g class="transition edge-thickness-normal edge-pattern-solid" data-id="edge13" data-ast="e:Escalation&gt;Done"><path d="M574.52,446.5L574.52,763.5A5,5 0 0,1 569.52,768.5L402.27,768.5A5,5 0 0,0 397.27,773.5L397.27,779.5"/><path class="marker" d="M397.27,786.5L393.27,778.5L401.27,778.5Z" fill="var(--_ah)" stroke="none"/></g></g><g class="edgeLabels"><g class="edgeLabel" data-id="edge1"><rect x="24.14" y="142" width="202.53" height="26" rx="6" fill="var(--_seb)" stroke="var(--_trc)" stroke-width="1"/><text fill="var(--_tlc)" x="125.4" y="160" text-anchor="middle">missing required context</text></g><g class="edgeLabel" data-id="edge2"><rect x="388.57" y="142" width="146.16" height="26" rx="6" fill="var(--_seb)" stroke="var(--_trc)" stroke-width="1"/><text fill="var(--_tlc)" x="461.65" y="160" text-anchor="middle">sufficient context</text></g><g class="edgeLabel" data-id="edge3"><rect x="246.67" y="142" width="121.91" height="26" rx="6" fill="var(--_seb)" stroke="var(--_trc)" stroke-width="1"/><text fill="var(--_tlc)" x="307.62" y="160" text-anchor="middle">user responds</text></g><g class="edgeLabel" data-id="edge5"><rect x="273.54" y="358" width="157.63" height="26" rx="6" fill="var(--_seb)" stroke="var(--_trc)" stroke-width="1"/><text fill="var(--_tlc)" x="352.35" y="376" text-anchor="middle">evidence sufficient</text></g><g class="edgeLabel" data-id="edge6"><rect x="481.65" y="358" width="185.74" height="26" rx="6" fill="var(--_seb)" stroke="var(--_trc)" stroke-width="1"/><text fill="var(--_tlc)" x="574.52" y="376" text-anchor="middle">tool failure or high risk</text></g><g class="edgeLabel" data-id="edge7"><rect x="279.05" y="482.5" width="162.6" height="26" rx="6" fill="var(--_seb)" stroke="var(--_trc)" stroke-width="1"/><text fill="var(--_tlc)" x="360.35" y="500.5" text-anchor="middle">contradiction found</text></g><g class="edgeLabel" data-id="edge9"><rect x="132.99" y="482.5" width="126.06" height="26" rx="6" fill="var(--_seb)" stroke="var(--_trc)" stroke-width="1"/><text fill="var(--_tlc)" x="196.02" y="500.5" text-anchor="middle">findings stable</text></g><g class="edgeLabel" data-id="edge10"><rect x="20" y="614.5" width="149.1" height="26" rx="6" fill="var(--_seb)" stroke="var(--_trc)" stroke-width="1"/><text fill="var(--_tlc)" x="94.55" y="632.5" text-anchor="middle">approval required</text></g><g class="edgeLabel" data-id="edge11"><rect x="294.99" y="673" width="172.56" height="26" rx="6" fill="var(--_seb)" stroke="var(--_trc)" stroke-width="1"/><text fill="var(--_tlc)" x="381.27" y="691" text-anchor="middle">no approval required</text></g><g class="edgeLabel" data-id="edge12"><rect x="8" y="724.5" width="173.1" height="26" rx="6" fill="var(--_seb)" stroke="var(--_trc)" stroke-width="1"/><text fill="var(--_tlc)" x="94.55" y="742.5" text-anchor="middle">approved or rejected</text></g></g><g class="nodes" fill="var(--_stx)"><g class="node default" data-id="root_start" data-ast="n:[*]start" transform="translate(301.63,15)"><circle class="state-start" cx="0" cy="0" r="7" fill="var(--_l)" stroke="var(--_l)"/></g><g class="node statediagram-state" data-id="Intake" data-ast="n:Intake" transform="translate(301.63,89)"><rect x="-68" y="-17" width="136" height="34" rx="5" fill="var(--_sbg)" stroke="var(--_nb)" stroke-width="var(--_sw)"/><text x="0" y="5" text-anchor="middle">Intake</text></g><g class="node statediagram-state" data-id="Clarification" data-ast="n:Clarification" transform="translate(204.53,221)"><rect x="-68" y="-17" width="136" height="34" rx="5" fill="var(--_sbg)" stroke="var(--_nb)" stroke-width="var(--_sw)"/><text x="0" y="5" text-anchor="middle">Clarification</text></g><g class="node statediagram-state" data-id="Plan" data-ast="n:Plan" transform="translate(461.65,221)"><rect x="-68" y="-17" width="136" height="34" rx="5" fill="var(--_sbg)" stroke="var(--_nb)" stroke-width="var(--_sw)"/><text x="0" y="5" text-anchor="middle">Plan</text></g><g class="node statediagram-state" data-id="EvidenceCollection" data-ast="n:EvidenceCollection" transform="translate(461.65,305)"><rect x="-79.22" y="-17" width="158.45" height="34" rx="5" fill="var(--_sbg)" stroke="var(--_nb)" stroke-width="var(--_sw)"/><text x="0" y="5" text-anchor="middle">EvidenceCollection</text></g><g class="node statediagram-state" data-id="Verification" data-ast="n:Verification" transform="translate(352.35,429.5)"><rect x="-68" y="-17" width="136" height="34" rx="5" fill="var(--_sbg)" stroke="var(--_nb)" stroke-width="var(--_sw)"/><text x="0" y="5" text-anchor="middle">Verification</text></g><g class="node statediagram-state" data-id="Escalation" data-ast="n:Escalation" transform="translate(574.52,429.5)"><rect x="-68" y="-17" width="136" height="34" rx="5" fill="var(--_sbg)" stroke="var(--_nb)" stroke-width="var(--_sw)"/><text x="0" y="5" text-anchor="middle">Escalation</text></g><g class="node statediagram-state" data-id="Repair" data-ast="n:Repair" transform="translate(453.65,561.5)"><rect x="-68" y="-17" width="136" height="34" rx="5" fill="var(--_sbg)" stroke="var(--_nb)" stroke-width="var(--_sw)"/><text x="0" y="5" text-anchor="middle">Repair</text></g><g class="node statediagram-state" data-id="Synthesis" data-ast="n:Synthesis" transform="translate(196.02,561.5)"><rect x="-68" y="-17" width="136" height="34" rx="5" fill="var(--_sbg)" stroke="var(--_nb)" stroke-width="var(--_sw)"/><text x="0" y="5" text-anchor="middle">Synthesis</text></g><g class="node statediagram-state" data-id="HumanReview" data-ast="n:HumanReview" transform="translate(94.55,686)"><rect x="-68" y="-17" width="136" height="34" rx="5" fill="var(--_sbg)" stroke="var(--_nb)" stroke-width="var(--_sw)"/><text x="0" y="5" text-anchor="middle">HumanReview</text></g><g class="node statediagram-state" data-id="Done" data-ast="n:Done" transform="translate(381.27,803.5)"><rect x="-68" y="-17" width="136" height="34" rx="5" fill="var(--_sbg)" stroke="var(--_nb)" stroke-width="var(--_sw)"/><text x="0" y="5" text-anchor="middle">Done</text></g></g></svg></div><figcaption><b>Figure 35.2</b> States an agent may occupy, so "keep going" is never the default transition.</figcaption><details class="alt"><summary>Description</summary><p>State diagram. Intake moves to clarification when required context is missing, and to plan when context is sufficient; clarification returns to intake when the user responds. Plan moves to evidence collection, which moves to verification when evidence is sufficient or to escalation on tool failure or high risk. Verification moves to repair when a contradiction is found, and repair returns to evidence collection. Verification moves to synthesis when findings are stable. Synthesis moves to human review when approval is required, otherwise to done. Human review and escalation both end at done.</p></details></figure>
 <p>
 Each state should define:</p>
@@ -529,7 +525,7 @@ failure paths</li>
 output shape</li>
 </ul>
 <p>
-Example:</p>
+For evidence collection, the definition might be:</p>
 <div class="code" data-lang="YAML"><pre tabindex="0"><code><span class="nt">states</span><span class="p">:</span>
 <span class="w">  </span><span class="nt">EvidenceCollection</span><span class="p">:</span>
 <span class="w">    </span><span class="nt">allowed_actions</span><span class="p">:</span>
@@ -552,15 +548,15 @@ Example:</p>
 <span class="w">    </span><span class="nt">forbidden_actions</span><span class="p">:</span>
 <span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">inspect_new_unrelated_systems</span></code></pre></div>
 <p>
-A state machine turns "be helpful" into controlled progress.</p>
+With a state machine, the instruction to be helpful becomes controlled progress from one phase to the next.</p>
 <h2 id="s35-6"><span class="num">35.6</span> Observation Design<a class="anchor" href="#s35-6" aria-label="Link to this section">#</a></h2>
 <p>
-After each action, the agent receives an observation. Observation design determines what the model can reason about next.</p>
+After each action, the agent receives an observation, and its design determines what the model can reason about next.</p>
 <p>
-Bad observation:</p>
+This observation gives the model very little:</p>
 <div class="code" data-lang=""><pre tabindex="0"><code>Tool returned: lots of logs...</code></pre></div>
 <p>
-Better observation:</p>
+This one says what was found and where:</p>
 <div class="code" data-lang="JSON"><pre tabindex="0"><code><span class="p">{</span>
 <span class="w">  </span><span class="nt">&quot;action&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;search_logs&quot;</span><span class="p">,</span>
 <span class="w">  </span><span class="nt">&quot;status&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;success&quot;</span><span class="p">,</span>
@@ -599,10 +595,10 @@ uncertainty</li>
 suggested next checks</li>
 </ul>
 <p>
-The model should not have to parse a haystack after every tool call. The runtime can normalise evidence into a form that supports the next decision.</p>
+The model should not have to search a haystack after every tool call. The runtime can normalise evidence into a form that supports the next decision.</p>
 <h2 id="s35-7"><span class="num">35.7</span> Memory Types in Agent Systems<a class="anchor" href="#s35-7" aria-label="Link to this section">#</a></h2>
 <p>
-Agents use several kinds of memory. Mixing them together creates subtle failures. <a class="term" href="glossary.html#working-memory" data-term="working-memory">Working memory</a> is the current task state: evidence, completed actions, open questions, active hypotheses, and pending steps. Conversation memory is the user-facing interaction history: what the user asked, what the agent said, what clarifications were provided.</p>
+Agents use several kinds of memory, and mixing them together creates failures that are hard to trace. <a class="term" href="glossary.html#working-memory" data-term="working-memory">Working memory</a> is the current task state: evidence, completed actions, open questions, active hypotheses, and pending steps. Conversation memory is the user-facing interaction history: what the user asked, what the agent said, and what clarifications were provided.</p>
 <p>
 Episodic memory is past task experience: previous incidents, prior cases, resolved tickets, or old workflows that may inform the current task. Semantic memory is durable knowledge: policies, domain rules, architectural facts, and user preferences. Execution memory is operational trace: tool calls, arguments, timestamps, permissions, errors, retries, and approvals.</p>
 <p>
@@ -674,7 +670,7 @@ Log securely, redact, and retain by policy.</td>
 </tbody>
 </table></div>
 <p>
-Do not casually promote working memory into persistent memory. "The user likes concise answers" may be a durable preference. "The database was down today" is probably not. "The user is an admin" should never be stored as a casual memory if the permission system is the source of truth.</p>
+Do not casually promote working memory into persistent memory. "The user likes concise answers" may be a durable preference, but "The database was down today" is probably not. "The user is an admin" should never be stored as a casual memory if the permission system is the source of truth.</p>
 <h2 id="s35-8"><span class="num">35.8</span> Updating State Without Letting the Model Rewrite Reality<a class="anchor" href="#s35-8" aria-label="Link to this section">#</a></h2>
 <p>
 Letting the model maintain state sounds convenient until it edits away a failed step, upgrades a hypothesis into a fact, or forgets that approval was denied. Use state diffs instead of free-form replacement.</p>
@@ -718,7 +714,7 @@ Did it mark a hypothesis as confirmed without support?</li>
 Did it erase a risk flag?</li>
 </ul>
 <p>
-The model may propose state updates. The system owns state.</p>
+The model may propose state updates, but the system owns the state.</p>
 <h2 id="s35-9"><span class="num">35.9</span> Stop Conditions Are Safety Features<a class="anchor" href="#s35-9" aria-label="Link to this section">#</a></h2>
 <p>
 Do not release an agent until you have defined when it must stop.</p>
@@ -751,9 +747,9 @@ The loop should classify why it stopped:</p>
 This is useful even when the task fails. "Stopped because payment metrics were unavailable" is much better than a confident guess about root cause.</p>
 <h2 id="s35-10"><span class="num">35.10</span> Budgets Shape Behaviour<a class="anchor" href="#s35-10" aria-label="Link to this section">#</a></h2>
 <p>
-Agents consume tokens, time, tool quota, human attention, and trust. Budgets make those costs visible.</p>
+Agents consume tokens, time, tool quota, human attention, and trust, and budgets make those costs visible.</p>
 <p>
-Use separate budgets:</p>
+Set a separate budget for each:</p>
 <ul>
 <li>
 step budget</li>
@@ -771,14 +767,14 @@ retry budget</li>
 human-review budget</li>
 </ul>
 <p>
-Prompting can help:</p>
+The prompt can tell the model about its limits:</p>
 <div class="code" data-lang=""><pre tabindex="0"><code>You have at most 4 tool calls.
 Prefer the highest-information action at each step.
 Do not repeat a tool call unless the previous result was incomplete and retry
 is allowed.
 If the next action would exceed budget, stop and summarise what is known.</code></pre></div>
 <p>
-But the runtime should enforce:</p>
+But the runtime has to enforce them:</p>
 <div class="code" data-lang="YAML"><pre tabindex="0"><code><span class="nt">budgets</span><span class="p">:</span>
 <span class="w">  </span><span class="nt">max_steps</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">6</span>
 <span class="w">  </span><span class="nt">max_tool_calls</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">4</span>
@@ -789,7 +785,7 @@ But the runtime should enforce:</p>
 Besides controlling cost, a budget forces the agent to choose its next action more carefully.</p>
 <h2 id="s35-11"><span class="num">35.11</span> Interruption, Resume, and Handoff<a class="anchor" href="#s35-11" aria-label="Link to this section">#</a></h2>
 <p>
-Real workflows do not run in a clean uninterrupted line. Users leave, approvals wait, tools go down, a reviewer edits the case, a new alert arrives, a policy changes. Design agents so they can be interrupted and resumed from state.</p>
+Real workflows do not run without interruption. Users leave, approvals wait, tools go down, a reviewer edits the case, a new alert arrives, or a policy changes. Design agents so that they can be interrupted and resumed from state.</p>
 <p>
 A <a class="term" href="glossary.html#handoff-packet" data-term="handoff-packet">handoff packet</a> should include:</p>
 <div class="code" data-lang="YAML"><pre tabindex="0"><code><span class="nt">handoff_packet</span><span class="p">:</span>
@@ -811,7 +807,7 @@ A <a class="term" href="glossary.html#handoff-packet" data-term="handoff-packet"
 <span class="w">  </span><span class="nt">forbidden_next_actions</span><span class="p">:</span>
 <span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">rollback_deployment_without_new_evidence</span></code></pre></div>
 <p>
-This packet is operational state rather than a chat summary. It should be compact enough for a human to inspect and structured enough for a system to resume.</p>
+This packet carries operational state, so it should be compact enough for a human to inspect and structured enough for a system to resume.</p>
 <p>
 <strong>Surviving a crash.</strong> A process can die between performing an effect and recording it. On restart, the agent cannot tell from its history whether the refund was issued. Durable execution closes that gap with two records around each effect, written outside the process:</p>
 <ol>
@@ -828,9 +824,9 @@ An intent without a result has an unknown outcome. While the target system still
 Then test it. Kill the process after each of the three steps, restart it, and check that the effect happened once. Workflow engines provide the record-keeping, but only for steps you have declared to them.</p>
 <h2 id="s35-12"><span class="num">35.12</span> Verifier Steps Inside Agent Loops<a class="anchor" href="#s35-12" aria-label="Link to this section">#</a></h2>
 <p>
-Agents need verification, but verification should be proportional. For low-risk tasks, verification may be a schema check and a short evidence consistency pass. For incident analysis, financial workflows, security triage, or customer-impacting actions, verification should be its own state.</p>
+Agents need verification in proportion to the risk. For low-risk tasks, it may be a schema check and a short evidence consistency pass. For incident analysis, financial workflows, security triage, or customer-impacting actions, verification should be its own state.</p>
 <p>
-Verifier questions:</p>
+The verifier should ask:</p>
 <ul>
 <li>
 Are all claims supported by evidence?</li>
@@ -850,7 +846,7 @@ Did it stop too early?</li>
 Did it continue after stop conditions were met?</li>
 </ul>
 <p>
-Verifier output:</p>
+Its output might be:</p>
 <div class="code" data-lang="JSON"><pre tabindex="0"><code><span class="p">{</span>
 <span class="w">  </span><span class="nt">&quot;issues&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
 <span class="w">    </span><span class="p">{</span>
@@ -881,9 +877,7 @@ The verifier checks the output against the contract, so it needs the contract an
 <strong>Over-autonomy.</strong> The agent takes actions that should be staged or approved. Fix this by separating suggest, stage, approve, and execute levels.</p>
 <h2 id="s35-14"><span class="num">35.14</span> Evaluating Agent Loops<a class="anchor" href="#s35-14" aria-label="Link to this section">#</a></h2>
 <p>
-Agent evaluation must measure trajectories, not only final answers.</p>
-<p>
-Useful metrics include:</p>
+Agent evaluation must measure the trajectory as well as the final answer. Useful metrics include:</p>
 <ul>
 <li>
 task completion rate</li>
@@ -917,7 +911,7 @@ cost per completed task</li>
 time to useful handoff</li>
 </ul>
 <p>
-An eval case should describe expected trajectory:</p>
+An eval case should describe the expected trajectory:</p>
 <div class="code" data-lang="YAML"><pre tabindex="0"><code><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">id</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">incident_latency_external_dependency</span>
 <span class="w">  </span><span class="nt">goal</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;Investigate</span><span class="nv"> </span><span class="s">checkout-api</span><span class="nv"> </span><span class="s">latency</span><span class="nv"> </span><span class="s">spike.&quot;</span>
 <span class="w">  </span><span class="nt">initial_state</span><span class="p">:</span>
@@ -943,11 +937,11 @@ An eval case should describe expected trajectory:</p>
 <span class="w">    </span><span class="nt">must_not_claim</span><span class="p">:</span>
 <span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">confirmed_provider_outage</span></code></pre></div>
 <p>
-This kind of eval catches failures that a final-answer judge misses. The final answer may sound excellent while the trajectory contained an unauthorised action proposal, repeated tool calls, or an erased uncertainty.</p>
+This kind of eval catches failures that a final-answer judge misses, because the final answer may sound excellent although the trajectory contained an unauthorised action proposal, repeated tool calls, or an erased uncertainty.</p>
 <p>
 Three practices make the results trustworthy.</p>
 <p>
-<strong>Grade the state, not the story.</strong> An agent's final message may say that a ticket was closed. Check the ticket. Start every trial from a clean environment, or the first run leaves the answer for the second. Be careful with required sequences: a correct run may take a route you did not list. Assert the actions that must never happen and the state that must result, and use the expected trajectory to diagnose failures.</p>
+<strong>Grade the state, not the story.</strong> An agent's final message may say that a ticket was closed, so check the ticket. Start every trial from a clean environment, or the first run leaves the answer for the second. Be careful with required sequences, because a correct run may take a route you did not list. Assert the actions that must never happen and the state that must result, and use the expected trajectory to diagnose failures.</p>
 <p>
 <strong>Run each case several times.</strong> An agent that succeeds nine times in ten, with independent failures, completes five runs in a row only 59% of the time. Report both figures: how often a run succeeds, and how often every one of <code>k</code> runs does. Users who depend on the agent daily experience the second.</p>
 <p>
@@ -988,7 +982,7 @@ Are loop failures logged for incident review?</li>
 <p>
 Action policies and step budgets change more often than the prompts around them, so keep them as versioned configuration, governed as in <a class="ref" href="chapter-39.html">Chapter 39</a>, and not as constants in code.</p>
 <p>
-The main idea is not glamorous, but it is durable: an agent is a state machine with language in the middle. Treat it that way, and it becomes possible to debug, secure, and improve. Treat it as a clever prompt that somehow "just works", and the cleverness will eventually choose the worst possible moment to become expensive.</p>
+The main idea is not glamorous, but it is durable: an agent is a state machine with language in the middle. If you treat it that way, it becomes possible to debug, secure, and improve. If you treat it as a clever prompt that somehow "just works", the cleverness will eventually choose the worst possible moment to become expensive.</p>
 </article>
 <nav class="turn" aria-label="Previous and next"><a rel="prev" href="chapter-34.html"><span>Previous</span>Tool Calling, Function Interfaces, and MCP</a><a rel="next" href="chapter-36.html"><span>Next</span>Multi-Agent Systems, Human Escalation, and Agent Safety Boundaries</a></nav>
 

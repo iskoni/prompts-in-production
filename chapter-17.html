@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Chapter 17: Reasoning Prompting and Structured Deliberation | Production Prompt Engineering for Professional Developers</title>
-<meta name="description" content="Reasoning prompting is one of the most discussed and most misunderstood parts of LLM engineering. Many tutorials reduce it to a charm: Think step by step. ">
+<meta name="description" content="Reasoning prompting is one of the most discussed and most misunderstood parts of LLM engineering. Many tutorials reduce it to a single phrase: Think step b">
 <meta name="author" content="Maksim Gavrilkov">
 <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="assets/book.css">
@@ -115,19 +115,15 @@
 <p class="eyebrow">Chapter 17</p>
 <h1>Reasoning Prompting and Structured Deliberation</h1>
 <p>
-Reasoning prompting is one of the most discussed and most misunderstood parts of LLM engineering.</p>
-<p>
-Many tutorials reduce it to a charm:</p>
+Reasoning prompting is one of the most discussed and most misunderstood parts of LLM engineering. Many tutorials reduce it to a single phrase:</p>
 <div class="code" data-lang=""><pre tabindex="0"><code>Think step by step.</code></pre></div>
 <p>
-The phrase earned its fame on models that produced an answer immediately. Asking for steps made them write their working down, and later tokens could then build on earlier ones. Many current models reason before they answer whether or not you ask. For those, the phrase requests something that has already happened, and it can add latency, verbosity, and false confidence. Professional developers need a more durable mental model.</p>
+The phrase earned its fame on models that produced an answer immediately. Asking for steps made them write their working down, and later tokens could then build on earlier ones. Many current models reason before they answer whether or not you ask. For those, the phrase requests something that has already happened, and it can add latency, verbosity, and false confidence.</p>
 <p>
-Reasoning prompting is the design of a reasoning topology that fits the task; transcript length is beside the point. Depending on the task, the right topology may be decomposition, evidence extraction, a private scratchpad with a concise final answer, several independent attempts, or no reasoning scaffold at all. The aim is controlled deliberation and a reliable decision structure, not maximum deliberation.</p>
+It is more useful to think of reasoning prompting as the design of a reasoning topology that fits the task. Depending on the task, the right topology may be decomposition, evidence extraction, a private scratchpad with a concise final answer, several independent attempts, or no reasoning scaffold at all. The aim is a reliable decision structure, and a longer transcript does not bring you closer to it.</p>
 <h2 id="s17-1"><span class="num">17.1</span> Reasoning vs Generation Tasks<a class="anchor" href="#s17-1" aria-label="Link to this section">#</a></h2>
 <p>
-Not all tasks need explicit reasoning support.</p>
-<p>
-Low-reasoning tasks:</p>
+Not all tasks need explicit support for reasoning. Some need very little:</p>
 <ul>
 <li>
 extract email addresses</li>
@@ -141,7 +137,7 @@ reformat JSON</li>
 rewrite a sentence in a specified tone</li>
 </ul>
 <p>
-High-reasoning tasks:</p>
+Others need a lot:</p>
 <ul>
 <li>
 diagnose root cause across distributed logs</li>
@@ -155,7 +151,7 @@ infer legal or compliance risk from evidence</li>
 debug code with multiple interacting failures</li>
 </ul>
 <p>
-Mixed tasks:</p>
+Many tasks are mixed:</p>
 <ul>
 <li>
 summarise a report and identify hidden risk</li>
@@ -165,12 +161,10 @@ answer a <a class="term" href="glossary.html#retrieval-augmented-generation-rag"
 generate a customer response after policy analysis</li>
 </ul>
 <p>
-The first question is not "What reasoning prompt should I use?" The first question is: How much reasoning structure does this task require? Over-reasoning simple tasks can degrade performance. Under-structuring complex tasks can hide errors.</p>
+Before you choose a reasoning prompt, ask how much reasoning structure the task requires. Too much can degrade performance on a simple task, and too little can hide errors in a complex one.</p>
 <h2 id="s17-2"><span class="num">17.2</span> The Problem with Naive Chain-of-Thought<a class="anchor" href="#s17-2" aria-label="Link to this section">#</a></h2>
 <p>
-Classic <a class="term" href="glossary.html#chain-of-thought-cot" data-term="chain-of-thought-cot">chain-of-thought</a> prompting encourages intermediate reasoning before the answer.</p>
-<p>
-Conceptually:</p>
+Classic <a class="term" href="glossary.html#chain-of-thought-cot" data-term="chain-of-thought-cot">chain-of-thought</a> prompting encourages intermediate reasoning before the answer:</p>
 <figure id="fig-17-1"><div class="diagram" role="img" aria-label="Left-to-right flow with three nodes: problem, intermediate reasoning, answer."><svg xmlns="http://www.w3.org/2000/svg" id="d92532ebb7f4e" class="mermaid mermaid-flowchart" viewBox="0 0 652 58" width="100%" aria-hidden="true" data-mermaid-version="13.0.0" style="min-width:489px;max-width:652px;--_ff:var(--mermaid-fontFamily,Arial, 'Liberation Sans', Helvetica, sans-serif);--_fs:var(--mermaid-fontSize,15px);--_mb:var(--mermaid-mainBkg,var(--d-node));--_nb:var(--mermaid-nodeBorder,var(--d-edge));--_nt:var(--mermaid-nodeTextColor,var(--d-text));--_sw:var(--mermaid-strokeWidth,1px);--_l:var(--mermaid-lineColor,var(--d-line));--_ah:var(--mermaid-arrowheadColor,var(--d-line))" font-family="var(--_ff)" font-size="var(--_fs)"><g class="edgePaths" fill="none" stroke="var(--_l)" stroke-width="var(--_sw)" stroke-linecap="round"><g class="edge flowchart-link edge-thickness-normal edge-pattern-solid" data-id="L_A_B_0" data-ast="e:A&gt;B"><path d="M176,29L207,29" fill="none"/><path class="marker" d="M214,29L206,33L206,25Z" fill="var(--_ah)" stroke="none"/></g><g class="edge flowchart-link edge-thickness-normal edge-pattern-solid" data-id="L_B_C_0" data-ast="e:B&gt;C"><path d="M437.5,29L468.5,29" fill="none"/><path class="marker" d="M475.5,29L467.5,33L467.5,25Z" fill="var(--_ah)" stroke="none"/></g></g><g class="edgeLabels"/><g class="nodes" fill="var(--_nt)"><g class="node default" data-id="A" data-ast="n:A" transform="translate(92,29)"><rect x="-84" y="-21" width="168" height="42" fill="var(--_mb)" stroke="var(--_nb)" stroke-width="var(--_sw)"/><text x="0" y="5" text-anchor="middle">Problem</text></g><g class="node default" data-id="B" data-ast="n:B" transform="translate(325.75,29)"><rect x="-111.75" y="-21" width="223.5" height="42" fill="var(--_mb)" stroke="var(--_nb)" stroke-width="var(--_sw)"/><text x="0" y="5" text-anchor="middle">Intermediate reasoning</text></g><g class="node default" data-id="C" data-ast="n:C" transform="translate(559.5,29)"><rect x="-84" y="-21" width="168" height="42" fill="var(--_mb)" stroke="var(--_nb)" stroke-width="var(--_sw)"/><text x="0" y="5" text-anchor="middle">Answer</text></g></g></svg></div><figcaption><b>Figure 17.1</b> Naive chain-of-thought: reasoning is produced but never inspected.</figcaption><details class="alt"><summary>Description</summary><p>Left-to-right flow with three nodes: problem, intermediate reasoning, answer.</p></details></figure>
 <p>
 This can help with:</p>
@@ -189,7 +183,7 @@ diagnostics</li>
 evidence comparison</li>
 </ul>
 <p>
-But naive chain-of-thought has problems in production:</p>
+In production, however, naive chain-of-thought has several problems:</p>
 <ul>
 <li>
 it increases tokens and latency</li>
@@ -205,18 +199,18 @@ it may conflict with <a class="term" href="glossary.html#structured-output" data
 it can make users overtrust the answer</li>
 </ul>
 <p>
-How much this matters depends on the model. A <strong><a class="term" href="glossary.html#reasoning-model" data-term="reasoning-model">reasoning model</a></strong> generates its working in a separate phase before the answer (<a class="ref" href="chapter-03.html#s3-10">Section 3.10</a>). Telling it to think step by step is redundant, and scripting the steps can hold it to a worse procedure than the one it would have chosen. Vendor guidance for such models says the same: state the task, the constraints, and the output you want, and leave the route to the model. The step-by-step examples in this chapter remain useful for models without that phase, and as descriptions of what a good analysis contains.</p>
+How serious these are depends on the model. A <strong><a class="term" href="glossary.html#reasoning-model" data-term="reasoning-model">reasoning model</a></strong> generates its working in a separate phase before the answer (<a class="ref" href="chapter-03.html#s3-10">Section 3.10</a>). Telling it to think step by step is redundant, and scripting the steps can hold it to a worse procedure than the one it would have chosen. Vendor guidance for such models says the same: state the task, the constraints, and the output you want, and leave the route to the model. The step-by-step examples in this chapter remain useful for models without that phase, and as descriptions of what a good analysis contains.</p>
 <p>
-Most production systems should not optimise for visible reasoning length. They should optimise for correct, inspectable decision structure.</p>
+Most production systems should aim for a decision structure that is correct and open to inspection, however long or short the visible reasoning is.</p>
 <h2 id="s17-3"><span class="num">17.3</span> Hidden Reasoning, Visible Structure<a class="anchor" href="#s17-3" aria-label="Link to this section">#</a></h2>
 <p>
-A practical pattern is:</p>
+A practical pattern separates the reasoning from the output:</p>
 <div class="code" data-lang=""><pre tabindex="0"><code>Use internal reasoning to solve the task.
 Return only the requested structured output.</code></pre></div>
 <p>
-On a reasoning model this is sound, and mostly unnecessary: the working happens in its own phase, and you return only the result.</p>
+On a reasoning model this is sound but mostly unnecessary, because the working happens in its own phase and you return only the result.</p>
 <p>
-On a model without a reasoning phase it is a trap. Such a model does its reasoning in the tokens it writes. If the only tokens it may write are the final object, the instruction to use internal reasoning asks for work that has nowhere to happen, and the first field it emits is the decision. Give the working a place to go: a separate analysis call, or fields that come before the decision (<a class="ref" href="chapter-17.html#s17-11">Section 17.11</a>).</p>
+On a model without a reasoning phase, it does not work as intended. Such a model does its reasoning in the tokens it writes. If the only tokens it may write are the final object, the instruction to use internal reasoning asks for work that has nowhere to happen, and the first field it emits is the decision. Give the working a place to go: a separate analysis call, or fields that come before the decision (<a class="ref" href="chapter-17.html#s17-11">Section 17.11</a>).</p>
 <p>
 For higher-risk workflows, expose structured reasoning artifacts rather than raw thought:</p>
 <div class="code" data-lang="JSON"><pre tabindex="0"><code><span class="p">{</span>
@@ -228,7 +222,7 @@ For higher-risk workflows, expose structured reasoning artifacts rather than raw
 <span class="w">  </span><span class="nt">&quot;confidence_label&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;low | medium | high&quot;</span>
 <span class="p">}</span></code></pre></div>
 <p>
-This is often more useful than a long reasoning transcript. It gives reviewers and downstream software inspectable checkpoints:</p>
+This is often more useful than a long reasoning transcript, because reviewers and downstream software can check:</p>
 <ul>
 <li>
 what facts were used</li>
@@ -239,16 +233,12 @@ what evidence supports the decision</li>
 <li>
 what remains unknown</li>
 </ul>
-<p>
-Visible structure beats verbose introspection.</p>
 <h2 id="s17-4"><span class="num">17.4</span> Reasoning Scaffolds<a class="anchor" href="#s17-4" aria-label="Link to this section">#</a></h2>
 <p>
-A reasoning scaffold is a domain-specific structure for thinking.</p>
-<p>
-Weak:</p>
+A reasoning scaffold is a structure for thinking that fits a specific domain. The generic version fits none:</p>
 <div class="code" data-lang=""><pre tabindex="0"><code>Think step by step.</code></pre></div>
 <p>
-Better for incident diagnosis:</p>
+A scaffold for incident diagnosis is better:</p>
 <div class="code" data-lang=""><pre tabindex="0"><code>Analyse using this structure:
 1. Observed symptoms
 2. Timeline
@@ -259,7 +249,7 @@ Better for incident diagnosis:</p>
 7. Missing evidence
 8. Next diagnostic action</code></pre></div>
 <p>
-Better for policy analysis:</p>
+Policy analysis needs a different one:</p>
 <div class="code" data-lang=""><pre tabindex="0"><code>Analyse using this structure:
 1. User request
 2. Relevant policy clauses
@@ -268,31 +258,27 @@ Better for policy analysis:</p>
 5. Decision
 6. Required caveats</code></pre></div>
 <p>
-Scaffolds work because they encode the task's reasoning topology. They are not generic instructions to "reason more". They define the operations that matter.</p>
+Scaffolds work because they encode the reasoning topology of the task. Instead of telling the model to "reason more", they define the operations that the task requires.</p>
 <h2 id="s17-5"><span class="num">17.5</span> Evidence-First Reasoning<a class="anchor" href="#s17-5" aria-label="Link to this section">#</a></h2>
 <p>
-For grounded tasks, reasoning should begin with evidence extraction.</p>
-<p>
-Bad:</p>
+For grounded tasks, reasoning should begin with evidence extraction. A direct request skips that step:</p>
 <div class="code" data-lang=""><pre tabindex="0"><code>Answer the question using the documents.</code></pre></div>
 <p>
-Better:</p>
+A better prompt puts it first:</p>
 <div class="code" data-lang=""><pre tabindex="0"><code>First identify relevant evidence.
 Then compare evidence.
 Then answer only from supported evidence.</code></pre></div>
 <p>
-Architecture:</p>
+In a larger system, the steps become stages:</p>
 <figure id="fig-17-2"><div class="diagram" role="img" aria-label="Top-to-bottom flow: a question leads to evidence extraction, conflict resolution, an answerability determination, answer generation, and source citation."><svg data-turned="" xmlns="http://www.w3.org/2000/svg" id="de4ba52e62154" class="mermaid mermaid-flowchart" viewBox="0 0 249 458" width="100%" aria-hidden="true" data-mermaid-version="13.0.0" style="min-width:187px;max-width:249px;--_ff:var(--mermaid-fontFamily,Arial, 'Liberation Sans', Helvetica, sans-serif);--_fs:var(--mermaid-fontSize,15px);--_mb:var(--mermaid-mainBkg,var(--d-node));--_nb:var(--mermaid-nodeBorder,var(--d-edge));--_nt:var(--mermaid-nodeTextColor,var(--d-text));--_sw:var(--mermaid-strokeWidth,1px);--_l:var(--mermaid-lineColor,var(--d-line));--_ah:var(--mermaid-arrowheadColor,var(--d-line))" font-family="var(--_ff)" font-size="var(--_fs)"><g class="edgePaths" fill="none" stroke="var(--_l)" stroke-width="var(--_sw)" stroke-linecap="round"><g class="edge flowchart-link edge-thickness-normal edge-pattern-solid" data-id="L_A_B_0" data-ast="e:A&gt;B"><path d="M124.11,50L124.11,81" fill="none"/><path class="marker" d="M124.11,88L120.11,80L128.11,80Z" fill="var(--_ah)" stroke="none"/></g><g class="edge flowchart-link edge-thickness-normal edge-pattern-solid" data-id="L_B_C_0" data-ast="e:B&gt;C"><path d="M124.11,130L124.11,161" fill="none"/><path class="marker" d="M124.11,168L120.11,160L128.11,160Z" fill="var(--_ah)" stroke="none"/></g><g class="edge flowchart-link edge-thickness-normal edge-pattern-solid" data-id="L_C_D_0" data-ast="e:C&gt;D"><path d="M124.11,210L124.11,241" fill="none"/><path class="marker" d="M124.11,248L120.11,240L128.11,240Z" fill="var(--_ah)" stroke="none"/></g><g class="edge flowchart-link edge-thickness-normal edge-pattern-solid" data-id="L_D_E_0" data-ast="e:D&gt;E"><path d="M124.11,290L124.11,321" fill="none"/><path class="marker" d="M124.11,328L120.11,320L128.11,320Z" fill="var(--_ah)" stroke="none"/></g><g class="edge flowchart-link edge-thickness-normal edge-pattern-solid" data-id="L_E_F_0" data-ast="e:E&gt;F"><path d="M124.11,370L124.11,401" fill="none"/><path class="marker" d="M124.11,408L120.11,400L128.11,400Z" fill="var(--_ah)" stroke="none"/></g></g><g class="edgeLabels"/><g class="nodes" fill="var(--_nt)"><g class="node default" data-id="A" data-ast="n:A" transform="translate(124.11,29)"><rect x="-84" y="-21" width="168" height="42" fill="var(--_mb)" stroke="var(--_nb)" stroke-width="var(--_sw)"/><text x="0" y="5" text-anchor="middle">Question</text></g><g class="node default" data-id="B" data-ast="n:B" transform="translate(124.11,109)"><rect x="-87.25" y="-21" width="174.5" height="42" fill="var(--_mb)" stroke="var(--_nb)" stroke-width="var(--_sw)"/><text x="0" y="5" text-anchor="middle">Extract evidence</text></g><g class="node default" data-id="C" data-ast="n:C" transform="translate(124.11,189)"><rect x="-86.75" y="-21" width="173.5" height="42" fill="var(--_mb)" stroke="var(--_nb)" stroke-width="var(--_sw)"/><text x="0" y="5" text-anchor="middle">Resolve conflicts</text></g><g class="node default" data-id="D" data-ast="n:D" transform="translate(124.11,269)"><rect x="-116.11" y="-21" width="232.23" height="42" fill="var(--_mb)" stroke="var(--_nb)" stroke-width="var(--_sw)"/><text x="0" y="5" text-anchor="middle">Determine answerability</text></g><g class="node default" data-id="E" data-ast="n:E" transform="translate(124.11,349)"><rect x="-88.5" y="-21" width="177" height="42" fill="var(--_mb)" stroke="var(--_nb)" stroke-width="var(--_sw)"/><text x="0" y="5" text-anchor="middle">Generate answer</text></g><g class="node default" data-id="F" data-ast="n:F" transform="translate(124.11,429)"><rect x="-84" y="-21" width="168" height="42" fill="var(--_mb)" stroke="var(--_nb)" stroke-width="var(--_sw)"/><text x="0" y="5" text-anchor="middle">Cite sources</text></g></g></svg></div><figcaption><b>Figure 17.2</b> Evidence first, so the reasoning has something to be wrong about.</figcaption><details class="alt"><summary>Description</summary><p>Top-to-bottom flow: a question leads to evidence extraction, conflict resolution, an answerability determination, answer generation, and source citation.</p></details></figure>
 <p>
-Evidence-first reasoning helps because it makes the model's decision substrate explicit. The model is less likely to guess when the prompt makes it state the relevant evidence first. For high-risk systems, split this across stages rather than one prompt.</p>
+The model is less likely to guess when the prompt makes it state the relevant evidence first. For high-risk systems, split this work across stages rather than leaving it in one prompt.</p>
 <h2 id="s17-6"><span class="num">17.6</span> Decomposition as Reasoning<a class="anchor" href="#s17-6" aria-label="Link to this section">#</a></h2>
 <p>
-Many reasoning tasks improve more from decomposition than from chain-of-thought. Example: code debugging.</p>
-<p>
-Weak:</p>
+Many reasoning tasks improve more from decomposition than from chain-of-thought. For debugging code, this prompt gives no method:</p>
 <div class="code" data-lang=""><pre tabindex="0"><code>Find the bug. Think step by step.</code></pre></div>
 <p>
-Better:</p>
+This one does:</p>
 <div class="code" data-lang=""><pre tabindex="0"><code>1. Identify the observed failure.
 2. Identify the expected behaviour.
 3. Locate code paths involved.
@@ -301,12 +287,10 @@ Better:</p>
 6. Propose the smallest fix.
 7. Propose tests that would fail before the fix.</code></pre></div>
 <p>
-This is not merely more verbose. It follows the natural structure of debugging. Reasoning prompts should match the professional method used in the domain.</p>
+The second prompt is longer because it follows the natural structure of debugging. In the same way, any reasoning prompt should match the professional method used in its domain.</p>
 <h2 id="s17-7"><span class="num">17.7</span> Self-Consistency<a class="anchor" href="#s17-7" aria-label="Link to this section">#</a></h2>
 <p>
-<a class="term" href="glossary.html#self-consistency" data-term="self-consistency">Self-consistency</a> runs multiple reasoning attempts and aggregates the result.</p>
-<p>
-Conceptually:</p>
+<a class="term" href="glossary.html#self-consistency" data-term="self-consistency">Self-consistency</a> runs multiple reasoning attempts and aggregates the result:</p>
 <figure id="fig-17-3"><div class="diagram" role="img" aria-label="Top-to-bottom fan. One problem produces three independent attempts, all of which feed an aggregator that produces the final answer."><svg xmlns="http://www.w3.org/2000/svg" id="ddbabf2de4519" class="mermaid mermaid-flowchart" viewBox="0 0 588 298" width="100%" aria-hidden="true" data-mermaid-version="13.0.0" style="min-width:441px;max-width:588px;--_ff:var(--mermaid-fontFamily,Arial, 'Liberation Sans', Helvetica, sans-serif);--_fs:var(--mermaid-fontSize,15px);--_mb:var(--mermaid-mainBkg,var(--d-node));--_nb:var(--mermaid-nodeBorder,var(--d-edge));--_nt:var(--mermaid-nodeTextColor,var(--d-text));--_sw:var(--mermaid-strokeWidth,1px);--_l:var(--mermaid-lineColor,var(--d-line));--_ah:var(--mermaid-arrowheadColor,var(--d-line))" font-family="var(--_ff)" font-size="var(--_fs)"><g class="edgePaths" fill="none" stroke="var(--_l)" stroke-width="var(--_sw)" stroke-linecap="round"><g class="edge flowchart-link edge-thickness-normal edge-pattern-solid" data-id="L_A_B_0" data-ast="e:A&gt;B"><path d="M262,50C262,62.5 92,62.5 92,75L92,81" fill="none"/><path class="marker" d="M92,88L88,80L96,80Z" fill="var(--_ah)" stroke="none"/></g><g class="edge flowchart-link edge-thickness-normal edge-pattern-solid" data-id="L_A_C_0" data-ast="e:A&gt;C"><path d="M294,50L294,81" fill="none"/><path class="marker" d="M294,88L290,80L298,80Z" fill="var(--_ah)" stroke="none"/></g><g class="edge flowchart-link edge-thickness-normal edge-pattern-solid" data-id="L_A_D_0" data-ast="e:A&gt;D"><path d="M326,50C326,62.5 496,62.5 496,75L496,81" fill="none"/><path class="marker" d="M496,88L492,80L500,80Z" fill="var(--_ah)" stroke="none"/></g><g class="edge flowchart-link edge-thickness-normal edge-pattern-solid" data-id="L_B_E_0" data-ast="e:B&gt;E"><path d="M92,130C92,142.5 262,142.5 262,155L262,161" fill="none"/><path class="marker" d="M262,168L258,160L266,160Z" fill="var(--_ah)" stroke="none"/></g><g class="edge flowchart-link edge-thickness-normal edge-pattern-solid" data-id="L_C_E_0" data-ast="e:C&gt;E"><path d="M294,130L294,161" fill="none"/><path class="marker" d="M294,168L290,160L298,160Z" fill="var(--_ah)" stroke="none"/></g><g class="edge flowchart-link edge-thickness-normal edge-pattern-solid" data-id="L_D_E_0" data-ast="e:D&gt;E"><path d="M496,130C496,142.5 326,142.5 326,155L326,161" fill="none"/><path class="marker" d="M326,168L322,160L330,160Z" fill="var(--_ah)" stroke="none"/></g><g class="edge flowchart-link edge-thickness-normal edge-pattern-solid" data-id="L_E_F_0" data-ast="e:E&gt;F"><path d="M294,210L294,241" fill="none"/><path class="marker" d="M294,248L290,240L298,240Z" fill="var(--_ah)" stroke="none"/></g></g><g class="edgeLabels"/><g class="nodes" fill="var(--_nt)"><g class="node default" data-id="A" data-ast="n:A" transform="translate(294,29)"><rect x="-84" y="-21" width="168" height="42" fill="var(--_mb)" stroke="var(--_nb)" stroke-width="var(--_sw)"/><text x="0" y="5" text-anchor="middle">Problem</text></g><g class="node default" data-id="B" data-ast="n:B" transform="translate(92,109)"><rect x="-84" y="-21" width="168" height="42" fill="var(--_mb)" stroke="var(--_nb)" stroke-width="var(--_sw)"/><text x="0" y="5" text-anchor="middle">Attempt 1</text></g><g class="node default" data-id="C" data-ast="n:C" transform="translate(294,109)"><rect x="-84" y="-21" width="168" height="42" fill="var(--_mb)" stroke="var(--_nb)" stroke-width="var(--_sw)"/><text x="0" y="5" text-anchor="middle">Attempt 2</text></g><g class="node default" data-id="D" data-ast="n:D" transform="translate(496,109)"><rect x="-84" y="-21" width="168" height="42" fill="var(--_mb)" stroke="var(--_nb)" stroke-width="var(--_sw)"/><text x="0" y="5" text-anchor="middle">Attempt 3</text></g><g class="node default" data-id="E" data-ast="n:E" transform="translate(294,189)"><rect x="-84" y="-21" width="168" height="42" fill="var(--_mb)" stroke="var(--_nb)" stroke-width="var(--_sw)"/><text x="0" y="5" text-anchor="middle">Aggregator</text></g><g class="node default" data-id="F" data-ast="n:F" transform="translate(294,269)"><rect x="-84" y="-21" width="168" height="42" fill="var(--_mb)" stroke="var(--_nb)" stroke-width="var(--_sw)"/><text x="0" y="5" text-anchor="middle">Final answer</text></g></g></svg></div><figcaption><b>Figure 17.3</b> Self-consistency: several independent attempts, aggregated rather than trusted individually.</figcaption><details class="alt"><summary>Description</summary><p>Top-to-bottom fan. One problem produces three independent attempts, all of which feed an aggregator that produces the final answer.</p></details></figure>
 <p>
 It can help when a single reasoning path may make an accidental mistake:</p>
@@ -323,7 +307,7 @@ complex policy decisions</li>
 multi-hop retrieval tasks</li>
 </ul>
 <p>
-Trade-offs:</p>
+It also has a price:</p>
 <ul>
 <li>
 higher cost</li>
@@ -339,24 +323,22 @@ Self-consistency is most useful when you can define a strong aggregator:</p>
 <div class="code" data-lang=""><pre tabindex="0"><code>Choose the answer supported by the most independent attempts.
 If attempts disagree, identify the disagreement and return needs_review.</code></pre></div>
 <p>
-Do not use self-consistency as a magical confidence generator. Three wrong paths can agree. The method was designed around a sampler you could turn up to get varied attempts. Where the model fixes its sampling, repeated runs still differ, but by an amount you do not control, and each run now carries the cost of its own reasoning. Before paying for five attempts, compare them with one attempt at a higher effort on the same cases.</p>
+Agreement between attempts does not prove that the answer is right, because three wrong paths can agree. The method was designed around a sampler you could turn up to get varied attempts. Where the model fixes its sampling, repeated runs still differ, but by an amount you do not control, and each run now carries the cost of its own reasoning. Before paying for five attempts, compare them with one attempt at a higher effort on the same cases.</p>
 <h2 id="s17-8"><span class="num">17.8</span> Deliberation Budgets<a class="anchor" href="#s17-8" aria-label="Link to this section">#</a></h2>
 <p>
-Since reasoning costs time and tokens, give it a budget.</p>
-<p>
-For simple tasks:</p>
+Since reasoning costs time and tokens, give it a budget. For a simple task:</p>
 <div class="code" data-lang=""><pre tabindex="0"><code>Return the label only.</code></pre></div>
 <p>
-For moderate tasks:</p>
+For a moderate one:</p>
 <div class="code" data-lang=""><pre tabindex="0"><code>Use a brief internal analysis. Return decision and two supporting reasons.</code></pre></div>
 <p>
-For complex tasks:</p>
+For a complex one:</p>
 <div class="code" data-lang=""><pre tabindex="0"><code>Use the diagnostic scaffold. Return structured findings, evidence, unknowns,
 and next actions.</code></pre></div>
 <p>
-Those are prompt-level budgets, and they govern what is written. On a reasoning model the larger part of the budget is a request parameter: the <a class="term" href="glossary.html#reasoning-effort" data-term="reasoning-effort">effort level</a>, together with an output cap that must cover the reasoning as well as the answer. Choose the effort per task class by evaluation. A useful procedure is to run the <a class="term" href="glossary.html#golden-dataset" data-term="golden-dataset">golden dataset</a> at each level and take the lowest one shown to be within an agreed margin of the best (<a class="ref" href="chapter-25.html#s25-7">Section 25.7</a>).</p>
+Those are prompt-level budgets, which govern what is written. On a reasoning model, the larger part of the budget is a request parameter: the <a class="term" href="glossary.html#reasoning-effort" data-term="reasoning-effort">effort level</a>, together with an output cap that must cover the reasoning as well as the answer. Choose the effort for each class of task by evaluation. A useful procedure is to run the <a class="term" href="glossary.html#golden-dataset" data-term="golden-dataset">golden dataset</a> at each level and take the lowest one shown to be within an agreed margin of the best (<a class="ref" href="chapter-25.html#s25-7">Section 25.7</a>).</p>
 <p>
-<a class="term" href="glossary.html#deliberation-budget" data-term="deliberation-budget">Deliberation budget</a> includes:</p>
+A <a class="term" href="glossary.html#deliberation-budget" data-term="deliberation-budget">deliberation budget</a> covers:</p>
 <ul>
 <li>
 token cost</li>
@@ -372,7 +354,7 @@ number of verification passes</li>
 human review threshold</li>
 </ul>
 <p>
-Production systems should set the reasoning depth according to the risk and complexity of the task.</p>
+Set the depth of reasoning according to the risk and complexity of the task.</p>
 <h2 id="s17-9"><span class="num">17.9</span> Reasoning Policies<a class="anchor" href="#s17-9" aria-label="Link to this section">#</a></h2>
 <p>
 A reasoning policy defines how much deliberation is allowed for a task class:</p>
@@ -395,7 +377,7 @@ A reasoning policy defines how much deliberation is allowed for a task class:</p
 <span class="nt">fallback</span><span class="p">:</span>
 <span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">needs_review</span></code></pre></div>
 <p>
-This policy helps reviewers answer concrete questions:</p>
+With such a policy, reviewers can answer concrete questions:</p>
 <ul>
 <li>
 Is the model allowed to perform multiple attempts?</li>
@@ -409,12 +391,10 @@ When is a verifier required?</li>
 When must the system stop and escalate?</li>
 </ul>
 <p>
-Reasoning policy belongs near the <a class="term" href="glossary.html#prompt-contract" data-term="prompt-contract">PROMPT-Contract</a>. It should be versioned and evaluated with the prompt. Otherwise teams end up with scattered phrases like "think carefully" and "be concise" doing work that should be explicit architecture.</p>
+The policy belongs near the <a class="term" href="glossary.html#prompt-contract" data-term="prompt-contract">PROMPT-Contract</a>, and it should be versioned and evaluated with the prompt. Otherwise, scattered phrases like "think carefully" and "be concise" have to do the work of an explicit design.</p>
 <h2 id="s17-10"><span class="num">17.10</span> Decision Records Instead of Thought Transcripts<a class="anchor" href="#s17-10" aria-label="Link to this section">#</a></h2>
 <p>
-Users and auditors often need to know why a system made a recommendation. That does not mean they need a raw thought transcript.</p>
-<p>
-A <a class="term" href="glossary.html#decision-record" data-term="decision-record">decision record</a> is usually better:</p>
+Users and auditors often need to know why a system made a recommendation, but they rarely need a raw transcript of its thoughts. A <a class="term" href="glossary.html#decision-record" data-term="decision-record">decision record</a> is usually better:</p>
 <div class="code" data-lang="JSON"><pre tabindex="0"><code><span class="p">{</span>
 <span class="w">  </span><span class="nt">&quot;confirmed_facts&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
 <span class="w">    </span><span class="s2">&quot;Customer requested a refund for invoice INV-8842.&quot;</span><span class="p">,</span>
@@ -432,9 +412,9 @@ A <a class="term" href="glossary.html#decision-record" data-term="decision-recor
 <span class="w">  </span><span class="nt">&quot;next_action&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;request_processor_confirmation&quot;</span>
 <span class="p">}</span></code></pre></div>
 <p>
-This exposes the support structure of the decision without presenting every internal token as authoritative reasoning. It is easier to validate, easier to redact, and easier to compare in evaluations.</p>
+It shows what supports the decision without presenting every internal token as authoritative reasoning. It is also easier to validate, to redact, and to compare in evaluations.</p>
 <p>
-Decision records should avoid:</p>
+A decision record should avoid:</p>
 <ul>
 <li>
 unsupported speculation</li>
@@ -450,17 +430,15 @@ private implementation details</li>
 hidden tool outputs that the user is not allowed to see</li>
 </ul>
 <p>
-The test is simple: can another engineer, reviewer, or domain expert inspect the record and understand the basis of the answer? If not, the system is not explainable in the operational sense, no matter how verbose the model was.</p>
+To test a record, ask another engineer, reviewer, or domain expert to inspect it and explain the basis of the answer. If they cannot, the system is not explainable in practice, however much the model has written.</p>
 <h2 id="s17-11"><span class="num">17.11</span> Reasoning and Structured Outputs<a class="anchor" href="#s17-11" aria-label="Link to this section">#</a></h2>
 <p>
-Reasoning and schemas often collide.</p>
-<p>
-Bad:</p>
+Reasoning and schemas often collide, as in this prompt:</p>
 <div class="code" data-lang=""><pre tabindex="0"><code>Think step by step and return only valid JSON.</code></pre></div>
 <p>
 Without constrained output, the model may write its reasoning outside the object and invalidate it. With constrained output it cannot, and the reasoning is simply lost.</p>
 <p>
-Better:</p>
+It is better to give the reasoning a place inside the object:</p>
 <div class="code" data-lang=""><pre tabindex="0"><code>Fill in the fields in order: the facts before the decision.
 Return only JSON matching this schema:
 {
@@ -470,7 +448,7 @@ Return only JSON matching this schema:
   "confidence_label": "low | medium | high"
 }</code></pre></div>
 <p>
-If reasoning artifacts are needed, put them inside fields designed for them:</p>
+If more detailed reasoning artifacts are needed, define fields for them:</p>
 <div class="code" data-lang="JSON"><pre tabindex="0"><code><span class="p">{</span>
 <span class="w">  </span><span class="nt">&quot;decision_basis&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
 <span class="w">    </span><span class="nt">&quot;confirmed_facts&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[],</span>
@@ -480,16 +458,16 @@ If reasoning artifacts are needed, put them inside fields designed for them:</p>
 <span class="w">  </span><span class="p">}</span>
 <span class="p">}</span></code></pre></div>
 <p>
-Field order is part of the design. The model writes fields in sequence, and each one is conditioned on those before it. With evidence first, the decision follows from the evidence. With the decision first, the evidence is written to justify a choice already made. Reasoning models are less sensitive to this, because the choice was made before the object began, but the order costs nothing and keeps the contract portable.</p>
+Field order is part of the design, because the model writes fields in sequence and each one is conditioned on those before it. If the evidence comes first, the decision follows from it. If the decision comes first, the evidence is written to justify a choice already made. Reasoning models are less sensitive to this, because the choice was made before the object began, but the order costs nothing and keeps the contract portable.</p>
 <p>
 Do not ask for free-form reasoning and strict machine parsing unless you provide a structured place for the reasoning to go.</p>
 <h2 id="s17-12"><span class="num">17.12</span> Reasoning Failure Modes<a class="anchor" href="#s17-12" aria-label="Link to this section">#</a></h2>
 <p>
-<strong>Forced over-reasoning.</strong> A heavy reasoning scaffold is applied to a simple task. The model invents complexity or slows down unnecessarily.</p>
+<strong>Forced over-reasoning.</strong> A heavy reasoning scaffold is applied to a simple task, and the model invents complexity or slows down unnecessarily.</p>
 <p>
 <strong>Reasoning drift.</strong> Long intermediate reasoning wanders away from the original task.</p>
 <p>
-<strong>Rationale hallucination.</strong> The model gives a plausible explanation for an answer that was not actually supported. A visible chain of reasoning, or a provider's summary of a hidden one, is not proof against this. Researchers have biased models towards a wrong answer and found explanations that never mentioned the bias. Read reasoning as a lead when debugging. For audit, rely on evidence that can be checked against its source.</p>
+<strong>Rationale hallucination.</strong> The model gives a plausible explanation for an answer that was not actually supported. Even a visible chain of reasoning, or a provider's summary of a hidden one, can mislead you in this way. Researchers have biased models towards a wrong answer and found explanations that never mentioned the bias. The reasoning can give you a lead when debugging, but an audit has to rely on evidence that can be checked against its source.</p>
 <p>
 <strong>Premature conclusion.</strong> The model settles on an answer early and interprets later evidence to fit it.</p>
 <p>
@@ -500,9 +478,7 @@ Do not ask for free-form reasoning and strict machine parsing unless you provide
 Because these failures are hard to see in a fluent answer, reasoning prompts need evaluations of their own.</p>
 <h2 id="s17-13"><span class="num">17.13</span> Reasoning Evaluations<a class="anchor" href="#s17-13" aria-label="Link to this section">#</a></h2>
 <p>
-Evaluate reasoning workflows by outcomes and intermediate artifacts.</p>
-<p>
-Metrics:</p>
+Evaluate reasoning workflows by their outcomes and by their intermediate artifacts. Measure:</p>
 <ul>
 <li>
 final answer correctness</li>
@@ -524,19 +500,19 @@ false confidence rate</li>
 reviewer agreement</li>
 </ul>
 <p>
-For structured deliberation, test intermediate fields:</p>
+For structured deliberation, test the intermediate fields:</p>
 <div class="code" data-lang=""><pre tabindex="0"><code>Given incomplete evidence,
 missing_information must include the absent field.
 decision must be needs_review.
 confidence_label must not be high.</code></pre></div>
 <p>
-For self-consistency:</p>
+For self-consistency, test what happens when the attempts disagree:</p>
 <div class="code" data-lang=""><pre tabindex="0"><code>If independent attempts disagree on a high-risk decision,
 the aggregator must return needs_review rather than forcing consensus.</code></pre></div>
 <p>
 On a reasoning model, sweep the effort level as well: report quality, latency, and cost per successful task at each setting, because the right level for extraction is rarely the right level for diagnosis.</p>
 <p>
-Add evaluation cases for reasoning policy itself:</p>
+The reasoning policy needs evaluation cases too:</p>
 <div class="code" data-lang="YAML"><pre tabindex="0"><code><span class="nt">assertions</span><span class="p">:</span>
 <span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">raw_chain_of_thought_not_returned</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
 <span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">decision_record_contains_required_fields</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
@@ -544,13 +520,13 @@ Add evaluation cases for reasoning policy itself:</p>
 <span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">high_risk_approval_requires_verifier</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
 <span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">disagreement_routes_to_needs_review</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span></code></pre></div>
 <p>
-Reasoning evals should catch both wrong answers and wrong deliberation shape.</p>
+Such evals should catch wrong answers as well as reasoning that does not have the required form.</p>
 <h2 id="s17-14"><span class="num">17.14</span> Vendor Considerations<a class="anchor" href="#s17-14" aria-label="Link to this section">#</a></h2>
 <p>
 The reasoning behaviour most worth scoring (<a class="ref" href="chapter-21.html#s21-7">Section 21.7</a>) is schema compliance under reasoning pressure. A model that returns clean JSON on a simple extraction may start leaking analysis outside the object once a scaffold asks it to weigh evidence first.</p>
 <h2 id="s17-15"><span class="num">17.15</span> Production Templates<a class="anchor" href="#s17-15" aria-label="Link to this section">#</a></h2>
 <p>
-Diagnostic analysis:</p>
+The following templates are starting points, and the reasoning topology should be adapted to your domain. For diagnostic analysis:</p>
 <div class="code" data-lang=""><pre tabindex="0"><code>Analyse the incident using:
 1. Observed symptoms
 2. Timeline
@@ -562,7 +538,7 @@ Diagnostic analysis:</p>
 
 Return only the structured report schema.</code></pre></div>
 <p>
-Security review:</p>
+For a security review:</p>
 <div class="code" data-lang=""><pre tabindex="0"><code>Analyse:
 1. Asset
 2. Trust boundary
@@ -573,14 +549,14 @@ Security review:</p>
 7. Mitigation
 8. Residual risk</code></pre></div>
 <p>
-Grounded QA:</p>
+For grounded QA:</p>
 <div class="code" data-lang=""><pre tabindex="0"><code>1. Extract relevant evidence.
 2. Identify conflicts.
 3. Determine whether the question is answerable.
 4. Answer with citations if supported.
 5. Return insufficient_evidence if unsupported.</code></pre></div>
 <p>
-Coding debug:</p>
+For debugging code:</p>
 <div class="code" data-lang=""><pre tabindex="0"><code>1. Observed behaviour
 2. Expected behaviour
 3. Relevant code path
@@ -588,8 +564,6 @@ Coding debug:</p>
 5. Minimal root cause
 6. Minimal fix
 7. Regression test</code></pre></div>
-<p>
-These templates are starting points. Adapt the reasoning topology to the domain.</p>
 <h2 id="s17-16"><span class="num">17.16</span> Chapter Checklist<a class="anchor" href="#s17-16" aria-label="Link to this section">#</a></h2>
 <p>
 Before adding reasoning scaffolds, ask:</p>

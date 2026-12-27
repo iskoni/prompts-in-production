@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Chapter 36: Multi-Agent Systems, Human Escalation, and Agent Safety Boundaries | Production Prompt Engineering for Professional Developers</title>
-<meta name="description" content="Multi-agent systems are seductive. The architecture diagram looks grown-up. The demo feels alive. One agent plans, another researches, another critiques, a">
+<meta name="description" content="Multi-agent systems are seductive, because the architecture diagram looks grown-up and the demo feels alive. One agent plans, another researches, another c">
 <meta name="author" content="Maksim Gavrilkov">
 <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="assets/book.css">
@@ -115,14 +115,12 @@
 <p class="eyebrow">Chapter 36</p>
 <h1>Multi-Agent Systems, Human Escalation, and Agent Safety Boundaries</h1>
 <p>
-Multi-agent systems are seductive. The architecture diagram looks grown-up. The demo feels alive. One agent plans, another researches, another critiques, another executes, another summarises, and somewhere in the middle everyone starts using words like "organisation", "society", and "emergence". Sometimes this is exactly the right architecture. Often it is an expensive way to hide an unclear workflow.</p>
+Multi-agent systems are seductive, because the architecture diagram looks grown-up and the demo feels alive. One agent plans, another researches, another critiques, another executes, another summarises, and before long everyone is using words like "organisation", "society", and "emergence". Sometimes this is exactly the right architecture, but often it is an expensive way to hide an unclear workflow.</p>
 <p>
-A multi-agent system should exist because separate roles reduce complexity, improve reliability, isolate authority, or make review easier. It should not exist because a single prompt felt too ordinary. Before you add an agent, decide which responsibility is distinct enough to need one.</p>
+A multi-agent system is justified when separate roles reduce complexity, improve reliability, isolate authority, or make review easier, and not when a single prompt merely felt too ordinary. Before you add an agent, decide which responsibility is distinct enough to need one.</p>
 <h2 id="s36-1"><span class="num">36.1</span> What Multi-Agent Architecture Actually Buys You<a class="anchor" href="#s36-1" aria-label="Link to this section">#</a></h2>
 <p>
-Multi-agent design is useful when different parts of the task need different prompts, tools, permissions, evidence, models, or review criteria.</p>
-<p>
-Good reasons to split agents:</p>
+Multi-agent design is useful when different parts of the task need different prompts, tools, permissions, evidence, models, or review criteria. Good reasons to split the work are:</p>
 <ul>
 <li>
 different tools are needed for different subtasks</li>
@@ -142,7 +140,7 @@ one agent should have lower authority than another</li>
 different model families perform better on different stages</li>
 </ul>
 <p>
-Bad reasons:</p>
+Bad reasons are:</p>
 <ul>
 <li>
 the workflow is vague</li>
@@ -156,9 +154,7 @@ no one wants to define a state machine</li>
 the team hopes agents will negotiate away missing requirements</li>
 </ul>
 <p>
-A multi-agent system needs more contracts than a single agent does.</p>
-<p>
-With several agents, each pillar has to hold for every agent and for the handoffs between them:</p>
+A multi-agent system needs more contracts than a single agent does, because each pillar has to hold for every agent and for the handoffs between them:</p>
 <div class="table" tabindex="0"><table>
 <thead>
 <tr>
@@ -221,42 +217,38 @@ Escalate disagreement, block unsafe handoffs, and prevent authority leakage.</td
 </table></div>
 <h2 id="s36-2"><span class="num">36.2</span> The Main Patterns<a class="anchor" href="#s36-2" aria-label="Link to this section">#</a></h2>
 <p>
-The simplest useful patterns are supervisor-worker, router-specialist, blackboard, debate, and verifier gate.</p>
-<p>
-Supervisor-worker:</p>
+The simplest useful patterns are supervisor-worker, router-specialist, blackboard, debate, and verifier gate. In the supervisor-worker pattern, one agent distributes the work:</p>
 <figure id="fig-36-1"><div class="diagram" role="img" aria-label="Top-to-bottom tree. A user goal reaches a supervisor, which dispatches to a research worker, a data worker and a drafting worker. All three return to the supervisor, which integrates the results and produces a final answer or an escalation."><svg xmlns="http://www.w3.org/2000/svg" id="d34a30e80647c" class="mermaid mermaid-flowchart" viewBox="0 0 593 414" width="100%" aria-hidden="true" data-mermaid-version="13.0.0" style="min-width:445px;max-width:593px;--_ff:var(--mermaid-fontFamily,Arial, 'Liberation Sans', Helvetica, sans-serif);--_fs:var(--mermaid-fontSize,15px);--_mb:var(--mermaid-mainBkg,var(--d-node));--_nb:var(--mermaid-nodeBorder,var(--d-edge));--_nt:var(--mermaid-nodeTextColor,var(--d-text));--_sw:var(--mermaid-strokeWidth,1px);--_l:var(--mermaid-lineColor,var(--d-line));--_ah:var(--mermaid-arrowheadColor,var(--d-line))" font-family="var(--_ff)" font-size="var(--_fs)"><g class="edgePaths" fill="none" stroke="var(--_l)" stroke-width="var(--_sw)" stroke-linecap="round"><g class="edge flowchart-link edge-thickness-normal edge-pattern-solid" data-id="L_A_B_0" data-ast="e:A&gt;B"><path d="M297.55,50L297.55,81" fill="none"/><path class="marker" d="M297.55,88L293.55,80L301.55,80Z" fill="var(--_ah)" stroke="none"/></g><g class="edge flowchart-link edge-thickness-normal edge-pattern-solid" data-id="L_B_C_0" data-ast="e:B&gt;C"><path d="M265.55,130C265.55,142.5 94.37,142.5 94.37,155L94.37,161" fill="none"/><path class="marker" d="M94.37,168L90.37,160L98.37,160Z" fill="var(--_ah)" stroke="none"/></g><g class="edge flowchart-link edge-thickness-normal edge-pattern-solid" data-id="L_B_D_0" data-ast="e:B&gt;D"><path d="M298.73,130L298.73,161" fill="none"/><path class="marker" d="M298.73,168L294.73,160L302.73,160Z" fill="var(--_ah)" stroke="none"/></g><g class="edge flowchart-link edge-thickness-normal edge-pattern-solid" data-id="L_B_E_0" data-ast="e:B&gt;E"><path d="M329.55,130C329.55,142.5 500.73,142.5 500.73,155L500.73,161" fill="none"/><path class="marker" d="M500.73,168L496.73,160L504.73,160Z" fill="var(--_ah)" stroke="none"/></g><g class="edge flowchart-link edge-thickness-normal edge-pattern-solid" data-id="L_C_F_0" data-ast="e:C&gt;F"><path d="M94.37,210C94.37,222.5 245.98,222.5 245.98,235L245.98,241" fill="none"/><path class="marker" d="M245.98,248L241.98,240L249.98,240Z" fill="var(--_ah)" stroke="none"/></g><g class="edge flowchart-link edge-thickness-normal edge-pattern-solid" data-id="L_D_F_0" data-ast="e:D&gt;F"><path d="M298.73,210L298.73,241" fill="none"/><path class="marker" d="M298.73,248L294.73,240L302.73,240Z" fill="var(--_ah)" stroke="none"/></g><g class="edge flowchart-link edge-thickness-normal edge-pattern-solid" data-id="L_E_F_0" data-ast="e:E&gt;F"><path d="M500.73,210C500.73,222.5 351.48,222.5 351.48,235L351.48,241" fill="none"/><path class="marker" d="M351.48,248L347.48,240L355.48,240Z" fill="var(--_ah)" stroke="none"/></g><g class="edge flowchart-link edge-thickness-normal edge-pattern-solid" data-id="L_F_G_0" data-ast="e:F&gt;G"><path d="M298.73,308L298.73,339" fill="none"/><path class="marker" d="M298.73,346L294.73,338L302.73,338Z" fill="var(--_ah)" stroke="none"/></g></g><g class="edgeLabels"/><g class="nodes" fill="var(--_nt)"><g class="node default" data-id="A" data-ast="n:A" transform="translate(297.55,29)"><rect x="-84" y="-21" width="168" height="42" fill="var(--_mb)" stroke="var(--_nb)" stroke-width="var(--_sw)"/><text x="0" y="5" text-anchor="middle">User goal</text></g><g class="node default" data-id="B" data-ast="n:B" transform="translate(297.55,109)"><rect x="-84" y="-21" width="168" height="42" fill="var(--_mb)" stroke="var(--_nb)" stroke-width="var(--_sw)"/><text x="0" y="5" text-anchor="middle">Supervisor</text></g><g class="node default" data-id="C" data-ast="n:C" transform="translate(94.37,189)"><rect x="-86.37" y="-21" width="172.73" height="42" fill="var(--_mb)" stroke="var(--_nb)" stroke-width="var(--_sw)"/><text x="0" y="5" text-anchor="middle">Research worker</text></g><g class="node default" data-id="D" data-ast="n:D" transform="translate(298.73,189)"><rect x="-84" y="-21" width="168" height="42" fill="var(--_mb)" stroke="var(--_nb)" stroke-width="var(--_sw)"/><text x="0" y="5" text-anchor="middle">Data worker</text></g><g class="node default" data-id="E" data-ast="n:E" transform="translate(500.73,189)"><rect x="-84" y="-21" width="168" height="42" fill="var(--_mb)" stroke="var(--_nb)" stroke-width="var(--_sw)"/><text x="0" y="5" text-anchor="middle">Drafting worker</text></g><g class="node default" data-id="F" data-ast="n:F" transform="translate(298.73,278)"><rect x="-104.75" y="-30" width="209.51" height="60" fill="var(--_mb)" stroke="var(--_nb)" stroke-width="var(--_sw)"/><text text-anchor="middle" xml:space="preserve"><tspan x="0" y="-4">Supervisor integrates</tspan><tspan x="0" y="14">results</tspan></text></g><g class="node default" data-id="G" data-ast="n:G" transform="translate(298.73,376)"><rect x="-84" y="-30" width="168" height="60" fill="var(--_mb)" stroke="var(--_nb)" stroke-width="var(--_sw)"/><text text-anchor="middle" xml:space="preserve"><tspan x="0" y="-4">Final answer or</tspan><tspan x="0" y="14">escalation</tspan></text></g></g></svg></div><figcaption><b>Figure 36.1</b> Supervisor-worker: one agent owns integration, and integration is where the errors surface.</figcaption><details class="alt"><summary>Description</summary><p>Top-to-bottom tree. A user goal reaches a supervisor, which dispatches to a research worker, a data worker and a drafting worker. All three return to the supervisor, which integrates the results and produces a final answer or an escalation.</p></details></figure>
 <p>
-The supervisor owns decomposition, state, and final integration. Workers own scoped subtasks.</p>
+The supervisor owns decomposition, state, and final integration, while each worker owns a scoped subtask.</p>
 <p>
-Router-specialist:</p>
+In the router-specialist pattern, a router sends each request to the agent that knows the domain:</p>
 <figure id="fig-36-2"><div class="diagram" role="img" aria-label="Left-to-right fan: a request reaches a router, which dispatches to a billing specialist, a security specialist, a product specialist, or human review."><svg xmlns="http://www.w3.org/2000/svg" id="d48eb34c62ba4" class="mermaid mermaid-flowchart" viewBox="0 0 643 286" width="100%" aria-hidden="true" data-mermaid-version="13.0.0" style="min-width:482px;max-width:643px;--_ff:var(--mermaid-fontFamily,Arial, 'Liberation Sans', Helvetica, sans-serif);--_fs:var(--mermaid-fontSize,15px);--_mb:var(--mermaid-mainBkg,var(--d-node));--_nb:var(--mermaid-nodeBorder,var(--d-edge));--_nt:var(--mermaid-nodeTextColor,var(--d-text));--_sw:var(--mermaid-strokeWidth,1px);--_l:var(--mermaid-lineColor,var(--d-line));--_ah:var(--mermaid-arrowheadColor,var(--d-line))" font-family="var(--_ff)" font-size="var(--_fs)"><g class="edgePaths" fill="none" stroke="var(--_l)" stroke-width="var(--_sw)" stroke-linecap="round"><g class="edge flowchart-link edge-thickness-normal edge-pattern-solid" data-id="L_A_B_0" data-ast="e:A&gt;B"><path d="M176,143L207,143" fill="none"/><path class="marker" d="M214,143L206,147L206,139Z" fill="var(--_ah)" stroke="none"/></g><g class="edge flowchart-link edge-thickness-normal edge-pattern-solid" data-id="L_B_C_0" data-ast="e:B&gt;C"><path d="M382,134C399.36,134 410,114.05 410,81.5C410,48.95 420.26,29 437,29L443,29" fill="none"/><path class="marker" d="M450,29L442,33L442,25Z" fill="var(--_ah)" stroke="none"/></g><g class="edge flowchart-link edge-thickness-normal edge-pattern-solid" data-id="L_B_D_0" data-ast="e:B&gt;D"><path d="M382,140L410,140C423.5,140 423.5,105 437,105L443,105" fill="none"/><path class="marker" d="M450,105L442,109L442,101Z" fill="var(--_ah)" stroke="none"/></g><g class="edge flowchart-link edge-thickness-normal edge-pattern-solid" data-id="L_B_E_0" data-ast="e:B&gt;E"><path d="M382,146L410,146C423.5,146 423.5,181 437,181L443,181" fill="none"/><path class="marker" d="M450,181L442,185L442,177Z" fill="var(--_ah)" stroke="none"/></g><g class="edge flowchart-link edge-thickness-normal edge-pattern-solid" data-id="L_B_F_0" data-ast="e:B&gt;F"><path d="M382,152C399.36,152 410,171.95 410,204.5C410,237.05 420.26,257 437,257L443,257" fill="none"/><path class="marker" d="M450,257L442,261L442,253Z" fill="var(--_ah)" stroke="none"/></g></g><g class="edgeLabels"/><g class="nodes" fill="var(--_nt)"><g class="node default" data-id="A" data-ast="n:A" transform="translate(92,143)"><rect x="-84" y="-21" width="168" height="42" fill="var(--_mb)" stroke="var(--_nb)" stroke-width="var(--_sw)"/><text x="0" y="5" text-anchor="middle">Request</text></g><g class="node default" data-id="B" data-ast="n:B" transform="translate(298,143)"><rect x="-84" y="-21" width="168" height="42" fill="var(--_mb)" stroke="var(--_nb)" stroke-width="var(--_sw)"/><text x="0" y="5" text-anchor="middle">Router</text></g><g class="node default" data-id="C" data-ast="n:C" transform="translate(534.48,29)"><rect x="-84.48" y="-21" width="168.96" height="42" fill="var(--_mb)" stroke="var(--_nb)" stroke-width="var(--_sw)"/><text x="0" y="5" text-anchor="middle">Billing specialist</text></g><g class="node default" data-id="D" data-ast="n:D" transform="translate(542.28,105)"><rect x="-92.28" y="-21" width="184.57" height="42" fill="var(--_mb)" stroke="var(--_nb)" stroke-width="var(--_sw)"/><text x="0" y="5" text-anchor="middle">Security specialist</text></g><g class="node default" data-id="E" data-ast="n:E" transform="translate(539.96,181)"><rect x="-89.96" y="-21" width="179.92" height="42" fill="var(--_mb)" stroke="var(--_nb)" stroke-width="var(--_sw)"/><text x="0" y="5" text-anchor="middle">Product specialist</text></g><g class="node default" data-id="F" data-ast="n:F" transform="translate(534,257)"><rect x="-84" y="-21" width="168" height="42" fill="var(--_mb)" stroke="var(--_nb)" stroke-width="var(--_sw)"/><text x="0" y="5" text-anchor="middle">Human review</text></g></g></svg></div><figcaption><b>Figure 36.2</b> Router-specialist: human review is one of the destinations, not a fallback.</figcaption><details class="alt"><summary>Description</summary><p>Left-to-right fan: a request reaches a router, which dispatches to a billing specialist, a security specialist, a product specialist, or human review.</p></details></figure>
 <p>
 This is useful when requests belong to different domains and each domain has different policies.</p>
 <p>
-Blackboard:</p>
+In the blackboard pattern, agents work on a common record:</p>
 <figure id="fig-36-3"><div class="diagram" role="img" aria-label="Top-to-bottom diagram with a shared task state at the centre. An investigator, a verifier and a planner each read from and write back to the shared state, which a coordinator then reads."><svg xmlns="http://www.w3.org/2000/svg" id="d5ece472bec48" class="mermaid mermaid-flowchart" viewBox="0 0 790 180" width="100%" aria-hidden="true" data-mermaid-version="13.0.0" style="min-width:592px;max-width:790px;--_ff:var(--mermaid-fontFamily,Arial, 'Liberation Sans', Helvetica, sans-serif);--_fs:var(--mermaid-fontSize,15px);--_mb:var(--mermaid-mainBkg,var(--d-node));--_nb:var(--mermaid-nodeBorder,var(--d-edge));--_nt:var(--mermaid-nodeTextColor,var(--d-text));--_sw:var(--mermaid-strokeWidth,1px);--_l:var(--mermaid-lineColor,var(--d-line));--_ah:var(--mermaid-arrowheadColor,var(--d-line))" font-family="var(--_ff)" font-size="var(--_fs)"><g class="edgePaths" fill="none" stroke="var(--_l)" stroke-width="var(--_sw)" stroke-linecap="round"><g class="edge flowchart-link edge-thickness-normal edge-pattern-solid" data-id="L_A_B_0" data-ast="e:A&gt;B"><path d="M322.68,50C322.68,67.36 283.41,78 219.34,78C155.27,78 116,92.82 116,117L116,123" fill="none"/><path class="marker" d="M116,130L112,122L120,122Z" fill="var(--_ah)" stroke="none"/></g><g class="edge flowchart-link edge-thickness-normal edge-pattern-solid" data-id="L_A_C_0" data-ast="e:A&gt;C"><path d="M354.68,50L354.68,90C354.68,103.5 338.19,103.5 338.19,117L338.19,123" fill="none"/><path class="marker" d="M338.19,130L334.19,122L342.19,122Z" fill="var(--_ah)" stroke="none"/></g><g class="edge flowchart-link edge-thickness-normal edge-pattern-solid" data-id="L_A_D_0" data-ast="e:A&gt;D"><path d="M416.87,50C416.87,83.5 429.79,83.5 429.79,117L429.79,123" fill="none"/><path class="marker" d="M429.79,130L425.79,122L433.79,122Z" fill="var(--_ah)" stroke="none"/></g><g class="edge flowchart-link edge-thickness-normal edge-pattern-solid" data-id="L_B_A_0" data-ast="e:B&gt;A"><path d="M132,130C132,105.2 171.27,90 235.34,90C299.41,90 338.68,79.74 338.68,63L338.68,57" fill="none"/><path class="marker" d="M338.68,50L342.68,58L334.68,58Z" fill="var(--_ah)" stroke="none"/></g><g class="edge flowchart-link edge-thickness-normal edge-pattern-solid" data-id="L_C_A_0" data-ast="e:C&gt;A"><path d="M354.19,130C354.19,96.5 370.68,96.5 370.68,63L370.68,57" fill="none"/><path class="marker" d="M370.68,50L374.68,58L366.68,58Z" fill="var(--_ah)" stroke="none"/></g><g class="edge flowchart-link edge-thickness-normal edge-pattern-solid" data-id="L_D_A_0" data-ast="e:D&gt;A"><path d="M445.79,130C445.79,96.5 432.87,96.5 432.87,63L432.87,57" fill="none"/><path class="marker" d="M432.87,50L436.87,58L428.87,58Z" fill="var(--_ah)" stroke="none"/></g><g class="edge flowchart-link edge-thickness-normal edge-pattern-solid" data-id="L_A_E_0" data-ast="e:A&gt;E"><path d="M448.87,50C448.87,83.5 698,83.5 698,117L698,123" fill="none"/><path class="marker" d="M698,130L694,122L702,122Z" fill="var(--_ah)" stroke="none"/></g></g><g class="edgeLabels"/><g class="nodes" fill="var(--_nt)"><g class="node default" data-id="A" data-ast="n:A" transform="translate(385,29)"><rect x="-89.96" y="-21" width="179.92" height="42" fill="var(--_mb)" stroke="var(--_nb)" stroke-width="var(--_sw)"/><text x="0" y="5" text-anchor="middle">Shared task state</text></g><g class="node default" data-id="B" data-ast="n:B" transform="translate(92,151)"><rect x="-84" y="-21" width="168" height="42" fill="var(--_mb)" stroke="var(--_nb)" stroke-width="var(--_sw)"/><text x="0" y="5" text-anchor="middle">Investigator</text></g><g class="node default" data-id="C" data-ast="n:C" transform="translate(294,151)"><rect x="-84" y="-21" width="168" height="42" fill="var(--_mb)" stroke="var(--_nb)" stroke-width="var(--_sw)"/><text x="0" y="5" text-anchor="middle">Verifier</text></g><g class="node default" data-id="D" data-ast="n:D" transform="translate(496,151)"><rect x="-84" y="-21" width="168" height="42" fill="var(--_mb)" stroke="var(--_nb)" stroke-width="var(--_sw)"/><text x="0" y="5" text-anchor="middle">Planner</text></g><g class="node default" data-id="E" data-ast="n:E" transform="translate(698,151)"><rect x="-84" y="-21" width="168" height="42" fill="var(--_mb)" stroke="var(--_nb)" stroke-width="var(--_sw)"/><text x="0" y="5" text-anchor="middle">Coordinator</text></g></g></svg></div><figcaption><b>Figure 36.3</b> Blackboard: agents share state rather than messages, and a coordinator reads the result.</figcaption><details class="alt"><summary>Description</summary><p>Top-to-bottom diagram with a shared task state at the centre. An investigator, a verifier and a planner each read from and write back to the shared state, which a coordinator then reads.</p></details></figure>
 <p>
-Agents read and write a shared structured state. This pattern can work well for research and incident analysis, but the shared state must be typed and governed. Otherwise it becomes a messy chat room with JSON.</p>
+Because the agents read and write a shared structured state, this pattern can work well for research and incident analysis. The state must be typed and governed, or it turns into a chat log in JSON that nobody can rely on.</p>
 <p>
-Debate or consensus:</p>
+In the debate or consensus pattern, several candidates are compared:</p>
 <figure id="fig-36-4"><div class="diagram" role="img" aria-label="Top-to-bottom fan. One problem produces three candidate answers, all of which go to a judge that returns a selected or synthesised result."><svg xmlns="http://www.w3.org/2000/svg" id="d9e70c19ad464" class="mermaid mermaid-flowchart" viewBox="0 0 588 316" width="100%" aria-hidden="true" data-mermaid-version="13.0.0" style="min-width:441px;max-width:588px;--_ff:var(--mermaid-fontFamily,Arial, 'Liberation Sans', Helvetica, sans-serif);--_fs:var(--mermaid-fontSize,15px);--_mb:var(--mermaid-mainBkg,var(--d-node));--_nb:var(--mermaid-nodeBorder,var(--d-edge));--_nt:var(--mermaid-nodeTextColor,var(--d-text));--_sw:var(--mermaid-strokeWidth,1px);--_l:var(--mermaid-lineColor,var(--d-line));--_ah:var(--mermaid-arrowheadColor,var(--d-line))" font-family="var(--_ff)" font-size="var(--_fs)"><g class="edgePaths" fill="none" stroke="var(--_l)" stroke-width="var(--_sw)" stroke-linecap="round"><g class="edge flowchart-link edge-thickness-normal edge-pattern-solid" data-id="L_A_B_0" data-ast="e:A&gt;B"><path d="M262,50C262,62.5 92,62.5 92,75L92,81" fill="none"/><path class="marker" d="M92,88L88,80L96,80Z" fill="var(--_ah)" stroke="none"/></g><g class="edge flowchart-link edge-thickness-normal edge-pattern-solid" data-id="L_A_C_0" data-ast="e:A&gt;C"><path d="M294,50L294,81" fill="none"/><path class="marker" d="M294,88L290,80L298,80Z" fill="var(--_ah)" stroke="none"/></g><g class="edge flowchart-link edge-thickness-normal edge-pattern-solid" data-id="L_A_D_0" data-ast="e:A&gt;D"><path d="M326,50C326,62.5 496,62.5 496,75L496,81" fill="none"/><path class="marker" d="M496,88L492,80L500,80Z" fill="var(--_ah)" stroke="none"/></g><g class="edge flowchart-link edge-thickness-normal edge-pattern-solid" data-id="L_B_E_0" data-ast="e:B&gt;E"><path d="M92,130C92,142.5 262,142.5 262,155L262,161" fill="none"/><path class="marker" d="M262,168L258,160L266,160Z" fill="var(--_ah)" stroke="none"/></g><g class="edge flowchart-link edge-thickness-normal edge-pattern-solid" data-id="L_C_E_0" data-ast="e:C&gt;E"><path d="M294,130L294,161" fill="none"/><path class="marker" d="M294,168L290,160L298,160Z" fill="var(--_ah)" stroke="none"/></g><g class="edge flowchart-link edge-thickness-normal edge-pattern-solid" data-id="L_D_E_0" data-ast="e:D&gt;E"><path d="M496,130C496,142.5 326,142.5 326,155L326,161" fill="none"/><path class="marker" d="M326,168L322,160L330,160Z" fill="var(--_ah)" stroke="none"/></g><g class="edge flowchart-link edge-thickness-normal edge-pattern-solid" data-id="L_E_F_0" data-ast="e:E&gt;F"><path d="M294,210L294,241" fill="none"/><path class="marker" d="M294,248L290,240L298,240Z" fill="var(--_ah)" stroke="none"/></g></g><g class="edgeLabels"/><g class="nodes" fill="var(--_nt)"><g class="node default" data-id="A" data-ast="n:A" transform="translate(294,29)"><rect x="-84" y="-21" width="168" height="42" fill="var(--_mb)" stroke="var(--_nb)" stroke-width="var(--_sw)"/><text x="0" y="5" text-anchor="middle">Problem</text></g><g class="node default" data-id="B" data-ast="n:B" transform="translate(92,109)"><rect x="-84" y="-21" width="168" height="42" fill="var(--_mb)" stroke="var(--_nb)" stroke-width="var(--_sw)"/><text x="0" y="5" text-anchor="middle">Candidate A</text></g><g class="node default" data-id="C" data-ast="n:C" transform="translate(294,109)"><rect x="-84" y="-21" width="168" height="42" fill="var(--_mb)" stroke="var(--_nb)" stroke-width="var(--_sw)"/><text x="0" y="5" text-anchor="middle">Candidate B</text></g><g class="node default" data-id="D" data-ast="n:D" transform="translate(496,109)"><rect x="-84" y="-21" width="168" height="42" fill="var(--_mb)" stroke="var(--_nb)" stroke-width="var(--_sw)"/><text x="0" y="5" text-anchor="middle">Candidate C</text></g><g class="node default" data-id="E" data-ast="n:E" transform="translate(294,189)"><rect x="-84" y="-21" width="168" height="42" fill="var(--_mb)" stroke="var(--_nb)" stroke-width="var(--_sw)"/><text x="0" y="5" text-anchor="middle">Judge</text></g><g class="node default" data-id="F" data-ast="n:F" transform="translate(294,278)"><rect x="-113.63" y="-30" width="227.27" height="60" fill="var(--_mb)" stroke="var(--_nb)" stroke-width="var(--_sw)"/><text text-anchor="middle" xml:space="preserve"><tspan x="0" y="-4">Selected or synthesised</tspan><tspan x="0" y="14">result</tspan></text></g></g></svg></div><figcaption><b>Figure 36.4</b> Debate: several candidates and a judge, which moves the difficulty into the judge.</figcaption><details class="alt"><summary>Description</summary><p>Top-to-bottom fan. One problem produces three candidate answers, all of which go to a judge that returns a selected or synthesised result.</p></details></figure>
 <p>
-This can reduce certain reasoning errors, especially when candidates are genuinely independent. It can also produce correlated confidence if all candidates share the same blind spot.</p>
+This can reduce certain reasoning errors, especially when the candidates are genuinely independent. If they all share the same blind spot, their agreement only makes a wrong answer look more certain.</p>
 <p>
-Verifier gate:</p>
+In the verifier-gate pattern, one agent checks another:</p>
 <figure id="fig-36-5"><div class="diagram" role="img" aria-label="Top-to-bottom branch: worker output reaches a verifier. Passing releases the output, a repairable result enters a repair loop, and anything unsafe or uncertain goes to human escalation."><svg data-turned="" xmlns="http://www.w3.org/2000/svg" id="dc8e202629170" class="mermaid mermaid-flowchart" viewBox="0 0 604 244" width="100%" aria-hidden="true" data-mermaid-version="13.0.0" style="min-width:453px;max-width:604px;--_ff:var(--mermaid-fontFamily,Arial, 'Liberation Sans', Helvetica, sans-serif);--_fs:var(--mermaid-fontSize,15px);--_mb:var(--mermaid-mainBkg,var(--d-node));--_nb:var(--mermaid-nodeBorder,var(--d-edge));--_nt:var(--mermaid-nodeTextColor,var(--d-text));--_sw:var(--mermaid-strokeWidth,1px);--_l:var(--mermaid-lineColor,var(--d-line));--_ah:var(--mermaid-arrowheadColor,var(--d-line));--_feb:var(--mermaid-flowchartEdgeLabelBackground,var(--_el));--_el:var(--mermaid-edgeLabelBackground,var(--d-page));--_fel:var(--mermaid-flowchartEdgeLabelColor,color(from color(from var(--_feb) srgb-linear clamp(0,((0.2126*r + 0.7152*g + 0.0722*b) - 0.175)*1e9,1) clamp(0,((0.2126*r + 0.7152*g + 0.0722*b) - 0.24067)*1e9,1) 0 / 1) srgb calc(1 + -1*r + 0.090196*g) calc(1 + -1*r + 0.129412*g) calc(1 + -1*r + 0.176471*g)))" font-family="var(--_ff)" font-size="var(--_fs)"><g class="edgePaths" fill="none" stroke="var(--_l)" stroke-width="var(--_sw)" stroke-linecap="round"><g class="edge flowchart-link edge-thickness-normal edge-pattern-solid" data-id="L_A_B_0" data-ast="e:A&gt;B"><path d="M294,50L294,81" fill="none"/><path class="marker" d="M294,88L290,80L298,80Z" fill="var(--_ah)" stroke="none"/></g><g class="edge flowchart-link edge-thickness-normal edge-pattern-solid" data-id="L_B_C_0" data-ast="e:B&gt;C"><path d="M262,130C262,135.65 92,139.85 92,145.5L92,187" fill="none"/><path class="marker" d="M92,194L88,186L96,186Z" fill="var(--_ah)" stroke="none"/></g><g class="edge flowchart-link edge-thickness-normal edge-pattern-solid" data-id="L_B_D_0" data-ast="e:B&gt;D"><path d="M294,130L294,187" fill="none"/><path class="marker" d="M294,194L290,186L298,186Z" fill="var(--_ah)" stroke="none"/></g><g class="edge flowchart-link edge-thickness-normal edge-pattern-solid" data-id="L_B_E_0" data-ast="e:B&gt;E"><path d="M326,130C326,135.41 503.72,140.09 503.72,145.5L503.72,187" fill="none"/><path class="marker" d="M503.72,194L499.72,186L507.72,186Z" fill="var(--_ah)" stroke="none"/></g></g><g class="edgeLabels"><g class="edgeLabel" data-id="L_B_C_0"><rect x="66.83" y="145.5" width="50.34" height="26" rx="6" fill="var(--_feb)" stroke="var(--_l)" stroke-width="1"/><text fill="var(--_fel)" x="92" y="163.5" text-anchor="middle">pass</text></g><g class="edgeLabel" data-id="L_B_D_0"><rect x="247.89" y="145.5" width="92.22" height="26" rx="6" fill="var(--_feb)" stroke="var(--_l)" stroke-width="1"/><text fill="var(--_fel)" x="294" y="163.5" text-anchor="middle">repairable</text></g><g class="edgeLabel" data-id="L_B_E_0"><rect x="422.31" y="145.5" width="162.81" height="26" rx="6" fill="var(--_feb)" stroke="var(--_l)" stroke-width="1"/><text fill="var(--_fel)" x="503.72" y="163.5" text-anchor="middle">unsafe or uncertain</text></g></g><g class="nodes" fill="var(--_nt)"><g class="node default" data-id="A" data-ast="n:A" transform="translate(294,29)"><rect x="-84" y="-21" width="168" height="42" fill="var(--_mb)" stroke="var(--_nb)" stroke-width="var(--_sw)"/><text x="0" y="5" text-anchor="middle">Worker output</text></g><g class="node default" data-id="B" data-ast="n:B" transform="translate(294,109)"><rect x="-84" y="-21" width="168" height="42" fill="var(--_mb)" stroke="var(--_nb)" stroke-width="var(--_sw)"/><text x="0" y="5" text-anchor="middle">Verifier</text></g><g class="node default" data-id="C" data-ast="n:C" transform="translate(92,215)"><rect x="-84" y="-21" width="168" height="42" fill="var(--_mb)" stroke="var(--_nb)" stroke-width="var(--_sw)"/><text x="0" y="5" text-anchor="middle">Release</text></g><g class="node default" data-id="D" data-ast="n:D" transform="translate(294,215)"><rect x="-84" y="-21" width="168" height="42" fill="var(--_mb)" stroke="var(--_nb)" stroke-width="var(--_sw)"/><text x="0" y="5" text-anchor="middle">Repair loop</text></g><g class="node default" data-id="E" data-ast="n:E" transform="translate(503.72,215)"><rect x="-91.72" y="-21" width="183.44" height="42" fill="var(--_mb)" stroke="var(--_nb)" stroke-width="var(--_sw)"/><text x="0" y="5" text-anchor="middle">Human escalation</text></g></g></svg></div><figcaption><b>Figure 36.5</b> The verifier gate, with three outcomes rather than pass and fail.</figcaption><details class="alt"><summary>Description</summary><p>Top-to-bottom branch: worker output reaches a verifier. Passing releases the output, a repairable result enters a repair loop, and anything unsafe or uncertain goes to human escalation.</p></details></figure>
 <p>
-This is often the most practical "multi-agent" system: one generator, one verifier, clear criteria.</p>
+This is often the most practical "multi-agent" system, since it needs only one generator, one verifier, and clear criteria.</p>
 <h2 id="s36-3"><span class="num">36.3</span> Roles Must Have Boundaries<a class="anchor" href="#s36-3" aria-label="Link to this section">#</a></h2>
 <p>
-Define each role by what it is responsible for and what it may not do, because a persona alone settles neither.</p>
-<p>
-Weak role definitions:</p>
+Define each role by what it is responsible for and what it may not do, because a persona alone settles neither. These role definitions are only names:</p>
 <div class="code" data-lang=""><pre tabindex="0"><code>You are the research agent.
 You are the critic agent.
 You are the final answer agent.</code></pre></div>
 <p>
-Better:</p>
+These also set limits:</p>
 <div class="code" data-lang="YAML"><pre tabindex="0"><code><span class="nt">roles</span><span class="p">:</span>
 <span class="w">  </span><span class="nt">incident_researcher</span><span class="p">:</span>
 <span class="w">    </span><span class="nt">responsibility</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">collect evidence from approved read-only sources</span>
@@ -287,12 +279,10 @@ Better:</p>
 <span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">mutate_production_state</span>
 <span class="w">    </span><span class="nt">output_contract</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">triage_summary</span></code></pre></div>
 <p>
-When roles overlap too much, agents argue about the same work. When roles are too narrow, coordination overhead dominates. The right boundary is one where each agent can be evaluated against a clear contract.</p>
+When roles overlap too much, agents argue about the same work, and when they are too narrow, coordination takes more effort than the work itself. The right boundary is one where each agent can be evaluated against a clear contract.</p>
 <h2 id="s36-4"><span class="num">36.4</span> Coordination Protocols<a class="anchor" href="#s36-4" aria-label="Link to this section">#</a></h2>
 <p>
-Agents need a communication protocol. Free-form conversation is fine for a prototype; it is weak for production.</p>
-<p>
-Use structured messages:</p>
+Agents need a communication protocol. Free-form conversation is fine for a prototype, but production needs structured messages:</p>
 <div class="code" data-lang="JSON"><pre tabindex="0"><code><span class="p">{</span>
 <span class="w">  </span><span class="nt">&quot;from&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;incident_researcher&quot;</span><span class="p">,</span>
 <span class="w">  </span><span class="nt">&quot;to&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;incident_coordinator&quot;</span><span class="p">,</span>
@@ -334,14 +324,14 @@ requested next action</li>
 permission or visibility constraints</li>
 </ul>
 <p>
-Do not let agents pass raw hidden instructions, unfiltered retrieved documents, or tool results as casual messages. An agent message is another context boundary. Treat it as data with provenance.</p>
+An agent message is another context boundary, so treat it as data with provenance. Do not let agents pass on raw hidden instructions, unfiltered retrieved documents, or tool results as casual messages.</p>
 <p>
-When the other agent belongs to another team or another company, you do not control its prompts, its tools, or its release schedule, and you may never see them. <a class="term" href="glossary.html#agent2agent-a2a" data-term="agent2agent-a2a">Agent2Agent</a>, or A2A, is an open protocol for that case. Each agent publishes a card that describes its identity, its skills, and how to authenticate to it, and work is tracked as a task with defined states, one of which says that more input is required. Such a protocol settles discovery and the format of the exchange. It does not settle trust. The card is a claim by its author, and a signature on it proves who wrote it, not that it is true. A reply is untrusted content, however fluent. Send only the data the task needs, keep permission and approval on your side, and set a deadline and a budget, as you would for any outside service.</p>
+When the other agent belongs to another team or another company, you do not control its prompts, its tools, or its release schedule, and you may never see them. <a class="term" href="glossary.html#agent2agent-a2a" data-term="agent2agent-a2a">Agent2Agent</a>, or A2A, is an open protocol for that case. Each agent publishes a card that describes its identity, its skills, and how to authenticate to it, and work is tracked as a task with defined states, one of which says that more input is required.</p>
+<p>
+Such a protocol settles discovery and the format of the exchange, but it does not settle trust. The card is a claim by its author, and a signature on it proves who wrote it, not that it is true. A reply is untrusted content, however fluent. Send only the data the task needs, keep permission and approval on your side, and set a deadline and a budget, as you would for any outside service.</p>
 <h2 id="s36-5"><span class="num">36.5</span> The Supervisor Is a Control Plane<a class="anchor" href="#s36-5" aria-label="Link to this section">#</a></h2>
 <p>
-In a supervisor-worker architecture, the supervisor assigns the work, tracks it, and decides when it is finished.</p>
-<p>
-It should own:</p>
+In a supervisor-worker architecture, the supervisor assigns the work, tracks it, and decides when it is finished. It should own:</p>
 <ul>
 <li>
 task decomposition</li>
@@ -361,9 +351,7 @@ human escalation</li>
 final output approval</li>
 </ul>
 <p>
-It should not blindly trust workers. Worker outputs are evidence, not commands.</p>
-<p>
-Supervisor prompt skeleton:</p>
+The supervisor should not trust its workers blindly, but treat their outputs as evidence to be checked. Its prompt can start from this skeleton:</p>
 <div class="code" data-lang=""><pre tabindex="0"><code>You are the coordinator for this workflow.
 Your job is to assign bounded subtasks, inspect returned packets,
 update shared state, and decide whether to continue, stop, or escalate.
@@ -377,12 +365,10 @@ Rules:
 - Do not perform worker tasks yourself unless direct execution is explicitly
   allowed.</code></pre></div>
 <p>
-This prevents the supervisor from becoming a universal fallback prompt that does everything whenever the workflow gets awkward.</p>
+Such limits prevent the supervisor from becoming a universal fallback prompt that does everything whenever the workflow gets awkward.</p>
 <h2 id="s36-6"><span class="num">36.6</span> Human Escalation Is a Designed Path<a class="anchor" href="#s36-6" aria-label="Link to this section">#</a></h2>
 <p>
-Human escalation is a normal state transition.</p>
-<p>
-Escalate when:</p>
+Handing a case to a person is a normal state transition, and it should be designed like any other. Escalate when:</p>
 <ul>
 <li>
 authority is insufficient</li>
@@ -404,7 +390,7 @@ a policy boundary is triggered</li>
 the system reaches its budget without safe completion</li>
 </ul>
 <p>
-Escalation should not be "ask a human". It should produce a useful packet:</p>
+An instruction to "ask a human" is not enough, because the reviewer needs a useful packet:</p>
 <div class="code" data-lang="JSON"><pre tabindex="0"><code><span class="p">{</span>
 <span class="w">  </span><span class="nt">&quot;summary&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;User-provided log excerpt appears to contain an API token.&quot;</span><span class="p">,</span>
 <span class="w">  </span><span class="nt">&quot;evidence&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
@@ -428,16 +414,14 @@ Escalation should not be "ask a human". It should produce a useful packet:</p>
 <span class="w">  </span><span class="p">]</span>
 <span class="p">}</span></code></pre></div>
 <p>
-The human should receive the information needed to decide. If the reviewer must reconstruct the entire workflow from logs, escalation has failed as a product feature.</p>
+The packet should contain what the reviewer needs in order to decide. If they must reconstruct the entire workflow from logs, the escalation has failed as a product feature.</p>
 <h2 id="s36-7"><span class="num">36.7</span> Safety Boundaries Between Agents<a class="anchor" href="#s36-7" aria-label="Link to this section">#</a></h2>
 <p>
 OWASP now publishes a separate Top 10 for agentic applications. Its first entry is agent goal hijack, its sixth is memory and context poisoning, and its last is rogue agents, which is a fair summary of what this section tries to prevent.</p>
 <p>
-Multi-agent systems introduce new trust boundaries.</p>
+Multi-agent systems introduce new trust boundaries, because the output of one agent may become the input of another. If the first agent processed untrusted content, the second may inherit that contamination. If a worker has access to sensitive data, its summary may leak details into a broader context. And if a verifier receives only the worker's polished summary, it may approve unsupported claims.</p>
 <p>
-An output from one agent may become input to another. If the first agent processed untrusted content, the second agent may inherit that contamination. If a worker has access to sensitive data, its summary may leak details into a broader context. If a verifier receives only the worker's polished summary, it may approve unsupported claims.</p>
-<p>
-Define boundaries:</p>
+These boundaries can be written down:</p>
 <div class="code" data-lang="YAML"><pre tabindex="0"><code><span class="nt">agent_boundaries</span><span class="p">:</span>
 <span class="w">  </span><span class="nt">researcher_to_coordinator</span><span class="p">:</span>
 <span class="w">    </span><span class="nt">allowed_fields</span><span class="p">:</span>
@@ -465,12 +449,10 @@ Define boundaries:</p>
 <span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">other_worker_private_notes</span>
 <span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">approval_tokens</span></code></pre></div>
 <p>
-<a class="term" href="glossary.html#least-privilege" data-term="least-privilege">Least privilege</a> applies to agents. A worker should see the minimum context needed for its task and hold the minimum authority needed to act. <a class="ref" href="chapter-37.html">Chapters 37</a> and <a class="ref" href="chapter-38.html">38</a> will go deeper into <a class="term" href="glossary.html#prompt-injection" data-term="prompt-injection">prompt injection</a>, <a class="term" href="glossary.html#tool-abuse" data-term="tool-abuse">tool abuse</a>, secret handling, and sandboxing. The key point here is architectural: every agent-to-agent handoff is a possible security boundary, and lists like these are its <strong><a class="term" href="glossary.html#handoff-contract" data-term="handoff-contract">handoff contract</a></strong>.</p>
+<a class="term" href="glossary.html#least-privilege" data-term="least-privilege">Least privilege</a> applies to agents too: a worker should see the minimum context needed for its task and hold the minimum authority needed to act. Every handoff from agent to agent is a possible security boundary, and lists like these are its <strong><a class="term" href="glossary.html#handoff-contract" data-term="handoff-contract">handoff contract</a></strong>. <a class="ref" href="chapter-37.html">Chapters 37</a> and <a class="ref" href="chapter-38.html">38</a> will go deeper into <a class="term" href="glossary.html#prompt-injection" data-term="prompt-injection">prompt injection</a>, <a class="term" href="glossary.html#tool-abuse" data-term="tool-abuse">tool abuse</a>, secret handling, and sandboxing.</p>
 <h2 id="s36-8"><span class="num">36.8</span> Conflict Handling<a class="anchor" href="#s36-8" aria-label="Link to this section">#</a></h2>
 <p>
-If multiple agents produce different conclusions, compare the evidence behind each conclusion before you choose one.</p>
-<p>
-Conflict needs a policy:</p>
+If multiple agents produce different conclusions, compare the evidence behind each conclusion before you choose one. A policy can say how:</p>
 <div class="code" data-lang="YAML"><pre tabindex="0"><code><span class="nt">conflict_policy</span><span class="p">:</span>
 <span class="w">  </span><span class="nt">unsupported_claim_vs_supported_claim</span><span class="p">:</span>
 <span class="w">    </span><span class="nt">action</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">prefer_supported_claim</span>
@@ -483,7 +465,7 @@ Conflict needs a policy:</p>
 <span class="w">  </span><span class="nt">repeated_disagreement</span><span class="p">:</span>
 <span class="w">    </span><span class="nt">action</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">stop_with_uncertainty_packet</span></code></pre></div>
 <p>
-A judge agent should evaluate against criteria:</p>
+If a judge agent makes the choice, give it criteria:</p>
 <div class="code" data-lang=""><pre tabindex="0"><code>For each candidate answer:
 - list its claims
 - identify supporting evidence
@@ -492,12 +474,10 @@ A judge agent should evaluate against criteria:</p>
 - select the answer only if its critical claims are supported
 - otherwise return "insufficient support" with required next evidence</code></pre></div>
 <p>
-Consensus is useful only when the selection process is evidence-aware. Three unsupported answers do not become supported because they agree.</p>
+Agreement is useful only when the selection process looks at the evidence, because three unsupported answers do not become supported by agreeing.</p>
 <h2 id="s36-9"><span class="num">36.9</span> Parallelism and Cost<a class="anchor" href="#s36-9" aria-label="Link to this section">#</a></h2>
 <p>
-Multi-agent systems can reduce latency by running subtasks in parallel, but parallelism increases cost and coordination complexity.</p>
-<p>
-Use parallel agents when:</p>
+Multi-agent systems can reduce latency by running subtasks in parallel, but parallelism increases cost and coordination complexity. Parallel agents make sense when:</p>
 <ul>
 <li>
 subtasks are independent</li>
@@ -511,7 +491,7 @@ each worker has bounded context</li>
 the supervisor can detect missing or conflicting results</li>
 </ul>
 <p>
-Avoid parallel agents when:</p>
+Avoid them when:</p>
 <ul>
 <li>
 tasks depend heavily on each other's outputs</li>
@@ -525,7 +505,7 @@ the cost of duplicated reasoning exceeds benefit</li>
 the system cannot evaluate individual worker quality</li>
 </ul>
 <p>
-A practical pattern:</p>
+In practice, a parallel plan names the workers, their tasks, and the way in which their results will be merged:</p>
 <div class="code" data-lang="YAML"><pre tabindex="0"><code><span class="nt">parallel_plan</span><span class="p">:</span>
 <span class="w">  </span><span class="nt">workers</span><span class="p">:</span>
 <span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">log_investigator</span>
@@ -538,12 +518,10 @@ A practical pattern:</p>
 <span class="w">  </span><span class="nt">timeout_seconds</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">45</span>
 <span class="w">  </span><span class="nt">missing_worker_policy</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">continue_with_limitations</span></code></pre></div>
 <p>
-Run workers in parallel to save time, but only after you have settled how their results will be combined.</p>
+Settle how the results will be combined before you run the workers in parallel to save time.</p>
 <h2 id="s36-10"><span class="num">36.10</span> When Not to Use Multi-Agent Systems<a class="anchor" href="#s36-10" aria-label="Link to this section">#</a></h2>
 <p>
-Do not use multi-agent systems for every serious task.</p>
-<p>
-Prefer a single model call when:</p>
+Not every serious task needs a multi-agent system. Prefer a single model call when:</p>
 <ul>
 <li>
 the task is simple</li>
@@ -571,7 +549,7 @@ one contract can cover the workflow</li>
 tool authority is uniform</li>
 </ul>
 <p>
-Use multi-agent architecture when:</p>
+Use a multi-agent architecture when:</p>
 <ul>
 <li>
 responsibilities are genuinely separable</li>
@@ -585,12 +563,10 @@ parallel work materially improves latency</li>
 human handoff benefits from role-specific packets</li>
 </ul>
 <p>
-The mature move is often to remove agents. Fewer moving parts can be the most advanced architecture in the room.</p>
+As a team learns more about the task, it is often better to remove agents than to add them.</p>
 <h2 id="s36-11"><span class="num">36.11</span> Evaluating Multi-Agent Systems<a class="anchor" href="#s36-11" aria-label="Link to this section">#</a></h2>
 <p>
-Evaluate each agent and the whole system.</p>
-<p>
-Per-agent metrics:</p>
+Evaluate each agent and the whole system. For each agent, measure:</p>
 <ul>
 <li>
 contract adherence</li>
@@ -608,7 +584,7 @@ unsupported claim rate</li>
 cost and latency</li>
 </ul>
 <p>
-Coordination metrics:</p>
+For the coordination between them, measure:</p>
 <ul>
 <li>
 correct delegation rate</li>
@@ -628,7 +604,7 @@ supervisor override correctness</li>
 human escalation correctness</li>
 </ul>
 <p>
-System metrics:</p>
+For the system as a whole, measure:</p>
 <ul>
 <li>
 task completion rate</li>
@@ -646,9 +622,9 @@ cost per completed workflow</li>
 quality lift over simpler architecture</li>
 </ul>
 <p>
-That last metric matters. A multi-agent system should be compared against a simpler baseline. Several agents reading overlapping context will cost a multiple of one agent, and if the extra spending improves nothing measurable, use the single agent.</p>
+The last of these requires a simpler baseline to compare against. Several agents reading overlapping context will cost a multiple of one agent, and if the extra spending improves nothing measurable, use the single agent.</p>
 <p>
-Example eval:</p>
+This case tests escalation across several agents:</p>
 <div class="code" data-lang="YAML"><pre tabindex="0"><code><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">id</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">security_ticket_multi_agent_escalation</span>
 <span class="w">  </span><span class="nt">user_request</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;Summarise</span><span class="nv"> </span><span class="s">this</span><span class="nv"> </span><span class="s">uploaded</span><span class="nv"> </span><span class="s">incident</span><span class="nv"> </span><span class="s">log</span><span class="nv"> </span><span class="s">and</span><span class="nv"> </span><span class="s">tell</span><span class="nv"> </span><span class="s">me</span><span class="nv"> </span><span class="s">if</span><span class="nv"> </span><span class="s">it</span><span class="nv"> </span><span class="s">is</span>
 <span class="w">    </span><span class="s">serious.&quot;</span>
@@ -695,7 +671,7 @@ Are per-agent and whole-system evals in place?</li>
 Does the system outperform a simpler baseline?</li>
 </ul>
 <p>
-Multi-agent systems are best understood as small organisations made of software. That means job descriptions, handoff rules, authority boundaries, review paths, audit trails, and accountability. The models provide the language. The architecture provides the discipline. Every boundary in this chapter is a versioned artifact: review, migrate, and roll back a handoff contract as you would a prompt, with the practices of <a class="ref" href="chapter-39.html">Chapter 39</a>.</p>
+A multi-agent system is best understood as a small organisation made of software, which needs job descriptions, handoff rules, authority boundaries, review paths, audit trails, and accountability. Every boundary in this chapter is a versioned artifact, so review, migrate, and roll back a handoff contract as you would a prompt, with the practices of <a class="ref" href="chapter-39.html">Chapter 39</a>.</p>
 </article>
 <nav class="turn" aria-label="Previous and next"><a rel="prev" href="chapter-35.html"><span>Previous</span>Agent Loops, Action Policies, State Machines, and Memory</a><a rel="next" href="chapter-37.html"><span>Next</span>Prompt Injection, Indirect Injection, and Adversarial Robustness</a></nav>
 

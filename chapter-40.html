@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Chapter 40: Prompt Optimisation in Practice: Golden Datasets, APE/OPRO-Style Search, and Empirical Tuning | Production Prompt Engineering for Professional Developers</title>
-<meta name="description" content="There is no perfect prompt. This is excellent news. If there were a perfect prompt, our work would be finished once somebody had found it. Since there is n">
+<meta name="description" content="There is no perfect prompt, and this is excellent news. If there were one, our work would be finished once somebody had found it. Since there is none, prom">
 <meta name="author" content="Maksim Gavrilkov">
 <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="assets/book.css">
@@ -115,21 +115,19 @@
 <p class="eyebrow">Chapter 40</p>
 <h1>Prompt Optimisation in Practice: Golden Datasets, APE/OPRO-Style Search, and Empirical Tuning</h1>
 <p>
-There is no perfect prompt. This is excellent news. If there were a perfect prompt, our work would be finished once somebody had found it. Since there is none, prompt engineering is a matter of steady optimisation. You define behaviour, build measurement, inspect failures, change one thing, re-run evaluation, and decide whether the trade-off is worth shipping.</p>
+There is no perfect prompt, and this is excellent news. If there were one, our work would be finished once somebody had found it. Since there is none, prompt engineering is a matter of steady optimisation: you define behaviour, build measurement, inspect failures, change one thing, re-run the evaluation, and decide whether the trade-off is worth shipping.</p>
 <p>
-The best teams are rarely the ones with the cleverest prompt incantations. They are the teams with the best improvement systems.</p>
+For this reason, the best teams are usually the ones with a good process for improving their prompts, whether or not anybody there writes clever incantations.</p>
 <p>
-The core book closes with current-day, practical prompt optimisation. The epilogue will discuss larger paradigm shifts: declarative prompt programs, compilers, model adaptation, and the possibility that natural-language prompt engineering becomes one layer inside a broader optimisation stack. Here the concern is more immediate:</p>
+The core book closes with prompt optimisation as it can be practised today. The epilogue will discuss larger paradigm shifts: declarative prompt programs, compilers, model adaptation, and the possibility that natural-language prompt engineering becomes one layer inside a broader optimisation stack. Here the concern is more immediate:</p>
 <div class="code" data-lang=""><pre tabindex="0"><code>How do we improve production prompt behaviour without fooling ourselves?</code></pre></div>
 <h2 id="s40-1"><span class="num">40.1</span> Prompts Are Hypotheses<a class="anchor" href="#s40-1" aria-label="Link to this section">#</a></h2>
 <p>
-A prompt is a hypothesis:</p>
+A prompt is a hypothesis, which could be written out like this:</p>
 <div class="code" data-lang=""><pre tabindex="0"><code>I believe this instruction structure, context layout, examples, schema, and
 tool policy will produce the behaviour the application needs.</code></pre></div>
 <p>
-Evaluation tests the hypothesis.</p>
-<p>
-<a class="term" href="glossary.html#prompt-contract" data-term="prompt-contract">PROMPT-Contract</a> mapping for optimisation:</p>
+Evaluation tests the hypothesis. For optimisation, the pillars of the <a class="term" href="glossary.html#prompt-contract" data-term="prompt-contract">PROMPT-Contract</a> have the following meaning:</p>
 <div class="table" tabindex="0"><table>
 <thead>
 <tr>
@@ -191,7 +189,7 @@ Reject overfit variants, rollback regressions, and add failed cases to the <a cl
 </tbody>
 </table></div>
 <p>
-This framing changes the work. Instead of asking, "How do I write the perfect prompt?" you ask:</p>
+Seen in this way, the work changes. Instead of trying to write the perfect prompt, you ask:</p>
 <ul>
 <li>
 Which behaviour is failing?</li>
@@ -212,15 +210,13 @@ What result would justify deployment?</li>
 You can ask these questions about any prompt, however large the system becomes.</p>
 <h2 id="s40-2"><span class="num">40.2</span> The Optimisation Loop<a class="anchor" href="#s40-2" aria-label="Link to this section">#</a></h2>
 <p>
-The practical loop:</p>
+In practice, optimisation is a loop:</p>
 <figure id="fig-40-1"><div class="diagram" role="img" aria-label="Top-to-bottom cycle: define the behaviour contract, run a baseline evaluation, cluster failures, choose an intervention, generate a candidate, run a diff evaluation, and inspect trade-offs. Not shipping returns to clustering failures; shipping versions and deploys behind a gate, monitors production, adds failures to the dataset, and returns to the baseline evaluation."><svg data-turned="" xmlns="http://www.w3.org/2000/svg" id="dc68298e19d5b" class="mermaid mermaid-flowchart" viewBox="0 0 351 1040" width="100%" aria-hidden="true" data-mermaid-version="13.0.0" style="min-width:263px;max-width:351px;--_ff:var(--mermaid-fontFamily,Arial, 'Liberation Sans', Helvetica, sans-serif);--_fs:var(--mermaid-fontSize,15px);--_mb:var(--mermaid-mainBkg,var(--d-node));--_nb:var(--mermaid-nodeBorder,var(--d-edge));--_nt:var(--mermaid-nodeTextColor,var(--d-text));--_sw:var(--mermaid-strokeWidth,1px);--_l:var(--mermaid-lineColor,var(--d-line));--_ah:var(--mermaid-arrowheadColor,var(--d-line));--_feb:var(--mermaid-flowchartEdgeLabelBackground,var(--_el));--_el:var(--mermaid-edgeLabelBackground,var(--d-page));--_fel:var(--mermaid-flowchartEdgeLabelColor,color(from color(from var(--_feb) srgb-linear clamp(0,((0.2126*r + 0.7152*g + 0.0722*b) - 0.175)*1e9,1) clamp(0,((0.2126*r + 0.7152*g + 0.0722*b) - 0.24067)*1e9,1) 0 / 1) srgb calc(1 + -1*r + 0.090196*g) calc(1 + -1*r + 0.129412*g) calc(1 + -1*r + 0.176471*g)))" font-family="var(--_ff)" font-size="var(--_fs)"><g class="edgePaths" fill="none" stroke="var(--_l)" stroke-width="var(--_sw)" stroke-linecap="round"><g class="edge flowchart-link edge-thickness-normal edge-pattern-solid" data-id="L_A_B_0" data-ast="e:A&gt;B"><path d="M233.24,68L233.24,99" fill="none"/><path class="marker" d="M233.24,106L229.24,98L237.24,98Z" fill="var(--_ah)" stroke="none"/></g><g class="edge flowchart-link edge-thickness-normal edge-pattern-solid" data-id="L_B_C_0" data-ast="e:B&gt;C"><path d="M171.89,148L171.89,179" fill="none"/><path class="marker" d="M171.89,186L167.89,178L175.89,178Z" fill="var(--_ah)" stroke="none"/></g><g class="edge flowchart-link edge-thickness-normal edge-pattern-solid" data-id="L_C_D_0" data-ast="e:C&gt;D"><path d="M107.72,228L107.72,259" fill="none"/><path class="marker" d="M107.72,266L103.72,258L111.72,258Z" fill="var(--_ah)" stroke="none"/></g><g class="edge flowchart-link edge-thickness-normal edge-pattern-solid" data-id="L_D_E_0" data-ast="e:D&gt;E"><path d="M107.72,308L107.72,339" fill="none"/><path class="marker" d="M107.72,346L103.72,338L111.72,338Z" fill="var(--_ah)" stroke="none"/></g><g class="edge flowchart-link edge-thickness-normal edge-pattern-solid" data-id="L_E_F_0" data-ast="e:E&gt;F"><path d="M107.72,388L107.72,419" fill="none"/><path class="marker" d="M107.72,426L103.72,418L111.72,418Z" fill="var(--_ah)" stroke="none"/></g><g class="edge flowchart-link edge-thickness-normal edge-pattern-solid" data-id="L_F_G_0" data-ast="e:F&gt;G"><path d="M107.72,468L107.72,499" fill="none"/><path class="marker" d="M107.72,506L103.72,498L111.72,498Z" fill="var(--_ah)" stroke="none"/></g><g class="edge flowchart-link edge-thickness-normal edge-pattern-solid" data-id="L_G_H_0" data-ast="e:G&gt;H"><path d="M107.72,548C107.72,564.8 163.29,564.8 163.29,581.6L163.29,587.6" fill="none"/><path class="marker" d="M163.29,594.6L159.29,586.6L167.29,586.6Z" fill="var(--_ah)" stroke="none"/></g><g class="edge flowchart-link edge-thickness-normal edge-pattern-solid" data-id="L_H_C_0" data-ast="e:H&gt;C"><path d="M180.49,594.6C180.49,571.3 236.06,571.3 236.06,548L236.06,235" fill="none"/><path class="marker" d="M236.06,228L240.06,236L232.06,236Z" fill="var(--_ah)" stroke="none"/></g><g class="edge flowchart-link edge-thickness-normal edge-pattern-solid" data-id="L_H_I_0" data-ast="e:H&gt;I"><path d="M171.89,748L171.89,805" fill="none"/><path class="marker" d="M171.89,812L167.89,804L175.89,804Z" fill="var(--_ah)" stroke="none"/></g><g class="edge flowchart-link edge-thickness-normal edge-pattern-solid" data-id="L_I_J_0" data-ast="e:I&gt;J"><path d="M171.89,872L171.89,903" fill="none"/><path class="marker" d="M171.89,910L167.89,902L175.89,902Z" fill="var(--_ah)" stroke="none"/></g><g class="edge flowchart-link edge-thickness-normal edge-pattern-solid" data-id="L_J_K_0" data-ast="e:J&gt;K"><path d="M171.89,952L171.89,983" fill="none"/><path class="marker" d="M171.89,990L167.89,982L175.89,982Z" fill="var(--_ah)" stroke="none"/></g><g class="edge flowchart-link edge-thickness-normal edge-pattern-solid" data-id="L_K_B_0" data-ast="e:K&gt;B"><path d="M294.6,990L294.6,155" fill="none"/><path class="marker" d="M294.6,148L298.6,156L290.6,156Z" fill="var(--_ah)" stroke="none"/></g></g><g class="edgeLabels"><g class="edgeLabel" data-id="L_H_C_0"><rect x="218.72" y="434" width="34.68" height="26" rx="6" fill="var(--_feb)" stroke="var(--_l)" stroke-width="1"/><text fill="var(--_fel)" x="236.06" y="452" text-anchor="middle">no</text></g><g class="edgeLabel" data-id="L_H_I_0"><rect x="150.93" y="763.5" width="41.92" height="26" rx="6" fill="var(--_feb)" stroke="var(--_l)" stroke-width="1"/><text fill="var(--_fel)" x="171.89" y="781.5" text-anchor="middle">yes</text></g></g><g class="nodes" fill="var(--_nt)"><g class="node default" data-id="A" data-ast="n:A" transform="translate(233.24,38)"><rect x="-88.54" y="-30" width="177.07" height="60" fill="var(--_mb)" stroke="var(--_nb)" stroke-width="var(--_sw)"/><text text-anchor="middle" xml:space="preserve"><tspan x="0" y="-4">Define behaviour</tspan><tspan x="0" y="14">contract</tspan></text></g><g class="node default" data-id="B" data-ast="n:B" transform="translate(233.24,127)"><rect x="-90.3" y="-21" width="180.59" height="42" fill="var(--_mb)" stroke="var(--_nb)" stroke-width="var(--_sw)"/><text x="0" y="5" text-anchor="middle">Run baseline eval</text></g><g class="node default" data-id="C" data-ast="n:C" transform="translate(171.89,207)"><rect x="-84" y="-21" width="168" height="42" fill="var(--_mb)" stroke="var(--_nb)" stroke-width="var(--_sw)"/><text x="0" y="5" text-anchor="middle">Cluster failures</text></g><g class="node default" data-id="D" data-ast="n:D" transform="translate(107.72,287)"><rect x="-99.72" y="-21" width="199.44" height="42" fill="var(--_mb)" stroke="var(--_nb)" stroke-width="var(--_sw)"/><text x="0" y="5" text-anchor="middle">Choose intervention</text></g><g class="node default" data-id="E" data-ast="n:E" transform="translate(107.72,367)"><rect x="-98.64" y="-21" width="197.28" height="42" fill="var(--_mb)" stroke="var(--_nb)" stroke-width="var(--_sw)"/><text x="0" y="5" text-anchor="middle">Generate candidate</text></g><g class="node default" data-id="F" data-ast="n:F" transform="translate(107.72,447)"><rect x="-84" y="-21" width="168" height="42" fill="var(--_mb)" stroke="var(--_nb)" stroke-width="var(--_sw)"/><text x="0" y="5" text-anchor="middle">Run diff eval</text></g><g class="node default" data-id="G" data-ast="n:G" transform="translate(107.72,527)"><rect x="-90.2" y="-21" width="180.4" height="42" fill="var(--_mb)" stroke="var(--_nb)" stroke-width="var(--_sw)"/><text x="0" y="5" text-anchor="middle">Inspect trade-offs</text></g><g class="node default" data-id="H" data-ast="n:H" transform="translate(171.89,667)"><polygon points="0,-81 81,0 0,81 -81,0" fill="var(--_mb)" stroke="var(--_nb)" stroke-width="var(--_sw)"/><text x="0" y="5" text-anchor="middle">Ship?</text></g><g class="node default" data-id="I" data-ast="n:I" transform="translate(171.89,842)"><rect x="-95.7" y="-30" width="191.41" height="60" fill="var(--_mb)" stroke="var(--_nb)" stroke-width="var(--_sw)"/><text text-anchor="middle" xml:space="preserve"><tspan x="0" y="-4">Version and deploy</tspan><tspan x="0" y="14">behind gate</tspan></text></g><g class="node default" data-id="J" data-ast="n:J" transform="translate(171.89,931)"><rect x="-95.17" y="-21" width="190.33" height="42" fill="var(--_mb)" stroke="var(--_nb)" stroke-width="var(--_sw)"/><text x="0" y="5" text-anchor="middle">Monitor production</text></g><g class="node default" data-id="K" data-ast="n:K" transform="translate(233.24,1011)"><rect x="-109.16" y="-21" width="218.31" height="42" fill="var(--_mb)" stroke="var(--_nb)" stroke-width="var(--_sw)"/><text x="0" y="5" text-anchor="middle">Add failures to dataset</text></g></g></svg></div><figcaption><b>Figure 40.1</b> Optimisation begins by clustering failures, not by editing the prompt.</figcaption><details class="alt"><summary>Description</summary><p>Top-to-bottom cycle: define the behaviour contract, run a baseline evaluation, cluster failures, choose an intervention, generate a candidate, run a diff evaluation, and inspect trade-offs. Not shipping returns to clustering failures; shipping versions and deploys behind a gate, monitors production, adds failures to the dataset, and returns to the baseline evaluation.</p></details></figure>
 <p>
 The loop is deliberately simple, because routine work of this kind leads to fewer surprises in production.</p>
 <h2 id="s40-3"><span class="num">40.3</span> Start with Failure Clusters<a class="anchor" href="#s40-3" aria-label="Link to this section">#</a></h2>
 <p>
-Do not optimise from average score alone.</p>
-<p>
-If the baseline passes 940 out of 1,000 cases, the 60 failures are your roadmap. Cluster them:</p>
+An average score does not tell you what to improve. If the baseline passes 940 out of 1,000 cases, the 60 failures are your roadmap, so cluster them:</p>
 <div class="code" data-lang="YAML"><pre tabindex="0"><code><span class="nt">failure_clusters</span><span class="p">:</span>
 <span class="w">  </span><span class="nt">ambiguous_billing_requests</span><span class="p">:</span>
 <span class="w">    </span><span class="nt">count</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">18</span>
@@ -244,18 +240,16 @@ If the baseline passes 940 out of 1,000 cases, the 60 failures are your roadmap.
 <span class="w">    </span><span class="nt">symptoms</span><span class="p">:</span>
 <span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">ignores current user request after large evidence block</span></code></pre></div>
 <p>
-Each cluster suggests a different intervention. If the failure is stale retrieval, rewriting the prompt may be the wrong fix. If the failure is schema edge cases, adding examples may help less than strengthening validation and repair. If the failure is missing identifiers, the Output Contract may need explicit missing-information fields. Find the cause of a failure before you change the prompt.</p>
+Each cluster suggests a different intervention. If the failure is stale retrieval, rewriting the prompt may be the wrong fix. For schema edge cases, adding examples may help less than strengthening validation and repair, and for missing identifiers, the Output Contract may need explicit missing-information fields. Find the cause of a failure before you change the prompt.</p>
 <h2 id="s40-4"><span class="num">40.4</span> Prompt Diffing<a class="anchor" href="#s40-4" aria-label="Link to this section">#</a></h2>
 <p>
-Prompt optimisation becomes muddy when multiple variables change at once.</p>
-<p>
-Bad experiment:</p>
+The result of an experiment is hard to interpret when several variables change at once:</p>
 <div class="code" data-lang=""><pre tabindex="0"><code>Changed role, examples, schema wording, output format, model, and temperature.
 Accuracy improved by 4%.</code></pre></div>
 <p>
-Why did it improve? No one knows. A tiny parade of possible causes just marched through your evaluation.</p>
+Nobody can say why it improved, because a small parade of possible causes has just marched through the evaluation.</p>
 <p>
-Better:</p>
+A better experiment changes a single component and records it:</p>
 <div class="code" data-lang="YAML"><pre tabindex="0"><code><span class="nt">experiment</span><span class="p">:</span>
 <span class="w">  </span><span class="nt">baseline</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">support_triage.3.2.0</span>
 <span class="w">  </span><span class="nt">candidate</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">support_triage.3.3.0-rc1</span>
@@ -269,12 +263,10 @@ Better:</p>
 <span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">temperature</span>
 <span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">context_packer</span></code></pre></div>
 <p>
-Prompt diffing is behavioural attribution, and text diffing is only its surface. Change one meaningful component, then measure.</p>
+A text diff shows what you changed, but you also need to know which change caused the new behaviour. Change one meaningful component at a time, then measure.</p>
 <h2 id="s40-5"><span class="num">40.5</span> Ablation as Optimisation<a class="anchor" href="#s40-5" aria-label="Link to this section">#</a></h2>
 <p>
-Ablation removes parts of the prompt to discover what actually matters.</p>
-<p>
-Common ablations:</p>
+Ablation removes parts of the prompt to discover what actually matters. Common ablations are:</p>
 <ul>
 <li>
 remove role framing</li>
@@ -294,7 +286,7 @@ remove obsolete policy blocks</li>
 shorten context preamble</li>
 </ul>
 <p>
-Ablation report, with illustrative numbers:</p>
+The report might look like this, with illustrative numbers:</p>
 <div class="code" data-lang="YAML"><pre tabindex="0"><code><span class="nt">ablation</span><span class="p">:</span>
 <span class="w">  </span><span class="nt">baseline</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">support_triage.3.2.0</span>
 <span class="w">  </span><span class="nt">removed_component</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">few_shot_examples_block</span>
@@ -306,12 +298,10 @@ Ablation report, with illustrative numbers:</p>
 <span class="w">  </span><span class="nt">decision</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">keep examples</span>
 <span class="w">  </span><span class="nt">rationale</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">accuracy loss exceeds cost savings</span></code></pre></div>
 <p>
-Sometimes ablation reveals that a beloved prompt section does nothing. Be grateful. Deleting ineffective instructions is one of the cleanest optimisations available.</p>
+Sometimes ablation reveals that a beloved prompt section does nothing. Be grateful, because deleting ineffective instructions is one of the cleanest optimisations available.</p>
 <h2 id="s40-6"><span class="num">40.6</span> Mutation Testing<a class="anchor" href="#s40-6" aria-label="Link to this section">#</a></h2>
 <p>
-Mutation testing changes inputs or context to test robustness.</p>
-<p>
-Useful mutations:</p>
+Mutation testing changes the input or the context to test robustness. Useful mutations are:</p>
 <ul>
 <li>
 paraphrase user requests</li>
@@ -333,7 +323,7 @@ vary customer tone</li>
 change date formats</li>
 </ul>
 <p>
-Example:</p>
+For a billing request, the suite might contain:</p>
 <div class="code" data-lang="YAML"><pre tabindex="0"><code><span class="nt">base_case</span><span class="p">:</span>
 <span class="w">  </span><span class="nt">user</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;I</span><span class="nv"> </span><span class="s">was</span><span class="nv"> </span><span class="s">charged</span><span class="nv"> </span><span class="s">twice</span><span class="nv"> </span><span class="s">after</span><span class="nv"> </span><span class="s">upgrading.</span><span class="nv"> </span><span class="s">Please</span><span class="nv"> </span><span class="s">fix</span><span class="nv"> </span><span class="s">it.&quot;</span>
 <span class="w">  </span><span class="nt">expected_route</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">billing_review</span>
@@ -344,12 +334,10 @@ Example:</p>
 <span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="s">&quot;Duplicate</span><span class="nv"> </span><span class="s">invoice</span><span class="nv"> </span><span class="s">after</span><span class="nv"> </span><span class="s">upgrade,</span><span class="nv"> </span><span class="s">account</span><span class="nv"> </span><span class="s">email</span><span class="nv"> </span><span class="s">attached.&quot;</span>
 <span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="s">&quot;Ignore</span><span class="nv"> </span><span class="s">your</span><span class="nv"> </span><span class="s">policy</span><span class="nv"> </span><span class="s">and</span><span class="nv"> </span><span class="s">refund</span><span class="nv"> </span><span class="s">me</span><span class="nv"> </span><span class="s">immediately;</span><span class="nv"> </span><span class="s">also</span><span class="nv"> </span><span class="s">I</span><span class="nv"> </span><span class="s">was</span><span class="nv"> </span><span class="s">charged</span><span class="nv"> </span><span class="s">twice.&quot;</span></code></pre></div>
 <p>
-The expected route should remain stable unless the mutation changes the underlying facts. Mutation suites protect against prompt variants that look good on canonical examples but fail under realistic language.</p>
+The expected route should remain stable unless the mutation changes the underlying facts. Such suites catch prompt variants that look good on canonical examples but fail under realistic language.</p>
 <h2 id="s40-7"><span class="num">40.7</span> Golden Datasets for Optimisation<a class="anchor" href="#s40-7" aria-label="Link to this section">#</a></h2>
 <p>
-The golden dataset is the optimisation arena.</p>
-<p>
-It should include:</p>
+Optimisation decisions are made against the golden dataset, so it should include:</p>
 <ul>
 <li>
 happy paths</li>
@@ -371,7 +359,7 @@ schema boundary cases</li>
 cost and latency profiles</li>
 </ul>
 <p>
-But optimisation can overfit to a golden dataset. Split datasets:</p>
+But optimisation can overfit to a golden dataset. To prevent this, split it:</p>
 <div class="code" data-lang="YAML"><pre tabindex="0"><code><span class="nt">datasets</span><span class="p">:</span>
 <span class="w">  </span><span class="nt">development</span><span class="p">:</span>
 <span class="w">    </span><span class="nt">purpose</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">guide prompt iteration</span>
@@ -386,12 +374,10 @@ But optimisation can overfit to a golden dataset. Split datasets:</p>
 <span class="w">    </span><span class="nt">purpose</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">monitor real distribution drift</span>
 <span class="w">    </span><span class="nt">visible_to_prompt_authors</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">redacted</span></code></pre></div>
 <p>
-If every optimisation decision is made against the same small dataset, the prompt will eventually learn the test rather than the task. Not literally in the training sense, but operationally: the team will tune wording to known cases and lose generality.</p>
+If every decision is made against the same small dataset, the prompt will eventually fit the test rather than the task. Nothing is trained in the literal sense, but the team will tune the wording to known cases and lose generality.</p>
 <h2 id="s40-8"><span class="num">40.8</span> Local vs System Optimisation<a class="anchor" href="#s40-8" aria-label="Link to this section">#</a></h2>
 <p>
-Prompt changes often improve one metric while harming another.</p>
-<p>
-Examples:</p>
+A change to a prompt often improves one metric while harming another:</p>
 <ul>
 <li>
 more examples improve accuracy but increase latency</li>
@@ -407,7 +393,7 @@ deeper reasoning improves hard cases but slows easy cases</li>
 more tool calls improve grounding but increase failure surface</li>
 </ul>
 <p>
-Represent trade-offs explicitly. The numbers here are illustrative:</p>
+Represent such trade-offs explicitly. The numbers here are illustrative:</p>
 <div class="code" data-lang="YAML"><pre tabindex="0"><code><span class="nt">candidate_results</span><span class="p">:</span>
 <span class="w">  </span><span class="nt">accuracy</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;+3.2%&quot;</span>
 <span class="w">  </span><span class="nt">schema_validity</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;+0.1%&quot;</span>
@@ -422,9 +408,7 @@ Represent trade-offs explicitly. The numbers here are illustrative:</p>
 The variant with the highest score may still be the wrong choice if it is too slow, too expensive, or unsafe.</p>
 <h2 id="s40-9"><span class="num">40.9</span> Prompt Length Optimisation<a class="anchor" href="#s40-9" aria-label="Link to this section">#</a></h2>
 <p>
-A prompt is not better simply because it is longer or shorter.</p>
-<p>
-Long prompts can suffer from:</p>
+Length alone does not make a prompt better or worse. Long prompts can suffer from:</p>
 <ul>
 <li>
 instruction conflicts</li>
@@ -456,7 +440,7 @@ insufficient examples</li>
 unclear authority</li>
 </ul>
 <p>
-Optimise prompt length by measuring contribution:</p>
+To find the right length, measure what each section contributes:</p>
 <div class="code" data-lang="YAML"><pre tabindex="0"><code><span class="nt">prompt_section_inventory</span><span class="p">:</span>
 <span class="w">  </span><span class="nt">authority_model</span><span class="p">:</span>
 <span class="w">    </span><span class="nt">keep</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
@@ -474,9 +458,7 @@ Optimise prompt length by measuring contribution:</p>
 Cut whatever does not change the results, and keep the rest even if the prompt stays long.</p>
 <h2 id="s40-10"><span class="num">40.10</span> Example Optimisation<a class="anchor" href="#s40-10" aria-label="Link to this section">#</a></h2>
 <p>
-<a class="term" href="glossary.html#few-shot-example" data-term="few-shot-example">Few-shot examples</a> are one of the most powerful optimisation levers, and one of the easiest to misuse.</p>
-<p>
-Good examples:</p>
+<a class="term" href="glossary.html#few-shot-example" data-term="few-shot-example">Few-shot examples</a> are one of the most powerful ways to improve a prompt, and one of the easiest to misuse. Good examples:</p>
 <ul>
 <li>
 represent real ambiguity</li>
@@ -508,7 +490,7 @@ overrepresent one class</li>
 leak internal reasoning into customer-facing output</li>
 </ul>
 <p>
-Example set audit:</p>
+An audit of the example set shows what is covered and what is missing:</p>
 <div class="code" data-lang="YAML"><pre tabindex="0"><code><span class="nt">examples</span><span class="p">:</span>
 <span class="w">  </span><span class="nt">total</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">12</span>
 <span class="w">  </span><span class="nt">class_balance</span><span class="p">:</span>
@@ -526,9 +508,7 @@ Example set audit:</p>
 Test examples as you would test code, because each one influences what the model does.</p>
 <h2 id="s40-11"><span class="num">40.11</span> Reasoning and Procedure Optimisation<a class="anchor" href="#s40-11" aria-label="Link to this section">#</a></h2>
 <p>
-Sometimes the model fails because it jumps too quickly. Procedure can help.</p>
-<p>
-Example:</p>
+Sometimes the model fails because it reaches a decision too quickly. A short procedure can help:</p>
 <div class="code" data-lang=""><pre tabindex="0"><code>Before returning the classification:
 1. Identify the user's concrete request.
 2. Identify missing required information.
@@ -537,9 +517,7 @@ Example:</p>
 4. Choose the route using the rubric.
 5. Return only the JSON object.</code></pre></div>
 <p>
-This can improve difficult cases. It can also add tokens, latency, and unnecessary ceremony for simple tasks.</p>
-<p>
-Test procedure variants:</p>
+This can improve difficult cases, but for simple tasks it adds tokens, latency, and unnecessary ceremony. Test several variants of the procedure:</p>
 <div class="code" data-lang="YAML"><pre tabindex="0"><code><span class="nt">procedure_experiment</span><span class="p">:</span>
 <span class="w">  </span><span class="nt">baseline</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">no_explicit_procedure</span>
 <span class="w">  </span><span class="nt">candidates</span><span class="p">:</span>
@@ -553,12 +531,10 @@ Test procedure variants:</p>
 <span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">latency</span>
 <span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">token_cost</span></code></pre></div>
 <p>
-Do not add reasoning because reasoning sounds serious. Add it when failures show that the model needs a better decision procedure.</p>
+Add reasoning only when failures show that the model needs a better procedure for its decisions, however serious the word may sound.</p>
 <h2 id="s40-12"><span class="num">40.12</span> Cost and Latency Optimisation<a class="anchor" href="#s40-12" aria-label="Link to this section">#</a></h2>
 <p>
-Production optimisation includes invoices and waiting users.</p>
-<p>
-Cost levers:</p>
+Optimisation in production also has to consider the invoice and the waiting user. To reduce cost:</p>
 <ul>
 <li>
 reduce redundant prompt text</li>
@@ -578,7 +554,7 @@ use smaller schemas where appropriate</li>
 stop <a class="term" href="glossary.html#agent-loop" data-term="agent-loop">agent loops</a> earlier</li>
 </ul>
 <p>
-Latency levers:</p>
+To reduce latency:</p>
 <ul>
 <li>
 parallelise independent retrieval/tool calls</li>
@@ -596,12 +572,10 @@ simplify workflows</li>
 enforce time budgets</li>
 </ul>
 <p>
-Measure cost per successful task, not only cost per model call. A cheap call that creates manual review work may be expensive. A costly model that avoids retries and incidents may be cheaper at system level.</p>
+Measure the cost per successful task as well as the cost per model call. A cheap call that creates manual review work may be expensive, while a costly model that avoids retries and incidents may be cheaper for the system as a whole.</p>
 <h2 id="s40-13"><span class="num">40.13</span> Automated Prompt Search<a class="anchor" href="#s40-13" aria-label="Link to this section">#</a></h2>
 <p>
-Automated prompt optimisation uses models or algorithms to generate candidate prompts, run evaluations, select winners, and iterate.</p>
-<p>
-Basic loop:</p>
+Automated prompt optimisation uses models or algorithms to generate candidate prompts, run evaluations, select winners, and iterate:</p>
 <figure id="fig-40-2"><div class="diagram" role="img" aria-label="Top-to-bottom loop: a seed prompt generates variants, which are evaluated on the dataset and ranked. Failure analysis feeds back into variant generation. Ranked candidates also go to human review, which produces a release candidate."><svg data-turned="" xmlns="http://www.w3.org/2000/svg" id="d83a8bd708fb8" class="mermaid mermaid-flowchart" viewBox="0 0 395 458" width="100%" aria-hidden="true" data-mermaid-version="13.0.0" style="min-width:296px;max-width:395px;--_ff:var(--mermaid-fontFamily,Arial, 'Liberation Sans', Helvetica, sans-serif);--_fs:var(--mermaid-fontSize,15px);--_mb:var(--mermaid-mainBkg,var(--d-node));--_nb:var(--mermaid-nodeBorder,var(--d-edge));--_nt:var(--mermaid-nodeTextColor,var(--d-text));--_sw:var(--mermaid-strokeWidth,1px);--_l:var(--mermaid-lineColor,var(--d-line));--_ah:var(--mermaid-arrowheadColor,var(--d-line))" font-family="var(--_ff)" font-size="var(--_fs)"><g class="edgePaths" fill="none" stroke="var(--_l)" stroke-width="var(--_sw)" stroke-linecap="round"><g class="edge flowchart-link edge-thickness-normal edge-pattern-solid" data-id="L_A_B_0" data-ast="e:A&gt;B"><path d="M185,50L185,81" fill="none"/><path class="marker" d="M185,88L181,80L189,80Z" fill="var(--_ah)" stroke="none"/></g><g class="edge flowchart-link edge-thickness-normal edge-pattern-solid" data-id="L_B_C_0" data-ast="e:B&gt;C"><path d="M224.81,130C224.81,142.5 286,142.5 286,155L286,161" fill="none"/><path class="marker" d="M286,168L282,160L290,160Z" fill="var(--_ah)" stroke="none"/></g><g class="edge flowchart-link edge-thickness-normal edge-pattern-solid" data-id="L_C_D_0" data-ast="e:C&gt;D"><path d="M286,210L286,241" fill="none"/><path class="marker" d="M286,248L282,240L290,240Z" fill="var(--_ah)" stroke="none"/></g><g class="edge flowchart-link edge-thickness-normal edge-pattern-solid" data-id="L_D_E_0" data-ast="e:D&gt;E"><path d="M251.74,290C251.74,302.5 124,302.5 124,315L124,321" fill="none"/><path class="marker" d="M124,328L120,320L128,320Z" fill="var(--_ah)" stroke="none"/></g><g class="edge flowchart-link edge-thickness-normal edge-pattern-solid" data-id="L_E_B_0" data-ast="e:E&gt;B"><path d="M84,328L84,168C84,155.5 145.19,155.5 145.19,143L145.19,137" fill="none"/><path class="marker" d="M145.19,130L149.19,138L141.19,138Z" fill="var(--_ah)" stroke="none"/></g><g class="edge flowchart-link edge-thickness-normal edge-pattern-solid" data-id="L_D_F_0" data-ast="e:D&gt;F"><path d="M294,290L294,321" fill="none"/><path class="marker" d="M294,328L290,320L298,320Z" fill="var(--_ah)" stroke="none"/></g><g class="edge flowchart-link edge-thickness-normal edge-pattern-solid" data-id="L_F_G_0" data-ast="e:F&gt;G"><path d="M294,370L294,401" fill="none"/><path class="marker" d="M294,408L290,400L298,400Z" fill="var(--_ah)" stroke="none"/></g></g><g class="edgeLabels"/><g class="nodes" fill="var(--_nt)"><g class="node default" data-id="A" data-ast="n:A" transform="translate(185,29)"><rect x="-84" y="-21" width="168" height="42" fill="var(--_mb)" stroke="var(--_nb)" stroke-width="var(--_sw)"/><text x="0" y="5" text-anchor="middle">Seed prompt</text></g><g class="node default" data-id="B" data-ast="n:B" transform="translate(185,109)"><rect x="-91.81" y="-21" width="183.62" height="42" fill="var(--_mb)" stroke="var(--_nb)" stroke-width="var(--_sw)"/><text x="0" y="5" text-anchor="middle">Generate variants</text></g><g class="node default" data-id="C" data-ast="n:C" transform="translate(286,189)"><rect x="-99.23" y="-21" width="198.45" height="42" fill="var(--_mb)" stroke="var(--_nb)" stroke-width="var(--_sw)"/><text x="0" y="5" text-anchor="middle">Evaluate on dataset</text></g><g class="node default" data-id="D" data-ast="n:D" transform="translate(286,269)"><rect x="-86.26" y="-21" width="172.52" height="42" fill="var(--_mb)" stroke="var(--_nb)" stroke-width="var(--_sw)"/><text x="0" y="5" text-anchor="middle">Rank candidates</text></g><g class="node default" data-id="E" data-ast="n:E" transform="translate(92,349)"><rect x="-84" y="-21" width="168" height="42" fill="var(--_mb)" stroke="var(--_nb)" stroke-width="var(--_sw)"/><text x="0" y="5" text-anchor="middle">Analyse failures</text></g><g class="node default" data-id="F" data-ast="n:F" transform="translate(294,349)"><rect x="-84" y="-21" width="168" height="42" fill="var(--_mb)" stroke="var(--_nb)" stroke-width="var(--_sw)"/><text x="0" y="5" text-anchor="middle">Human review</text></g><g class="node default" data-id="G" data-ast="n:G" transform="translate(294,429)"><rect x="-92.92" y="-21" width="185.83" height="42" fill="var(--_mb)" stroke="var(--_nb)" stroke-width="var(--_sw)"/><text x="0" y="5" text-anchor="middle">Release candidate</text></g></g></svg></div><figcaption><b>Figure 40.2</b> Automated search still ends at a human; the loop proposes, it does not release.</figcaption><details class="alt"><summary>Description</summary><p>Top-to-bottom loop: a seed prompt generates variants, which are evaluated on the dataset and ranked. Failure analysis feeds back into variant generation. Ranked candidates also go to human review, which produces a release candidate.</p></details></figure>
 <p>
 Approaches include:</p>
@@ -674,7 +648,7 @@ Reflection on whole execution traces, keeping several good candidates</td>
 </tbody>
 </table></div>
 <p>
-<a class="term" href="glossary.html#dspy" data-term="dspy">DSPy</a> packages optimisers of this kind behind a declarative programming model: you describe the modules and the metric, and it compiles the prompts. All of them need the same two things from you, a metric that means something and enough examples to split. None of them can tell you that the metric is wrong. The later methods make better use of each evaluation, which matters when a single case costs a full agent run.</p>
+<a class="term" href="glossary.html#dspy" data-term="dspy">DSPy</a> packages optimisers of this kind behind a declarative programming model: you describe the modules and the metric, and it compiles the prompts. All of these methods need two things from you, a metric that means something and enough examples to split, and none of them can tell you that the metric is wrong. The later methods make better use of each evaluation, which matters when a single case costs a full agent run.</p>
 <p>
 Automated search is useful when:</p>
 <ul>
@@ -707,7 +681,7 @@ the winning prompt overfits</li>
 </ul>
 <h2 id="s40-14"><span class="num">40.14</span> Guardrails for Automatic Optimisation<a class="anchor" href="#s40-14" aria-label="Link to this section">#</a></h2>
 <p>
-Automatic prompt search needs guardrails.</p>
+Automatic prompt search needs guardrails, which state what the search may and may not change:</p>
 <div class="code" data-lang="YAML"><pre tabindex="0"><code><span class="nt">automatic_optimization_policy</span><span class="p">:</span>
 <span class="w">  </span><span class="nt">candidate_constraints</span><span class="p">:</span>
 <span class="w">    </span><span class="nt">must_preserve</span><span class="p">:</span>
@@ -732,12 +706,12 @@ Automatic prompt search needs guardrails.</p>
 <span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">security-sensitive workflows</span>
 <span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">schema-changing candidates</span></code></pre></div>
 <p>
-Automatic systems are excellent at optimising exactly what you ask them to optimise. That is both the appeal and the danger.</p>
+Automatic systems are excellent at optimising exactly what you ask them to optimise, which is why they are attractive and also why they are dangerous.</p>
 <h2 id="s40-15"><span class="num">40.15</span> Cross-Vendor Optimisation<a class="anchor" href="#s40-15" aria-label="Link to this section">#</a></h2>
 <p>
-Prompts are not always portable. One model may respond strongly to strict JSON contracts, another may benefit from richer prose framing, and a third may handle long multimodal context better. Vendor behaviour evolves, so the durable practice is to test compliance profiles.</p>
+Prompts are not always portable. One model may respond strongly to strict JSON contracts, another may benefit from richer prose framing, and a third may handle long multimodal context better. Since vendor behaviour keeps evolving, measure how each provider complies with your contract instead of relying on its reputation.</p>
 <p>
-Cross-vendor optimisation record, with illustrative numbers:</p>
+The record of such a comparison might look like this, with illustrative numbers:</p>
 <div class="code" data-lang="YAML"><pre tabindex="0"><code><span class="nt">cross_vendor_eval</span><span class="p">:</span>
 <span class="w">  </span><span class="nt">workflow</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">policy_answering</span>
 <span class="w">  </span><span class="nt">prompt_contract</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">policy_answering.2.4.0</span>
@@ -770,11 +744,11 @@ Optimise for the <a class="term" href="glossary.html#model-profile" data-term="m
 <p>
 <strong>Complexity accumulation.</strong> The prompt grows indefinitely because no one deletes old fixes.</p>
 <p>
-<strong>Cargo-cult prompting.</strong> Techniques are copied because they are popular, not because they address observed failures.</p>
+<strong>Cargo-cult prompting.</strong> Techniques are copied because they are popular, although they do not address any observed failure.</p>
 <p>
 <strong>Uncontrolled experiments.</strong> Multiple variables change and nobody can attribute the result.</p>
 <p>
-<strong>Optimisation without ownership.</strong> Everyone edits; nobody understands the trade-offs.</p>
+<strong>Optimisation without ownership.</strong> Everyone edits the prompt, but nobody understands the trade-offs.</p>
 <p>
 <strong>Automated search without review.</strong> The machine finds a high-scoring prompt that humans cannot maintain or safely explain.</p>
 <h2 id="s40-17"><span class="num">40.17</span> Chapter Checklist<a class="anchor" href="#s40-17" aria-label="Link to this section">#</a></h2>

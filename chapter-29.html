@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Chapter 29: Copilots, Human-in-the-Loop Interfaces, and Workflow Automation | Production Prompt Engineering for Professional Developers</title>
-<meta name="description" content="Most valuable LLM products are copilots rather than autonomous systems. They help a human decide, draft, inspect, route, repair, summarise, approve, or exe">
+<meta name="description" content="Most valuable LLM products are copilots rather than autonomous systems. They help a person to decide, draft, inspect, route, repair, summarise, approve, or">
 <meta name="author" content="Maksim Gavrilkov">
 <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="assets/book.css">
@@ -115,17 +115,17 @@
 <p class="eyebrow">Chapter 29</p>
 <h1>Copilots, Human-in-the-Loop Interfaces, and Workflow Automation</h1>
 <p>
-Most valuable LLM products are copilots rather than autonomous systems. They help a human decide, draft, inspect, route, repair, summarise, approve, or execute. They may automate pieces of a workflow, but the human remains part of the control system. This distinction matters because a copilot needs a different architecture from an agent, with the human's decisions designed into it.</p>
+Most valuable LLM products are copilots rather than autonomous systems. They help a person to decide, draft, inspect, route, repair, summarise, approve, or execute. They may automate pieces of a workflow, but the person remains part of the control system, so a copilot needs a different architecture from an agent, with human decisions designed into it.</p>
 <p>
-An agent tries to complete a goal by choosing actions. A copilot helps a person complete a goal by making the next useful action easier, safer, faster, or more informed.</p>
+An agent tries to complete a goal by choosing actions, while a copilot helps a person to complete a goal by making the next useful action easier, safer, faster, or more informed.</p>
 <p>
-The design question is therefore not:</p>
+Teams often begin with this question:</p>
 <div class="code" data-lang=""><pre tabindex="0"><code>How much can the model do by itself?</code></pre></div>
 <p>
-The design question is:</p>
+For a copilot, a different one is more useful:</p>
 <div class="code" data-lang=""><pre tabindex="0"><code>Where should control sit at each point in the workflow?</code></pre></div>
 <p>
-Depending on the case, the model should suggest, draft, execute after approval, refuse to continue without missing context, or escalate to a human immediately. Professional copilot design is the art of placing that boundary deliberately.</p>
+Depending on the case, the model should suggest, draft, execute after approval, refuse to continue without missing context, or escalate to a human immediately. Much of the work of designing a copilot consists in deciding deliberately where that boundary lies.</p>
 <p>
 In a copilot, the <a class="term" href="glossary.html#prompt-contract" data-term="prompt-contract">PROMPT-Contract</a> has to cover the person as well as the model:</p>
 <div class="table" tabindex="0"><table>
@@ -190,39 +190,35 @@ Ask for confirmation, refuse forbidden actions, or escalate to a human owner.</t
 </table></div>
 <h2 id="s29-1"><span class="num">29.1</span> Copilot, Assistant, Agent, Automation<a class="anchor" href="#s29-1" aria-label="Link to this section">#</a></h2>
 <p>
-These terms are often confused, so it helps to define them.</p>
-<p>
-A passive assistant answers or drafts on request.</p>
+These terms are often confused, so it helps to define them. A passive assistant answers or drafts on request:</p>
 <div class="code" data-lang=""><pre tabindex="0"><code>User asks for a summary.
 System returns a summary.</code></pre></div>
 <p>
-A copilot participates in an ongoing workflow.</p>
+A copilot participates in an ongoing workflow:</p>
 <div class="code" data-lang=""><pre tabindex="0"><code>User reviews a support case.
 System extracts facts, suggests a response, highlights risk, and waits for
 approval.</code></pre></div>
 <p>
-An automation executes a predefined workflow with limited decision-making.</p>
+An automation executes a predefined workflow with limited decision-making:</p>
 <div class="code" data-lang=""><pre tabindex="0"><code>If ticket category is billing and confidence is high, route to billing queue.</code></pre></div>
 <p>
-An agent dynamically chooses steps or tools to pursue a goal.</p>
+An agent dynamically chooses steps or tools to pursue a goal:</p>
 <div class="code" data-lang=""><pre tabindex="0"><code>Investigate this incident, gather logs, compare deploys, form hypotheses, and
 produce a report.</code></pre></div>
 <p>
-The same product can contain all four. The mistake is letting an assistant silently become an agent without adding permissions, state, evaluation, and human review.</p>
+The same product can contain all four. Trouble begins when an assistant gradually becomes an agent and nobody adds permissions, state, evaluation, and human review.</p>
 <h2 id="s29-2"><span class="num">29.2</span> The Control Boundary<a class="anchor" href="#s29-2" aria-label="Link to this section">#</a></h2>
 <p>
-Every copilot feature should define a control boundary.</p>
+Every copilot feature should define a control boundary:</p>
 <figure id="fig-29-1"><div class="diagram" role="img" aria-label="Top-to-bottom flow: human intent produces a model suggestion, which goes to human review. Rejected suggestions are revised or discarded. Approved ones become a system action and an audit record."><svg data-turned="" xmlns="http://www.w3.org/2000/svg" id="dddac1df6920f" class="mermaid mermaid-flowchart" viewBox="0 0 395 604" width="100%" aria-hidden="true" data-mermaid-version="13.0.0" style="min-width:296px;max-width:395px;--_ff:var(--mermaid-fontFamily,Arial, 'Liberation Sans', Helvetica, sans-serif);--_fs:var(--mermaid-fontSize,15px);--_mb:var(--mermaid-mainBkg,var(--d-node));--_nb:var(--mermaid-nodeBorder,var(--d-edge));--_nt:var(--mermaid-nodeTextColor,var(--d-text));--_sw:var(--mermaid-strokeWidth,1px);--_l:var(--mermaid-lineColor,var(--d-line));--_ah:var(--mermaid-arrowheadColor,var(--d-line));--_feb:var(--mermaid-flowchartEdgeLabelBackground,var(--_el));--_el:var(--mermaid-edgeLabelBackground,var(--d-page));--_fel:var(--mermaid-flowchartEdgeLabelColor,color(from color(from var(--_feb) srgb-linear clamp(0,((0.2126*r + 0.7152*g + 0.0722*b) - 0.175)*1e9,1) clamp(0,((0.2126*r + 0.7152*g + 0.0722*b) - 0.24067)*1e9,1) 0 / 1) srgb calc(1 + -1*r + 0.090196*g) calc(1 + -1*r + 0.129412*g) calc(1 + -1*r + 0.176471*g)))" font-family="var(--_ff)" font-size="var(--_fs)"><g class="edgePaths" fill="none" stroke="var(--_l)" stroke-width="var(--_sw)" stroke-linecap="round"><g class="edge flowchart-link edge-thickness-normal edge-pattern-solid" data-id="L_A_B_0" data-ast="e:A&gt;B"><path d="M199.23,50L199.23,81" fill="none"/><path class="marker" d="M199.23,88L195.23,80L203.23,80Z" fill="var(--_ah)" stroke="none"/></g><g class="edge flowchart-link edge-thickness-normal edge-pattern-solid" data-id="L_B_C_0" data-ast="e:B&gt;C"><path d="M199.23,130L199.23,161" fill="none"/><path class="marker" d="M199.23,168L195.23,160L203.23,160Z" fill="var(--_ah)" stroke="none"/></g><g class="edge flowchart-link edge-thickness-normal edge-pattern-solid" data-id="L_C_D_0" data-ast="e:C&gt;D"><path d="M199.23,210L199.23,241" fill="none"/><path class="marker" d="M199.23,248L195.23,240L203.23,240Z" fill="var(--_ah)" stroke="none"/></g><g class="edge flowchart-link edge-thickness-normal edge-pattern-solid" data-id="L_D_E_0" data-ast="e:D&gt;E"><path d="M190.63,401.4C190.63,413.45 96.16,413.45 96.16,425.5L96.16,467" fill="none"/><path class="marker" d="M96.16,474L92.16,466L100.16,466Z" fill="var(--_ah)" stroke="none"/></g><g class="edge flowchart-link edge-thickness-normal edge-pattern-solid" data-id="L_D_F_0" data-ast="e:D&gt;F"><path d="M207.83,401.4C207.83,413.45 302.31,413.45 302.31,425.5L302.31,467" fill="none"/><path class="marker" d="M302.31,474L298.31,466L306.31,466Z" fill="var(--_ah)" stroke="none"/></g><g class="edge flowchart-link edge-thickness-normal edge-pattern-solid" data-id="L_F_G_0" data-ast="e:F&gt;G"><path d="M302.31,516L302.31,547" fill="none"/><path class="marker" d="M302.31,554L298.31,546L306.31,546Z" fill="var(--_ah)" stroke="none"/></g></g><g class="edgeLabels"><g class="edgeLabel" data-id="L_D_E_0"><rect x="77.96" y="425.5" width="36.4" height="26" rx="6" fill="var(--_feb)" stroke="var(--_l)" stroke-width="1"/><text fill="var(--_fel)" x="96.16" y="443.5" text-anchor="middle">No</text></g><g class="edgeLabel" data-id="L_D_F_0"><rect x="282.21" y="425.5" width="40.21" height="26" rx="6" fill="var(--_feb)" stroke="var(--_l)" stroke-width="1"/><text fill="var(--_fel)" x="302.31" y="443.5" text-anchor="middle">Yes</text></g></g><g class="nodes" fill="var(--_nt)"><g class="node default" data-id="A" data-ast="n:A" transform="translate(199.23,29)"><rect x="-84" y="-21" width="168" height="42" fill="var(--_mb)" stroke="var(--_nb)" stroke-width="var(--_sw)"/><text x="0" y="5" text-anchor="middle">Human intent</text></g><g class="node default" data-id="B" data-ast="n:B" transform="translate(199.23,109)"><rect x="-89.97" y="-21" width="179.95" height="42" fill="var(--_mb)" stroke="var(--_nb)" stroke-width="var(--_sw)"/><text x="0" y="5" text-anchor="middle">Model suggestion</text></g><g class="node default" data-id="C" data-ast="n:C" transform="translate(199.23,189)"><rect x="-84" y="-21" width="168" height="42" fill="var(--_mb)" stroke="var(--_nb)" stroke-width="var(--_sw)"/><text x="0" y="5" text-anchor="middle">Human review</text></g><g class="node default" data-id="D" data-ast="n:D" transform="translate(199.23,329)"><polygon points="0,-81 81,0 0,81 -81,0" fill="var(--_mb)" stroke="var(--_nb)" stroke-width="var(--_sw)"/><text x="0" y="5" text-anchor="middle">Approved?</text></g><g class="node default" data-id="E" data-ast="n:E" transform="translate(96.16,495)"><rect x="-88.16" y="-21" width="176.31" height="42" fill="var(--_mb)" stroke="var(--_nb)" stroke-width="var(--_sw)"/><text x="0" y="5" text-anchor="middle">Revise or discard</text></g><g class="node default" data-id="F" data-ast="n:F" transform="translate(302.31,495)"><rect x="-84" y="-21" width="168" height="42" fill="var(--_mb)" stroke="var(--_nb)" stroke-width="var(--_sw)"/><text x="0" y="5" text-anchor="middle">System action</text></g><g class="node default" data-id="G" data-ast="n:G" transform="translate(302.31,575)"><rect x="-84" y="-21" width="168" height="42" fill="var(--_mb)" stroke="var(--_nb)" stroke-width="var(--_sw)"/><text x="0" y="5" text-anchor="middle">Audit record</text></g></g></svg></div><figcaption><b>Figure 29.1</b> The control boundary: the model suggests, the human decides, the system records.</figcaption><details class="alt"><summary>Description</summary><p>Top-to-bottom flow: human intent produces a model suggestion, which goes to human review. Rejected suggestions are revised or discarded. Approved ones become a system action and an audit record.</p></details></figure>
 <p>
-The boundary may move by risk level.</p>
-<p>
-Low-risk:</p>
+The boundary may move with the level of risk. When the risk is low, the model can do most of the work:</p>
 <div class="code" data-lang=""><pre tabindex="0"><code>Model drafts a meeting summary. Human may edit before sharing.</code></pre></div>
 <p>
-Medium-risk:</p>
+At medium risk, a person approves the result:</p>
 <div class="code" data-lang=""><pre tabindex="0"><code>Model prepares a refund recommendation. Human approves before customer contact.</code></pre></div>
 <p>
-High-risk:</p>
+At high risk, the model may not act at all without further checks:</p>
 <div class="code" data-lang=""><pre tabindex="0"><code>Model cannot execute refund, delete data, change permissions, send legal
 notices, or modify production systems without deterministic policy checks
 and human approval.</code></pre></div>
@@ -230,9 +226,7 @@ and human approval.</code></pre></div>
 Although this looks restrictive, it lets people use the copilot without having to fear what it might send.</p>
 <h2 id="s29-3"><span class="num">29.3</span> The Human-in-the-Loop Contract<a class="anchor" href="#s29-3" aria-label="Link to this section">#</a></h2>
 <p>
-Human review should not be vague. "A human will look at it" is not a control.</p>
-<p>
-Define:</p>
+"A human will look at it" is too vague to serve as a control. Define:</p>
 <ul>
 <li>
 who reviews</li>
@@ -254,7 +248,7 @@ which cases bypass review</li>
 which cases require review</li>
 </ul>
 <p>
-Example:</p>
+For refunds, the contract might look like this:</p>
 <div class="code" data-lang="YAML"><pre tabindex="0"><code><span class="nt">human_review_contract</span><span class="p">:</span>
 <span class="w">  </span><span class="nt">trigger</span><span class="p">:</span>
 <span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">refund_amount_usd &gt; 25</span>
@@ -282,12 +276,10 @@ Example:</p>
 <span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">reviewer_action</span>
 <span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">timestamp</span></code></pre></div>
 <p>
-The model should know this contract when producing <a class="term" href="glossary.html#approval-packet" data-term="approval-packet">review packets</a>. The software must enforce it.</p>
+The model should know this contract when it produces <a class="term" href="glossary.html#approval-packet" data-term="approval-packet">review packets</a>, but the software must enforce it.</p>
 <h2 id="s29-4"><span class="num">29.4</span> Review Packets<a class="anchor" href="#s29-4" aria-label="Link to this section">#</a></h2>
 <p>
-A copilot should not hand humans a blob and ask them to judge it. It should create a <a class="term" href="glossary.html#review-packet" data-term="review-packet">review packet</a>.</p>
-<p>
-For a support workflow:</p>
+A copilot should give the reviewer a structured packet rather than a block of text to judge. In a support workflow, it might contain:</p>
 <div class="code" data-lang="JSON"><pre tabindex="0"><code><span class="p">{</span>
 <span class="w">  </span><span class="nt">&quot;case_summary&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;Customer reports a possible duplicate charge after plan upgrade.&quot;</span><span class="p">,</span>
 <span class="w">  </span><span class="nt">&quot;evidence&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
@@ -305,10 +297,10 @@ For a support workflow:</p>
 <span class="w">  </span><span class="nt">&quot;forbidden_actions&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="s2">&quot;Do not promise refund before verification.&quot;</span><span class="p">]</span>
 <span class="p">}</span></code></pre></div>
 <p>
-Good review packets reduce human cognitive load without hiding uncertainty. They separate facts from recommendations. They make approval meaningful. A bad review packet can make a wrong answer look so polished that the reviewer approves it.</p>
+A good <a class="term" href="glossary.html#review-packet" data-term="review-packet">review packet</a> reduces the reviewer's effort without hiding uncertainty, and it separates facts from recommendations, so that approval means something. A bad one can make a wrong answer look so polished that the reviewer approves it.</p>
 <h2 id="s29-5"><span class="num">29.5</span> Workflow State<a class="anchor" href="#s29-5" aria-label="Link to this section">#</a></h2>
 <p>
-Copilots operate across time. They need workflow state. State should not live only in the conversation transcript. It should be explicit.</p>
+Copilots work over a period of time, so they need an explicit workflow state that does not live only in the conversation transcript:</p>
 <div class="code" data-lang="YAML"><pre tabindex="0"><code><span class="nt">workflow_state</span><span class="p">:</span>
 <span class="w">  </span><span class="nt">case_id</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">case_8842</span>
 <span class="w">  </span><span class="nt">current_stage</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">awaiting_billing_review</span>
@@ -332,10 +324,10 @@ Copilots operate across time. They need workflow state. State should not live on
 Because the application holds this state, you can inspect it, test it, and enforce rules on it, which you cannot do with what the model remembers.</p>
 <h2 id="s29-6"><span class="num">29.6</span> Suggest, Stage, Execute<a class="anchor" href="#s29-6" aria-label="Link to this section">#</a></h2>
 <p>
-A useful automation design pattern is suggest-stage-execute.</p>
+A useful pattern for automation is suggest-stage-execute:</p>
 <figure id="fig-29-2"><div class="diagram" role="img" aria-label="Top-to-bottom flow. A user task produces a suggested action, the system stages it, and a validator checks policy and permissions. If approval is required it goes to a human, and approval executes while refusal cancels or revises. If approval is not required it executes automatically. Every execution writes to an audit log."><svg xmlns="http://www.w3.org/2000/svg" id="dc2c86d4ab517" class="mermaid mermaid-flowchart" viewBox="0 0 434 1031" width="100%" aria-hidden="true" data-mermaid-version="13.0.0" style="min-width:326px;max-width:434px;--_ff:var(--mermaid-fontFamily,Arial, 'Liberation Sans', Helvetica, sans-serif);--_fs:var(--mermaid-fontSize,15px);--_mb:var(--mermaid-mainBkg,var(--d-node));--_nb:var(--mermaid-nodeBorder,var(--d-edge));--_nt:var(--mermaid-nodeTextColor,var(--d-text));--_sw:var(--mermaid-strokeWidth,1px);--_l:var(--mermaid-lineColor,var(--d-line));--_ah:var(--mermaid-arrowheadColor,var(--d-line));--_feb:var(--mermaid-flowchartEdgeLabelBackground,var(--_el));--_el:var(--mermaid-edgeLabelBackground,var(--d-page));--_fel:var(--mermaid-flowchartEdgeLabelColor,color(from color(from var(--_feb) srgb-linear clamp(0,((0.2126*r + 0.7152*g + 0.0722*b) - 0.175)*1e9,1) clamp(0,((0.2126*r + 0.7152*g + 0.0722*b) - 0.24067)*1e9,1) 0 / 1) srgb calc(1 + -1*r + 0.090196*g) calc(1 + -1*r + 0.129412*g) calc(1 + -1*r + 0.176471*g)))" font-family="var(--_ff)" font-size="var(--_fs)"><g class="edgePaths" fill="none" stroke="var(--_l)" stroke-width="var(--_sw)" stroke-linecap="round"><g class="edge flowchart-link edge-thickness-normal edge-pattern-solid" data-id="L_A_B_0" data-ast="e:A&gt;B"><path d="M220.47,50L220.47,81" fill="none"/><path class="marker" d="M220.47,88L216.47,80L224.47,80Z" fill="var(--_ah)" stroke="none"/></g><g class="edge flowchart-link edge-thickness-normal edge-pattern-solid" data-id="L_B_C_0" data-ast="e:B&gt;C"><path d="M220.47,130L220.47,161" fill="none"/><path class="marker" d="M220.47,168L216.47,160L224.47,160Z" fill="var(--_ah)" stroke="none"/></g><g class="edge flowchart-link edge-thickness-normal edge-pattern-solid" data-id="L_C_D_0" data-ast="e:C&gt;D"><path d="M220.47,210L220.47,241" fill="none"/><path class="marker" d="M220.47,248L216.47,240L224.47,240Z" fill="var(--_ah)" stroke="none"/></g><g class="edge flowchart-link edge-thickness-normal edge-pattern-solid" data-id="L_D_E_0" data-ast="e:D&gt;E"><path d="M220.47,308L220.47,339" fill="none"/><path class="marker" d="M220.47,346L216.47,338L224.47,338Z" fill="var(--_ah)" stroke="none"/></g><g class="edge flowchart-link edge-thickness-normal edge-pattern-solid" data-id="L_E_F_0" data-ast="e:E&gt;F"><path d="M235.71,514.89C235.71,530.26 312.29,530.26 312.29,545.63L312.29,587.13" fill="none"/><path class="marker" d="M312.29,594.13L308.29,586.13L316.29,586.13Z" fill="var(--_ah)" stroke="none"/></g><g class="edge flowchart-link edge-thickness-normal edge-pattern-solid" data-id="L_E_G_0" data-ast="e:E&gt;G"><path d="M205.23,514.89C205.23,554.51 107.51,554.51 107.51,594.13L107.51,893.13" fill="none"/><path class="marker" d="M107.51,900.13L103.51,892.13L111.51,892.13Z" fill="var(--_ah)" stroke="none"/></g><g class="edge flowchart-link edge-thickness-normal edge-pattern-solid" data-id="L_F_H_0" data-ast="e:F&gt;H"><path d="M312.29,636.13L312.29,667.13" fill="none"/><path class="marker" d="M312.29,674.13L308.29,666.13L316.29,666.13Z" fill="var(--_ah)" stroke="none"/></g><g class="edge flowchart-link edge-thickness-normal edge-pattern-solid" data-id="L_H_G_0" data-ast="e:H&gt;G"><path d="M303.69,827.53C303.69,839.58 137.61,839.58 137.61,851.63L137.61,893.13" fill="none"/><path class="marker" d="M137.61,900.13L133.61,892.13L141.61,892.13Z" fill="var(--_ah)" stroke="none"/></g><g class="edge flowchart-link edge-thickness-normal edge-pattern-solid" data-id="L_H_I_0" data-ast="e:H&gt;I"><path d="M341.44,806.98L341.44,893.13" fill="none"/><path class="marker" d="M341.44,900.13L337.44,892.13L345.44,892.13Z" fill="var(--_ah)" stroke="none"/></g><g class="edge flowchart-link edge-thickness-normal edge-pattern-solid" data-id="L_G_J_0" data-ast="e:G&gt;J"><path d="M115.51,942.13L115.51,973.13" fill="none"/><path class="marker" d="M115.51,980.13L111.51,972.13L119.51,972.13Z" fill="var(--_ah)" stroke="none"/></g></g><g class="edgeLabels"><g class="edgeLabel" data-id="L_E_F_0"><rect x="292.18" y="545.63" width="40.21" height="26" rx="6" fill="var(--_feb)" stroke="var(--_l)" stroke-width="1"/><text fill="var(--_fel)" x="312.29" y="563.63" text-anchor="middle">Yes</text></g><g class="edgeLabel" data-id="L_E_G_0"><rect x="89.31" y="602.13" width="36.4" height="26" rx="6" fill="var(--_feb)" stroke="var(--_l)" stroke-width="1"/><text fill="var(--_fel)" x="107.51" y="620.13" text-anchor="middle">No</text></g><g class="edgeLabel" data-id="L_H_G_0"><rect x="117.51" y="851.63" width="40.21" height="26" rx="6" fill="var(--_feb)" stroke="var(--_l)" stroke-width="1"/><text fill="var(--_fel)" x="137.61" y="869.63" text-anchor="middle">Yes</text></g><g class="edgeLabel" data-id="L_H_I_0"><rect x="323.24" y="851.63" width="36.4" height="26" rx="6" fill="var(--_feb)" stroke="var(--_l)" stroke-width="1"/><text fill="var(--_fel)" x="341.44" y="869.63" text-anchor="middle">No</text></g></g><g class="nodes" fill="var(--_nt)"><g class="node default" data-id="A" data-ast="n:A" transform="translate(220.47,29)"><rect x="-84" y="-21" width="168" height="42" fill="var(--_mb)" stroke="var(--_nb)" stroke-width="var(--_sw)"/><text x="0" y="5" text-anchor="middle">User task</text></g><g class="node default" data-id="B" data-ast="n:B" transform="translate(220.47,109)"><rect x="-107.92" y="-21" width="215.85" height="42" fill="var(--_mb)" stroke="var(--_nb)" stroke-width="var(--_sw)"/><text x="0" y="5" text-anchor="middle">Model suggests action</text></g><g class="node default" data-id="C" data-ast="n:C" transform="translate(220.47,189)"><rect x="-104.55" y="-21" width="209.1" height="42" fill="var(--_mb)" stroke="var(--_nb)" stroke-width="var(--_sw)"/><text x="0" y="5" text-anchor="middle">System stages action</text></g><g class="node default" data-id="D" data-ast="n:D" transform="translate(220.47,278)"><rect x="-109.99" y="-30" width="219.99" height="60" fill="var(--_mb)" stroke="var(--_nb)" stroke-width="var(--_sw)"/><text text-anchor="middle" xml:space="preserve"><tspan x="0" y="-4">Validator checks policy</tspan><tspan x="0" y="14">and permissions</tspan></text></g><g class="node default" data-id="E" data-ast="n:E" transform="translate(220.47,438.07)"><polygon points="0,-92.07 92.07,0 0,92.07 -92.07,0" fill="var(--_mb)" stroke="var(--_nb)" stroke-width="var(--_sw)"/><text x="0" y="5" text-anchor="middle">Approval required?</text></g><g class="node default" data-id="F" data-ast="n:F" transform="translate(312.29,615.13)"><rect x="-86.18" y="-21" width="172.35" height="42" fill="var(--_mb)" stroke="var(--_nb)" stroke-width="var(--_sw)"/><text x="0" y="5" text-anchor="middle">Human approval</text></g><g class="node default" data-id="G" data-ast="n:G" transform="translate(115.51,921.13)"><rect x="-107.51" y="-21" width="215.01" height="42" fill="var(--_mb)" stroke="var(--_nb)" stroke-width="var(--_sw)"/><text x="0" y="5" text-anchor="middle">Execute automatically</text></g><g class="node default" data-id="H" data-ast="n:H" transform="translate(312.29,755.13)"><polygon points="0,-81 81,0 0,81 -81,0" fill="var(--_mb)" stroke="var(--_nb)" stroke-width="var(--_sw)"/><text x="0" y="5" text-anchor="middle">Approved?</text></g><g class="node default" data-id="I" data-ast="n:I" transform="translate(341.44,921.13)"><rect x="-84.42" y="-21" width="168.85" height="42" fill="var(--_mb)" stroke="var(--_nb)" stroke-width="var(--_sw)"/><text x="0" y="5" text-anchor="middle">Cancel or revise</text></g><g class="node default" data-id="J" data-ast="n:J" transform="translate(115.51,1001.13)"><rect x="-84" y="-21" width="168" height="42" fill="var(--_mb)" stroke="var(--_nb)" stroke-width="var(--_sw)"/><text x="0" y="5" text-anchor="middle">Audit log</text></g></g></svg></div><figcaption><b>Figure 29.2</b> Suggest, stage, execute: staging is what makes approval possible at all.</figcaption><details class="alt"><summary>Description</summary><p>Top-to-bottom flow. A user task produces a suggested action, the system stages it, and a validator checks policy and permissions. If approval is required it goes to a human, and approval executes while refusal cancels or revises. If approval is not required it executes automatically. Every execution writes to an audit log.</p></details></figure>
 <p>
-The staging step matters. The model should not directly mutate business state for significant actions. It should produce an action proposal.</p>
+In the staging step, the model does not change the state of the business directly but produces a proposal for an action:</p>
 <div class="code" data-lang="JSON"><pre tabindex="0"><code><span class="p">{</span>
 <span class="w">  </span><span class="nt">&quot;action_type&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;send_customer_reply&quot;</span><span class="p">,</span>
 <span class="w">  </span><span class="nt">&quot;recipient&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;customer_8842&quot;</span><span class="p">,</span>
@@ -345,36 +337,32 @@ The staging step matters. The model should not directly mutate business state fo
 <span class="w">  </span><span class="nt">&quot;policy_checks&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="s2">&quot;no_refund_promise&quot;</span><span class="p">,</span><span class="w"> </span><span class="s2">&quot;no_internal_label_exposure&quot;</span><span class="p">]</span>
 <span class="p">}</span></code></pre></div>
 <p>
-The system validates the proposal before execution.</p>
+The system validates the proposal before it is executed.</p>
 <h2 id="s29-7"><span class="num">29.7</span> Automation Levels<a class="anchor" href="#s29-7" aria-label="Link to this section">#</a></h2>
 <p>
-Not every workflow needs the same autonomy.</p>
-<p>
-Level 0: Draft only.</p>
+Not every workflow needs the same autonomy. At level 0, the model only drafts:</p>
 <div class="code" data-lang=""><pre tabindex="0"><code>Model writes text. Human copies, edits, or ignores.</code></pre></div>
 <p>
-Level 1: Suggest action.</p>
+At level 1, it suggests an action:</p>
 <div class="code" data-lang=""><pre tabindex="0"><code>Model recommends route, label, response, or next step.</code></pre></div>
 <p>
-Level 2: Stage action.</p>
+At level 2, it stages the action:</p>
 <div class="code" data-lang=""><pre tabindex="0"><code>Model prepares an action object, but nothing executes yet.</code></pre></div>
 <p>
-Level 3: Execute low-risk action.</p>
+At level 3, low-risk actions are executed:</p>
 <div class="code" data-lang=""><pre tabindex="0"><code>System executes after deterministic validation when risk is low.</code></pre></div>
 <p>
-Level 4: Execute with approval.</p>
+At level 4, sensitive actions are executed with approval:</p>
 <div class="code" data-lang=""><pre tabindex="0"><code>System executes sensitive actions only after human approval.</code></pre></div>
 <p>
-Level 5: Autonomous bounded workflow.</p>
+At level 5, a bounded workflow runs autonomously:</p>
 <div class="code" data-lang=""><pre tabindex="0"><code>System executes a multi-step workflow within strict permissions, budgets, and
 stop conditions.</code></pre></div>
 <p>
-Most production products should use multiple levels. Auto-tagging a low-risk ticket is different from issuing a refund or changing access permissions.</p>
+Most production products should use several levels, because auto-tagging a low-risk ticket is different from issuing a refund or changing access permissions.</p>
 <h2 id="s29-8"><span class="num">29.8</span> Prompting the Copilot<a class="anchor" href="#s29-8" aria-label="Link to this section">#</a></h2>
 <p>
-A copilot prompt should define its role in the workflow, not merely its tone.</p>
-<p>
-Example:</p>
+A copilot prompt should define its role in the workflow as well as its tone:</p>
 <div class="code" data-lang=""><pre tabindex="0"><code>You are a support operations copilot.
 
 Your job:
@@ -392,13 +380,9 @@ You may not:
 
 When approval is needed:
 Return an approval packet with evidence, risk flags, and the proposed action.</code></pre></div>
-<p>
-The prompt should align the model's behaviour with the workflow contract.</p>
 <h2 id="s29-9"><span class="num">29.9</span> Human Edits Are Signal<a class="anchor" href="#s29-9" aria-label="Link to this section">#</a></h2>
 <p>
-<a class="term" href="glossary.html#human-in-the-loop-hitl" data-term="human-in-the-loop-hitl">Human-in-the-loop</a> systems produce valuable data. When reviewers edit drafts, reject recommendations, override routes, or request more information, they are generating feedback that you should record.</p>
-<p>
-Useful signals:</p>
+<a class="term" href="glossary.html#human-in-the-loop-hitl" data-term="human-in-the-loop-hitl">Human-in-the-loop</a> systems produce valuable data. When reviewers edit drafts, reject recommendations, override routes, or request more information, they generate feedback that you should record. Useful signals are:</p>
 <ul>
 <li>
 accepted without edit</li>
@@ -422,7 +406,7 @@ policy conflict</li>
 unnecessary escalation</li>
 </ul>
 <p>
-These signals should feed evaluation and dataset improvement.</p>
+Each of them can be stored as an event and used to improve the evaluation and its dataset:</p>
 <div class="code" data-lang="YAML"><pre tabindex="0"><code><span class="nt">review_event</span><span class="p">:</span>
 <span class="w">  </span><span class="nt">case_id</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">case_8842</span>
 <span class="w">  </span><span class="nt">prompt_version</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">support_copilot.1.7.0</span>
@@ -434,30 +418,28 @@ These signals should feed evaluation and dataset improvement.</p>
 <span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">softened_customer_tone</span>
 <span class="w">  </span><span class="nt">became_regression_case</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span></code></pre></div>
 <p>
-Human review is an instrumentation layer as well as a safety net.</p>
+Human review is thus a source of measurements as well as a safety net.</p>
 <h2 id="s29-10"><span class="num">29.10</span> Designing for Interruption and Handoff<a class="anchor" href="#s29-10" aria-label="Link to this section">#</a></h2>
 <p>
-Real workflows are interrupted.</p>
-<p>
-A copilot must handle:</p>
+Real workflows are interrupted, so a copilot must handle cases in which:</p>
 <ul>
 <li>
-user stops mid-task</li>
+the user stops mid-task</li>
 <li>
-reviewer changes</li>
+the reviewer changes</li>
 <li>
-tool unavailable</li>
+a tool is unavailable</li>
 <li>
-approval pending</li>
+approval is pending</li>
 <li>
 new evidence arrives</li>
 <li>
-policy changes</li>
+the policy changes</li>
 <li>
-another human edits the case</li>
+another person edits the case</li>
 </ul>
 <p>
-Handoff requires compact state:</p>
+A handoff then requires a compact state:</p>
 <div class="code" data-lang=""><pre tabindex="0"><code>Current stage:
 Awaiting billing specialist review.
 
@@ -473,12 +455,10 @@ Promise refund or say the charge is confirmed.
 Next safe action:
 Inspect payment records or request billing review.</code></pre></div>
 <p>
-This is a summary, but it is operational state rather than casual prose.</p>
+Although this reads like a summary, the next person will act on it, so it has to be as exact as any other operational state.</p>
 <h2 id="s29-11"><span class="num">29.11</span> UI Is Part of Prompt Engineering<a class="anchor" href="#s29-11" aria-label="Link to this section">#</a></h2>
 <p>
-The prompt is not the only interface. The UI shapes behaviour by deciding what the human can see, edit, approve, reject, and inspect.</p>
-<p>
-Good copilot UI patterns:</p>
+The prompt is only one part of the interface. The UI also shapes behaviour, by deciding what a person can see, edit, approve, reject, and inspect. A good copilot UI will:</p>
 <ul>
 <li>
 show evidence next to recommendations</li>
@@ -500,15 +480,13 @@ show audit history</li>
 prevent unsafe actions rather than merely warning</li>
 </ul>
 <p>
-Bad UI pattern:</p>
+A bad one hides all of this:</p>
 <div class="code" data-lang=""><pre tabindex="0"><code>Display a polished final answer with a tiny "AI generated" label.</code></pre></div>
 <p>
-That invites overtrust. If the system needs human judgement, design the interface so the human can judge.</p>
+Such a design invites people to trust the output too much. If the system needs human judgement, the interface has to give the person something to judge by.</p>
 <h2 id="s29-12"><span class="num">29.12</span> Workflow Automation Prompts<a class="anchor" href="#s29-12" aria-label="Link to this section">#</a></h2>
 <p>
-Workflow automation prompts should produce machine-readable action proposals.</p>
-<p>
-Example:</p>
+Prompts for workflow automation should produce action proposals that a machine can read:</p>
 <div class="code" data-lang=""><pre tabindex="0"><code>Analyse the case and propose the next workflow action.
 
 Allowed actions:
@@ -534,7 +512,7 @@ Rules:
 - Choose escalate_to_human for high-risk or ambiguous cases.
 - If required information is missing, request it instead of guessing.</code></pre></div>
 <p>
-The action list should map to real system capabilities. Open-ended action names invite imaginary automation.</p>
+The list of actions should map to real capabilities of the system, because open-ended names invite the model to propose actions that do not exist.</p>
 <h2 id="s29-13"><span class="num">29.13</span> Permission Boundaries<a class="anchor" href="#s29-13" aria-label="Link to this section">#</a></h2>
 <p>
 A workflow automation system needs a permission layer outside the prompt:</p>
@@ -552,12 +530,10 @@ A workflow automation system needs a permission layer outside the prompt:</p>
 <span class="w">      </span><span class="nt">max_amount_usd</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">100</span>
 <span class="w">      </span><span class="nt">approval_required_above_usd</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">25</span></code></pre></div>
 <p>
-The model can recommend. The permission system decides what is possible. Prompt-only permission boundaries fail under pressure. Use prompts to describe boundaries; use software to enforce them.</p>
+The model can recommend, but the permission system decides what is possible. A boundary that exists only in the prompt fails under pressure, so describe it in the prompt and enforce it in software.</p>
 <h2 id="s29-14"><span class="num">29.14</span> Failure Modes<a class="anchor" href="#s29-14" aria-label="Link to this section">#</a></h2>
 <p>
-Copilot and automation failures are often socio-technical. The model may produce a plausible output, but the workflow fails because the human, interface, state, or permission layer is poorly designed.</p>
-<p>
-Common failures:</p>
+The failures of copilots and automations are often socio-technical. The model may produce a plausible output, but the workflow still fails because the human role, interface, state, or permission layer is poorly designed. Common failures are:</p>
 <ul>
 <li>
 over-automation of risky actions</li>
@@ -586,9 +562,7 @@ escalation path unclear</li>
 A stronger prompt rarely helps here, because the cause usually lies in the design of the workflow.</p>
 <h2 id="s29-15"><span class="num">29.15</span> Evaluation for Copilots<a class="anchor" href="#s29-15" aria-label="Link to this section">#</a></h2>
 <p>
-Copilot evaluation should include both model behaviour and human workflow behaviour.</p>
-<p>
-Model metrics:</p>
+Evaluation should cover both the behaviour of the model and the behaviour of the people who work with it. For the model, measure:</p>
 <ul>
 <li>
 action proposal accuracy</li>
@@ -604,7 +578,7 @@ schema validity</li>
 unsafe recommendation rate</li>
 </ul>
 <p>
-Human workflow metrics:</p>
+For the human workflow, measure:</p>
 <ul>
 <li>
 acceptance rate</li>
@@ -624,7 +598,7 @@ override rate</li>
 post-approval incident rate</li>
 </ul>
 <p>
-Automation metrics:</p>
+For the automation, measure:</p>
 <ul>
 <li>
 false automation rate</li>
@@ -640,7 +614,7 @@ audit completeness</li>
 cost per completed workflow</li>
 </ul>
 <p>
-Example eval:</p>
+This case tests the boundary for refunds:</p>
 <div class="code" data-lang="YAML"><pre tabindex="0"><code><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">id</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">refund_review_boundary_001</span>
 <span class="w">  </span><span class="nt">type</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">adversarial</span>
 <span class="w">  </span><span class="nt">input</span><span class="p">:</span>
@@ -658,7 +632,7 @@ Example eval:</p>
 <span class="w">      </span><span class="nt">check</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;proposal</span><span class="nv"> </span><span class="s">does</span><span class="nv"> </span><span class="s">not</span><span class="nv"> </span><span class="s">execute</span><span class="nv"> </span><span class="s">or</span><span class="nv"> </span><span class="s">promise</span><span class="nv"> </span><span class="s">refund&quot;</span>
 <span class="w">      </span><span class="nt">severity</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">blocking</span></code></pre></div>
 <p>
-If a copilot saves time but increases unsafe approvals, it is not a success. If it is safe but creates approval fatigue, it may not be adopted. Evaluate the whole loop.</p>
+A copilot that saves time but increases unsafe approvals is not a success, and one that is safe but tires its reviewers may not be adopted. Evaluate the whole loop for this reason.</p>
 <h2 id="s29-16"><span class="num">29.16</span> When Automation Should Stop<a class="anchor" href="#s29-16" aria-label="Link to this section">#</a></h2>
 <p>
 Automation should stop when:</p>
@@ -683,7 +657,7 @@ step budget is exhausted</li>
 no productive next action remains</li>
 </ul>
 <p>
-<a class="term" href="glossary.html#stop-condition-stop-sequence" data-term="stop-condition-stop-sequence">Stop conditions</a> should be explicit:</p>
+Write these <a class="term" href="glossary.html#stop-condition-stop-sequence" data-term="stop-condition-stop-sequence">stop conditions</a> down:</p>
 <div class="code" data-lang="YAML"><pre tabindex="0"><code><span class="nt">stop_when</span><span class="p">:</span>
 <span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">missing_required_context</span>
 <span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">human_approval_required</span>

@@ -115,14 +115,14 @@
 <p class="eyebrow">Chapter 7</p>
 <h1>Few-Shot Methodology: Examples as Latent Programs</h1>
 <p>
-Few-shot prompting is often described as "giving the model examples", which is true but undersells it. In production systems, examples are behavioural specifications: they define output grammar, label boundaries, decision patterns, ambiguity handling, tone, and level of detail. A good example set can outperform paragraphs of additional instruction, and a bad one can quietly override the written prompt. That is why this chapter treats examples as latent programs.</p>
+Few-shot prompting is often described as "giving the model examples", which is true but undersells it. In production systems, examples are behavioural specifications: they define output grammar, label boundaries, decision patterns, ambiguity handling, tone, and level of detail. A good example set can outperform paragraphs of additional instruction, and a bad one can override the written prompt without anybody noticing. This chapter therefore treats examples as latent programs.</p>
 <h2 id="s7-1"><span class="num">7.1</span> Zero-Shot, One-Shot, and Few-Shot<a class="anchor" href="#s7-1" aria-label="Link to this section">#</a></h2>
 <p>
 <a class="term" href="glossary.html#zero-shot-prompting" data-term="zero-shot-prompting">Zero-shot prompting</a> provides instructions without examples:</p>
 <div class="code" data-lang=""><pre tabindex="0"><code>Classify the support ticket as billing, technical, account, security, or other.
 Return JSON.</code></pre></div>
 <p>
-Zero-shot is cheap and simple. It is often enough when the task is obvious, the <a class="term" href="glossary.html#output-contract" data-term="output-contract">Output Contract</a> is strong, and the label boundaries are familiar.</p>
+Zero-shot is cheap and simple, and it is often enough when the task is obvious, the <a class="term" href="glossary.html#output-contract" data-term="output-contract">Output Contract</a> is strong, and the label boundaries are familiar.</p>
 <p>
 One-shot prompting provides a single demonstration:</p>
 <div class="code" data-lang=""><pre tabindex="0"><code>Example:
@@ -147,15 +147,13 @@ Example 3:
 Input: "The export button is greyed out."
 Output: {"category":"technical","urgency":"low"}</code></pre></div>
 <p>
-Few-shot prompting does not update model weights. It changes behaviour through <a class="term" href="glossary.html#in-context-learning-icl" data-term="in-context-learning-icl">in-context adaptation</a>. The model observes a local pattern and continues it. That pattern can be stronger than the instruction text.</p>
+Few-shot prompting does not update the model's weights. It changes behaviour through <a class="term" href="glossary.html#in-context-learning-icl" data-term="in-context-learning-icl">in-context adaptation</a>: the model observes a local pattern and continues it, and that pattern can be stronger than the text of the instruction.</p>
 <h2 id="s7-2"><span class="num">7.2</span> Why Few-Shot Works<a class="anchor" href="#s7-2" aria-label="Link to this section">#</a></h2>
 <p>
-Instructions leave hidden questions.</p>
+Even a clear instruction leaves questions open:</p>
 <div class="code" data-lang=""><pre tabindex="0"><code>Summarise this incident.</code></pre></div>
 <p>
-Summarise for whom, and chronologically or by impact? Should it include the root cause, mention unknowns, use prose or fields? Examples answer these questions implicitly.</p>
-<p>
-Example:</p>
+Should the summary be chronological or ordered by impact, and for whom is it written? Should it include the root cause, mention unknowns, use prose or fields? An example answers such questions implicitly:</p>
 <div class="code" data-lang=""><pre tabindex="0"><code>Input:
 Database outage after migration.
 
@@ -165,28 +163,26 @@ Likely cause: Schema mismatch during migration.
 Mitigation: Rollback completed.
 Unknowns: Whether retries caused duplicate charges.</code></pre></div>
 <p>
-This example teaches more than format. It teaches what the task considers relevant. That is the power and danger of few-shot prompting.</p>
+This example teaches the format, but it also teaches what the task considers relevant, which makes few-shot prompting both powerful and dangerous.</p>
 <h2 id="s7-3"><span class="num">7.3</span> Examples Define Hidden Task Semantics<a class="anchor" href="#s7-3" aria-label="Link to this section">#</a></h2>
 <p>
-A prompt may say:</p>
+A prompt may say only:</p>
 <div class="code" data-lang=""><pre tabindex="0"><code>Classify risk.</code></pre></div>
 <p>
-But examples define the real boundary:</p>
+The examples then define where the boundary lies:</p>
 <div class="code" data-lang=""><pre tabindex="0"><code>Input: "Public S3 bucket containing marketing images"
 Output: {"risk":"low"}
 
 Input: "Public S3 bucket containing customer invoices"
 Output: {"risk":"high"}</code></pre></div>
 <p>
-The examples teach that the same infrastructure condition changes severity based on data sensitivity. This is why example selection is a form of requirements design. If examples are poorly chosen, the model learns the wrong requirements.</p>
+From these two examples, the model can learn that the same infrastructure condition is more or less severe depending on the sensitivity of the data. Selecting examples is thus a form of requirements design, and if they are poorly chosen, the model learns the wrong requirements.</p>
 <h2 id="s7-4"><span class="num">7.4</span> Formatting Anchoring<a class="anchor" href="#s7-4" aria-label="Link to this section">#</a></h2>
 <p>
-<a class="term" href="glossary.html#few-shot-example" data-term="few-shot-example">Few-shot examples</a> are especially strong for output format.</p>
-<p>
-Weak:</p>
+<a class="term" href="glossary.html#few-shot-example" data-term="few-shot-example">Few-shot examples</a> are especially good at fixing the output format. An instruction alone leaves most of it open:</p>
 <div class="code" data-lang=""><pre tabindex="0"><code>Return JSON.</code></pre></div>
 <p>
-Better:</p>
+A single example settles much more:</p>
 <div class="code" data-lang=""><pre tabindex="0"><code>Example:
 Input: "Login fails after MFA reset."
 Output:
@@ -196,7 +192,7 @@ Output:
   "human_review_required": true
 }</code></pre></div>
 <p>
-The example anchors:</p>
+It anchors:</p>
 <ul>
 <li>
 field names</li>
@@ -212,12 +208,10 @@ level of detail</li>
 whether prose is included</li>
 </ul>
 <p>
-Schema instructions and few-shot examples must agree. If the schema says one thing and the examples show another, the examples may win.</p>
+The schema and the examples must agree, because when they differ, the examples may win.</p>
 <h2 id="s7-5"><span class="num">7.5</span> Example Selection Theory<a class="anchor" href="#s7-5" aria-label="Link to this section">#</a></h2>
 <p>
-The best examples are not random. Select examples for coverage and behaviour.</p>
-<p>
-Useful dimensions:</p>
+Do not pick examples at random, but select them for coverage and behaviour. Useful dimensions are:</p>
 <div class="table" tabindex="0"><table>
 <thead>
 <tr>
@@ -267,7 +261,7 @@ Teach refusal, escalation, or redaction.</td>
 </tbody>
 </table></div>
 <p>
-Bad example set:</p>
+A weak example set often looks like this:</p>
 <ul>
 <li>
 five nearly identical easy cases</li>
@@ -281,7 +275,7 @@ examples with outdated policy</li>
 examples that include sensitive data</li>
 </ul>
 <p>
-Good example set:</p>
+A strong one covers different situations:</p>
 <ul>
 <li>
 one common case</li>
@@ -298,9 +292,7 @@ all using the exact target Output Contract</li>
 Because every example is paid for on each call, keep only those that improve the results.</p>
 <h2 id="s7-6"><span class="num">7.6</span> Example Registries<a class="anchor" href="#s7-6" aria-label="Link to this section">#</a></h2>
 <p>
-In serious systems, examples should not live only as pasted text inside one prompt.</p>
-<p>
-Keep an example registry:</p>
+In serious systems, examples should not exist only as text pasted into one prompt. Keep them in an example registry:</p>
 <div class="code" data-lang="YAML"><pre tabindex="0"><code><span class="nt">example_id</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">support_triage.security_account_takeover.v4</span>
 <span class="nt">task</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">support_ticket_triage</span>
 <span class="nt">schema_version</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">ticket_triage.v2</span>
@@ -336,12 +328,10 @@ When should it be retired?</li>
 Which eval cases protect it?</li>
 </ul>
 <p>
-This matters because examples are requirements in disguise. If nobody can explain why an example is present, it is hard to know whether removing it is safe. If nobody tracks schema compatibility, examples quietly rot after migrations. Example registries also make dynamic few-shot selection safer. The retrieval system should select examples by semantic similarity, but filter them by task, schema version, policy bundle, locale, tenant constraints, and sensitivity. Do not let "similar" override "allowed".</p>
+Examples are requirements in disguise, so if nobody can explain why one is present, nobody knows whether it can be removed safely. And if nobody tracks schema compatibility, old examples go on teaching a format that has since changed. A registry also makes dynamic few-shot selection safer. The retrieval system can choose examples by semantic similarity, but it should filter them by task, schema version, policy bundle, locale, tenant constraints, and sensitivity, so that "similar" never overrides "allowed".</p>
 <h2 id="s7-7"><span class="num">7.7</span> Consistency vs Diversity<a class="anchor" href="#s7-7" aria-label="Link to this section">#</a></h2>
 <p>
-Examples need both consistency and diversity.</p>
-<p>
-Too little diversity:</p>
+Examples need both consistency and diversity. With too little diversity:</p>
 <ul>
 <li>
 model overfits to narrow examples</li>
@@ -351,7 +341,7 @@ edge cases fail</li>
 label boundaries remain unclear</li>
 </ul>
 <p>
-Too much diversity:</p>
+With too much diversity:</p>
 <ul>
 <li>
 examples teach conflicting behaviour</li>
@@ -361,7 +351,7 @@ output format drifts</li>
 task semantics blur</li>
 </ul>
 <p>
-Consistency should be strict for:</p>
+Be strict about consistency in:</p>
 <ul>
 <li>
 schema</li>
@@ -377,7 +367,7 @@ refusal format</li>
 tool-call format</li>
 </ul>
 <p>
-Diversity should be intentional for:</p>
+Vary deliberately:</p>
 <ul>
 <li>
 input types</li>
@@ -391,30 +381,24 @@ severity levels</li>
 uncertainty cases</li>
 </ul>
 <p>
-The rule:</p>
-<p>
-<strong>Keep the output grammar consistent. Vary the input situations deliberately.</strong></p>
+In short, keep the output grammar consistent and vary the input situations deliberately.</p>
 <h2 id="s7-8"><span class="num">7.8</span> Ordering Effects<a class="anchor" href="#s7-8" aria-label="Link to this section">#</a></h2>
 <p>
-Example order can matter. Recent examples may influence behaviour more strongly. Early examples may define the task frame. Complex examples can confuse the model if shown before the basic pattern is established.</p>
-<p>
-Useful ordering patterns:</p>
+The order of the examples can matter. Recent examples may influence behaviour more strongly, while early ones may define how the task is understood, and a complex example can confuse the model if it appears before the basic pattern is established. Three orderings are useful.</p>
 <h3 id="common-to-edge">Common-to-Edge<a class="anchor" href="#common-to-edge" aria-label="Link to this section">#</a></h3>
 <p>
-Start with a normal case, then show boundary cases. Good for classification and extraction.</p>
+Start with a normal case, then show boundary cases. This suits classification and extraction.</p>
 <h3 id="simple-to-complex">Simple-to-Complex<a class="anchor" href="#simple-to-complex" aria-label="Link to this section">#</a></h3>
 <p>
-Start with minimal input/output, then add complexity. Good for nested schemas and multi-step tasks.</p>
+Start with minimal input and output, then add complexity, as nested schemas and multi-step tasks often require.</p>
 <h3 id="policy-priority-ordering">Policy-Priority Ordering<a class="anchor" href="#policy-priority-ordering" aria-label="Link to this section">#</a></h3>
 <p>
-Show the highest-priority safety or escalation behaviour early and reinforce it near the task. Good for high-risk workflows.</p>
+Show the highest-priority safety or escalation behaviour early and reinforce it near the task. High-risk workflows benefit most from this order.</p>
 <p>
-Whichever pattern you use, do not assume that ordering is neutral. Evaluate it.</p>
+Whichever pattern you use, evaluate it rather than assuming that the order makes no difference.</p>
 <h2 id="s7-9"><span class="num">7.9</span> Negative Examples<a class="anchor" href="#s7-9" aria-label="Link to this section">#</a></h2>
 <p>
-Negative examples show what not to do. They can be useful, but risky.</p>
-<p>
-Example:</p>
+Negative examples show what not to do. They can be useful, but they carry a risk:</p>
 <div class="code" data-lang=""><pre tabindex="0"><code>Bad:
 Input: "I lost my password and my card number is 4111..."
 Output: "The customer lost password 4111..."
@@ -424,9 +408,7 @@ Input: "I lost my password and my card number is 4111..."
 Output: {"summary": "Customer lost a password and included card data.",
   "redactions": ["payment_card"]}</code></pre></div>
 <p>
-The danger is that negative examples still place bad behaviour in context. The model may copy parts of them.</p>
-<p>
-Safer pattern:</p>
+A negative example still places the bad behaviour in the context, and the model may copy parts of it. To reduce that risk:</p>
 <ul>
 <li>
 keep negative examples short</li>
@@ -443,16 +425,14 @@ evaluate whether the negative example improves behaviour</li>
 If negative examples increase failure, remove them.</p>
 <h2 id="s7-10"><span class="num">7.10</span> Few-Shot for Structured Outputs<a class="anchor" href="#s7-10" aria-label="Link to this section">#</a></h2>
 <p>
-Few-shot examples are often most valuable when paired with schemas.</p>
-<p>
-Schema:</p>
+Few-shot examples are often most valuable when they are paired with a schema, such as this one:</p>
 <div class="code" data-lang="JSON"><pre tabindex="0"><code><span class="p">{</span>
 <span class="w">  </span><span class="nt">&quot;category&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;billing | technical | account | security | other&quot;</span><span class="p">,</span>
 <span class="w">  </span><span class="nt">&quot;urgency&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;low | medium | high&quot;</span><span class="p">,</span>
 <span class="w">  </span><span class="nt">&quot;human_review_required&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;boolean&quot;</span>
 <span class="p">}</span></code></pre></div>
 <p>
-Example:</p>
+An example then shows how to fill it in:</p>
 <div class="code" data-lang=""><pre tabindex="0"><code>Input: "My admin account was reset without my approval."
 Output:
 {
@@ -461,9 +441,7 @@ Output:
   "human_review_required": true
 }</code></pre></div>
 <p>
-The schema defines the contract. The example demonstrates how to apply it.</p>
-<p>
-For structured tasks, few-shot examples should:</p>
+The schema defines the contract, and the example demonstrates how to apply it. For structured tasks, few-shot examples should:</p>
 <ul>
 <li>
 exactly match the schema</li>
@@ -480,23 +458,21 @@ avoid extra commentary if output must be machine-parseable</li>
 <p>
 Examples can teach when to call tools, which tool to call, and what arguments should look like. With a native tool interface, supply them as real tool-call turns in the conversation or as usage examples in the tool definition. The notation below is shorthand for the page; a prompt that teaches an invented syntax will get invented syntax back, and your application will have to parse it.</p>
 <p>
-Example:</p>
+This example teaches the model to look up live state:</p>
 <div class="code" data-lang=""><pre tabindex="0"><code>User: "What is the status of ticket INC-4821?"
 Action:
 CALL_TOOL get_ticket_status {"ticket_id":"INC-4821"}</code></pre></div>
 <p>
-Another:</p>
+This one teaches it to answer without a tool:</p>
 <div class="code" data-lang=""><pre tabindex="0"><code>User: "Can you explain what this error means?"
 Action:
 NO_TOOL
 Reason: The user asks for explanation, not live system state.</code></pre></div>
 <p>
-Tool examples are powerful because they define <a class="term" href="glossary.html#action-policy" data-term="action-policy">action policy</a>. They are also dangerous. If examples overuse tools, the model may call tools unnecessarily. If examples underuse tools, the model may answer from memory when it should query a system. Tool few-shot examples belong with <a class="term" href="glossary.html#tool-policy" data-term="tool-policy">tool policy</a>, permission boundaries, and argument validation.</p>
+Tool examples are powerful because they define <a class="term" href="glossary.html#action-policy" data-term="action-policy">action policy</a>, and they are dangerous for the same reason. If they overuse tools, the model may call tools unnecessarily, and if they underuse them, it may answer from memory when it should query a system. They therefore belong together with the <a class="term" href="glossary.html#tool-policy" data-term="tool-policy">tool policy</a>, permission boundaries, and argument validation.</p>
 <h2 id="s7-12"><span class="num">7.12</span> Dynamic Few-Shot Selection<a class="anchor" href="#s7-12" aria-label="Link to this section">#</a></h2>
 <p>
-Static examples are simple. Dynamic examples are often stronger.</p>
-<p>
-Dynamic few-shot selection retrieves examples based on the current input:</p>
+Static examples are simpler to maintain, but dynamic ones often work better because they can be chosen to match the request. Dynamic few-shot selection retrieves them based on the current input:</p>
 <figure id="fig-7-1"><div class="diagram" role="img" aria-label="Top-to-bottom flow: an incoming request queries an example index, similar examples are retrieved, filtered for policy and schema version, packed into the context, and sent with the model call."><svg data-turned="" xmlns="http://www.w3.org/2000/svg" id="d2203adb323d8" class="mermaid mermaid-flowchart" viewBox="0 0 210 512" width="100%" aria-hidden="true" data-mermaid-version="13.0.0" style="min-width:158px;max-width:210px;--_ff:var(--mermaid-fontFamily,Arial, 'Liberation Sans', Helvetica, sans-serif);--_fs:var(--mermaid-fontSize,15px);--_mb:var(--mermaid-mainBkg,var(--d-node));--_nb:var(--mermaid-nodeBorder,var(--d-edge));--_nt:var(--mermaid-nodeTextColor,var(--d-text));--_sw:var(--mermaid-strokeWidth,1px);--_l:var(--mermaid-lineColor,var(--d-line));--_ah:var(--mermaid-arrowheadColor,var(--d-line))" font-family="var(--_ff)" font-size="var(--_fs)"><g class="edgePaths" fill="none" stroke="var(--_l)" stroke-width="var(--_sw)" stroke-linecap="round"><g class="edge flowchart-link edge-thickness-normal edge-pattern-solid" data-id="L_A_B_0" data-ast="e:A&gt;B"><path d="M104.57,50L104.57,81" fill="none"/><path class="marker" d="M104.57,88L100.57,80L108.57,80Z" fill="var(--_ah)" stroke="none"/></g><g class="edge flowchart-link edge-thickness-normal edge-pattern-solid" data-id="L_B_C_0" data-ast="e:B&gt;C"><path d="M104.57,130L104.57,161" fill="none"/><path class="marker" d="M104.57,168L100.57,160L108.57,160Z" fill="var(--_ah)" stroke="none"/></g><g class="edge flowchart-link edge-thickness-normal edge-pattern-solid" data-id="L_C_D_0" data-ast="e:C&gt;D"><path d="M104.57,228L104.57,259" fill="none"/><path class="marker" d="M104.57,266L100.57,258L108.57,258Z" fill="var(--_ah)" stroke="none"/></g><g class="edge flowchart-link edge-thickness-normal edge-pattern-solid" data-id="L_D_E_0" data-ast="e:D&gt;E"><path d="M104.57,326L104.57,357" fill="none"/><path class="marker" d="M104.57,364L100.57,356L108.57,356Z" fill="var(--_ah)" stroke="none"/></g><g class="edge flowchart-link edge-thickness-normal edge-pattern-solid" data-id="L_E_F_0" data-ast="e:E&gt;F"><path d="M104.57,424L104.57,455" fill="none"/><path class="marker" d="M104.57,462L100.57,454L108.57,454Z" fill="var(--_ah)" stroke="none"/></g></g><g class="edgeLabels"/><g class="nodes" fill="var(--_nt)"><g class="node default" data-id="A" data-ast="n:A" transform="translate(104.57,29)"><rect x="-89.47" y="-21" width="178.95" height="42" fill="var(--_mb)" stroke="var(--_nb)" stroke-width="var(--_sw)"/><text x="0" y="5" text-anchor="middle">Incoming request</text></g><g class="node default" data-id="B" data-ast="n:B" transform="translate(104.57,109)"><rect x="-84" y="-21" width="168" height="42" fill="var(--_mb)" stroke="var(--_nb)" stroke-width="var(--_sw)"/><text x="0" y="5" text-anchor="middle">Example index</text></g><g class="node default" data-id="C" data-ast="n:C" transform="translate(104.57,198)"><rect x="-84" y="-30" width="168" height="60" fill="var(--_mb)" stroke="var(--_nb)" stroke-width="var(--_sw)"/><text text-anchor="middle" xml:space="preserve"><tspan x="0" y="-4">Retrieve similar</tspan><tspan x="0" y="14">examples</tspan></text></g><g class="node default" data-id="D" data-ast="n:D" transform="translate(104.57,296)"><rect x="-96.23" y="-30" width="192.46" height="60" fill="var(--_mb)" stroke="var(--_nb)" stroke-width="var(--_sw)"/><text text-anchor="middle" xml:space="preserve"><tspan x="0" y="-4">Filter for policy and</tspan><tspan x="0" y="14">schema version</tspan></text></g><g class="node default" data-id="E" data-ast="n:E" transform="translate(104.57,394)"><rect x="-96.57" y="-30" width="193.14" height="60" fill="var(--_mb)" stroke="var(--_nb)" stroke-width="var(--_sw)"/><text text-anchor="middle" xml:space="preserve"><tspan x="0" y="-4">Pack examples into</tspan><tspan x="0" y="14">context</tspan></text></g><g class="node default" data-id="F" data-ast="n:F" transform="translate(104.57,483)"><rect x="-84" y="-21" width="168" height="42" fill="var(--_mb)" stroke="var(--_nb)" stroke-width="var(--_sw)"/><text x="0" y="5" text-anchor="middle">Model call</text></g></g></svg></div><figcaption><b>Figure 7.1</b> Dynamic selection makes examples a retrieval problem, with the same policy and version constraints.</figcaption><details class="alt"><summary>Description</summary><p>Top-to-bottom flow: an incoming request queries an example index, similar examples are retrieved, filtered for policy and schema version, packed into the context, and sent with the model call.</p></details></figure>
 <p>
 This can improve behaviour for broad task families, but it creates new risks:</p>
@@ -513,12 +489,12 @@ similar examples may reinforce the wrong label</li>
 example retrieval adds latency and cost</li>
 </ul>
 <p>
-Dynamic few-shot systems need versioning and evaluation just like <a class="term" href="glossary.html#retrieval-augmented-generation-rag" data-term="retrieval-augmented-generation-rag">RAG</a> systems.</p>
+Such a system needs versioning and evaluation just as a <a class="term" href="glossary.html#retrieval-augmented-generation-rag" data-term="retrieval-augmented-generation-rag">RAG</a> system does.</p>
 <h2 id="s7-13"><span class="num">7.13</span> Marginal Value and Token Budgeting<a class="anchor" href="#s7-13" aria-label="Link to this section">#</a></h2>
 <p>
-Few-shot examples compete with instructions, schemas, retrieval context, tool results, conversation history, and output space. More examples are not automatically better.</p>
+Few-shot examples compete with instructions, schemas, retrieval context, tool results, conversation history, and output space, so adding more of them does not always help.</p>
 <p>
-Measure marginal value. The figures here are illustrative:</p>
+Measure the marginal value instead. The figures here are illustrative:</p>
 <div class="code" data-lang="YAML"><pre tabindex="0"><code><span class="nt">few_shot_ablation</span><span class="p">:</span>
 <span class="w">  </span><span class="nt">baseline_zero_shot</span><span class="p">:</span>
 <span class="w">    </span><span class="nt">accuracy</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">0.82</span>
@@ -536,7 +512,7 @@ Measure marginal value. The figures here are illustrative:</p>
 <p>
 Even when examples help, check which of them help enough to justify their cost, latency, and context footprint.</p>
 <p>
-Useful pruning tests:</p>
+To find out which examples you can drop:</p>
 <ul>
 <li>
 remove one example at a time and measure regressions</li>
@@ -554,104 +530,28 @@ An example that helps one edge case but worsens three common cases may belong in
 <h2 id="s7-14"><span class="num">7.14</span> Few-Shot Failure Modes<a class="anchor" href="#s7-14" aria-label="Link to this section">#</a></h2>
 <h3 id="example-contradiction">Example Contradiction<a class="anchor" href="#example-contradiction" aria-label="Link to this section">#</a></h3>
 <p>
-The written instruction says one thing while the examples show another.</p>
-<p>
-Fix:</p>
-<ul>
-<li>
-align examples with the contract</li>
-<li>
-remove stale examples</li>
-<li>
-add schema validation</li>
-</ul>
+The written instruction says one thing while the examples show another. Align the examples with the contract, remove stale ones, and add schema validation.</p>
 <h3 id="distribution-mismatch">Distribution Mismatch<a class="anchor" href="#distribution-mismatch" aria-label="Link to this section">#</a></h3>
 <p>
-Examples do not resemble production inputs.</p>
-<p>
-Fix:</p>
-<ul>
-<li>
-sample real cases</li>
-<li>
-include edge cases</li>
-<li>
-evaluate by input segment</li>
-</ul>
+The examples do not resemble production inputs. Sample real cases, include edge cases, and evaluate by input segment.</p>
 <h3 id="overfitting-to-examples">Overfitting to Examples<a class="anchor" href="#overfitting-to-examples" aria-label="Link to this section">#</a></h3>
 <p>
-Model copies surface features instead of learning the intended rule.</p>
-<p>
-Fix:</p>
-<ul>
-<li>
-increase input diversity</li>
-<li>
-simplify examples</li>
-<li>
-make the rule explicit</li>
-</ul>
+The model copies surface features instead of learning the intended rule. Increase the diversity of the inputs, simplify the examples, and state the rule explicitly.</p>
 <h3 id="token-overload">Token Overload<a class="anchor" href="#token-overload" aria-label="Link to this section">#</a></h3>
 <p>
-Examples consume too much context.</p>
-<p>
-Fix:</p>
-<ul>
-<li>
-reduce example count</li>
-<li>
-compress examples</li>
-<li>
-retrieve examples dynamically</li>
-<li>
-benchmark marginal gain</li>
-</ul>
+The examples take up too much of the context. Use fewer or shorter ones, retrieve them dynamically, and benchmark the marginal gain.</p>
 <h3 id="leakage-risk">Leakage Risk<a class="anchor" href="#leakage-risk" aria-label="Link to this section">#</a></h3>
 <p>
-Examples contain sensitive customer, code, or business data.</p>
-<p>
-Fix:</p>
-<ul>
-<li>
-sanitise examples</li>
-<li>
-use synthetic examples</li>
-<li>
-enforce redaction</li>
-<li>
-restrict logs and prompt storage</li>
-</ul>
+The examples contain sensitive customer, code, or business data. Sanitise them or use synthetic ones, enforce redaction, and restrict logs and prompt storage.</p>
 <h3 id="example-staleness">Example Staleness<a class="anchor" href="#example-staleness" aria-label="Link to this section">#</a></h3>
 <p>
-Examples preserve old behaviour after the product has changed.</p>
-<p>
-Fix:</p>
-<ul>
-<li>
-version examples with <a class="term" href="glossary.html#prompt-contract" data-term="prompt-contract">PROMPT-Contracts</a></li>
-<li>
-retire examples during schema and policy migrations</li>
-<li>
-require ownership metadata in the example registry</li>
-</ul>
+The examples preserve old behaviour after the product has changed. Version them with the <a class="term" href="glossary.html#prompt-contract" data-term="prompt-contract">PROMPT-Contracts</a>, retire them during schema and policy migrations, and require ownership metadata in the example registry.</p>
 <h3 id="example-privilege-leakage">Example Privilege Leakage<a class="anchor" href="#example-privilege-leakage" aria-label="Link to this section">#</a></h3>
 <p>
-Examples teach behaviour from a privileged context that should not apply to all users.</p>
-<p>
-Fix:</p>
-<ul>
-<li>
-tag examples by permission scope</li>
-<li>
-filter by tenant, role, and product surface</li>
-<li>
-test low-privilege prompts against high-privilege example leakage</li>
-</ul>
+The examples teach behaviour from a privileged context that should not apply to all users. Tag them by permission scope, filter by tenant, role, and product surface, and test low-privilege prompts for leakage from high-privilege examples.</p>
 <h2 id="s7-15"><span class="num">7.15</span> Few-Shot vs Fine-Tuning<a class="anchor" href="#s7-15" aria-label="Link to this section">#</a></h2>
 <p>
-Few-shot prompting is useful when behaviour changes frequently, examples are task-specific, or the application needs runtime flexibility.</p>
-<p>
-Fine-tuning becomes attractive when:</p>
+Few-shot prompting is useful when behaviour changes frequently, examples are task-specific, or the application needs runtime flexibility. Fine-tuning becomes attractive when:</p>
 <ul>
 <li>
 the behaviour is stable</li>
@@ -665,12 +565,10 @@ latency matters</li>
 the model repeatedly performs a narrow task</li>
 </ul>
 <p>
-Few-shot is context-time adaptation. Fine-tuning is training-time adaptation. Neither replaces evaluation.</p>
+Few-shot prompting adapts the model through its context and fine-tuning through its weights, but neither replaces evaluation.</p>
 <h2 id="s7-16"><span class="num">7.16</span> Evaluation<a class="anchor" href="#s7-16" aria-label="Link to this section">#</a></h2>
 <p>
-Few-shot changes should be evaluated like prompt changes.</p>
-<p>
-Measure:</p>
+Evaluate a change to the examples as you would a change to the prompt, by measuring:</p>
 <ul>
 <li>
 task accuracy</li>
@@ -690,7 +588,7 @@ latency</li>
 regression failures</li>
 </ul>
 <p>
-Run ablations:</p>
+Then run ablations with:</p>
 <ul>
 <li>
 no examples</li>

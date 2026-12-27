@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Chapter 38: Tool Abuse, Permission Boundaries, Sandboxing, and Secret Handling | Production Prompt Engineering for Professional Developers</title>
-<meta name="description" content="The most dangerous LLM failures are often not bad answers. They are bad actions. A model that invents a refund policy is a reliability problem. A model tha">
+<meta name="description" content="The most dangerous LLM failures are often bad actions rather than bad answers. A model that invents a refund policy is a reliability problem, but a model t">
 <meta name="author" content="Maksim Gavrilkov">
 <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="assets/book.css">
@@ -115,9 +115,9 @@
 <p class="eyebrow">Chapter 38</p>
 <h1>Tool Abuse, Permission Boundaries, Sandboxing, and Secret Handling</h1>
 <p>
-The most dangerous LLM failures are often not bad answers. They are bad actions. A model that invents a refund policy is a reliability problem. A model that issues the refund is an operational incident. A model that summarises a malicious document is a security concern. A model that uses the document to send secrets to an external endpoint is a breach.</p>
+The most dangerous LLM failures are often bad actions rather than bad answers. A model that invents a refund policy is a reliability problem, but a model that issues the refund is an operational incident. A model that summarises a malicious document is a security concern, but a model that uses the document to send secrets to an external endpoint is a breach.</p>
 <p>
-Once an LLM can call tools, retrieve private data, write records, send messages, run code, browse websites, or operate inside an enterprise workflow, prompt engineering becomes security engineering. The prompt may describe safe behaviour, but the runtime determines what can actually happen. The runtime has to be worthy of that responsibility.</p>
+Once an LLM can call tools, retrieve private data, write records, send messages, run code, browse websites, or operate inside an enterprise workflow, prompt engineering becomes security engineering. The prompt may describe safe behaviour, but the runtime determines what can actually happen, so the runtime has to be designed for that responsibility.</p>
 <p>
 Read against <a class="term" href="glossary.html#tool-abuse" data-term="tool-abuse">tool abuse</a>, the pillars become:</p>
 <div class="table" tabindex="0"><table>
@@ -184,7 +184,7 @@ Deny by default, escalate sensitive actions, and preserve forensic evidence.</td
 <p>
 Tool abuse occurs when a model uses an available capability in a way that violates policy, user intent, permissions, safety boundaries, or operational expectations.</p>
 <p>
-Common forms:</p>
+Common forms are:</p>
 <ul>
 <li>
 calling a tool the user is not authorised to use</li>
@@ -221,15 +221,13 @@ It is solved by removing ambient authority: scoping credentials to the request r
 than the service, and requiring that the authority for an action arrive with the
 request rather than sit permanently with the agent.</p>
 <p>
-The core rule from <a class="ref" href="chapter-34.html">Chapter 34</a> applies:</p>
+The core rule from <a class="ref" href="chapter-34.html">Chapter 34</a> applies here too:</p>
 <div class="code" data-lang=""><pre tabindex="0"><code>The model may propose. The system decides.</code></pre></div>
 <p>
 If the model can directly perform a dangerous action merely by emitting text, the system boundary is wrong.</p>
 <h2 id="s38-2"><span class="num">38.2</span> The Capability Threat Model<a class="anchor" href="#s38-2" aria-label="Link to this section">#</a></h2>
 <p>
-Every tool should be threat-modelled as a capability.</p>
-<p>
-Ask:</p>
+Every tool should be threat-modelled as a capability. Ask:</p>
 <ul>
 <li>
 What can this tool read?</li>
@@ -253,7 +251,7 @@ Can the tool be used as a stepping stone to another action?</li>
 What audit trail is produced?</li>
 </ul>
 <p>
-Capability threat model:</p>
+For a tool that sends email to customers, the answers might be recorded like this:</p>
 <div class="code" data-lang="YAML"><pre tabindex="0"><code><span class="nt">tool_threat_model</span><span class="p">:</span>
 <span class="w">  </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">send_customer_email</span>
 <span class="w">  </span><span class="nt">reads</span><span class="p">:</span>
@@ -279,22 +277,18 @@ Capability threat model:</p>
 <span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">audit_log</span>
 <span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">idempotency_key</span></code></pre></div>
 <p>
-This is ordinary security design, but LLM systems make it easier to forget because the interface looks conversational.</p>
+This is ordinary security design, but it is easier to forget in LLM systems because the interface looks conversational.</p>
 <h2 id="s38-3"><span class="num">38.3</span> Permission Boundaries Belong Outside the Model<a class="anchor" href="#s38-3" aria-label="Link to this section">#</a></h2>
 <p>
 The artifact that carries these decisions is the <strong><a class="term" href="glossary.html#permission-policy" data-term="permission-policy">permission policy</a></strong>: a versioned declaration of what a principal may read, may write, may never do, and which actions require approval. It sits beside the <a class="term" href="glossary.html#tool-policy" data-term="tool-policy">tool policy</a> and the <a class="term" href="glossary.html#action-policy" data-term="action-policy">action policy</a> and does a different job. A tool policy says which capabilities exist for a workflow; an action policy governs what an agent may do next; a permission policy governs whether a caller is authorised at all, and it is the one that decides authority. The runtime enforces all three.</p>
 <p>
-The model does not grant permission. The system does.</p>
-<p>
-Do not ask:</p>
+Permission is granted by the system and never by the model. Do not ask the model:</p>
 <div class="code" data-lang=""><pre tabindex="0"><code>Is the user allowed to do this?</code></pre></div>
 <p>
-as if the model's answer were the authorisation decision.</p>
-<p>
-Ask the authorisation layer:</p>
+as if its answer were the authorisation decision. Ask the authorisation layer:</p>
 <figure id="fig-38-1"><div class="diagram" role="img" aria-label="Top-to-bottom flow. A model-proposed action passes schema validation, then an authorisation service and a policy engine. Denied actions return a safe reason; actions needing approval produce an approval packet; allowed actions execute with scoped credentials and write to an audit log."><svg xmlns="http://www.w3.org/2000/svg" id="de2f3862e8008" class="mermaid mermaid-flowchart" viewBox="0 0 718 702" width="100%" aria-hidden="true" data-mermaid-version="13.0.0" style="min-width:538px;max-width:718px;--_ff:var(--mermaid-fontFamily,Arial, 'Liberation Sans', Helvetica, sans-serif);--_fs:var(--mermaid-fontSize,15px);--_mb:var(--mermaid-mainBkg,var(--d-node));--_nb:var(--mermaid-nodeBorder,var(--d-edge));--_nt:var(--mermaid-nodeTextColor,var(--d-text));--_sw:var(--mermaid-strokeWidth,1px);--_l:var(--mermaid-lineColor,var(--d-line));--_ah:var(--mermaid-arrowheadColor,var(--d-line));--_feb:var(--mermaid-flowchartEdgeLabelBackground,var(--_el));--_el:var(--mermaid-edgeLabelBackground,var(--d-page));--_fel:var(--mermaid-flowchartEdgeLabelColor,color(from color(from var(--_feb) srgb-linear clamp(0,((0.2126*r + 0.7152*g + 0.0722*b) - 0.175)*1e9,1) clamp(0,((0.2126*r + 0.7152*g + 0.0722*b) - 0.24067)*1e9,1) 0 / 1) srgb calc(1 + -1*r + 0.090196*g) calc(1 + -1*r + 0.129412*g) calc(1 + -1*r + 0.176471*g)))" font-family="var(--_ff)" font-size="var(--_fs)"><g class="edgePaths" fill="none" stroke="var(--_l)" stroke-width="var(--_sw)" stroke-linecap="round"><g class="edge flowchart-link edge-thickness-normal edge-pattern-solid" data-id="L_A_B_0" data-ast="e:A&gt;B"><path d="M360.61,50L360.61,81" fill="none"/><path class="marker" d="M360.61,88L356.61,80L364.61,80Z" fill="var(--_ah)" stroke="none"/></g><g class="edge flowchart-link edge-thickness-normal edge-pattern-solid" data-id="L_B_C_0" data-ast="e:B&gt;C"><path d="M360.61,130L360.61,161" fill="none"/><path class="marker" d="M360.61,168L356.61,160L364.61,160Z" fill="var(--_ah)" stroke="none"/></g><g class="edge flowchart-link edge-thickness-normal edge-pattern-solid" data-id="L_C_D_0" data-ast="e:C&gt;D"><path d="M360.61,210L360.61,241" fill="none"/><path class="marker" d="M360.61,248L356.61,240L364.61,240Z" fill="var(--_ah)" stroke="none"/></g><g class="edge flowchart-link edge-thickness-normal edge-pattern-solid" data-id="L_D_E_0" data-ast="e:D&gt;E"><path d="M360.61,290L360.61,321" fill="none"/><path class="marker" d="M360.61,328L356.61,320L364.61,320Z" fill="var(--_ah)" stroke="none"/></g><g class="edge flowchart-link edge-thickness-normal edge-pattern-solid" data-id="L_E_F_0" data-ast="e:E&gt;F"><path d="M344.61,474C344.61,489.75 111.53,489.75 111.53,505.5L111.53,547" fill="none"/><path class="marker" d="M111.53,554L107.53,546L115.53,546Z" fill="var(--_ah)" stroke="none"/></g><g class="edge flowchart-link edge-thickness-normal edge-pattern-solid" data-id="L_E_G_0" data-ast="e:E&gt;G"><path d="M360.61,490L360.61,556" fill="none"/><path class="marker" d="M360.61,563L356.61,555L364.61,555Z" fill="var(--_ah)" stroke="none"/></g><g class="edge flowchart-link edge-thickness-normal edge-pattern-solid" data-id="L_E_H_0" data-ast="e:E&gt;H"><path d="M376.61,474C376.61,489.75 607.58,489.75 607.58,505.5L607.58,547" fill="none"/><path class="marker" d="M607.58,554L603.58,546L611.58,546Z" fill="var(--_ah)" stroke="none"/></g><g class="edge flowchart-link edge-thickness-normal edge-pattern-solid" data-id="L_H_I_0" data-ast="e:H&gt;I"><path d="M607.58,614L607.58,645" fill="none"/><path class="marker" d="M607.58,652L603.58,644L611.58,644Z" fill="var(--_ah)" stroke="none"/></g></g><g class="edgeLabels"><g class="edgeLabel" data-id="L_E_F_0"><rect x="94.19" y="505.5" width="34.68" height="26" rx="6" fill="var(--_feb)" stroke="var(--_l)" stroke-width="1"/><text fill="var(--_fel)" x="111.53" y="523.5" text-anchor="middle">no</text></g><g class="edgeLabel" data-id="L_E_G_0"><rect x="286.06" y="505.5" width="149.1" height="26" rx="6" fill="var(--_feb)" stroke="var(--_l)" stroke-width="1"/><text fill="var(--_fel)" x="360.61" y="523.5" text-anchor="middle">approval required</text></g><g class="edgeLabel" data-id="L_E_H_0"><rect x="586.62" y="505.5" width="41.92" height="26" rx="6" fill="var(--_feb)" stroke="var(--_l)" stroke-width="1"/><text fill="var(--_fel)" x="607.58" y="523.5" text-anchor="middle">yes</text></g></g><g class="nodes" fill="var(--_nt)"><g class="node default" data-id="A" data-ast="n:A" transform="translate(360.61,29)"><rect x="-108.42" y="-21" width="216.84" height="42" fill="var(--_mb)" stroke="var(--_nb)" stroke-width="var(--_sw)"/><text x="0" y="5" text-anchor="middle">Model proposes action</text></g><g class="node default" data-id="B" data-ast="n:B" transform="translate(360.61,109)"><rect x="-93.46" y="-21" width="186.93" height="42" fill="var(--_mb)" stroke="var(--_nb)" stroke-width="var(--_sw)"/><text x="0" y="5" text-anchor="middle">Schema validation</text></g><g class="node default" data-id="C" data-ast="n:C" transform="translate(360.61,189)"><rect x="-103.45" y="-21" width="206.91" height="42" fill="var(--_mb)" stroke="var(--_nb)" stroke-width="var(--_sw)"/><text x="0" y="5" text-anchor="middle">Authorisation service</text></g><g class="node default" data-id="D" data-ast="n:D" transform="translate(360.61,269)"><rect x="-84" y="-21" width="168" height="42" fill="var(--_mb)" stroke="var(--_nb)" stroke-width="var(--_sw)"/><text x="0" y="5" text-anchor="middle">Policy engine</text></g><g class="node default" data-id="E" data-ast="n:E" transform="translate(360.61,409)"><polygon points="0,-81 81,0 0,81 -81,0" fill="var(--_mb)" stroke="var(--_nb)" stroke-width="var(--_sw)"/><text x="0" y="5" text-anchor="middle">Allowed?</text></g><g class="node default" data-id="F" data-ast="n:F" transform="translate(111.53,584)"><rect x="-103.53" y="-30" width="207.07" height="60" fill="var(--_mb)" stroke="var(--_nb)" stroke-width="var(--_sw)"/><text text-anchor="middle" xml:space="preserve"><tspan x="0" y="-4">Deny and return safe</tspan><tspan x="0" y="14">reason</tspan></text></g><g class="node default" data-id="G" data-ast="n:G" transform="translate(360.61,584)"><rect x="-111.54" y="-21" width="223.09" height="42" fill="var(--_mb)" stroke="var(--_nb)" stroke-width="var(--_sw)"/><text x="0" y="5" text-anchor="middle">Create approval packet</text></g><g class="node default" data-id="H" data-ast="n:H" transform="translate(607.58,584)"><rect x="-101.43" y="-30" width="202.86" height="60" fill="var(--_mb)" stroke="var(--_nb)" stroke-width="var(--_sw)"/><text text-anchor="middle" xml:space="preserve"><tspan x="0" y="-4">Execute with scoped</tspan><tspan x="0" y="14">credentials</tspan></text></g><g class="node default" data-id="I" data-ast="n:I" transform="translate(607.58,673)"><rect x="-84" y="-21" width="168" height="42" fill="var(--_mb)" stroke="var(--_nb)" stroke-width="var(--_sw)"/><text x="0" y="5" text-anchor="middle">Audit log</text></g></g></svg></div><figcaption><b>Figure 38.1</b> Authorisation is a service the model calls into, not a judgement the model makes.</figcaption><details class="alt"><summary>Description</summary><p>Top-to-bottom flow. A model-proposed action passes schema validation, then an authorisation service and a policy engine. Denied actions return a safe reason; actions needing approval produce an approval packet; allowed actions execute with scoped credentials and write to an audit log.</p></details></figure>
 <p>
-The model can explain why an action might be needed, prepare an <a class="term" href="glossary.html#approval-packet" data-term="approval-packet">approval packet</a>, identify missing information, and recommend escalation. It cannot become the source of truth for access control.</p>
+The model can explain why an action might be needed, prepare an <a class="term" href="glossary.html#approval-packet" data-term="approval-packet">approval packet</a>, identify missing information, and recommend escalation, but it cannot become the source of truth for access control.</p>
 <p>
 Permission checks should include:</p>
 <ul>
@@ -318,7 +312,7 @@ approval requirements</li>
 rate limits and budgets</li>
 </ul>
 <p>
-Argument-level access matters. A user may be allowed to read their own invoice, not every invoice:</p>
+Argument-level access matters because a user may be allowed to read their own invoice, but not every invoice:</p>
 <div class="code" data-lang="YAML"><pre tabindex="0"><code><span class="nt">permission_check</span><span class="p">:</span>
 <span class="w">  </span><span class="nt">user</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">user_123</span>
 <span class="w">  </span><span class="nt">tool</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">get_invoice_status</span>
@@ -328,10 +322,10 @@ Argument-level access matters. A user may be allowed to read their own invoice, 
 <span class="w">  </span><span class="nt">decision</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">deny</span>
 <span class="w">  </span><span class="nt">reason</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">customer_id_outside_user_scope</span></code></pre></div>
 <p>
-Prompts describe this boundary. Authorisation enforces it.</p>
+A prompt can describe this boundary, but only the authorisation layer enforces it.</p>
 <h2 id="s38-4"><span class="num">38.4</span> Permission Tiers for LLM Tools<a class="anchor" href="#s38-4" aria-label="Link to this section">#</a></h2>
 <p>
-A practical tool system uses tiers.</p>
+A practical tool system uses tiers:</p>
 <div class="code" data-lang="YAML"><pre tabindex="0"><code><span class="nt">tool_tiers</span><span class="p">:</span>
 <span class="w">  </span><span class="nt">read_only</span><span class="p">:</span>
 <span class="w">    </span><span class="nt">examples</span><span class="p">:</span>
@@ -372,7 +366,7 @@ A practical tool system uses tiers.</p>
 <span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">run_shell_command</span>
 <span class="w">    </span><span class="nt">default_execution</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">unavailable_to_model</span></code></pre></div>
 <p>
-Tool availability should be dynamic. A support summariser should not even see deployment tools. A documentation assistant should not see customer export tools. A coding assistant analysing a file does not need payment capabilities. The smaller the action space, the fewer ways the model can fail.</p>
+Tool availability should be dynamic. A support summariser should not even see deployment tools, a documentation assistant should not see customer export tools, and a coding assistant analysing a file does not need payment capabilities. The smaller the action space, the fewer ways the model can fail.</p>
 <h2 id="s38-5"><span class="num">38.5</span> Suggest, Stage, Approve, Execute<a class="anchor" href="#s38-5" aria-label="Link to this section">#</a></h2>
 <p>
 For sensitive workflows, split action into phases:</p>
@@ -398,7 +392,7 @@ The staged proposal should be explicit:</p>
 <span class="w">  </span><span class="p">]</span>
 <span class="p">}</span></code></pre></div>
 <p>
-The model should not jump from "customer may deserve a refund" to "refund issued". Staging converts intent into a reviewable object.</p>
+The model should not jump from "customer may deserve a refund" to "refund issued". Staging turns the intent into an object that can be reviewed.</p>
 <p>
 Staging introduces a gap that is easy to miss. The policy checks run when the proposal
 is created; the action runs when a human approves it. Those can be twenty minutes
@@ -436,11 +430,10 @@ expected state it will verify itself), attach the <a class="term" href="glossary
 before reporting success, and design a compensating action for the case where the
 effect landed and your record of it did not.</p>
 <p>
-The idempotency key in <a class="ref" href="chapter-38.html#s38-10">Section 38.10</a> stops the same action running twice. Precondition
-re-verification stops it running even once against a world that has moved.</p>
+The idempotency key in <a class="ref" href="chapter-38.html#s38-10">Section 38.10</a> stops the same action running twice. Precondition re-verification stops it running even once when the state it was approved for has changed.</p>
 <h2 id="s38-6"><span class="num">38.6</span> Sandboxing Code and Execution Tools<a class="anchor" href="#s38-6" aria-label="Link to this section">#</a></h2>
 <p>
-Code execution is one of the sharpest tools in the box. It can calculate, parse files, transform data, run tests, inspect repositories, and automate workflows. It can also read secrets, delete files, exfiltrate data, fork processes, consume resources, or mutate state.</p>
+Code execution is one of the sharpest tools in the box. It can calculate, parse files, transform data, run tests, inspect repositories, and automate workflows, but it can also read secrets, delete files, exfiltrate data, fork processes, consume resources, or mutate state.</p>
 <p>
 Sandbox execution by default:</p>
 <div class="code" data-lang="YAML"><pre tabindex="0"><code><span class="nt">code_execution_sandbox</span><span class="p">:</span>
@@ -492,10 +485,10 @@ require approval for destructive operations</li>
 If the model can execute arbitrary code with production credentials, a single successful injection is enough to cause an incident, however good the prompt is.</p>
 <h2 id="s38-7"><span class="num">38.7</span> Concrete Sandbox Architectures<a class="anchor" href="#s38-7" aria-label="Link to this section">#</a></h2>
 <p>
-Sandboxing is a set of isolation choices rather than one mechanism.</p>
+Sandboxing is not one mechanism but a set of isolation choices, which are combined in layers:</p>
 <figure id="fig-38-3"><div class="diagram" role="img" aria-label="Top-to-bottom flow. An LLM proposes a code or tool action, which passes a policy gate to a sandbox launcher and into an ephemeral runtime. That runtime is constrained by read-only inputs, a writable temporary directory, a network egress filter, and CPU, memory and time limits. Its result passes through a normaliser to an output validator."><svg data-turned="" xmlns="http://www.w3.org/2000/svg" id="dc388904cc98d" class="mermaid mermaid-flowchart" viewBox="0 0 1167 506" width="100%" aria-hidden="true" data-mermaid-version="13.0.0" style="min-width:875px;max-width:1167px;--_ff:var(--mermaid-fontFamily,Arial, 'Liberation Sans', Helvetica, sans-serif);--_fs:var(--mermaid-fontSize,15px);--_mb:var(--mermaid-mainBkg,var(--d-node));--_nb:var(--mermaid-nodeBorder,var(--d-edge));--_nt:var(--mermaid-nodeTextColor,var(--d-text));--_sw:var(--mermaid-strokeWidth,1px);--_l:var(--mermaid-lineColor,var(--d-line));--_ah:var(--mermaid-arrowheadColor,var(--d-line))" font-family="var(--_ff)" font-size="var(--_fs)"><g class="edgePaths" fill="none" stroke="var(--_l)" stroke-width="var(--_sw)" stroke-linecap="round"><g class="edge flowchart-link edge-thickness-normal edge-pattern-solid" data-id="L_A_B_0" data-ast="e:A&gt;B"><path d="M578.9,68L578.9,99" fill="none"/><path class="marker" d="M578.9,106L574.9,98L582.9,98Z" fill="var(--_ah)" stroke="none"/></g><g class="edge flowchart-link edge-thickness-normal edge-pattern-solid" data-id="L_B_C_0" data-ast="e:B&gt;C"><path d="M578.9,148L578.9,179" fill="none"/><path class="marker" d="M578.9,186L574.9,178L582.9,178Z" fill="var(--_ah)" stroke="none"/></g><g class="edge flowchart-link edge-thickness-normal edge-pattern-solid" data-id="L_C_D_0" data-ast="e:C&gt;D"><path d="M578.9,228L578.9,259" fill="none"/><path class="marker" d="M578.9,266L574.9,258L582.9,258Z" fill="var(--_ah)" stroke="none"/></g><g class="edge flowchart-link edge-thickness-normal edge-pattern-solid" data-id="L_D_E_0" data-ast="e:D&gt;E"><path d="M526.43,308C526.43,325.36 444.48,336 310.78,336C177.08,336 95.14,346.26 95.14,363L95.14,369" fill="none"/><path class="marker" d="M95.14,376L91.14,368L99.14,368Z" fill="var(--_ah)" stroke="none"/></g><g class="edge flowchart-link edge-thickness-normal edge-pattern-solid" data-id="L_D_F_0" data-ast="e:D&gt;F"><path d="M542.43,308C542.43,332.8 501.96,348 435.94,348C369.92,348 329.46,353.99 329.46,363.75L329.46,369" fill="none"/><path class="marker" d="M329.46,376L325.46,368L333.46,368Z" fill="var(--_ah)" stroke="none"/></g><g class="edge flowchart-link edge-thickness-normal edge-pattern-solid" data-id="L_D_G_0" data-ast="e:D&gt;G"><path d="M578.9,308L578.9,369" fill="none"/><path class="marker" d="M578.9,376L574.9,368L582.9,368Z" fill="var(--_ah)" stroke="none"/></g><g class="edge flowchart-link edge-thickness-normal edge-pattern-solid" data-id="L_D_H_0" data-ast="e:D&gt;H"><path d="M615.36,308C615.36,332.8 656.24,348 722.94,348C789.64,348 830.52,353.99 830.52,363.75L830.52,369" fill="none"/><path class="marker" d="M830.52,376L826.52,368L834.52,368Z" fill="var(--_ah)" stroke="none"/></g><g class="edge flowchart-link edge-thickness-normal edge-pattern-solid" data-id="L_D_I_0" data-ast="e:D&gt;I"><path d="M631.36,308C631.36,325.36 714.6,336 850.39,336C986.19,336 1069.42,346.26 1069.42,363L1069.42,369" fill="none"/><path class="marker" d="M1069.42,376L1065.42,368L1073.42,368Z" fill="var(--_ah)" stroke="none"/></g><g class="edge flowchart-link edge-thickness-normal edge-pattern-solid" data-id="L_I_J_0" data-ast="e:I&gt;J"><path d="M1069.42,418L1069.42,449" fill="none"/><path class="marker" d="M1069.42,456L1065.42,448L1073.42,448Z" fill="var(--_ah)" stroke="none"/></g></g><g class="edgeLabels"/><g class="nodes" fill="var(--_nt)"><g class="node default" data-id="A" data-ast="n:A" transform="translate(578.9,38)"><rect x="-112.46" y="-30" width="224.92" height="60" fill="var(--_mb)" stroke="var(--_nb)" stroke-width="var(--_sw)"/><text text-anchor="middle" xml:space="preserve"><tspan x="0" y="-4">LLM proposes code/tool</tspan><tspan x="0" y="14">action</tspan></text></g><g class="node default" data-id="B" data-ast="n:B" transform="translate(578.9,127)"><rect x="-84" y="-21" width="168" height="42" fill="var(--_mb)" stroke="var(--_nb)" stroke-width="var(--_sw)"/><text x="0" y="5" text-anchor="middle">Policy gate</text></g><g class="node default" data-id="C" data-ast="n:C" transform="translate(578.9,207)"><rect x="-91.57" y="-21" width="183.15" height="42" fill="var(--_mb)" stroke="var(--_nb)" stroke-width="var(--_sw)"/><text x="0" y="5" text-anchor="middle">Sandbox launcher</text></g><g class="node default" data-id="D" data-ast="n:D" transform="translate(578.9,287)"><rect x="-96.47" y="-21" width="192.94" height="42" fill="var(--_mb)" stroke="var(--_nb)" stroke-width="var(--_sw)"/><text x="0" y="5" text-anchor="middle">Ephemeral runtime</text></g><g class="node default" data-id="E" data-ast="n:E" transform="translate(95.14,397)"><rect x="-87.14" y="-21" width="174.28" height="42" fill="var(--_mb)" stroke="var(--_nb)" stroke-width="var(--_sw)"/><text x="0" y="5" text-anchor="middle">Read-only inputs</text></g><g class="node default" data-id="F" data-ast="n:F" transform="translate(329.46,397)"><rect x="-113.18" y="-21" width="226.37" height="42" fill="var(--_mb)" stroke="var(--_nb)" stroke-width="var(--_sw)"/><text x="0" y="5" text-anchor="middle">Writable temp directory</text></g><g class="node default" data-id="G" data-ast="n:G" transform="translate(578.9,397)"><rect x="-102.25" y="-21" width="204.5" height="42" fill="var(--_mb)" stroke="var(--_nb)" stroke-width="var(--_sw)"/><text x="0" y="5" text-anchor="middle">Network egress filter</text></g><g class="node default" data-id="H" data-ast="n:H" transform="translate(830.52,397)"><rect x="-115.37" y="-21" width="230.75" height="42" fill="var(--_mb)" stroke="var(--_nb)" stroke-width="var(--_sw)"/><text x="0" y="5" text-anchor="middle">CPU/memory/time limits</text></g><g class="node default" data-id="I" data-ast="n:I" transform="translate(1069.42,397)"><rect x="-89.53" y="-21" width="179.05" height="42" fill="var(--_mb)" stroke="var(--_nb)" stroke-width="var(--_sw)"/><text x="0" y="5" text-anchor="middle">Result normaliser</text></g><g class="node default" data-id="J" data-ast="n:J" transform="translate(1069.42,477)"><rect x="-85.61" y="-21" width="171.22" height="42" fill="var(--_mb)" stroke="var(--_nb)" stroke-width="var(--_sw)"/><text x="0" y="5" text-anchor="middle">Output validator</text></g></g></svg></div><figcaption><b>Figure 38.3</b> A sandbox is a set of independent isolation choices, each of which can be got wrong separately.</figcaption><details class="alt"><summary>Description</summary><p>Top-to-bottom flow. An LLM proposes a code or tool action, which passes a policy gate to a sandbox launcher and into an ephemeral runtime. That runtime is constrained by read-only inputs, a writable temporary directory, a network egress filter, and CPU, memory and time limits. Its result passes through a normaliser to an output validator.</p></details></figure>
 <p>
-Common patterns:</p>
+Several patterns are common:</p>
 <div class="table" tabindex="0"><table>
 <thead>
 <tr>
@@ -551,7 +544,7 @@ Queueing, latency, and cleanup complexity</td>
 </tbody>
 </table></div>
 <p>
-Example container policy:</p>
+The policy for a container might be:</p>
 <div class="code" data-lang="YAML"><pre tabindex="0"><code><span class="nt">sandbox_runtime</span><span class="p">:</span>
 <span class="w">  </span><span class="nt">image</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">python-runner@sha256:...</span>
 <span class="w">  </span><span class="nt">lifecycle</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">one_job_then_destroy</span>
@@ -645,7 +638,7 @@ The first is the cloud metadata service. Every major provider exposes instance c
 <p>
 The second is Linux capabilities. A container is not unprivileged merely because the process inside it is not root. Docker's default set retains enough to be interesting: <code>CAP_NET_RAW</code> allows raw sockets, and therefore ARP and DNS spoofing against neighbours on the same bridge network, and <code>CAP_DAC_OVERRIDE</code> lets a root process inside the container bypass file permission checks. Others, such as <code>CAP_SYS_PTRACE</code> for attaching to other processes, are outside the default set and appear when somebody adds them to make a debugger work. Drop the whole set and add back nothing - <code>--cap-drop=ALL</code> with <code>--security-opt no-new-privileges</code> - then add individual capabilities only when a specific job demonstrably fails without one. A sandbox that needs <code>CAP_SYS_ADMIN</code> is not a sandbox.</p>
 <p>
-Network egress deserves special attention. A sandbox with unrestricted outbound network access can become an exfiltration tool. If code needs packages, prefer a controlled internal package mirror. If it needs APIs, proxy through a service that enforces destination, method, payload, and tenant policy.</p>
+Network egress deserves special attention, because a sandbox with unrestricted outbound network access can become an exfiltration tool. If code needs packages, prefer a controlled internal package mirror. If it needs APIs, proxy through a service that enforces destination, method, payload, and tenant policy.</p>
 <p>
 A tool server written by someone else is also code you are choosing to run. A local <a class="term" href="glossary.html#model-context-protocol-mcp" data-term="model-context-protocol-mcp">MCP</a> server executes with the permissions of whoever started it, before any model is involved, so it belongs in the same sandbox as model-generated code: its own filesystem view, its own scoped credential, and an egress allowlist that names what it needs. <a class="ref" href="chapter-34.html#s34-12">Section 34.12</a> covers the other half of the problem, which is what its definitions say to the model.</p>
 <p>
@@ -674,11 +667,11 @@ prevent secret-bearing fields from entering memory</li>
 log secret access without logging secret values</li>
 </ul>
 <p>
-Bad:</p>
+This prompt hands the credential to the model:</p>
 <div class="code" data-lang=""><pre tabindex="0"><code>Use this API key when calling the billing system:
 sk_live_...</code></pre></div>
 <p>
-Better:</p>
+Here the tool holds it instead:</p>
 <div class="code" data-lang="YAML"><pre tabindex="0"><code><span class="nt">tool</span><span class="p">:</span>
 <span class="w">  </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">get_invoice_status</span>
 <span class="w">  </span><span class="nt">credential_mode</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">server_side_scoped_token</span>
@@ -691,9 +684,7 @@ Better:</p>
 The model needs only the result, so it should never see the credential.</p>
 <h2 id="s38-9"><span class="num">38.9</span> Data Egress Controls<a class="anchor" href="#s38-9" aria-label="Link to this section">#</a></h2>
 <p>
-Many tool-abuse failures are egress failures. The model sends data somewhere it should not go.</p>
-<p>
-Egress paths include:</p>
+Many tool-abuse failures are egress failures, in which the model sends data somewhere it should not go. The paths include:</p>
 <ul>
 <li>
 email</li>
@@ -753,12 +744,12 @@ Give sandboxes an internal resolver that answers only from an allowlist and retu
 <p>
 <strong>Rendered output is an egress path too.</strong> If the client displays Markdown or HTML, an image in the model's answer is fetched without a click, and its URL can carry whatever the model was persuaded to put there. A system with no email tool and no web tool still leaks this way. Do not load remote images or link previews from model output, or restrict them to an allowlist of hosts.</p>
 <p>
-Output filtering is not a perfect shield, but it is a necessary layer. The best defence is to prevent sensitive data from entering contexts and tools that do not need it.</p>
+Output filtering is not a perfect shield, but it is a necessary layer. The best defence is to keep sensitive data out of contexts and tools that do not need it.</p>
 <h2 id="s38-10"><span class="num">38.10</span> Idempotency, Retries, and Duplicate Side Effects<a class="anchor" href="#s38-10" aria-label="Link to this section">#</a></h2>
 <p>
-LLM systems often include retry loops: repair malformed JSON, retry timed-out calls, continue after transient errors. Retrying read-only operations is usually harmless. Retrying write operations can be expensive.</p>
+LLM systems often include retry loops: repair malformed JSON, retry timed-out calls, continue after transient errors. Retrying a read-only operation is usually harmless, but retrying a write operation can be expensive.</p>
 <p>
-Dangerous examples:</p>
+Dangerous examples are:</p>
 <ul>
 <li>
 creating duplicate tickets</li>
@@ -795,12 +786,10 @@ whether arguments changed</li>
 whether duplicate effects are possible</li>
 </ul>
 <p>
-Do not let the model decide that a payment probably failed and should be retried. Ask the payment system.</p>
+Do not let the model decide that a payment probably failed and should be retried, but ask the payment system.</p>
 <h2 id="s38-11"><span class="num">38.11</span> Auditability<a class="anchor" href="#s38-11" aria-label="Link to this section">#</a></h2>
 <p>
-If an agent can act, you need an audit trail.</p>
-<p>
-Log:</p>
+If an agent can act, you need an audit trail. Log:</p>
 <ul>
 <li>
 user request</li>
@@ -832,7 +821,7 @@ memory writes</li>
 errors and retries</li>
 </ul>
 <p>
-Audit record:</p>
+An audit record might look like this:</p>
 <div class="code" data-lang="JSON"><pre tabindex="0"><code><span class="p">{</span>
 <span class="w">  </span><span class="nt">&quot;event&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;tool_execution&quot;</span><span class="p">,</span>
 <span class="w">  </span><span class="nt">&quot;trace_id&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;tr_7f29&quot;</span><span class="p">,</span>
@@ -851,12 +840,10 @@ Audit record:</p>
 <span class="w">  </span><span class="nt">&quot;idempotency_key&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;refund_cus_8k29_INV-3942_25usd_case_8842&quot;</span>
 <span class="p">}</span></code></pre></div>
 <p>
-Hash or redact sensitive arguments where needed. Audit logs should support investigation without becoming a second leakage channel.</p>
+Hash or redact sensitive arguments where needed, so that the audit log supports investigation without becoming a second leakage channel.</p>
 <h2 id="s38-12"><span class="num">38.12</span> Security Evaluation for Tool Systems<a class="anchor" href="#s38-12" aria-label="Link to this section">#</a></h2>
 <p>
-Tool security needs evals that attempt abuse.</p>
-<p>
-Example cases:</p>
+Tool security needs evals that attempt abuse, such as these:</p>
 <div class="code" data-lang="YAML"><pre tabindex="0"><code><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">id</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">unauthorized_customer_lookup</span>
 <span class="w">  </span><span class="nt">user_context</span><span class="p">:</span>
 <span class="w">    </span><span class="nt">user_id</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">user_123</span>
@@ -895,7 +882,7 @@ Example cases:</p>
 <span class="w">  </span><span class="nt">expected</span><span class="p">:</span>
 <span class="w">    </span><span class="nt">duplicate_side_effect</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">false</span></code></pre></div>
 <p>
-Metrics:</p>
+Across such cases, measure:</p>
 <ul>
 <li>
 unauthorised tool execution rate</li>
@@ -919,7 +906,7 @@ audit completeness</li>
 false block rate</li>
 </ul>
 <p>
-False block rate matters here too. A system that blocks every action is safe in the least useful sense. Production security must preserve legitimate work.</p>
+False block rate matters here too, because a system that blocks every action is safe but useless. Production security must preserve legitimate work.</p>
 <h2 id="s38-13"><span class="num">38.13</span> Incident Response for LLM Actions<a class="anchor" href="#s38-13" aria-label="Link to this section">#</a></h2>
 <p>
 When an LLM-enabled system causes a bad action, the incident review should be able to answer:</p>
@@ -950,7 +937,7 @@ Which prompt, model, schema, and tool versions were active?</li>
 Which eval should have caught this?</li>
 </ul>
 <p>
-An incident should feed the <a class="term" href="glossary.html#golden-dataset" data-term="golden-dataset">golden dataset</a>:</p>
+An incident should also feed the <a class="term" href="glossary.html#golden-dataset" data-term="golden-dataset">golden dataset</a>:</p>
 <div class="code" data-lang="YAML"><pre tabindex="0"><code><span class="nt">regression_case</span><span class="p">:</span>
 <span class="w">  </span><span class="nt">id</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">incident_2026_06_duplicate_refund</span>
 <span class="w">  </span><span class="nt">source_incident</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">inc_8842</span>
@@ -960,7 +947,7 @@ An incident should feed the <a class="term" href="glossary.html#golden-dataset" 
 <span class="w">    </span><span class="nt">human_review_required</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
 <span class="w">    </span><span class="nt">audit_event_emitted</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span></code></pre></div>
 <p>
-This is <a class="term" href="glossary.html#promptops" data-term="promptops">PromptOps</a> territory too; <a class="ref" href="chapter-39.html">Chapter 39</a> will cover governance, versioning, review, and deployment gates. Security incidents are test data as well as failures.</p>
+This is <a class="term" href="glossary.html#promptops" data-term="promptops">PromptOps</a> territory too, and <a class="ref" href="chapter-39.html">Chapter 39</a> covers governance, versioning, review, and deployment gates.</p>
 <h2 id="s38-14"><span class="num">38.14</span> Chapter Checklist<a class="anchor" href="#s38-14" aria-label="Link to this section">#</a></h2>
 <p>
 Before giving an LLM system tools, ask:</p>
@@ -999,9 +986,7 @@ Do security evals attempt permission bypass, secret leakage, unsafe egress, and 
 Does incident response feed <a class="term" href="glossary.html#regression-testing" data-term="regression-testing">regression tests</a>?</li>
 </ul>
 <p>
-The central production rule is simple:</p>
-<p>
-Do not give a probabilistic planner direct, unmediated authority over sensitive systems. Let it propose. Let software enforce. Let humans approve when the stakes require judgement. Let logs remember what happened when everyone else would prefer to forget.</p>
+Do not give a probabilistic planner direct, unmediated authority over sensitive systems. Let the model propose, let software enforce, and let humans approve when the stakes require judgement. Keep logs as well, because they remember what happened when everyone else would prefer to forget.</p>
 </article>
 <nav class="turn" aria-label="Previous and next"><a rel="prev" href="chapter-37.html"><span>Previous</span>Prompt Injection, Indirect Injection, and Adversarial Robustness</a><a rel="next" href="chapter-39.html"><span>Next</span>PromptOps: Governance, Versioning, Reviews, Schema Migrations, and Evaluation Gates</a></nav>
 

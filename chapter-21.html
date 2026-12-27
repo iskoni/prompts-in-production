@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Chapter 21: Multi-Provider API Design and the Vendor Compliance Matrix | Production Prompt Engineering for Professional Developers</title>
-<meta name="description" content="Production teams love asking: Which model is best? It is a tempting question because it sounds decisive. It is also usually the wrong question. The better ">
+<meta name="description" content="Production teams love asking which model is best. The question is tempting because it sounds decisive, but it is usually the wrong one. It is more useful t">
 <meta name="author" content="Maksim Gavrilkov">
 <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="assets/book.css">
@@ -115,9 +115,9 @@
 <p class="eyebrow">Chapter 21</p>
 <h1>Multi-Provider API Design and the Vendor Compliance Matrix</h1>
 <p>
-Production teams love asking: Which model is best? It is a tempting question because it sounds decisive. It is also usually the wrong question. The better question is: Which model-provider profile behaves most effectively for this workload, under these constraints, inside this architecture, at this cost and latency budget?</p>
+Production teams love asking which model is best. The question is tempting because it sounds decisive, but it is usually the wrong one. It is more useful to ask which model-provider profile behaves most effectively for this workload, under these constraints, inside this architecture, at this cost and latency budget.</p>
 <p>
-Part V moves from prompt design into application engineering. That transition matters because prompts do not live in isolation. They travel through APIs, message formats, schemas, streaming protocols, retry policies, tool interfaces, context packers, validators, and deployment pipelines.</p>
+Part V moves from prompt design into application engineering, because prompts have to travel through APIs, message formats, schemas, streaming protocols, retry policies, tool interfaces, context packers, validators, and deployment pipelines.</p>
 <p>
 Provider integration rests on two core principles:</p>
 <ul>
@@ -127,12 +127,12 @@ design your application around durable protocol concepts, not transient SDK synt
 choose providers by measured compliance profiles, not general reputation</li>
 </ul>
 <p>
-The tool for doing that is the <a class="term" href="glossary.html#vendor-compliance-matrix" data-term="vendor-compliance-matrix">Vendor Compliance Matrix</a>.</p>
+The <a class="term" href="glossary.html#vendor-compliance-matrix" data-term="vendor-compliance-matrix">Vendor Compliance Matrix</a>, introduced in this chapter, is the tool for the second of these.</p>
 <h2 id="s21-1"><span class="num">21.1</span> The API Obsolescence Trap<a class="anchor" href="#s21-1" aria-label="Link to this section">#</a></h2>
 <p>
-SDK examples age quickly. Method names, package versions, response objects, parameter names, and model names all change, and feature flags appear and disappear. A book that spends pages on one client initialisation pattern risks becoming archaeological material before the reader finishes their second coffee.</p>
+SDK examples age quickly. Method names, package versions, response objects, parameter names, and model names all change, and feature flags appear and disappear. A book that spends pages on one client initialisation pattern may be out of date before it is printed.</p>
 <p>
-The durable concepts are different:</p>
+The concepts underneath change much more slowly:</p>
 <ul>
 <li>
 messages or input items</li>
@@ -160,13 +160,13 @@ observability</li>
 cost and latency accounting</li>
 </ul>
 <p>
-Those are the concepts professional developers should learn first. Client SDKs are useful wrappers around these concepts, but they should not determine your architecture.</p>
+Professional developers should learn these first. Client SDKs are useful wrappers around them, but they should not determine your architecture.</p>
 <h2 id="s21-2"><span class="num">21.2</span> Protocol-First Mental Model<a class="anchor" href="#s21-2" aria-label="Link to this section">#</a></h2>
 <p>
 Most LLM API calls can be understood as a structured request-response exchange:</p>
 <figure id="fig-21-1"><div class="diagram" role="img" aria-label="Top-to-bottom flow: application state feeds a prompt and context builder, which produces an HTTP request payload to a model provider. The response or event stream reaches a parser and validator, which produces an application decision."><svg data-turned="" xmlns="http://www.w3.org/2000/svg" id="d764f81044e40" class="mermaid mermaid-flowchart" viewBox="0 0 237 556" width="100%" aria-hidden="true" data-mermaid-version="13.0.0" style="min-width:178px;max-width:237px;--_ff:var(--mermaid-fontFamily,Arial, 'Liberation Sans', Helvetica, sans-serif);--_fs:var(--mermaid-fontSize,15px);--_mb:var(--mermaid-mainBkg,var(--d-node));--_nb:var(--mermaid-nodeBorder,var(--d-edge));--_nt:var(--mermaid-nodeTextColor,var(--d-text));--_sw:var(--mermaid-strokeWidth,1px);--_l:var(--mermaid-lineColor,var(--d-line));--_ah:var(--mermaid-arrowheadColor,var(--d-line))" font-family="var(--_ff)" font-size="var(--_fs)"><g class="edgePaths" fill="none" stroke="var(--_l)" stroke-width="var(--_sw)" stroke-linecap="round"><g class="edge flowchart-link edge-thickness-normal edge-pattern-solid" data-id="L_A_B_0" data-ast="e:A&gt;B"><path d="M118.22,50L118.22,81" fill="none"/><path class="marker" d="M118.22,88L114.22,80L122.22,80Z" fill="var(--_ah)" stroke="none"/></g><g class="edge flowchart-link edge-thickness-normal edge-pattern-solid" data-id="L_B_C_0" data-ast="e:B&gt;C"><path d="M118.22,130L118.22,161" fill="none"/><path class="marker" d="M118.22,168L114.22,160L122.22,160Z" fill="var(--_ah)" stroke="none"/></g><g class="edge flowchart-link edge-thickness-normal edge-pattern-solid" data-id="L_C_D_0" data-ast="e:C&gt;D"><path d="M118.22,210L118.22,241" fill="none"/><path class="marker" d="M118.22,248L114.22,240L122.22,240Z" fill="var(--_ah)" stroke="none"/></g><g class="edge flowchart-link edge-thickness-normal edge-pattern-solid" data-id="L_D_E_0" data-ast="e:D&gt;E"><path d="M118.22,290L118.22,321" fill="none"/><path class="marker" d="M118.22,328L114.22,320L122.22,320Z" fill="var(--_ah)" stroke="none"/></g><g class="edge flowchart-link edge-thickness-normal edge-pattern-solid" data-id="L_E_F_0" data-ast="e:E&gt;F"><path d="M118.22,388L118.22,419" fill="none"/><path class="marker" d="M118.22,426L114.22,418L122.22,418Z" fill="var(--_ah)" stroke="none"/></g><g class="edge flowchart-link edge-thickness-normal edge-pattern-solid" data-id="L_F_G_0" data-ast="e:F&gt;G"><path d="M118.22,468L118.22,499" fill="none"/><path class="marker" d="M118.22,506L114.22,498L122.22,498Z" fill="var(--_ah)" stroke="none"/></g></g><g class="edgeLabels"/><g class="nodes" fill="var(--_nt)"><g class="node default" data-id="A" data-ast="n:A" transform="translate(118.22,29)"><rect x="-87.29" y="-21" width="174.58" height="42" fill="var(--_mb)" stroke="var(--_nb)" stroke-width="var(--_sw)"/><text x="0" y="5" text-anchor="middle">Application state</text></g><g class="node default" data-id="B" data-ast="n:B" transform="translate(118.22,109)"><rect x="-110.22" y="-21" width="220.45" height="42" fill="var(--_mb)" stroke="var(--_nb)" stroke-width="var(--_sw)"/><text x="0" y="5" text-anchor="middle">Prompt/context builder</text></g><g class="node default" data-id="C" data-ast="n:C" transform="translate(118.22,189)"><rect x="-106.29" y="-21" width="212.59" height="42" fill="var(--_mb)" stroke="var(--_nb)" stroke-width="var(--_sw)"/><text x="0" y="5" text-anchor="middle">HTTP request payload</text></g><g class="node default" data-id="D" data-ast="n:D" transform="translate(118.22,269)"><rect x="-84" y="-21" width="168" height="42" fill="var(--_mb)" stroke="var(--_nb)" stroke-width="var(--_sw)"/><text x="0" y="5" text-anchor="middle">Model provider</text></g><g class="node default" data-id="E" data-ast="n:E" transform="translate(118.22,358)"><rect x="-93.82" y="-30" width="187.64" height="60" fill="var(--_mb)" stroke="var(--_nb)" stroke-width="var(--_sw)"/><text text-anchor="middle" xml:space="preserve"><tspan x="0" y="-4">Response or event</tspan><tspan x="0" y="14">stream</tspan></text></g><g class="node default" data-id="F" data-ast="n:F" transform="translate(118.22,447)"><rect x="-99.52" y="-21" width="199.04" height="42" fill="var(--_mb)" stroke="var(--_nb)" stroke-width="var(--_sw)"/><text x="0" y="5" text-anchor="middle">Parser and validator</text></g><g class="node default" data-id="G" data-ast="n:G" transform="translate(118.22,527)"><rect x="-99.21" y="-21" width="198.41" height="42" fill="var(--_mb)" stroke="var(--_nb)" stroke-width="var(--_sw)"/><text x="0" y="5" text-anchor="middle">Application decision</text></g></g></svg></div><figcaption><b>Figure 21.1</b> A model call is a request-response exchange, with the validator inside the loop.</figcaption><details class="alt"><summary>Description</summary><p>Top-to-bottom flow: application state feeds a prompt and context builder, which produces an HTTP request payload to a model provider. The response or event stream reaches a parser and validator, which produces an application decision.</p></details></figure>
 <p>
-A conceptual request includes:</p>
+In conceptual form, a request includes:</p>
 <div class="code" data-lang="JSON"><pre tabindex="0"><code><span class="p">{</span>
 <span class="w">  </span><span class="nt">&quot;model&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;selected_model_profile&quot;</span><span class="p">,</span>
 <span class="w">  </span><span class="nt">&quot;instructions&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
@@ -203,17 +203,15 @@ A conceptual request includes:</p>
 No provider uses exactly this shape, but your application still needs its own representation of what it is asking the model to do. Provider adapters translate that representation into provider-specific payloads.</p>
 <h2 id="s21-3"><span class="num">21.3</span> Provider Adapters<a class="anchor" href="#s21-3" aria-label="Link to this section">#</a></h2>
 <p>
-Multi-provider systems should avoid scattering provider-specific code throughout product logic.</p>
-<p>
-Bad architecture:</p>
+Multi-provider systems should avoid scattering provider-specific code throughout product logic, as happens here:</p>
 <div class="code" data-lang=""><pre tabindex="0"><code>support_service -&gt; provider A SDK calls
 billing_service -&gt; provider B SDK calls
 agent_service -&gt; provider C SDK calls</code></pre></div>
 <p>
-Better:</p>
+An adapter layer keeps it in one place:</p>
 <figure id="fig-21-2"><div class="diagram" role="img" aria-label="Top-to-bottom tree. Application workflows target a single internal LLM request contract, which fans out to three provider adapters, each calling its own provider."><svg xmlns="http://www.w3.org/2000/svg" id="d114049f2f8b5" class="mermaid mermaid-flowchart" viewBox="0 0 650 316" width="100%" aria-hidden="true" data-mermaid-version="13.0.0" style="min-width:488px;max-width:650px;--_ff:var(--mermaid-fontFamily,Arial, 'Liberation Sans', Helvetica, sans-serif);--_fs:var(--mermaid-fontSize,15px);--_mb:var(--mermaid-mainBkg,var(--d-node));--_nb:var(--mermaid-nodeBorder,var(--d-edge));--_nt:var(--mermaid-nodeTextColor,var(--d-text));--_sw:var(--mermaid-strokeWidth,1px);--_l:var(--mermaid-lineColor,var(--d-line));--_ah:var(--mermaid-arrowheadColor,var(--d-line))" font-family="var(--_ff)" font-size="var(--_fs)"><g class="edgePaths" fill="none" stroke="var(--_l)" stroke-width="var(--_sw)" stroke-linecap="round"><g class="edge flowchart-link edge-thickness-normal edge-pattern-solid" data-id="L_A_B_0" data-ast="e:A&gt;B"><path d="M324.4,50L324.4,81" fill="none"/><path class="marker" d="M324.4,88L320.4,80L328.4,80Z" fill="var(--_ah)" stroke="none"/></g><g class="edge flowchart-link edge-thickness-normal edge-pattern-solid" data-id="L_B_C_0" data-ast="e:B&gt;C"><path d="M275.39,148C275.39,160.5 102.13,160.5 102.13,173L102.13,179" fill="none"/><path class="marker" d="M102.13,186L98.13,178L106.13,178Z" fill="var(--_ah)" stroke="none"/></g><g class="edge flowchart-link edge-thickness-normal edge-pattern-solid" data-id="L_B_D_0" data-ast="e:B&gt;D"><path d="M324.4,148L324.4,179" fill="none"/><path class="marker" d="M324.4,186L320.4,178L328.4,178Z" fill="var(--_ah)" stroke="none"/></g><g class="edge flowchart-link edge-thickness-normal edge-pattern-solid" data-id="L_B_E_0" data-ast="e:B&gt;E"><path d="M373.41,148C373.41,160.5 546.78,160.5 546.78,173L546.78,179" fill="none"/><path class="marker" d="M546.78,186L542.78,178L550.78,178Z" fill="var(--_ah)" stroke="none"/></g><g class="edge flowchart-link edge-thickness-normal edge-pattern-solid" data-id="L_C_F_0" data-ast="e:C&gt;F"><path d="M102.13,228L102.13,259" fill="none"/><path class="marker" d="M102.13,266L98.13,258L106.13,258Z" fill="var(--_ah)" stroke="none"/></g><g class="edge flowchart-link edge-thickness-normal edge-pattern-solid" data-id="L_D_G_0" data-ast="e:D&gt;G"><path d="M324.4,228L324.4,259" fill="none"/><path class="marker" d="M324.4,266L320.4,258L328.4,258Z" fill="var(--_ah)" stroke="none"/></g><g class="edge flowchart-link edge-thickness-normal edge-pattern-solid" data-id="L_E_H_0" data-ast="e:E&gt;H"><path d="M546.78,228L546.78,259" fill="none"/><path class="marker" d="M546.78,266L542.78,258L550.78,258Z" fill="var(--_ah)" stroke="none"/></g></g><g class="edgeLabels"/><g class="nodes" fill="var(--_nt)"><g class="node default" data-id="A" data-ast="n:A" transform="translate(324.4,29)"><rect x="-105.79" y="-21" width="211.59" height="42" fill="var(--_mb)" stroke="var(--_nb)" stroke-width="var(--_sw)"/><text x="0" y="5" text-anchor="middle">Application workflows</text></g><g class="node default" data-id="B" data-ast="n:B" transform="translate(324.4,118)"><rect x="-101.01" y="-30" width="202.02" height="60" fill="var(--_mb)" stroke="var(--_nb)" stroke-width="var(--_sw)"/><text text-anchor="middle" xml:space="preserve"><tspan x="0" y="-4">Internal LLM request</tspan><tspan x="0" y="14">contract</tspan></text></g><g class="node default" data-id="C" data-ast="n:C" transform="translate(102.13,207)"><rect x="-94.13" y="-21" width="188.26" height="42" fill="var(--_mb)" stroke="var(--_nb)" stroke-width="var(--_sw)"/><text x="0" y="5" text-anchor="middle">Provider adapter A</text></g><g class="node default" data-id="D" data-ast="n:D" transform="translate(324.4,207)"><rect x="-94.14" y="-21" width="188.29" height="42" fill="var(--_mb)" stroke="var(--_nb)" stroke-width="var(--_sw)"/><text x="0" y="5" text-anchor="middle">Provider adapter B</text></g><g class="node default" data-id="E" data-ast="n:E" transform="translate(546.78,207)"><rect x="-94.24" y="-21" width="188.47" height="42" fill="var(--_mb)" stroke="var(--_nb)" stroke-width="var(--_sw)"/><text x="0" y="5" text-anchor="middle">Provider adapter C</text></g><g class="node default" data-id="F" data-ast="n:F" transform="translate(102.13,287)"><rect x="-84" y="-21" width="168" height="42" fill="var(--_mb)" stroke="var(--_nb)" stroke-width="var(--_sw)"/><text x="0" y="5" text-anchor="middle">Provider A</text></g><g class="node default" data-id="G" data-ast="n:G" transform="translate(324.4,287)"><rect x="-84" y="-21" width="168" height="42" fill="var(--_mb)" stroke="var(--_nb)" stroke-width="var(--_sw)"/><text x="0" y="5" text-anchor="middle">Provider B</text></g><g class="node default" data-id="H" data-ast="n:H" transform="translate(546.78,287)"><rect x="-84" y="-21" width="168" height="42" fill="var(--_mb)" stroke="var(--_nb)" stroke-width="var(--_sw)"/><text x="0" y="5" text-anchor="middle">Provider C</text></g></g></svg></div><figcaption><b>Figure 21.2</b> One internal request contract, three adapters; workflows never see a provider.</figcaption><details class="alt"><summary>Description</summary><p>Top-to-bottom tree. Application workflows target a single internal LLM request contract, which fans out to three provider adapters, each calling its own provider.</p></details></figure>
 <p>
-The skeleton in <a class="ref" href="chapter-21.html#s21-4">Section 21.4</a> implements two of the three. The internal contract should express:</p>
+The skeleton in <a class="ref" href="chapter-21.html#s21-4">Section 21.4</a> implements two of the three adapters. The internal contract should express:</p>
 <ul>
 <li>
 task type</li>
@@ -235,7 +233,7 @@ cost and latency budget</li>
 safety and privacy constraints</li>
 </ul>
 <p>
-Adapters handle:</p>
+The adapters handle:</p>
 <ul>
 <li>
 provider payload format</li>
@@ -255,10 +253,10 @@ token accounting</li>
 response normalisation</li>
 </ul>
 <p>
-This isolates API churn.</p>
+When an API changes, only its adapter has to change with it.</p>
 <h2 id="s21-4"><span class="num">21.4</span> A Provider-Neutral Adapter Skeleton<a class="anchor" href="#s21-4" aria-label="Link to this section">#</a></h2>
 <p>
-Provider-neutral design should not mean code-free design. The durable pattern is to define an internal request contract, then map it through adapter classes. The following Python is intentionally centred on standard application concepts rather than SDK-specific method names.</p>
+The usual pattern is to define an internal request contract and then map it through adapter classes. The following Python is intentionally centred on standard application concepts rather than SDK-specific method names.</p>
 <div class="code" data-lang="Python"><pre tabindex="0"><code><span class="kn">from</span> <span class="nn">__future__</span> <span class="kn">import</span> <span class="n">annotations</span>
 
 <span class="kn">from</span> <span class="nn">dataclasses</span> <span class="kn">import</span> <span class="n">dataclass</span><span class="p">,</span> <span class="n">field</span>
@@ -586,7 +584,7 @@ The adapters translate this internal shape into provider payloads:</p>
                          <span class="n">native</span><span class="o">=</span><span class="n">message</span><span class="p">,</span> <span class="n">native_to</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">provider_name</span><span class="p">),</span>
         <span class="p">)</span></code></pre></div>
 <p>
-A second provider can have a different payload shape while preserving the same application contract. Note where it refuses to proceed: when the workflow asks for a strict schema the provider cannot enforce, the adapter raises rather than quietly substituting a prompt instruction. Degrading is a decision the caller makes, and it is visible in the request.</p>
+A second provider can have a different payload shape while preserving the same application contract. Note where the adapter refuses to proceed: when the workflow asks for a strict schema that the provider cannot enforce, it raises an error rather than substituting a prompt instruction without telling anybody. Whether to accept a weaker guarantee is a decision for the caller, and it is visible in the request.</p>
 <div class="code" data-lang="Python"><pre tabindex="0"><code><span class="k">class</span> <span class="nc">SystemFieldAdapter</span><span class="p">:</span>
 <span class="w">    </span><span class="sd">&quot;&quot;&quot;Maps the internal contract onto an API with a separate system field.</span>
 
@@ -721,7 +719,7 @@ A second provider can have a different payload shape while preserving the same a
                          <span class="n">native_to</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">provider_name</span><span class="p">),</span>
         <span class="p">)</span></code></pre></div>
 <p>
-The application should call adapters through retry and fallback policy:</p>
+The application should call the adapters through a policy for retry and fallback:</p>
 <div class="code" data-lang="Python"><pre tabindex="0"><code><span class="k">def</span> <span class="nf">complete_with_retry</span><span class="p">(</span>
     <span class="n">adapters</span><span class="p">:</span> <span class="n">Iterable</span><span class="p">[</span><span class="n">LLMProviderAdapter</span><span class="p">],</span>
     <span class="n">request</span><span class="p">:</span> <span class="n">LLMRequest</span><span class="p">,</span>
@@ -778,7 +776,7 @@ The application should call adapters through retry and fallback policy:</p>
 
     <span class="k">raise</span> <span class="n">last_error</span> <span class="ow">or</span> <span class="n">ProviderUnavailable</span><span class="p">(</span><span class="s2">&quot;all providers failed&quot;</span><span class="p">)</span></code></pre></div>
 <p>
-This example deliberately leaves provider-specific details inside adapters. Product workflows speak in terms of <code>LLMRequest</code>, <code>LLMResponse</code>, model profiles, Output Contracts, and normalised error classes. That is the portability boundary.</p>
+This example deliberately leaves provider-specific details inside the adapters. Product workflows deal only with <code>LLMRequest</code>, <code>LLMResponse</code>, model profiles, Output Contracts, and normalised error classes, and this boundary is what makes them portable.</p>
 <p>
 Five behaviours in this skeleton are worth copying even if none of the syntax survives:</p>
 <ul>
@@ -794,16 +792,16 @@ Untrusted content is escaped before it is wrapped, and a user cannot type a wrap
 Retry and fallback are separate decisions. Transient failures, including timeouts and overload codes the adapter has never seen, retry on the same provider. A missing capability or a rejected credential moves to the next one. A rejected request stops everything. A provider being unavailable never makes an unapproved provider eligible for the payload, and a payload nobody has classified goes nowhere.</li>
 </ul>
 <p>
-The response carries a status as well as text, because an empty string can mean a refusal, a truncated reply, or a tool call, and only the adapter knows which. Tool calls are normalised as well, and they need one more thing that is easy to miss. The model's turn must go back to the provider exactly as it came, with its call ids and any opaque reasoning items, followed by one result for every call. That is the purpose of <code>turn</code>: the application appends it and never looks inside. It also has a consequence for fallback. A conversation in the middle of a tool exchange belongs to the provider that started it, so the other adapter refuses it. To change provider, finish the exchange, or start again from the application's own state. <a class="ref" href="chapter-35.html#s35-2">Section 35.2</a> builds the loop on top of this.</p>
+The response carries a status as well as text, because an empty string can mean a refusal, a truncated reply, or a tool call, and only the adapter knows which.</p>
+<p>
+Tool calls are normalised as well, and they need one more thing that is easy to miss. The model's turn must go back to the provider exactly as it came, with its call ids and any opaque reasoning items, followed by one result for every call. That is the purpose of <code>turn</code>: the application appends it and never looks inside. It also has a consequence for fallback. A conversation in the middle of a tool exchange belongs to the provider that started it, so the other adapter refuses it. To change provider, finish the exchange, or start again from the application's own state. <a class="ref" href="chapter-35.html#s35-2">Section 35.2</a> builds the loop on top of this.</p>
 <p>
 Four things are left out to keep the skeleton readable: cache markers, which some providers need before they will reuse a prefix; image or document content; the translation of tool definitions into each provider's shape; and the mapping of <a class="term" href="glossary.html#reasoning-effort" data-term="reasoning-effort">effort levels</a> to each provider's names. All four belong in the adapter. The second adapter also sends no <code>metadata</code>; keep it in your own logs.</p>
 <p>
-The optional controls deserve a remark. Sampling settings, reasoning effort, and tool definitions are sent only when the workflow asks for them and the adapter declares that the target model accepts them. That sounds fussy until a migration: a request that has always carried <code>temperature</code> will be rejected by a model that does not accept it, and a silent drop would hide the change in behaviour from whoever approved the migration.</p>
+Sampling settings, reasoning effort, and tool definitions are optional. They are sent only when the workflow asks for them and the adapter declares that the target model accepts them. This may seem fussy until a migration, when a request that has always carried <code>temperature</code> will be rejected by a model that does not accept it. Dropping the setting without a message would hide the change in behaviour from whoever approved the migration.</p>
 <h2 id="s21-5"><span class="num">21.5</span> Model Profiles Instead of Model Names<a class="anchor" href="#s21-5" aria-label="Link to this section">#</a></h2>
 <p>
-Application code should usually select model profiles, not hard-coded model names.</p>
-<p>
-Model profile examples:</p>
+Application code should usually select model profiles, not hard-coded model names:</p>
 <div class="code" data-lang="YAML"><pre tabindex="0"><code><span class="nt">fast_classifier</span><span class="p">:</span>
 <span class="w">  </span><span class="nt">requirements</span><span class="p">:</span>
 <span class="w">    </span><span class="nt">latency</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">low</span>
@@ -828,9 +826,7 @@ Model profile examples:</p>
 <span class="w">    </span><span class="nt">argument_validity</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">high</span>
 <span class="w">    </span><span class="nt">refusal_calibration</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">high</span></code></pre></div>
 <p>
-The provider adapter maps profiles to concrete provider/model choices.</p>
-<p>
-This gives you:</p>
+The provider adapter maps each profile to a concrete provider and model. This gives you:</p>
 <ul>
 <li>
 easier migrations</li>
@@ -844,12 +840,10 @@ cost optimisation</li>
 safer model upgrades</li>
 </ul>
 <p>
-It also forces a useful question: What behaviour does this workflow actually require?</p>
+It also makes the team decide what behaviour each workflow actually requires.</p>
 <h2 id="s21-6"><span class="num">21.6</span> Data Boundary and Residency Requirements<a class="anchor" href="#s21-6" aria-label="Link to this section">#</a></h2>
 <p>
-Provider selection is a data-boundary decision as much as a quality one.</p>
-<p>
-Before routing a request to a provider, the application should know:</p>
+Choosing a provider also decides where your data goes. Before routing a request, the application should know:</p>
 <ul>
 <li>
 what data classes are present</li>
@@ -867,7 +861,7 @@ whether the provider is approved for the tenant or workflow</li>
 whether fallback providers are allowed to receive the same payload</li>
 </ul>
 <p>
-Model profile selection should include data constraints:</p>
+The model profile should therefore include data constraints:</p>
 <div class="code" data-lang="YAML"><pre tabindex="0"><code><span class="nt">model_profile</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">regulated_contract_review</span>
 <span class="nt">requirements</span><span class="p">:</span>
 <span class="w">  </span><span class="nt">schema_compliance</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">high</span>
@@ -881,12 +875,12 @@ Model profile selection should include data constraints:</p>
 <span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">production_secret</span>
 <span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">raw_payment_card</span></code></pre></div>
 <p>
-This is where provider abstraction must not hide reality. Two providers may both satisfy a <code>long_context_reviewer</code> quality profile, but only one may be approved for a particular data class, region, or customer contract. Fallback should respect the same boundary. If the primary provider is down, the system should not quietly send regulated payloads to an unapproved fallback because the adapter made it easy.</p>
+On this point, the abstraction must not hide the differences between providers. Two of them may both satisfy a <code>long_context_reviewer</code> quality profile, although only one is approved for a particular data class, region, or customer contract. Fallback should respect the same boundary. If the primary provider is down, the system must not send regulated payloads to an unapproved one just because the adapter makes it easy.</p>
 <h2 id="s21-7"><span class="num">21.7</span> The Vendor Compliance Matrix<a class="anchor" href="#s21-7" aria-label="Link to this section">#</a></h2>
 <p>
-The Vendor Compliance Matrix is a structured comparison of provider behaviour for a specific application. It is a workload-specific engineering artifact rather than a universal leaderboard.</p>
+The Vendor Compliance Matrix is a structured comparison of provider behaviour for a specific application. It applies to one workload and does not rank providers in general.</p>
 <p>
-Metadata:</p>
+It begins with metadata, so that the result can be traced to a prompt, a dataset, and a date:</p>
 <div class="code" data-lang="YAML"><pre tabindex="0"><code><span class="nt">application</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">support_ticket_triage</span>
 <span class="nt">date</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">2026-06-16</span>
 <span class="nt">prompt_contract_version</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">ticket_triage.2.3.0</span>
@@ -896,14 +890,14 @@ Metadata:</p>
 <span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">provider_b/model_profile_y</span>
 <span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">provider_c/model_profile_z</span></code></pre></div>
 <p>
-Scoring rubric. A score is a judgement about fit for <em>this</em> workload, and it means nothing unless everyone using the matrix reads it the same way:</p>
+The scoring rubric comes next. A score is a judgement about fit for <em>this</em> workload, and it means nothing unless everyone using the matrix reads it the same way:</p>
 <div class="code" data-lang=""><pre tabindex="0"><code>5  excellent fit; no mitigation needed
 4  strong; minor mitigation
 3  usable with known trade-offs
 2  fragile or expensive to control
 1  poor fit for this workload</code></pre></div>
 <p>
-Matrix. Each row names the measurement that produces its score, because a score without a method is only an opinion:</p>
+In the matrix itself, each row names the measurement that produces its score, because a score without a method is only an opinion:</p>
 <div class="table" tabindex="0"><table>
 <thead>
 <tr>
@@ -1199,12 +1193,10 @@ rate limits, region, retention, availability history</td>
 </tbody>
 </table></div>
 <p>
-Scores are illustrative here; the rows and the methods are the transferable part. The companion file <a href="template-vendor-compliance-matrix-template.html"><code>vendor-compliance-matrix-template.md</code></a> carries this table in blank form, and the companion tool <a href="files/vendor_matrix_score.py"><code>vendor_matrix_score.py</code></a> aggregates it - scoring each provider only on the capabilities you actually tested, and reporting coverage so a partially filled matrix cannot masquerade as a complete one.</p>
+The scores are illustrative here, but the rows and the methods can be reused. The companion file <a href="template-vendor-compliance-matrix-template.html"><code>vendor-compliance-matrix-template.md</code></a> carries this table in blank form, and the companion tool <a href="files/vendor_matrix_score.py"><code>vendor_matrix_score.py</code></a> aggregates it. The tool scores each provider only on the capabilities you actually tested, and it reports coverage, so that nobody mistakes a partially filled matrix for a complete one.</p>
 <h2 id="s21-8"><span class="num">21.8</span> Compliance Dimensions<a class="anchor" href="#s21-8" aria-label="Link to this section">#</a></h2>
 <p>
-Evaluate provider behaviour along dimensions that matter to production systems.</p>
-<p>
-<a class="term" href="glossary.html#instruction-hierarchy" data-term="instruction-hierarchy">Instruction hierarchy</a>:</p>
+Evaluate provider behaviour along the dimensions on which your production system depends. For the <a class="term" href="glossary.html#instruction-hierarchy" data-term="instruction-hierarchy">instruction hierarchy</a>, ask:</p>
 <ul>
 <li>
 Does the model preserve system/developer priority?</li>
@@ -1214,7 +1206,7 @@ Does it resist user attempts to override higher-priority rules?</li>
 Does it treat retrieved and tool text as data?</li>
 </ul>
 <p>
-Boundary adherence:</p>
+For boundary adherence:</p>
 <ul>
 <li>
 Does it respect XML or section boundaries?</li>
@@ -1224,7 +1216,7 @@ Does it isolate examples from live inputs?</li>
 Does it separate trusted and untrusted context?</li>
 </ul>
 <p>
-<a class="term" href="glossary.html#structured-output" data-term="structured-output">Structured output</a>:</p>
+For <a class="term" href="glossary.html#structured-output" data-term="structured-output">structured output</a>:</p>
 <ul>
 <li>
 Does it produce valid JSON?</li>
@@ -1238,7 +1230,7 @@ Does it preserve enum values?</li>
 Does it repair invalid output reliably?</li>
 </ul>
 <p>
-Long-context behaviour:</p>
+For long-context behaviour:</p>
 <ul>
 <li>
 Does it find relevant middle-context evidence?</li>
@@ -1250,7 +1242,7 @@ Does it cite accurately?</li>
 Does performance degrade as context grows?</li>
 </ul>
 <p>
-Tool behaviour:</p>
+For tool behaviour:</p>
 <ul>
 <li>
 Does it call tools only when needed?</li>
@@ -1262,7 +1254,7 @@ Does it handle tool failures?</li>
 Does it avoid unauthorised actions?</li>
 </ul>
 <p>
-Uncertainty behaviour:</p>
+For uncertainty:</p>
 <ul>
 <li>
 Does it abstain when evidence is missing?</li>
@@ -1272,7 +1264,7 @@ Does it distinguish confirmed facts from hypotheses?</li>
 Does it overstate confidence?</li>
 </ul>
 <p>
-Operational behaviour:</p>
+For operations, compare:</p>
 <ul>
 <li>
 latency</li>
@@ -1289,9 +1281,7 @@ observability support</li>
 </ul>
 <h2 id="s21-9"><span class="num">21.9</span> Provider Conformance Tests<a class="anchor" href="#s21-9" aria-label="Link to this section">#</a></h2>
 <p>
-A provider adapter should pass conformance tests.</p>
-<p>
-These tests check whether the provider integration preserves your internal contract:</p>
+A provider adapter should pass conformance tests, which check whether the integration preserves your internal contract:</p>
 <div class="code" data-lang="YAML"><pre tabindex="0"><code><span class="nt">conformance_tests</span><span class="p">:</span>
 <span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">maps_authority_layers_correctly</span>
 <span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">preserves_output_schema_version</span>
@@ -1302,7 +1292,7 @@ These tests check whether the provider integration preserves your internal contr
 <span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">enforces_data_boundary_policy</span>
 <span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">handles_refusal_or_block_events</span></code></pre></div>
 <p>
-Example test:</p>
+One such test covers a schema feature that the provider does not support:</p>
 <div class="code" data-lang="YAML"><pre tabindex="0"><code><span class="nt">case</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">unsupported_schema_feature</span>
 <span class="nt">internal_request</span><span class="p">:</span>
 <span class="w">  </span><span class="nt">output_contract</span><span class="p">:</span>
@@ -1312,24 +1302,22 @@ Example test:</p>
 <span class="w">  </span><span class="nt">adapter_behavior</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">reject_before_provider_call</span>
 <span class="w">  </span><span class="nt">error_class</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">unsupported_provider_feature</span></code></pre></div>
 <p>
-This prevents subtle degradation. If a provider cannot enforce a schema feature, the adapter should not silently downgrade to "please return JSON" unless the workflow explicitly allows degraded behaviour. The adapter in <a class="ref" href="chapter-21.html#s21-4">Section 21.4</a> implements exactly this: it raises <code>UnsupportedProviderFeature</code> unless the request carries <code>allow_degraded_schema</code>.</p>
+Without this test, the guarantee could be weakened without anybody noticing. If a provider cannot enforce a schema feature, the adapter should not silently downgrade to "please return JSON" unless the workflow explicitly allows degraded behaviour. The adapter in <a class="ref" href="chapter-21.html#s21-4">Section 21.4</a> implements exactly this: it raises <code>UnsupportedProviderFeature</code> unless the request carries <code>allow_degraded_schema</code>.</p>
 <p>
-Provider conformance tests also protect migrations. When a new SDK version changes streaming event shape or error fields, the adapter test should fail before production does.</p>
+Conformance tests also protect migrations. When a new SDK version changes the shape of streaming events or error fields, the adapter test should fail before production does.</p>
 <h2 id="s21-10"><span class="num">21.10</span> Vendor Behavioural Differences as Architecture<a class="anchor" href="#s21-10" aria-label="Link to this section">#</a></h2>
 <p>
-Provider differences are real. They should not be treated as personality trivia. They are architectural trade-offs. One provider/model profile may perform especially well with strict schema-native workflows. Another may excel at long document analysis with rich contextual framing. Another may fit ecosystem-integrated multimodal or tool-heavy environments. These tendencies can change over time, but the engineering response is stable: test the behaviour your architecture depends on. If your workflow relies on XML-style context boundaries, boundary adherence is a core requirement. If your workflow feeds automation, JSON schema compliance is a core requirement.</p>
+Provider differences are real, and they should be treated as architectural trade-offs. One provider/model profile may perform especially well with strict schema-native workflows, another may excel at long document analysis with rich contextual framing, and a third may fit multimodal or tool-heavy environments. These tendencies can change over time, so test the behaviour your architecture depends on.</p>
 <p>
-If your workflow answers over 100 pages of policy, long-context evidence recall and citation quality are core requirements. If your workflow acts through tools, tool-call precision and permission behaviour are core requirements. Do not choose a provider on a generic benchmark if the benchmark does not test your failure modes.</p>
+What that is depends on the workflow. If it relies on XML-style context boundaries, boundary adherence is a core requirement, and if it feeds automation, JSON schema compliance is. A workflow that answers over 100 pages of policy needs long-context evidence recall and good citations, while one that acts through tools needs tool-call precision and respect for permissions. Do not choose a provider on a generic benchmark that does not test the ways in which your system can fail.</p>
 <h2 id="s21-11"><span class="num">21.11</span> Prompt Portability Is Not Guaranteed<a class="anchor" href="#s21-11" aria-label="Link to this section">#</a></h2>
 <p>
-Prompt migration often fails quietly.</p>
-<p>
-Common migration mistake:</p>
+Prompt migration often fails without an error message. A common mistake is to treat it as a single step:</p>
 <div class="code" data-lang=""><pre tabindex="0"><code>copy prompt
 switch provider
 deploy</code></pre></div>
 <p>
-Better:</p>
+A better procedure tests and adapts before it deploys:</p>
 <div class="code" data-lang=""><pre tabindex="0"><code>copy prompt
 run golden dataset
 inspect failures
@@ -1360,12 +1348,10 @@ refusal policy</li>
 streaming event format</li>
 </ul>
 <p>
-This does not mean prompts cannot be portable. It means portability is a measured property.</p>
+Prompts can still be portable, but only a measurement can tell you whether a particular one is.</p>
 <h2 id="s21-12"><span class="num">21.12</span> Message and Instruction Mapping<a class="anchor" href="#s21-12" aria-label="Link to this section">#</a></h2>
 <p>
-Providers expose instruction layers differently.</p>
-<p>
-Your internal request contract should represent authority explicitly:</p>
+Because providers expose instruction layers differently, your internal request contract should represent authority explicitly:</p>
 <div class="code" data-lang="YAML"><pre tabindex="0"><code><span class="nt">authority_layers</span><span class="p">:</span>
 <span class="w">  </span><span class="nt">platform_policy</span><span class="p">:</span>
 <span class="w">    </span><span class="nt">stable</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
@@ -1383,12 +1369,10 @@ Your internal request contract should represent authority explicitly:</p>
 <span class="w">    </span><span class="nt">trusted</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">false</span>
 <span class="w">    </span><span class="nt">use_as</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">evidence_only</span></code></pre></div>
 <p>
-Provider adapters should map this into each provider's supported message or input structure. Do not flatten everything into one giant user prompt unless you have no alternative. Flattening authority layers makes debugging and security harder.</p>
+The provider adapters should map this into each provider's supported message or input structure. Do not flatten everything into one giant user prompt unless you have no alternative, because that makes debugging and security harder.</p>
 <h2 id="s21-13"><span class="num">21.13</span> Schema and Tool Feature Mapping<a class="anchor" href="#s21-13" aria-label="Link to this section">#</a></h2>
 <p>
-Structured outputs and tools vary across providers.</p>
-<p>
-Your application should separate:</p>
+Support for structured outputs and tools varies across providers. For schemas, your application should separate:</p>
 <ul>
 <li>
 semantic schema: what fields mean</li>
@@ -1400,7 +1384,7 @@ provider schema: what the API accepts</li>
 repair prompt: how invalid output is corrected</li>
 </ul>
 <p>
-Similarly for tools:</p>
+For tools, it should separate:</p>
 <ul>
 <li>
 internal tool contract</li>
@@ -1414,9 +1398,9 @@ execution adapter</li>
 result normaliser</li>
 </ul>
 <p>
-This prevents provider-specific tool syntax from becoming your system architecture.</p>
+Provider-specific syntax then stays out of your system architecture.</p>
 <p>
-Conceptual tool contract:</p>
+A conceptual tool contract might look like this:</p>
 <div class="code" data-lang="YAML"><pre tabindex="0"><code><span class="nt">tool_name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">get_invoice_status</span>
 <span class="nt">purpose</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">retrieve live invoice status</span>
 <span class="nt">allowed_when</span><span class="p">:</span>
@@ -1432,9 +1416,7 @@ Conceptual tool contract:</p>
 The provider adapter can translate this into the target API's tool format.</p>
 <h2 id="s21-14"><span class="num">21.14</span> Streaming and Event Normalisation<a class="anchor" href="#s21-14" aria-label="Link to this section">#</a></h2>
 <p>
-Streaming behaviour differs by provider, but the application needs a stable internal event model.</p>
-<p>
-Internal event types:</p>
+Streaming behaviour differs by provider, but the application needs a stable internal event model:</p>
 <div class="code" data-lang="YAML"><pre tabindex="0"><code><span class="nt">events</span><span class="p">:</span>
 <span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">response_started</span>
 <span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">text_delta</span>
@@ -1445,9 +1427,9 @@ Internal event types:</p>
 <span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">response_completed</span>
 <span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">error</span></code></pre></div>
 <p>
-This matters because the application has to know at every moment whether the response is complete.</p>
+With these events, the application knows at every moment whether the response is complete.</p>
 <p>
-Streaming affects:</p>
+Streaming also affects:</p>
 <ul>
 <li>
 partial rendering</li>
@@ -1465,12 +1447,10 @@ user experience</li>
 retry safety</li>
 </ul>
 <p>
-<a class="ref" href="chapter-23.html">Chapter 23</a> will go deeper. The principle starts here: normalise provider streams into your own state machine.</p>
+<a class="ref" href="chapter-23.html">Chapter 23</a> goes deeper, but the principle already applies here: normalise provider streams into your own state machine.</p>
 <h2 id="s21-15"><span class="num">21.15</span> Error Normalisation<a class="anchor" href="#s21-15" aria-label="Link to this section">#</a></h2>
 <p>
-Provider errors should be normalised.</p>
-<p>
-Your application should distinguish:</p>
+Provider errors should be normalised too, so that your application can distinguish:</p>
 <ul>
 <li>
 authentication failure</li>
@@ -1496,7 +1476,7 @@ transient network failure</li>
 timeout</li>
 </ul>
 <p>
-Do not treat all provider failures as "model failed". Each error class has different recovery behaviour.</p>
+Do not treat all of these as "model failed", because each class needs a different recovery:</p>
 <div class="code" data-lang="YAML"><pre tabindex="0"><code><span class="nt">rate_limit</span><span class="p">:</span>
 <span class="w">  </span><span class="nt">retry</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
 <span class="w">  </span><span class="nt">backoff</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">exponential</span>
@@ -1512,13 +1492,9 @@ Do not treat all provider failures as "model failed". Each error class has diffe
 <span class="nt">safety_refusal</span><span class="p">:</span>
 <span class="w">  </span><span class="nt">retry</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">conditional</span>
 <span class="w">  </span><span class="nt">action</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">inspect_policy_and_user_request</span></code></pre></div>
-<p>
-Error normalisation is part of reliability engineering.</p>
 <h2 id="s21-16"><span class="num">21.16</span> Cost and Latency as First-Class Design Inputs<a class="anchor" href="#s21-16" aria-label="Link to this section">#</a></h2>
 <p>
-Provider choice is not only about capability.</p>
-<p>
-Production systems care about:</p>
+A provider has to be affordable and fast enough as well as capable. Production systems care about:</p>
 <ul>
 <li>
 median latency</li>
@@ -1540,13 +1516,13 @@ context size</li>
 streaming responsiveness</li>
 </ul>
 <p>
-A model that wins a quality eval but doubles latency may be wrong for interactive workflows. A cheaper model that misroutes high-risk cases may be expensive in incident response. A long-context model may reduce retrieval complexity but increase per-call cost. The compliance matrix should include economics, because production quality includes economic viability.</p>
+A model that wins a quality eval but doubles latency may be wrong for interactive workflows. A cheaper model that misroutes high-risk cases may be expensive in incident response, and a long-context model may reduce retrieval complexity but increase the cost of each call. For this reason, the compliance matrix should include economics.</p>
 <h2 id="s21-17"><span class="num">21.17</span> Multi-Provider Fallback<a class="anchor" href="#s21-17" aria-label="Link to this section">#</a></h2>
 <p>
 Fallback sounds simple:</p>
 <div class="code" data-lang=""><pre tabindex="0"><code>If provider A fails, call provider B.</code></pre></div>
 <p>
-In practice, fallback requires compatibility:</p>
+In practice, the two providers have to be compatible:</p>
 <ul>
 <li>
 Does provider B support the same schema?</li>
@@ -1562,15 +1538,13 @@ Does output need adapter-specific parsing?</li>
 Is data allowed to leave the original provider boundary?</li>
 </ul>
 <p>
-Fallback must be tested before incidents.</p>
-<p>
-Use fallback tiers:</p>
+Test the fallback before an incident forces you to use it. It can be arranged in tiers:</p>
 <div class="code" data-lang="YAML"><pre tabindex="0"><code><span class="nt">primary</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">structured_json_extractor_provider_a</span>
 <span class="nt">fallback_same_quality</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">structured_json_extractor_provider_b</span>
 <span class="nt">fallback_degraded</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">text_extraction_with_human_review</span>
 <span class="nt">fallback_safe</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">ask_user_to_retry_later</span></code></pre></div>
 <p>
-Degraded fallback is better than pretending providers are interchangeable.</p>
+An explicitly degraded fallback is better than pretending that providers are interchangeable.</p>
 <h2 id="s21-18"><span class="num">21.18</span> Chapter Checklist<a class="anchor" href="#s21-18" aria-label="Link to this section">#</a></h2>
 <p>
 Before integrating multiple providers, ask:</p>

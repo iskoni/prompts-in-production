@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Chapter 31: RAG Fundamentals: Embeddings, Chunking, Indexing, and Retrieval Strategy | Production Prompt Engineering for Professional Developers</title>
-<meta name="description" content="There is a persistent fantasy in LLM development: Step 1: add vector database. Step 2: retrieve chunks. Step 3: intelligence happens. Reality is less cinem">
+<meta name="description" content="There is a persistent fantasy in LLM development, which goes like this: Step 1: add vector database. Step 2: retrieve chunks. Step 3: intelligence happens.">
 <meta name="author" content="Maksim Gavrilkov">
 <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="assets/book.css">
@@ -115,16 +115,16 @@
 <p class="eyebrow">Chapter 31</p>
 <h1>RAG Fundamentals: Embeddings, Chunking, Indexing, and Retrieval Strategy</h1>
 <p>
-There is a persistent fantasy in LLM development:</p>
+There is a persistent fantasy in LLM development, which goes like this:</p>
 <div class="code" data-lang=""><pre tabindex="0"><code>Step 1: add vector database.
 Step 2: retrieve chunks.
 Step 3: intelligence happens.</code></pre></div>
 <p>
-Reality is less cinematic. <a class="term" href="glossary.html#retrieval-augmented-generation-rag" data-term="retrieval-augmented-generation-rag">Retrieval-Augmented Generation</a>, usually shortened to RAG, is often described as search with embeddings, although its results also depend on retrieval quality, source preparation, chunking, metadata, ranking, context construction, evidence governance, model behaviour, and failure management. You are not merely feeding documents into a model. You are designing an evidence supply chain for probabilistic reasoning.</p>
+Reality is less cinematic. <a class="term" href="glossary.html#retrieval-augmented-generation-rag" data-term="retrieval-augmented-generation-rag">Retrieval-Augmented Generation</a>, usually shortened to RAG, is often described as search with embeddings, although its results also depend on retrieval quality, source preparation, chunking, metadata, ranking, context construction, evidence governance, model behaviour, and failure management. In practice, you are designing an evidence supply chain for probabilistic reasoning.</p>
 <p>
-That distinction matters because retrieval failures often do not fail loudly. They fail politely. The model receives incomplete or irrelevant evidence and still produces fluent prose. It may even cite the wrong source with impressive confidence.</p>
+The design needs care because retrieval failures are rarely loud. The model receives incomplete or irrelevant evidence and still produces fluent prose, and it may even cite the wrong source with impressive confidence.</p>
 <p>
-The first rule of RAG is uncomfortable but essential:</p>
+The first rule of RAG is therefore uncomfortable but essential:</p>
 <div class="code" data-lang=""><pre tabindex="0"><code>No prompt can reliably reason over evidence that was never retrieved.</code></pre></div>
 <p>
 This chapter covers what RAG solves, how documents become retrievable units, how embeddings and indexes fit into the system, how chunking decisions shape model behaviour, and how to design a retrieval strategy before answer generation begins.</p>
@@ -191,7 +191,7 @@ Return nothing rather than something adjacent; an empty pack is a valid retrieva
 </tbody>
 </table></div>
 <p>
-The last row is the one teams skip. A retriever with no way to return nothing will always return its best guess, and the generator will treat that guess as evidence.</p>
+The last row is the one that teams skip. A retriever with no way to return nothing will always return its best guess, and the generator will treat that guess as evidence.</p>
 <h2 id="s31-1"><span class="num">31.1</span> What RAG Solves<a class="anchor" href="#s31-1" aria-label="Link to this section">#</a></h2>
 <p>
 LLMs have learned knowledge in their parameters, but that knowledge has limits:</p>
@@ -212,13 +212,13 @@ it may conflict with policy</li>
 it cannot cite internal sources unless those sources are provided</li>
 </ul>
 <p>
-RAG shifts the system from:</p>
+RAG changes the source of the answer. Without it:</p>
 <div class="code" data-lang=""><pre tabindex="0"><code>model answers from parametric knowledge</code></pre></div>
 <p>
-to:</p>
+With it, at least in theory:</p>
 <div class="code" data-lang=""><pre tabindex="0"><code>model answers using supplied external evidence</code></pre></div>
 <p>
-In theory. The phrase "in theory" is doing real work. A model does not become an evidence-disciplined system merely because documents were attached. It must receive the right evidence, in a usable form, with source metadata, trust boundaries, and instructions that define how evidence should constrain output. RAG solves access. It does not automatically solve judgement.</p>
+The words "in theory" matter here, because attaching documents does not make a model disciplined about evidence. It must receive the right evidence, in a usable form, with source metadata, trust boundaries, and instructions that define how the evidence should constrain the output. RAG gives the model access to information, but it does not supply the judgement to use it well.</p>
 <h2 id="s31-2"><span class="num">31.2</span> The Basic RAG Pipeline<a class="anchor" href="#s31-2" aria-label="Link to this section">#</a></h2>
 <p>
 A minimal RAG pipeline looks like this:</p>
@@ -248,15 +248,15 @@ context packing can bury the answer</li>
 generation can overstate evidence</li>
 </ul>
 <p>
-RAG reliability is the product of the whole chain.</p>
+The reliability of RAG is the product of the whole chain, so one weak stage limits all the others.</p>
 <h2 id="s31-3"><span class="num">31.3</span> Retrieval Is Evidence Selection<a class="anchor" href="#s31-3" aria-label="Link to this section">#</a></h2>
 <p>
-<a class="ref" href="chapter-09.html">Chapter 9</a> made the general case: context is a finite budget, and what enters it is an engineering decision. Retrieval is that decision made at scale and under a query, which is why a retriever optimised for similarity rather than answer support quietly caps the quality of everything downstream.</p>
+<a class="ref" href="chapter-09.html">Chapter 9</a> made the general case: context is a finite budget, and what enters it is an engineering decision. Retrieval makes that decision at scale, for each query. A retriever that is optimised for similarity rather than answer support therefore limits the quality of everything downstream.</p>
 <p>
-The naive view of retrieval is:</p>
+A naive view of retrieval is:</p>
 <div class="code" data-lang=""><pre tabindex="0"><code>Find text similar to the query.</code></pre></div>
 <p>
-The production view is:</p>
+A production system needs a stricter one:</p>
 <div class="code" data-lang=""><pre tabindex="0"><code>Select the evidence required for the model to answer safely.</code></pre></div>
 <p>
 Similarity is only one signal. A chunk can be semantically similar and still be the wrong evidence:</p>
@@ -273,10 +273,10 @@ related troubleshooting guide instead of incident-specific status</li>
 source that mentions refunds but not duplicate-charge eligibility</li>
 </ul>
 <p>
-This is why retrieval must include metadata and authority, not only vectors.</p>
+For this reason, retrieval must take account of metadata and authority as well as vectors.</p>
 <h2 id="s31-4"><span class="num">31.4</span> Document Preparation<a class="anchor" href="#s31-4" aria-label="Link to this section">#</a></h2>
 <p>
-Documents do not enter a RAG system as pure knowledge. They arrive as messy artifacts:</p>
+Documents reach a RAG system as messy artifacts:</p>
 <ul>
 <li>
 PDFs</li>
@@ -302,9 +302,7 @@ runbooks</li>
 database records</li>
 </ul>
 <p>
-Preparation matters.</p>
-<p>
-Parsing should preserve structure when structure carries meaning:</p>
+Their preparation has a large effect on what can be found later. Parsing should preserve structure wherever the structure carries meaning:</p>
 <ul>
 <li>
 headings</li>
@@ -330,7 +328,7 @@ owners</li>
 permissions</li>
 </ul>
 <p>
-A refund exception buried in a table is easy to destroy with naive text extraction. A code block split from its surrounding explanation may retrieve poorly. A policy page without its effective date may become actively dangerous.</p>
+A refund exception buried in a table is easy to destroy with naive text extraction, and a code block split from its surrounding explanation may retrieve poorly. A policy page without its effective date may even become dangerous, because nobody can tell whether it still applies.</p>
 <p>
 Document preparation should produce source records:</p>
 <div class="code" data-lang="YAML"><pre tabindex="0"><code><span class="nt">source</span><span class="p">:</span>
@@ -346,12 +344,12 @@ Document preparation should produce source records:</p>
 <span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">support_agent</span>
 <span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">billing_specialist</span></code></pre></div>
 <p>
-The retrieval system should carry this metadata forward. If metadata disappears, the model is forced to infer authority from prose.</p>
+The retrieval system should carry this metadata forward. If it disappears, the model is forced to infer authority from prose.</p>
 <h2 id="s31-5"><span class="num">31.5</span> Chunking Is a Design Decision<a class="anchor" href="#s31-5" aria-label="Link to this section">#</a></h2>
 <p>
-Chunking sounds boring, and it decides more than almost anything after it. The chunk is the unit of retrieval, and therefore the unit of evidence the model can see. Bad chunking changes what the system is capable of knowing.</p>
+Chunking sounds boring, but it decides more than almost anything after it. The chunk is the unit of retrieval, and therefore the unit of evidence that the model can see.</p>
 <p>
-Chunk too small:</p>
+If the chunks are too small:</p>
 <ul>
 <li>
 context is missing</li>
@@ -365,7 +363,7 @@ code signatures separate from callers</li>
 policy rules separate from eligibility criteria</li>
 </ul>
 <p>
-Chunk too large:</p>
+If they are too large:</p>
 <ul>
 <li>
 relevance is diluted</li>
@@ -401,10 +399,10 @@ legal clauses</li>
 policy exceptions</li>
 </ul>
 <p>
-The production concern is a retrievable unit carrying enough local meaning to be useful without so much text that retrieval becomes vague. No universal chunk size delivers that.</p>
+A good unit carries enough local meaning to be useful without so much text that retrieval becomes vague. No universal chunk size delivers that.</p>
 <h2 id="s31-6"><span class="num">31.6</span> Chunk Boundary Examples<a class="anchor" href="#s31-6" aria-label="Link to this section">#</a></h2>
 <p>
-Poor chunking:</p>
+Here the chunk boundary falls between a rule and its condition:</p>
 <div class="code" data-lang=""><pre tabindex="0"><code>Chunk 1:
 Duplicate charges may be refunded after processor confirmation.
 
@@ -412,9 +410,9 @@ Chunk 2:
 Refunds above $100 require manager approval and must not be promised before
 verification.</code></pre></div>
 <p>
-If the user asks, "Can we refund a duplicate charge above $100?" retrieval may return only Chunk 1. The answer will miss the approval requirement.</p>
+If the user asks, "Can we refund a duplicate charge above $100?" retrieval may return only Chunk 1, and the answer will miss the approval requirement.</p>
 <p>
-Better chunk:</p>
+A better chunk keeps the two together:</p>
 <div class="code" data-lang=""><pre tabindex="0"><code>Section: Duplicate Charges
 Duplicate charges may be refunded after processor confirmation.
 Refunds above $100 require manager approval and must not be promised before
@@ -422,14 +420,10 @@ verification.
 Source: refund_policy_v4
 Status: active</code></pre></div>
 <p>
-The better chunk preserves the rule and its constraint.</p>
-<p>
-For code:</p>
-<p>
-Poor chunk:</p>
+Code has the same problem. This chunk contains only a signature:</p>
 <div class="code" data-lang=""><pre tabindex="0"><code>def process_webhook(event):</code></pre></div>
 <p>
-Better chunk:</p>
+A better one says where the function lives and what it does:</p>
 <div class="code" data-lang=""><pre tabindex="0"><code>File: payments/webhooks.py
 Function: process_webhook(event)
 Purpose: process provider webhook events and create payment records.
@@ -439,12 +433,10 @@ Code:
 Relevant tests:
 tests/test_payment_webhooks.py</code></pre></div>
 <p>
-Code retrieval often needs symbolic context, not only prose similarity.</p>
+Code retrieval often needs such symbolic context in addition to prose similarity.</p>
 <h2 id="s31-7"><span class="num">31.7</span> Chunk Overlap<a class="anchor" href="#s31-7" aria-label="Link to this section">#</a></h2>
 <p>
-Overlap helps when important meaning crosses boundaries.</p>
-<p>
-It can improve:</p>
+Overlap helps when important meaning crosses a boundary. It can improve:</p>
 <ul>
 <li>
 continuity across sections</li>
@@ -456,9 +448,7 @@ retrieval of transition material</li>
 question matching near boundaries</li>
 </ul>
 <p>
-But overlap is not magic.</p>
-<p>
-Excessive overlap creates:</p>
+Too much of it, however, creates:</p>
 <ul>
 <li>
 duplicate context</li>
@@ -474,39 +464,35 @@ wasted tokens</li>
 false sense of coverage</li>
 </ul>
 <p>
-Overlap should be chosen by corpus behaviour. Legal clauses, code, and runbooks have different boundary needs. Measure whether overlap improves retrieval of answer-supporting evidence, not whether it feels safer.</p>
+Choose the overlap according to the corpus, since legal clauses, code, and runbooks have different boundary needs. Measure whether it improves retrieval of the evidence that supports the answer, because it is easy to add overlap only for the feeling of safety.</p>
 <p>
-Overlap is one answer to a chunk that makes no sense alone. Another is to add the missing context when indexing. "The limit was raised to $500 in the second quarter" is useless without knowing which limit and which year. A model can write one or two sentences that situate each chunk in its document, and the index stores them together with the chunk. Anthropic, which published the technique as <a class="term" href="glossary.html#contextual-retrieval" data-term="contextual-retrieval">contextual retrieval</a> in 2024, reported 49% fewer failed retrievals in its tests when it was combined with lexical search. Treat that as a reason to try it on your corpus. It costs one model call per chunk at indexing time, and <a class="term" href="glossary.html#context-caching" data-term="context-caching">prompt caching</a> makes that cheap.</p>
+Overlap is one answer to a chunk that makes no sense alone. Another is to add the missing context when indexing. "The limit was raised to $500 in the second quarter" is useless without knowing which limit and which year. A model can write one or two sentences that situate each chunk in its document, and the index stores them together with the chunk.</p>
+<p>
+Anthropic, which published the technique as <a class="term" href="glossary.html#contextual-retrieval" data-term="contextual-retrieval">contextual retrieval</a> in 2024, reported 49% fewer failed retrievals in its tests when it was combined with lexical search. Treat that as a reason to try it on your corpus. It costs one model call per chunk at indexing time, and <a class="term" href="glossary.html#context-caching" data-term="context-caching">prompt caching</a> makes that cheap.</p>
 <h2 id="s31-8"><span class="num">31.8</span> Embeddings<a class="anchor" href="#s31-8" aria-label="Link to this section">#</a></h2>
 <p>
-Embeddings convert text into vectors so that semantically related items can be found by distance or similarity.</p>
-<p>
-At a high level:</p>
+Embeddings convert text into vectors, so that semantically related items can be found by distance or similarity:</p>
 <div class="code" data-lang=""><pre tabindex="0"><code>text -&gt; embedding model -&gt; vector -&gt; nearest-neighbour search</code></pre></div>
 <p>
-Embeddings are useful because users and documents rarely use the same words.</p>
-<p>
-User:</p>
+They are useful because users and documents rarely use the same words. A user might ask:</p>
 <div class="code" data-lang=""><pre tabindex="0"><code>Can employees work remotely from another country?</code></pre></div>
 <p>
-Policy documents:</p>
+The policy documents may use quite different terms:</p>
 <div class="code" data-lang=""><pre tabindex="0"><code>international remote employment
 cross-border work authorisation
 tax residency review</code></pre></div>
 <p>
-Keyword search may miss the relationship. Embeddings may recover it. But embeddings are not understanding in the full human sense. They can miss exact constraints, numbers, negations, rare terminology, code symbols, table relationships, and domain-specific distinctions. They are powerful retrieval features, not a complete evidence system.</p>
+Keyword search may miss the relationship, while embeddings may recover it. Embeddings do not understand text as a person does, however. They can miss exact constraints, numbers, negations, rare terminology, code symbols, table relationships, and domain-specific distinctions, so a complete evidence system needs other signals beside them.</p>
 <h2 id="s31-9"><span class="num">31.9</span> Similarity Metrics<a class="anchor" href="#s31-9" aria-label="Link to this section">#</a></h2>
 <p>
-Vector retrieval depends on a scoring function.</p>
-<p>
-The most common metric is <a class="term" href="glossary.html#cosine-similarity" data-term="cosine-similarity">cosine similarity</a>:</p>
+Vector retrieval depends on a scoring function, and the most common one is <a class="term" href="glossary.html#cosine-similarity" data-term="cosine-similarity">cosine similarity</a>:</p>
 <div class="code" data-lang=""><pre tabindex="0"><code>cos(theta) = (A dot B) / (||A|| ||B||)</code></pre></div>
 <p>
-Two vectors point in a similar direction when cosine similarity is high. If embeddings are normalised to unit length, cosine similarity and dot product ranking often become equivalent:</p>
+Two vectors point in a similar direction when their cosine similarity is high. If embeddings are normalised to unit length, cosine similarity and dot product ranking often become equivalent:</p>
 <div class="code" data-lang=""><pre tabindex="0"><code>if ||A|| = 1 and ||B|| = 1,
 cos(theta) = A dot B</code></pre></div>
 <p>
-Common retrieval metrics:</p>
+The common metrics are:</p>
 <div class="table" tabindex="0"><table>
 <thead>
 <tr>
@@ -546,9 +532,9 @@ Some ANN indexes and clustering methods</td>
 </tbody>
 </table></div>
 <p>
-Do not treat the metric as an implementation footnote. It affects ranking behaviour, index choice, normalisation strategy, and how comparable scores are across embedding models.</p>
+The choice of metric deserves attention, because it affects ranking behaviour, index choice, normalisation strategy, and how comparable scores are across embedding models.</p>
 <p>
-Practical advice:</p>
+In practice:</p>
 <ul>
 <li>
 Normalise vectors if your retrieval design assumes cosine-like behaviour.</li>
@@ -561,11 +547,11 @@ Use lexical or metadata filters when exact identifiers matter.</li>
 </ul>
 <h2 id="s31-10"><span class="num">31.10</span> Vector Index Architectures<a class="anchor" href="#s31-10" aria-label="Link to this section">#</a></h2>
 <p>
-Exact nearest-neighbour search over millions or billions of vectors can be too slow. Production systems often use approximate nearest-neighbour indexes. These trade perfect recall for speed and scale.</p>
+Exact nearest-neighbour search over millions or billions of vectors can be too slow. Production systems therefore often use approximate nearest-neighbour indexes, which give up some recall in return for speed and scale.</p>
 <p>
 <strong><a class="term" href="glossary.html#hnsw" data-term="hnsw">HNSW</a></strong>, or Hierarchical Navigable Small World graphs, builds a graph where vectors are connected to nearby vectors across multiple layers. Search moves through the graph from coarse to fine neighbourhoods.</p>
 <p>
-Operational trade-offs:</p>
+Its operational trade-offs are:</p>
 <ul>
 <li>
 strong recall/latency profile</li>
@@ -579,7 +565,7 @@ tuning affects recall and speed</li>
 <p>
 <strong><a class="term" href="glossary.html#ivf-pq" data-term="ivf-pq">IVF-PQ</a></strong>, or Inverted File <a class="term" href="glossary.html#product-quantisation-pq" data-term="product-quantisation-pq">Product Quantisation</a>, partitions vector space into clusters and compresses vectors. Search probes a subset of clusters and compares compressed representations.</p>
 <p>
-Operational trade-offs:</p>
+Its trade-offs are different:</p>
 <ul>
 <li>
 lower memory footprint</li>
@@ -591,9 +577,7 @@ recall depends on cluster/probe settings</li>
 compression can lose detail</li>
 </ul>
 <p>
-The index is part of the retrieval contract. If you change index type, embedding model, normalisation, or ANN tuning, retrieval behaviour can change even when prompts remain identical.</p>
-<p>
-Track:</p>
+The index is part of the retrieval contract. If you change the index type, embedding model, normalisation, or ANN tuning, retrieval behaviour can change even when the prompts remain identical, so record them all:</p>
 <div class="code" data-lang="YAML"><pre tabindex="0"><code><span class="nt">vector_index</span><span class="p">:</span>
 <span class="w">  </span><span class="nt">type</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">hnsw</span>
 <span class="w">  </span><span class="nt">embedding_profile</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">support_docs_embedding.2026_06</span>
@@ -604,9 +588,9 @@ Track:</p>
 When a RAG answer regresses, this metadata tells you whether the prompt failed or the evidence supply changed.</p>
 <h2 id="s31-11"><span class="num">31.11</span> Dense, Sparse, and Hybrid Retrieval<a class="anchor" href="#s31-11" aria-label="Link to this section">#</a></h2>
 <p>
-<a class="term" href="glossary.html#dense-retrieval" data-term="dense-retrieval">Dense retrieval</a> uses embeddings. <a class="term" href="glossary.html#sparse-retrieval" data-term="sparse-retrieval">Sparse retrieval</a> uses lexical signals such as exact terms, keyword frequency, and inverted indexes. <a class="term" href="glossary.html#hybrid-retrieval" data-term="hybrid-retrieval">Hybrid retrieval</a> combines them.</p>
+<a class="term" href="glossary.html#dense-retrieval" data-term="dense-retrieval">Dense retrieval</a> uses embeddings. <a class="term" href="glossary.html#sparse-retrieval" data-term="sparse-retrieval">Sparse retrieval</a> uses lexical signals such as exact terms, keyword frequency, and inverted indexes. <a class="term" href="glossary.html#hybrid-retrieval" data-term="hybrid-retrieval">Hybrid retrieval</a> combines the two.</p>
 <p>
-Hybrid retrieval is often stronger in production because many real queries contain both semantic and exact-match requirements:</p>
+Hybrid retrieval is often stronger in production, because many real queries need a match in meaning together with an exact match on something like:</p>
 <ul>
 <li>
 invoice IDs</li>
@@ -626,25 +610,25 @@ policy labels</li>
 ticket IDs</li>
 </ul>
 <p>
-Example:</p>
+This question needs both:</p>
 <div class="code" data-lang=""><pre tabindex="0"><code>Question: Why does POST /v2/refunds return ERR_DUPLICATE_EVENT?</code></pre></div>
 <p>
-Dense retrieval may find conceptual refund documentation. Sparse retrieval may find the exact error code. A hybrid system can use both.</p>
+Dense retrieval may find conceptual refund documentation, sparse retrieval may find the exact error code, and a hybrid system can use both.</p>
 <p>
-The two lists then have to become one, and their scores cannot simply be added, because a cosine similarity and a BM25 score are not on the same scale. <strong><a class="term" href="glossary.html#reciprocal-rank-fusion" data-term="reciprocal-rank-fusion">Reciprocal rank fusion</a></strong> avoids the question by using only positions. Each document scores the sum, over the lists it appears in, of 1/(k + rank), and the merged list is sorted by that total. The constant k, 60 in the original paper, limits how much a single first place can count for; the authors found the exact value not to be critical. It needs no training and no tuning, which makes it the right first choice.</p>
+The two lists then have to become one, and their scores cannot simply be added, because a cosine similarity and a BM25 score are not on the same scale. <strong><a class="term" href="glossary.html#reciprocal-rank-fusion" data-term="reciprocal-rank-fusion">Reciprocal rank fusion</a></strong> avoids the problem by using only positions. Each document scores the sum, over the lists it appears in, of 1/(k + rank), and the merged list is sorted by that total. The constant k, 60 in the original paper, limits how much a single first place can count for, and the authors found the exact value not to be critical. The method needs no training and no tuning, which makes it the right first choice.</p>
 <div class="code" data-lang=""><pre tabindex="0"><code>             dense rank   sparse rank   score (k = 60)
 chunk_12          1            4        1/61 + 1/64 = 0.0320
 chunk_07          2            -        1/62        = 0.0161
 chunk_31          9            1        1/69 + 1/61 = 0.0309</code></pre></div>
 <p>
-Two other methods are worth knowing by name. <strong><a class="term" href="glossary.html#late-interaction" data-term="late-interaction">Late interaction</a></strong> retrieval, introduced by ColBERT, keeps a vector for every token instead of one for the whole chunk, and compares token by token at query time. It sits between a <a class="term" href="glossary.html#bi-encoder" data-term="bi-encoder">bi-encoder</a> and a <a class="term" href="glossary.html#cross-encoder" data-term="cross-encoder">cross-encoder</a> in both accuracy and cost, and its index is much larger. <strong>Graph-based retrieval</strong> builds a graph of entities and relations from the corpus, with summaries of its communities, and answers from those. It suits questions about a whole collection, such as "what are the recurring complaints?", which no single chunk can answer. Building and refreshing the graph takes many model calls, so do it because you have such questions, not because it is available.</p>
+Two other methods are worth knowing by name. <strong><a class="term" href="glossary.html#late-interaction" data-term="late-interaction">Late interaction</a></strong> retrieval, introduced by ColBERT, keeps a vector for every token instead of one for the whole chunk, and compares token by token at query time. It sits between a <a class="term" href="glossary.html#bi-encoder" data-term="bi-encoder">bi-encoder</a> and a <a class="term" href="glossary.html#cross-encoder" data-term="cross-encoder">cross-encoder</a> in both accuracy and cost, and its index is much larger.</p>
 <p>
-Use semantic retrieval for meaning. Use lexical retrieval for exactness. Use metadata filters for authority and permissions.</p>
+<strong>Graph-based retrieval</strong> builds a graph of entities and relations from the corpus, with summaries of its communities, and answers from those. It suits questions about a whole collection, such as "what are the recurring complaints?", which no single chunk can answer. Building and refreshing the graph takes many model calls, so adopt it only if you really have such questions.</p>
+<p>
+In short, use semantic retrieval for meaning, lexical retrieval for exactness, and metadata filters for authority and permissions.</p>
 <h2 id="s31-12"><span class="num">31.12</span> Metadata Filtering<a class="anchor" href="#s31-12" aria-label="Link to this section">#</a></h2>
 <p>
-<a class="term" href="glossary.html#metadata-filtering" data-term="metadata-filtering">Metadata filtering</a> is one of the most underused RAG reliability tools.</p>
-<p>
-Instead of retrieving across everything, filter by:</p>
+<a class="term" href="glossary.html#metadata-filtering" data-term="metadata-filtering">Metadata filtering</a> is one of the most underused tools for reliable RAG. Instead of searching across everything, filter by:</p>
 <ul>
 <li>
 user permissions</li>
@@ -668,7 +652,7 @@ repository branch</li>
 owning team</li>
 </ul>
 <p>
-Example:</p>
+For a support agent, the filter might be:</p>
 <div class="code" data-lang="YAML"><pre tabindex="0"><code><span class="nt">retrieval_filter</span><span class="p">:</span>
 <span class="w">  </span><span class="nt">permissions_include</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">support_agent</span>
 <span class="w">  </span><span class="nt">document_status</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">active</span>
@@ -676,12 +660,12 @@ Example:</p>
 <span class="w">  </span><span class="nt">locale</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">en-US</span>
 <span class="w">  </span><span class="nt">effective_date_lte</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">2026-06-17</span></code></pre></div>
 <p>
-Filtering can also fail. If filters are too strict, the correct document disappears. If filters are too loose, stale or unauthorised content enters context. Treat filters as part of the retrieval contract and evaluate them.</p>
+Filtering can also fail. If the filters are too strict, the correct document disappears, and if they are too loose, stale or unauthorised content enters the context. Treat them as part of the retrieval contract and evaluate them.</p>
 <h2 id="s31-13"><span class="num">31.13</span> Query Rewriting<a class="anchor" href="#s31-13" aria-label="Link to this section">#</a></h2>
 <p>
-Users do not naturally phrase queries in the vocabulary of your corpus. Query rewriting transforms user language into retrieval-optimised language while preserving intent.</p>
+Users do not naturally phrase queries in the vocabulary of your corpus. Query rewriting transforms their language into terms that suit retrieval while preserving the intent.</p>
 <p>
-Prompt:</p>
+A prompt for this step might be:</p>
 <div class="code" data-lang=""><pre tabindex="0"><code>Rewrite the user question for document retrieval.
 
 Preserve the user's meaning.
@@ -693,7 +677,7 @@ Return:
 - required_entities
 - filters</code></pre></div>
 <p>
-Example output:</p>
+For the question about working abroad, it could return:</p>
 <div class="code" data-lang="JSON"><pre tabindex="0"><code><span class="p">{</span>
 <span class="w">  </span><span class="nt">&quot;rewritten_query&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;remote employment abroad work authorisation tax residency policy&quot;</span><span class="p">,</span>
 <span class="w">  </span><span class="nt">&quot;synonyms&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
@@ -708,17 +692,15 @@ Example output:</p>
 <span class="w">  </span><span class="p">}</span>
 <span class="p">}</span></code></pre></div>
 <p>
-Query rewriting is useful, but it is also risky. A rewrite can broaden the question too far or silently change intent. For high-risk workflows, store both the original query and the rewritten query for evaluation and audit.</p>
+Query rewriting is useful but risky, because a rewrite can broaden the question too far or change its intent without anybody noticing. For high-risk workflows, store both the original query and the rewritten one for evaluation and audit.</p>
 <h2 id="s31-14"><span class="num">31.14</span> Re-Ranking<a class="anchor" href="#s31-14" aria-label="Link to this section">#</a></h2>
 <p>
-Initial retrieval often produces a candidate set. Re-ranking reorders candidates based on relevance to the query.</p>
-<p>
-Common pattern:</p>
+Initial retrieval often produces a candidate set, which re-ranking then reorders by relevance to the query:</p>
 <figure id="fig-31-2"><div class="diagram" role="img" aria-label="Top-to-bottom flow: a query retrieves the top fifty candidates, which are re-ranked, and the top five evidence chunks are selected."><svg data-turned="" xmlns="http://www.w3.org/2000/svg" id="de49b8996cc9d" class="mermaid mermaid-flowchart" viewBox="0 0 227 334" width="100%" aria-hidden="true" data-mermaid-version="13.0.0" style="min-width:170px;max-width:227px;--_ff:var(--mermaid-fontFamily,Arial, 'Liberation Sans', Helvetica, sans-serif);--_fs:var(--mermaid-fontSize,15px);--_mb:var(--mermaid-mainBkg,var(--d-node));--_nb:var(--mermaid-nodeBorder,var(--d-edge));--_nt:var(--mermaid-nodeTextColor,var(--d-text));--_sw:var(--mermaid-strokeWidth,1px);--_l:var(--mermaid-lineColor,var(--d-line));--_ah:var(--mermaid-arrowheadColor,var(--d-line))" font-family="var(--_ff)" font-size="var(--_fs)"><g class="edgePaths" fill="none" stroke="var(--_l)" stroke-width="var(--_sw)" stroke-linecap="round"><g class="edge flowchart-link edge-thickness-normal edge-pattern-solid" data-id="L_A_B_0" data-ast="e:A&gt;B"><path d="M113.35,50L113.35,81" fill="none"/><path class="marker" d="M113.35,88L109.35,80L117.35,80Z" fill="var(--_ah)" stroke="none"/></g><g class="edge flowchart-link edge-thickness-normal edge-pattern-solid" data-id="L_B_C_0" data-ast="e:B&gt;C"><path d="M113.35,148L113.35,179" fill="none"/><path class="marker" d="M113.35,186L109.35,178L117.35,178Z" fill="var(--_ah)" stroke="none"/></g><g class="edge flowchart-link edge-thickness-normal edge-pattern-solid" data-id="L_C_D_0" data-ast="e:C&gt;D"><path d="M113.35,228L113.35,259" fill="none"/><path class="marker" d="M113.35,266L109.35,258L117.35,258Z" fill="var(--_ah)" stroke="none"/></g></g><g class="edgeLabels"/><g class="nodes" fill="var(--_nt)"><g class="node default" data-id="A" data-ast="n:A" transform="translate(113.35,29)"><rect x="-84" y="-21" width="168" height="42" fill="var(--_mb)" stroke="var(--_nb)" stroke-width="var(--_sw)"/><text x="0" y="5" text-anchor="middle">Query</text></g><g class="node default" data-id="B" data-ast="n:B" transform="translate(113.35,118)"><rect x="-84" y="-30" width="168" height="60" fill="var(--_mb)" stroke="var(--_nb)" stroke-width="var(--_sw)"/><text text-anchor="middle" xml:space="preserve"><tspan x="0" y="-4">Retrieve top 50</tspan><tspan x="0" y="14">candidates</tspan></text></g><g class="node default" data-id="C" data-ast="n:C" transform="translate(113.35,207)"><rect x="-96.49" y="-21" width="192.98" height="42" fill="var(--_mb)" stroke="var(--_nb)" stroke-width="var(--_sw)"/><text x="0" y="5" text-anchor="middle">Re-rank candidates</text></g><g class="node default" data-id="D" data-ast="n:D" transform="translate(113.35,296)"><rect x="-105.35" y="-30" width="210.71" height="60" fill="var(--_mb)" stroke="var(--_nb)" stroke-width="var(--_sw)"/><text text-anchor="middle" xml:space="preserve"><tspan x="0" y="-4">Select top 5 evidence</tspan><tspan x="0" y="14">chunks</tspan></text></g></g></svg></div><figcaption><b>Figure 31.2</b> Retrieve widely, then re-rank narrowly: recall and precision are bought separately.</figcaption><details class="alt"><summary>Description</summary><p>Top-to-bottom flow: a query retrieves the top fifty candidates, which are re-ranked, and the top five evidence chunks are selected.</p></details></figure>
 <p>
-Re-ranking helps when the first-stage retriever optimises recall. It can recover precision by asking a stronger model or cross-encoder-style scorer to compare query and candidate more carefully. But re-ranking is not a guarantee. A re-ranker can prefer a fluent overview to a dull exception table. It can miss permissions. It can overvalue semantic closeness and undervalue authority.</p>
+Re-ranking helps when the first-stage retriever optimises recall. It can recover precision by asking a stronger model or cross-encoder-style scorer to compare query and candidate more carefully. It can also go wrong: a re-ranker may prefer a fluent overview to a dull exception table, miss permissions, or value semantic closeness above authority.</p>
 <p>
-Re-rank with metadata visible:</p>
+Let the re-ranker see the metadata:</p>
 <div class="code" data-lang=""><pre tabindex="0"><code>Rank candidates by answer support, not topical similarity.
 Prefer active, authoritative, directly applicable sources.
 Demote archived, duplicated, or merely background sources.</code></pre></div>
@@ -731,17 +713,17 @@ Retrieval and re-ranking often use different model shapes.</p>
 document -&gt; encoder -&gt; document vector
 score = dot(query_vector, document_vector)</code></pre></div>
 <p>
-This is fast because document vectors can be precomputed and stored in an index. It is the usual architecture for first-stage vector retrieval. The cost is that the query and document do not attend to each other's tokens during encoding. Fine-grained interactions can be missed.</p>
+This is fast because document vectors can be precomputed and stored in an index, and it is the usual architecture for first-stage vector retrieval. The cost is that the query and the document do not attend to each other's tokens during encoding, so fine-grained interactions can be missed.</p>
 <p>
 <strong>Cross-encoders</strong> score the query and document together:</p>
 <div class="code" data-lang=""><pre tabindex="0"><code>[query tokens + document tokens] -&gt; transformer -&gt; relevance score</code></pre></div>
 <p>
-This allows full token-to-token attention between query and document. It is usually more precise, but much more expensive because every query-document pair must be processed at query time.</p>
+This allows full token-to-token attention between query and document. It is usually more precise but much more expensive, because every query-document pair must be processed at query time.</p>
 <p>
-Common production pattern:</p>
+Production systems commonly combine the two:</p>
 <figure id="fig-31-3"><div class="diagram" role="img" aria-label="Top-to-bottom flow: a permission filter limits what the query may search, bi-encoder retrieval returns the top hundred, freshness and quality filters are applied, a cross-encoder re-ranks to the top ten, and the result reaches the context packer."><svg data-turned="" xmlns="http://www.w3.org/2000/svg" id="dfd1f91840b2c" class="mermaid mermaid-flowchart" viewBox="0 0 247 512" width="100%" aria-hidden="true" data-mermaid-version="13.0.0" style="min-width:185px;max-width:247px;--_ff:var(--mermaid-fontFamily,Arial, 'Liberation Sans', Helvetica, sans-serif);--_fs:var(--mermaid-fontSize,15px);--_mb:var(--mermaid-mainBkg,var(--d-node));--_nb:var(--mermaid-nodeBorder,var(--d-edge));--_nt:var(--mermaid-nodeTextColor,var(--d-text));--_sw:var(--mermaid-strokeWidth,1px);--_l:var(--mermaid-lineColor,var(--d-line));--_ah:var(--mermaid-arrowheadColor,var(--d-line))" font-family="var(--_ff)" font-size="var(--_fs)"><g class="edgePaths" fill="none" stroke="var(--_l)" stroke-width="var(--_sw)" stroke-linecap="round"><g class="edge flowchart-link edge-thickness-normal edge-pattern-solid" data-id="L_A_P_0" data-ast="e:A&gt;P"><path d="M123.43,50L123.43,81" fill="none"/><path class="marker" d="M123.43,88L119.43,80L127.43,80Z" fill="var(--_ah)" stroke="none"/></g><g class="edge flowchart-link edge-thickness-normal edge-pattern-solid" data-id="L_P_B_0" data-ast="e:P&gt;B"><path d="M123.43,130L123.43,161" fill="none"/><path class="marker" d="M123.43,168L119.43,160L127.43,160Z" fill="var(--_ah)" stroke="none"/></g><g class="edge flowchart-link edge-thickness-normal edge-pattern-solid" data-id="L_B_C_0" data-ast="e:B&gt;C"><path d="M123.43,228L123.43,259" fill="none"/><path class="marker" d="M123.43,266L119.43,258L127.43,258Z" fill="var(--_ah)" stroke="none"/></g><g class="edge flowchart-link edge-thickness-normal edge-pattern-solid" data-id="L_C_D_0" data-ast="e:C&gt;D"><path d="M123.43,326L123.43,357" fill="none"/><path class="marker" d="M123.43,364L119.43,356L127.43,356Z" fill="var(--_ah)" stroke="none"/></g><g class="edge flowchart-link edge-thickness-normal edge-pattern-solid" data-id="L_D_E_0" data-ast="e:D&gt;E"><path d="M123.43,424L123.43,455" fill="none"/><path class="marker" d="M123.43,462L119.43,454L127.43,454Z" fill="var(--_ah)" stroke="none"/></g></g><g class="edgeLabels"/><g class="nodes" fill="var(--_nt)"><g class="node default" data-id="A" data-ast="n:A" transform="translate(123.43,29)"><rect x="-84" y="-21" width="168" height="42" fill="var(--_mb)" stroke="var(--_nb)" stroke-width="var(--_sw)"/><text x="0" y="5" text-anchor="middle">Query</text></g><g class="node default" data-id="P" data-ast="n:P" transform="translate(123.43,109)"><rect x="-84.28" y="-21" width="168.56" height="42" fill="var(--_mb)" stroke="var(--_nb)" stroke-width="var(--_sw)"/><text x="0" y="5" text-anchor="middle">Permission filter</text></g><g class="node default" data-id="B" data-ast="n:B" transform="translate(123.43,198)"><rect x="-115.43" y="-30" width="230.86" height="60" fill="var(--_mb)" stroke="var(--_nb)" stroke-width="var(--_sw)"/><text text-anchor="middle" xml:space="preserve"><tspan x="0" y="-4">Bi-encoder retrieval: top</tspan><tspan x="0" y="14">100</tspan></text></g><g class="node default" data-id="C" data-ast="n:C" transform="translate(123.43,296)"><rect x="-105.68" y="-30" width="211.36" height="60" fill="var(--_mb)" stroke="var(--_nb)" stroke-width="var(--_sw)"/><text text-anchor="middle" xml:space="preserve"><tspan x="0" y="-4">Freshness and quality</tspan><tspan x="0" y="14">filters</tspan></text></g><g class="node default" data-id="D" data-ast="n:D" transform="translate(123.43,394)"><rect x="-109.73" y="-30" width="219.46" height="60" fill="var(--_mb)" stroke="var(--_nb)" stroke-width="var(--_sw)"/><text text-anchor="middle" xml:space="preserve"><tspan x="0" y="-4">Cross-encoder re-rank:</tspan><tspan x="0" y="14">top 10</tspan></text></g><g class="node default" data-id="E" data-ast="n:E" transform="translate(123.43,483)"><rect x="-84" y="-21" width="168" height="42" fill="var(--_mb)" stroke="var(--_nb)" stroke-width="var(--_sw)"/><text x="0" y="5" text-anchor="middle">Context packer</text></g></g></svg></div><figcaption><b>Figure 31.3</b> Bi-encoder for reach, cross-encoder for judgement, and permissions before either.</figcaption><details class="alt"><summary>Description</summary><p>Top-to-bottom flow: a permission filter limits what the query may search, bi-encoder retrieval returns the top hundred, freshness and quality filters are applied, a cross-encoder re-ranks to the top ten, and the result reaches the context packer.</p></details></figure>
 <p>
-Use bi-encoders for recall and scale. Use cross-encoders for precision when the extra cost is justified.</p>
+The bi-encoder provides recall and scale, and the cross-encoder adds precision where the extra cost is justified.</p>
 <h2 id="s31-16"><span class="num">31.16</span> Pre-Filtering and Post-Filtering<a class="anchor" href="#s31-16" aria-label="Link to this section">#</a></h2>
 <p>
 Filtering decides which documents are eligible before evidence reaches the model.</p>
@@ -760,9 +742,7 @@ This protects permissions and reduces search space. The risk is recall loss: if 
 This can improve recall when metadata is messy, but it is dangerous if unauthorised snippets are logged, re-ranked, cached, or exposed before filtering. For sensitive systems, authorisation filtering must happen before any model-visible context is assembled. A common compromise is coarse pre-filtering for permissions and domain, followed by post-filtering for freshness, deduplication, and source quality.</p>
 <h2 id="s31-17"><span class="num">31.17</span> Retrieval Top-K<a class="anchor" href="#s31-17" aria-label="Link to this section">#</a></h2>
 <p>
-Top-k is not a magic number.</p>
-<p>
-Too low:</p>
+The value of k, the number of chunks to retrieve, can be wrong in both directions. If it is too low, the result is:</p>
 <ul>
 <li>
 missing evidence</li>
@@ -774,7 +754,7 @@ no conflict visibility</li>
 fragile citations</li>
 </ul>
 <p>
-Too high:</p>
+If it is too high, the result is:</p>
 <ul>
 <li>
 <a class="term" href="glossary.html#context-flooding" data-term="context-flooding">context flooding</a></li>
@@ -788,7 +768,7 @@ higher cost</li>
 more opportunities for injection</li>
 </ul>
 <p>
-Different tasks need different k:</p>
+Different tasks need different values:</p>
 <div class="code" data-lang="YAML"><pre tabindex="0"><code><span class="nt">simple_policy_lookup</span><span class="p">:</span>
 <span class="w">  </span><span class="nt">initial_retrieval_k</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">20</span>
 <span class="w">  </span><span class="nt">reranked_context_k</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">4</span>
@@ -799,32 +779,26 @@ Different tasks need different k:</p>
 <span class="w">  </span><span class="nt">initial_retrieval_k</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">50</span>
 <span class="w">  </span><span class="nt">reranked_context_k</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">8</span></code></pre></div>
 <p>
-The number of chunks to retrieve depends on how much evidence the task requires and how much irrelevant material the model can tolerate.</p>
+The right number depends on how much evidence the task requires and how much irrelevant material the model can tolerate.</p>
 <h2 id="s31-18"><span class="num">31.18</span> Multi-Hop Retrieval<a class="anchor" href="#s31-18" aria-label="Link to this section">#</a></h2>
 <p>
-Some questions require more than one retrieval step.</p>
-<p>
-Example:</p>
+Some questions require more than one retrieval step:</p>
 <div class="code" data-lang=""><pre tabindex="0"><code>Which vendor owns the service responsible for the outage affecting Project
 Orion?</code></pre></div>
 <p>
-This may require:</p>
+To answer this one, the system may have to follow a chain:</p>
 <div class="code" data-lang=""><pre tabindex="0"><code>Project Orion -&gt; service mapping
 service -&gt; incident impact
 service -&gt; ownership registry
 owner -&gt; vendor record</code></pre></div>
 <p>
-Single-shot retrieval may fail because no single document contains the entire answer.</p>
-<p>
-Multi-hop retrieval loops:</p>
+A single search may fail, because no single document contains the entire answer. Multi-hop retrieval therefore loops:</p>
 <figure id="fig-31-4"><div class="diagram" role="img" aria-label="Top-to-bottom loop: a question retrieves initial evidence, the missing link is identified, a follow-up retrieval is issued, and evidence is aggregated. If the question is still not answerable, control returns to identifying the missing link; if it is, a grounded answer is generated."><svg xmlns="http://www.w3.org/2000/svg" id="dac484d2428e4" class="mermaid mermaid-flowchart" viewBox="0 0 317 702" width="100%" aria-hidden="true" data-mermaid-version="13.0.0" style="min-width:238px;max-width:317px;--_ff:var(--mermaid-fontFamily,Arial, 'Liberation Sans', Helvetica, sans-serif);--_fs:var(--mermaid-fontSize,15px);--_mb:var(--mermaid-mainBkg,var(--d-node));--_nb:var(--mermaid-nodeBorder,var(--d-edge));--_nt:var(--mermaid-nodeTextColor,var(--d-text));--_sw:var(--mermaid-strokeWidth,1px);--_l:var(--mermaid-lineColor,var(--d-line));--_ah:var(--mermaid-arrowheadColor,var(--d-line));--_feb:var(--mermaid-flowchartEdgeLabelBackground,var(--_el));--_el:var(--mermaid-edgeLabelBackground,var(--d-page));--_fel:var(--mermaid-flowchartEdgeLabelColor,color(from color(from var(--_feb) srgb-linear clamp(0,((0.2126*r + 0.7152*g + 0.0722*b) - 0.175)*1e9,1) clamp(0,((0.2126*r + 0.7152*g + 0.0722*b) - 0.24067)*1e9,1) 0 / 1) srgb calc(1 + -1*r + 0.090196*g) calc(1 + -1*r + 0.129412*g) calc(1 + -1*r + 0.176471*g)))" font-family="var(--_ff)" font-size="var(--_fs)"><g class="edgePaths" fill="none" stroke="var(--_l)" stroke-width="var(--_sw)" stroke-linecap="round"><g class="edge flowchart-link edge-thickness-normal edge-pattern-solid" data-id="L_A_B_0" data-ast="e:A&gt;B"><path d="M194.22,50L194.22,81" fill="none"/><path class="marker" d="M194.22,88L190.22,80L198.22,80Z" fill="var(--_ah)" stroke="none"/></g><g class="edge flowchart-link edge-thickness-normal edge-pattern-solid" data-id="L_B_C_0" data-ast="e:B&gt;C"><path d="M194.22,130L194.22,161" fill="none"/><path class="marker" d="M194.22,168L190.22,160L198.22,160Z" fill="var(--_ah)" stroke="none"/></g><g class="edge flowchart-link edge-thickness-normal edge-pattern-solid" data-id="L_C_D_0" data-ast="e:C&gt;D"><path d="M121.88,210L121.88,241" fill="none"/><path class="marker" d="M121.88,248L117.88,240L125.88,240Z" fill="var(--_ah)" stroke="none"/></g><g class="edge flowchart-link edge-thickness-normal edge-pattern-solid" data-id="L_D_E_0" data-ast="e:D&gt;E"><path d="M121.88,290L121.88,321" fill="none"/><path class="marker" d="M121.88,328L117.88,320L125.88,320Z" fill="var(--_ah)" stroke="none"/></g><g class="edge flowchart-link edge-thickness-normal edge-pattern-solid" data-id="L_E_F_0" data-ast="e:E&gt;F"><path d="M121.88,370C121.88,386.8 185.62,386.8 185.62,403.6L185.62,409.6" fill="none"/><path class="marker" d="M185.62,416.6L181.62,408.6L189.62,408.6Z" fill="var(--_ah)" stroke="none"/></g><g class="edge flowchart-link edge-thickness-normal edge-pattern-solid" data-id="L_F_C_0" data-ast="e:F&gt;C"><path d="M202.82,416.6C202.82,393.3 266.56,393.3 266.56,370L266.56,217" fill="none"/><path class="marker" d="M266.56,210L270.56,218L262.56,218Z" fill="var(--_ah)" stroke="none"/></g><g class="edge flowchart-link edge-thickness-normal edge-pattern-solid" data-id="L_F_G_0" data-ast="e:F&gt;G"><path d="M194.22,570L194.22,627" fill="none"/><path class="marker" d="M194.22,634L190.22,626L198.22,626Z" fill="var(--_ah)" stroke="none"/></g></g><g class="edgeLabels"><g class="edgeLabel" data-id="L_F_C_0"><rect x="248.36" y="336" width="36.4" height="26" rx="6" fill="var(--_feb)" stroke="var(--_l)" stroke-width="1"/><text fill="var(--_fel)" x="266.56" y="354" text-anchor="middle">No</text></g><g class="edgeLabel" data-id="L_F_G_0"><rect x="174.11" y="585.5" width="40.21" height="26" rx="6" fill="var(--_feb)" stroke="var(--_l)" stroke-width="1"/><text fill="var(--_fel)" x="194.22" y="603.5" text-anchor="middle">Yes</text></g></g><g class="nodes" fill="var(--_nt)"><g class="node default" data-id="A" data-ast="n:A" transform="translate(194.22,29)"><rect x="-84" y="-21" width="168" height="42" fill="var(--_mb)" stroke="var(--_nb)" stroke-width="var(--_sw)"/><text x="0" y="5" text-anchor="middle">Question</text></g><g class="node default" data-id="B" data-ast="n:B" transform="translate(194.22,109)"><rect x="-114.66" y="-21" width="229.32" height="42" fill="var(--_mb)" stroke="var(--_nb)" stroke-width="var(--_sw)"/><text x="0" y="5" text-anchor="middle">Retrieve initial evidence</text></g><g class="node default" data-id="C" data-ast="n:C" transform="translate(194.22,189)"><rect x="-99.15" y="-21" width="198.29" height="42" fill="var(--_mb)" stroke="var(--_nb)" stroke-width="var(--_sw)"/><text x="0" y="5" text-anchor="middle">Identify missing link</text></g><g class="node default" data-id="D" data-ast="n:D" transform="translate(121.88,269)"><rect x="-113.88" y="-21" width="227.75" height="42" fill="var(--_mb)" stroke="var(--_nb)" stroke-width="var(--_sw)"/><text x="0" y="5" text-anchor="middle">Issue follow-up retrieval</text></g><g class="node default" data-id="E" data-ast="n:E" transform="translate(121.88,349)"><rect x="-99.48" y="-21" width="198.97" height="42" fill="var(--_mb)" stroke="var(--_nb)" stroke-width="var(--_sw)"/><text x="0" y="5" text-anchor="middle">Aggregate evidence</text></g><g class="node default" data-id="F" data-ast="n:F" transform="translate(194.22,489)"><polygon points="0,-81 81,0 0,81 -81,0" fill="var(--_mb)" stroke="var(--_nb)" stroke-width="var(--_sw)"/><text x="0" y="5" text-anchor="middle">Answerable?</text></g><g class="node default" data-id="G" data-ast="n:G" transform="translate(194.22,664)"><rect x="-97.32" y="-30" width="194.65" height="60" fill="var(--_mb)" stroke="var(--_nb)" stroke-width="var(--_sw)"/><text text-anchor="middle" xml:space="preserve"><tspan x="0" y="-4">Generate grounded</tspan><tspan x="0" y="14">answer</tspan></text></g></g></svg></div><figcaption><b>Figure 31.4</b> Multi-hop retrieval loops on the missing link, not on the original question.</figcaption><details class="alt"><summary>Description</summary><p>Top-to-bottom loop: a question retrieves initial evidence, the missing link is identified, a follow-up retrieval is issued, and evidence is aggregated. If the question is still not answerable, control returns to identifying the missing link; if it is, a grounded answer is generated.</p></details></figure>
 <p>
-Set limits. Multi-hop systems can loop, broaden, and collect too much context. Define maximum hops, <a class="term" href="glossary.html#stop-condition-stop-sequence" data-term="stop-condition-stop-sequence">stop conditions</a>, and missing-evidence behaviour.</p>
+Multi-hop systems can loop, broaden, and collect too much context, so define a maximum number of hops, <a class="term" href="glossary.html#stop-condition-stop-sequence" data-term="stop-condition-stop-sequence">stop conditions</a>, and what happens when evidence is missing.</p>
 <h2 id="s31-19"><span class="num">31.19</span> Code RAG<a class="anchor" href="#s31-19" aria-label="Link to this section">#</a></h2>
 <p>
-Code retrieval differs from document retrieval.</p>
-<p>
-Useful retrieval targets include:</p>
+Code retrieval differs from document retrieval. Useful targets include:</p>
 <ul>
 <li>
 functions</li>
@@ -866,9 +840,9 @@ test proximity</li>
 recent change history</li>
 </ul>
 <p>
-For code, the relevant evidence may not be the most semantically similar text. It may be the caller, the test, the interface, or the configuration file.</p>
+The text that is most similar to the question may not be the evidence you need, which can be the caller, the test, the interface, or the configuration file.</p>
 <p>
-Prompt for code retrieval planning:</p>
+A prompt can plan the retrieval first:</p>
 <div class="code" data-lang=""><pre tabindex="0"><code>Identify the code evidence needed to diagnose this bug.
 Return:
 - symbols to search
@@ -877,12 +851,12 @@ Return:
 - configuration to inspect
 - exact error strings to search</code></pre></div>
 <p>
-Code RAG is where "vector database solves it" thinking breaks quickly. A repository has a structure that retrieval can use.</p>
+A vector database alone is rarely enough for code, because a repository has a structure that retrieval can use.</p>
 <h2 id="s31-20"><span class="num">31.20</span> Index Maintenance<a class="anchor" href="#s31-20" aria-label="Link to this section">#</a></h2>
 <p>
 RAG systems age. Documents change, policies expire, code moves, permissions are updated, runbooks are superseded, and the index drifts away from the truth.</p>
 <p>
-Index maintenance should track:</p>
+For each chunk, index maintenance should track:</p>
 <ul>
 <li>
 source version</li>
@@ -902,7 +876,7 @@ permissions snapshot</li>
 document status</li>
 </ul>
 <p>
-Example:</p>
+A record might look like this:</p>
 <div class="code" data-lang="YAML"><pre tabindex="0"><code><span class="nt">chunk</span><span class="p">:</span>
 <span class="w">  </span><span class="nt">id</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">refund_policy_v4_section_3_chunk_2</span>
 <span class="w">  </span><span class="nt">source_version</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">refund_policy_v4</span>
@@ -911,37 +885,35 @@ Example:</p>
 <span class="w">  </span><span class="nt">embedding_model</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">embedding_profile.2026_06</span>
 <span class="w">  </span><span class="nt">indexed_at</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">2026-06-17T10:30:00Z</span></code></pre></div>
 <p>
-If behaviour changes after reindexing, you need to know what changed.</p>
+If behaviour changes after reindexing, such a record shows what else has changed.</p>
 <h2 id="s31-21"><span class="num">31.21</span> Retrieval Strategy by Use Case<a class="anchor" href="#s31-21" aria-label="Link to this section">#</a></h2>
 <p>
-Different applications need different retrieval strategies.</p>
-<p>
-Support policy lookup:</p>
+Different applications need different retrieval strategies. For support policy lookup:</p>
 <div class="code" data-lang=""><pre tabindex="0"><code>Prioritise current policy, customer contract, account state, and exact
 eligibility rules.</code></pre></div>
 <p>
-Research synthesis:</p>
+For research synthesis:</p>
 <div class="code" data-lang=""><pre tabindex="0"><code>Prioritise breadth, source diversity, authority, date, and conflict visibility.</code></pre></div>
 <p>
-Operational runbook assistant:</p>
+For an assistant that follows operational runbooks:</p>
 <div class="code" data-lang=""><pre tabindex="0"><code>Prioritise current runbook, affected service, alert type, safety warnings, and
 step order.</code></pre></div>
 <p>
-Code assistant:</p>
+For a code assistant:</p>
 <div class="code" data-lang=""><pre tabindex="0"><code>Prioritise symbols, call graph, tests, error strings, configuration, and recent
 changes.</code></pre></div>
 <p>
-Compliance assistant:</p>
+For a compliance assistant:</p>
 <div class="code" data-lang=""><pre tabindex="0"><code>Prioritise authoritative controls, evidence freshness, audit scope, and
 citation precision.</code></pre></div>
 <p>
-Retrieval strategy is product logic. Do not hide it inside a generic retriever function with a single top-k parameter.</p>
+Each of these is a product decision, so do not hide it inside a generic retriever function with a single top-k parameter.</p>
 <p>
 Two choices come before any of these.</p>
 <p>
-<strong>Whether to retrieve at all.</strong> If the whole corpus is a product manual that fits comfortably in the window, put it in the prompt, place it in the cached prefix, and skip the index. You lose nothing to retrieval misses, and repeated reads are cheap. The argument for retrieval returns when the corpus grows, when documents change often enough to defeat the cache, when different users may see different documents, or when your own tests show answers getting worse as the material fills the window.</p>
+<strong>Whether to retrieve at all.</strong> If the whole corpus is a product manual that fits comfortably in the window, put it in the prompt, place it in the cached prefix, and skip the index. You lose nothing to retrieval misses, and repeated reads are cheap. Retrieval becomes worthwhile again when the corpus grows, when documents change often enough to defeat the cache, when different users may see different documents, or when your own tests show answers getting worse as the material fills the window.</p>
 <p>
-<strong>Who decides what to search for.</strong> In the pipeline of <a class="ref" href="chapter-31.html#s31-2">Section 31.2</a> the application retrieves once, before the model starts. The alternative gives the model a search tool and lets it ask, read, and ask again. That suits questions where the second query depends on what the first one found. It also makes cost and latency variable, and it moves the evaluation from one query to a trajectory. Permission filters stay in the tool, where the model cannot influence them. Use a single retrieval when the question usually contains its own search terms, and give the model the tool when it usually does not.</p>
+<strong>Who decides what to search for.</strong> In the pipeline of <a class="ref" href="chapter-31.html#s31-2">Section 31.2</a> the application retrieves once, before the model starts. The alternative gives the model a search tool and lets it ask, read, and ask again. That suits questions where the second query depends on what the first one found, but it also makes cost and latency variable, and it moves the evaluation from one query to a trajectory. Permission filters stay in the tool, where the model cannot influence them. Use a single retrieval when the question usually contains its own search terms, and give the model the tool when it usually does not.</p>
 <h2 id="s31-22"><span class="num">31.22</span> Chapter Checklist<a class="anchor" href="#s31-22" aria-label="Link to this section">#</a></h2>
 <p>
 Before treating a RAG retrieval layer as production-ready, ask:</p>
@@ -982,7 +954,7 @@ Is code retrieval using repository structure, not only semantic similarity?</li>
 Are index versions, embedding versions, and chunking versions recorded?</li>
 </ul>
 <p>
-RAG begins before the prompt. It begins when documents are converted into retrievable, permissioned, rankable, current, source-labelled evidence. If the retrieval layer supplies the wrong evidence, the generation layer is already negotiating with a bad witness.</p>
+RAG begins before the prompt, when documents are converted into evidence that can be retrieved and ranked, that is current, and that carries its source and permissions. If the retrieval layer supplies the wrong evidence, the generation layer has to work with a bad witness.</p>
 </article>
 <nav class="turn" aria-label="Previous and next"><a rel="prev" href="part-7.html"><span>Previous</span>Part VII: Retrieval-Augmented Generation</a><a rel="next" href="chapter-32.html"><span>Next</span>Context Packing, Evidence Selection, Citations, and Grounded Generation</a></nav>
 

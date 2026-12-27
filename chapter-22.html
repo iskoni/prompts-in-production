@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Chapter 22: Structured Outputs in Practice: JSON Schema, Validation, and Repair | Production Prompt Engineering for Professional Developers</title>
-<meta name="description" content="Chapter 8 covered the design of Output Contracts. The next problem is what happens when those contracts meet production software, where a schema plays two ">
+<meta name="description" content="Chapter 8 covered the design of Output Contracts. This chapter covers what happens when those contracts meet production software, where a schema plays two ">
 <meta name="author" content="Maksim Gavrilkov">
 <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="assets/book.css">
@@ -115,9 +115,9 @@
 <p class="eyebrow">Chapter 22</p>
 <h1>Structured Outputs in Practice: JSON Schema, Validation, and Repair</h1>
 <p>
-<a class="ref" href="chapter-08.html">Chapter 8</a> covered the design of <a class="term" href="glossary.html#output-contract" data-term="output-contract">Output Contracts</a>. The next problem is what happens when those contracts meet production software, where a schema plays two roles. In a prompt it is a specification; in an application it is an enforcement boundary. Production systems need both: the model should know the contract, and the application should enforce it.</p>
+<a class="ref" href="chapter-08.html">Chapter 8</a> covered the design of <a class="term" href="glossary.html#output-contract" data-term="output-contract">Output Contracts</a>. This chapter covers what happens when those contracts meet production software, where a schema plays two roles. In a prompt it is a specification that the model should know, and in an application it is a boundary that the application should enforce.</p>
 <p>
-If a model output controls routing, automation, storage, analytics, customer communication, tool calls, or compliance workflows, "the JSON looks right" is not good enough. The object must parse, validate, make semantic sense, satisfy business rules, and fail safely when it cannot. <a class="term" href="glossary.html#structured-output" data-term="structured-output">Structured outputs</a> are where probabilistic generation meets deterministic software. The boundary should be engineered.</p>
+If a model output controls routing, automation, storage, analytics, customer communication, tool calls, or compliance workflows, it is not enough that the JSON looks right. The object must parse, validate, make semantic sense, satisfy business rules, and fail safely when it cannot.</p>
 <h2 id="s22-1"><span class="num">22.1</span> The Structured Output Pipeline<a class="anchor" href="#s22-1" aria-label="Link to this section">#</a></h2>
 <p>
 A practical structured-output pipeline looks like this:</p>
@@ -135,14 +135,14 @@ semantic validation: do fields make sense together?</li>
 business validation: is the proposed decision/action allowed?</li>
 </ul>
 <p>
-Do not collapse these layers. Valid JSON can still be invalid business behaviour.</p>
+Keep these layers separate, because an object can be valid JSON and still ask for something that the business does not allow.</p>
 <h2 id="s22-2"><span class="num">22.2</span> Provider-Native Structured Outputs<a class="anchor" href="#s22-2" aria-label="Link to this section">#</a></h2>
 <p>
 Many providers can enforce a schema while the model is generating. At each step, tokens that would break the schema are excluded before one is chosen. This is <strong><a class="term" href="glossary.html#constrained-decoding" data-term="constrained-decoding">constrained decoding</a></strong>, and it is different in kind from putting the schema in the prompt and asking. Use it whenever software will consume the output.</p>
 <p>
 The guarantee is strong and narrow: a response that completes normally will parse, and will have the declared shape. Missing fields, invented enum values, and prose around the object become rare enough that you handle them as faults and not as routine. They do not disappear: at least one provider has a stop reason for the case where enforcement failed, so keep the validator. If your interface only shows the model the schema, you do not have this guarantee, and a conformance test (<a class="ref" href="chapter-21.html#s21-9">Section 21.9</a>) is how you find out.</p>
 <p>
-What remains is worth listing, because teams that adopt constrained output often delete the wrong code.</p>
+Several problems remain, and it is worth listing them, because teams that adopt constrained output often delete the wrong code.</p>
 <ul>
 <li>
 <strong>Truncation.</strong> A response cut off at the output cap is incomplete, whatever the schema says. The remedy is a larger cap or a smaller schema, not a repair prompt.</li>
@@ -156,9 +156,9 @@ What remains is worth listing, because teams that adopt constrained output often
 <strong>Everything about meaning.</strong> The object can be valid and wrong. Constrained decoding does not know that the refund exceeds the invoice.</li>
 </ul>
 <p>
-The last point has a sharp edge. A model that may only produce schema-valid output will produce it even when it has no answer. If the schema has no way to say "the document does not state this", the constraint forces a fabrication, and the fabrication will be perfectly formed. <a class="ref" href="chapter-08.html#s8-8">Section 8.8</a> shows how to give the schema an honest way out.</p>
+The last point deserves special attention. A model that may only produce schema-valid output will produce it even when it has no answer. If the schema has no way to say "the document does not state this", the constraint forces a fabrication, and the fabrication will be perfectly formed. <a class="ref" href="chapter-08.html#s8-8">Section 8.8</a> shows how to give the schema an honest way out.</p>
 <p>
-So validation stays, and its purpose changes. Without constrained decoding, the parse and schema checks catch frequent failures. With it they should almost never fire, and when they do they indicate truncation, a refusal mistaken for an answer, or a constraint your provider quietly ignores. The semantic and business checks carry the weight.</p>
+Validation is therefore still necessary, but its purpose changes. Without constrained decoding, the parse and schema checks catch frequent failures. With it they should almost never fire, and when they do they indicate truncation, a refusal mistaken for an answer, or a constraint that your provider ignores without telling you. Most of the work is then done by the semantic and business checks.</p>
 <div class="code" data-lang="YAML"><pre tabindex="0"><code><span class="nt">request</span><span class="p">:</span>
 <span class="w">  </span><span class="nt">task_contract</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">classify_ticket</span>
 <span class="w">  </span><span class="nt">output_mode</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">structured</span>
@@ -167,12 +167,10 @@ So validation stays, and its purpose changes. Without constrained decoding, the 
 <span class="w">  </span><span class="nt">on_refused</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">route_to_review</span>
 <span class="w">  </span><span class="nt">repair_policy</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">parse_and_schema_only</span></code></pre></div>
 <p>
-Avoid tying your architecture to one SDK's current method names. Use provider adapters, as discussed in <a class="ref" href="chapter-21.html">Chapter 21</a>.</p>
+Avoid tying your architecture to one SDK's current method names, and use provider adapters instead (<a class="ref" href="chapter-21.html">Chapter 21</a>).</p>
 <h2 id="s22-3"><span class="num">22.3</span> JSON Schema as Interface Contract<a class="anchor" href="#s22-3" aria-label="Link to this section">#</a></h2>
 <p>
-JSON Schema is useful because it gives software a shared contract.</p>
-<p>
-Example:</p>
+JSON Schema is useful because it gives software a shared contract:</p>
 <div class="code" data-lang="JSON"><pre tabindex="0"><code><span class="p">{</span>
 <span class="w">  </span><span class="nt">&quot;$schema&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;https://json-schema.org/draft/2020-12/schema&quot;</span><span class="p">,</span>
 <span class="w">  </span><span class="nt">&quot;type&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;object&quot;</span><span class="p">,</span>
@@ -204,7 +202,7 @@ Example:</p>
 <span class="w">  </span><span class="p">}</span>
 <span class="p">}</span></code></pre></div>
 <p>
-Important choices:</p>
+Several choices in this schema are important:</p>
 <ul>
 <li>
 <code>required</code> prevents silent omission</li>
@@ -217,13 +215,9 @@ Important choices:</p>
 <li>
 explicit missing-information fields prevent guessing</li>
 </ul>
-<p>
-Schema design is application design.</p>
 <h2 id="s22-4"><span class="num">22.4</span> Syntax Parsing<a class="anchor" href="#s22-4" aria-label="Link to this section">#</a></h2>
 <p>
-Syntax parsing answers the first question: Can the output be read by a machine?</p>
-<p>
-Failure examples:</p>
+Syntax parsing establishes whether a machine can read the output at all. These three outputs fail:</p>
 <div class="code" data-lang=""><pre tabindex="0"><code>Sure, here is the JSON:
 {"category":"billing"}</code></pre></div>
 <div class="code" data-lang=""><pre tabindex="0"><code>{
@@ -233,12 +227,10 @@ Failure examples:</p>
 {"category":"billing"}
 ```</code></pre></div>
 <p>
-Some of these are easy for a human to repair. That does not mean production parsers should accept them casually. Decide whether your parser is strict or tolerant. For automation, strict parsing is often better. Tolerant parsing can hide upstream failures and create inconsistent behaviour.</p>
+Some of these are easy for a person to repair, but that does not mean that a production parser should accept them casually. Decide whether your parser is strict or tolerant. For automation, strict parsing is often better, because tolerant parsing can hide upstream failures and create inconsistent behaviour.</p>
 <h2 id="s22-5"><span class="num">22.5</span> Schema Validation<a class="anchor" href="#s22-5" aria-label="Link to this section">#</a></h2>
 <p>
-Schema validation checks structural correctness.</p>
-<p>
-Example failures:</p>
+Schema validation checks whether the structure is correct. The following object parses, but it violates enums and types:</p>
 <div class="code" data-lang="JSON"><pre tabindex="0"><code><span class="p">{</span>
 <span class="w">  </span><span class="nt">&quot;schema_version&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;ticket_triage.v2&quot;</span><span class="p">,</span>
 <span class="w">  </span><span class="nt">&quot;missing_information&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[],</span>
@@ -247,9 +239,7 @@ Example failures:</p>
 <span class="w">  </span><span class="nt">&quot;human_review_required&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;yes&quot;</span>
 <span class="p">}</span></code></pre></div>
 <p>
-The object may parse, but it violates enums and types.</p>
-<p>
-Validation should return precise errors:</p>
+Validation should return precise errors, which also make a <a class="term" href="glossary.html#repair-loop" data-term="repair-loop">repair loop</a> safer:</p>
 <div class="code" data-lang="JSON"><pre tabindex="0"><code><span class="p">{</span>
 <span class="w">  </span><span class="nt">&quot;valid&quot;</span><span class="p">:</span><span class="w"> </span><span class="kc">false</span><span class="p">,</span>
 <span class="w">  </span><span class="nt">&quot;errors&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
@@ -268,14 +258,12 @@ Validation should return precise errors:</p>
 <span class="w">  </span><span class="p">]</span>
 <span class="p">}</span></code></pre></div>
 <p>
-Precise errors make <a class="term" href="glossary.html#repair-loop" data-term="repair-loop">repair loops</a> safer.</p>
+Know the blind spots of your validator. In Python, <code>$</code> at the end of a pattern also matches before a final newline, so <code>&quot;INV-1234\n&quot;</code> passes <code>^INV-[0-9]{4,}$</code>. Strip identifiers, or compare them with a known value, before you use one in a query or a file name.</p>
 <p>
-Know your validator's blind spots. In Python, <code>$</code> at the end of a pattern also matches before a final newline, so <code>&quot;INV-1234\n&quot;</code> passes <code>^INV-[0-9]{4,}$</code>. Strip identifiers, or compare them with a known value, before you use one in a query or a file name. A repeated key is another. JSON does not say which value counts, and Python's parser keeps the last one without a word. If one program checks the text and another acts on it, they can read different values, so pass on the object you checked, not the text.</p>
+A repeated key is another blind spot. JSON does not say which value counts, and Python's parser keeps the last one without a warning. If one program checks the text and another acts on it, they can read different values, so pass on the object you checked, not the text.</p>
 <h2 id="s22-6"><span class="num">22.6</span> Typed Error Taxonomy<a class="anchor" href="#s22-6" aria-label="Link to this section">#</a></h2>
 <p>
-Production systems should not treat every structured-output failure as the same kind of event. An invalid comma, an unsupported enum, a missing citation, and an unauthorised refund request require different responses. If all of them are logged as <code>validation_failed</code>, the repair policy becomes vague and the dashboard becomes useless.</p>
-<p>
-Create a typed error taxonomy:</p>
+Production systems should not treat every structured-output failure as the same kind of event. An invalid comma, an unsupported enum, a missing citation, and an unauthorised refund request require different responses. If all of them are logged as <code>validation_failed</code>, the repair policy becomes vague and the dashboard becomes useless. A typed taxonomy keeps them apart:</p>
 <div class="code" data-lang="YAML"><pre tabindex="0"><code><span class="nt">structured_output_errors</span><span class="p">:</span>
 <span class="w">  </span><span class="nt">truncated</span><span class="p">:</span>
 <span class="w">    </span><span class="nt">repairable</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">false</span>
@@ -306,7 +294,7 @@ Create a typed error taxonomy:</p>
 <span class="w">    </span><span class="nt">owner</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">application_policy</span>
 <span class="w">    </span><span class="nt">action</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">deny_or_escalate</span></code></pre></div>
 <p>
-This taxonomy should drive behaviour:</p>
+The behaviour of the system should follow from it:</p>
 <ul>
 <li>
 truncated and refused replies are recognised from the response status, before anything is parsed</li>
@@ -320,12 +308,10 @@ evidence errors should trigger retrieval or uncertainty handling</li>
 authorisation errors should never be "fixed" by asking the model again</li>
 </ul>
 <p>
-Typed errors also make incident review possible. A rising <code>schema_error</code> rate points towards prompt/schema drift. A rising <code>evidence_error</code> rate points towards retrieval quality. A rising <code>authorization_error</code> rate may indicate <a class="term" href="glossary.html#prompt-injection" data-term="prompt-injection">prompt injection</a>, tool misuse, or a broken policy boundary. Without typed errors, you can see that outputs fail but not why.</p>
+Typed errors also make incident review possible. A rising <code>schema_error</code> rate points towards drift between prompt and schema, and a rising <code>evidence_error</code> rate towards retrieval quality. A rising <code>authorization_error</code> rate may indicate <a class="term" href="glossary.html#prompt-injection" data-term="prompt-injection">prompt injection</a>, tool misuse, or a broken policy boundary. Without typed errors, you can see that outputs fail but not why.</p>
 <h2 id="s22-7"><span class="num">22.7</span> Semantic Validation<a class="anchor" href="#s22-7" aria-label="Link to this section">#</a></h2>
 <p>
-Semantic validation checks whether fields make sense together.</p>
-<p>
-Example:</p>
+Semantic validation checks whether fields make sense together:</p>
 <div class="code" data-lang="JSON"><pre tabindex="0"><code><span class="p">{</span>
 <span class="w">  </span><span class="nt">&quot;schema_version&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;ticket_triage.v2&quot;</span><span class="p">,</span>
 <span class="w">  </span><span class="nt">&quot;missing_information&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[],</span>
@@ -334,7 +320,7 @@ Example:</p>
 <span class="w">  </span><span class="nt">&quot;human_review_required&quot;</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span>
 <span class="p">}</span></code></pre></div>
 <p>
-This might be valid against schema but semantically suspicious. Why is human review required if urgency is low and no information is missing?</p>
+This object may be valid against the schema, but it is suspicious, because human review is required although urgency is low and no information is missing.</p>
 <p>
 Semantic rules might include:</p>
 <ul>
@@ -348,21 +334,17 @@ if <code>refund_decision</code> is <code>approved</code>, <code>processor_confir
 if <code>citations</code> are required, every factual claim must have at least one citation</li>
 </ul>
 <p>
-These rules belong in code, tests, and evaluation, not only in prose.</p>
+These rules belong in code, tests, and evaluation as well as in prose.</p>
 <h2 id="s22-8"><span class="num">22.8</span> Business Rule Validation<a class="anchor" href="#s22-8" aria-label="Link to this section">#</a></h2>
 <p>
-Business validation checks whether the output is allowed to affect the system.</p>
-<p>
-Example:</p>
+Business validation checks whether the output is allowed to affect the system. Consider this object:</p>
 <div class="code" data-lang="JSON"><pre tabindex="0"><code><span class="p">{</span>
 <span class="w">  </span><span class="nt">&quot;reason&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;duplicate charge&quot;</span><span class="p">,</span>
 <span class="w">  </span><span class="nt">&quot;action&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;issue_refund&quot;</span><span class="p">,</span>
 <span class="w">  </span><span class="nt">&quot;amount&quot;</span><span class="p">:</span><span class="w"> </span><span class="mf">120.00</span>
 <span class="p">}</span></code></pre></div>
 <p>
-This object can be syntactically valid, schema-valid, and semantically coherent.</p>
-<p>
-It still must pass business rules:</p>
+It can be syntactically valid, schema-valid, and semantically coherent, but it still has to pass the business rules:</p>
 <ul>
 <li>
 is the user authorised?</li>
@@ -376,12 +358,10 @@ does amount exceed approval threshold?</li>
 does this require human approval?</li>
 </ul>
 <p>
-Never let a model-generated structured object bypass application authorisation.</p>
+A structured object generated by a model must never bypass the authorisation of the application.</p>
 <h2 id="s22-9"><span class="num">22.9</span> Repair Loops<a class="anchor" href="#s22-9" aria-label="Link to this section">#</a></h2>
 <p>
-A repair loop is a fallback. With constrained decoding it should rarely run. It earns its place with models that lack that feature, and for constraints the provider does not enforce. Repair loops are useful for narrow failures.</p>
-<p>
-Good repair targets:</p>
+A repair loop is a fallback. With constrained decoding it should rarely run, but it is useful with models that lack that feature, and for constraints that the provider does not enforce. It suits narrow failures:</p>
 <ul>
 <li>
 invalid JSON</li>
@@ -397,7 +377,7 @@ extra keys</li>
 wrong field name</li>
 </ul>
 <p>
-Bad repair targets:</p>
+It does not suit:</p>
 <ul>
 <li>
 missing evidence</li>
@@ -413,7 +393,7 @@ contradictory source documents</li>
 high-risk business decision</li>
 </ul>
 <p>
-Repair prompt:</p>
+The repair prompt repeats the task and the schema along with the errors:</p>
 <div class="code" data-lang=""><pre tabindex="0"><code>{{original_task}}
 
 Your previous output for this task failed validation.
@@ -433,9 +413,7 @@ Do not add commentary.
 Do not change fields that already satisfy the schema unless required by an
 error.</code></pre></div>
 <p>
-Then validate again.</p>
-<p>
-Bound repair attempts:</p>
+Validate the result again, and limit the number of attempts:</p>
 <div class="code" data-lang="YAML"><pre tabindex="0"><code><span class="nt">max_repair_attempts</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">2</span>
 <span class="nt">repairable_errors</span><span class="p">:</span>
 <span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">parse_error</span>
@@ -446,7 +424,7 @@ Bound repair attempts:</p>
 <span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">evidence_error</span>
 <span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">authorization_error</span></code></pre></div>
 <p>
-The limit matters because each attempt costs money and may fail in the same way as the last.</p>
+The limit is needed because each attempt costs money and may fail in the same way as the last.</p>
 <h2 id="s22-10"><span class="num">22.10</span> A Concrete Validation and Repair Loop<a class="anchor" href="#s22-10" aria-label="Link to this section">#</a></h2>
 <p>
 The following Python shows the control flow. It uses <code>jsonschema</code> for schema validation and keeps the model call abstract so the pattern is not tied to one provider SDK.</p>
@@ -615,7 +593,7 @@ The following Python shows the control flow. It uses <code>jsonschema</code> for
 
     <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">&quot;max_repair_attempts must not be negative&quot;</span><span class="p">)</span></code></pre></div>
 <p>
-The key design choices are more important than the library:</p>
+The design choices are more important than the library:</p>
 <ul>
 <li>
 truncated and refused replies never enter the loop</li>
@@ -635,12 +613,10 @@ repair attempts are bounded</li>
 business rules run in application code</li>
 </ul>
 <p>
-This is the boundary between structured prompting and software engineering. The model can produce the object. The application decides whether the object is safe to consume.</p>
+The model can produce the object, but the application decides whether it is safe to consume.</p>
 <h2 id="s22-11"><span class="num">22.11</span> Partial Objects and Safe Failure<a class="anchor" href="#s22-11" aria-label="Link to this section">#</a></h2>
 <p>
-Some workflows need partial output.</p>
-<p>
-Example:</p>
+Some workflows need partial output:</p>
 <div class="code" data-lang="JSON"><pre tabindex="0"><code><span class="p">{</span>
 <span class="w">  </span><span class="nt">&quot;extracted_fields&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
 <span class="w">    </span><span class="nt">&quot;invoice_id&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;INV-8842&quot;</span><span class="p">,</span>
@@ -651,22 +627,20 @@ Example:</p>
 <span class="w">  </span><span class="nt">&quot;safe_next_action&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;request_missing_information&quot;</span>
 <span class="p">}</span></code></pre></div>
 <p>
-This is better than forcing the model to produce a complete object when the input is incomplete. Schemas should make safe failure valid. If the schema requires completion even when information is absent, the model is pressured to invent.</p>
+This is better than forcing the model to produce a complete object when the input is incomplete. The schema should make safe failure valid, because a model that must fill in absent information is under pressure to invent it.</p>
 <h2 id="s22-12"><span class="num">22.12</span> Streaming and Incremental JSON<a class="anchor" href="#s22-12" aria-label="Link to this section">#</a></h2>
 <p>
-Streaming complicates structured output because the consumer sees fragments before the object is complete.</p>
-<p>
-Do not parse a streamed JSON object as if every chunk is independently meaningful. <a class="term" href="glossary.html#server-sent-events-sse" data-term="server-sent-events-sse">Server-Sent Events</a> may split tokens anywhere:</p>
+Streaming complicates <a class="term" href="glossary.html#structured-output" data-term="structured-output">structured output</a>, because the consumer sees fragments before the object is complete. <a class="term" href="glossary.html#server-sent-events-sse" data-term="server-sent-events-sse">Server-Sent Events</a> may split tokens anywhere, so a single chunk may mean nothing on its own:</p>
 <div class="code" data-lang=""><pre tabindex="0"><code>data: {"category":"bill
 
 data: ing","urgency":"me
 
 data: dium"}</code></pre></div>
 <p>
-The application needs an accumulator:</p>
+The application needs an accumulator, which collects the fragments until the object is complete:</p>
 <figure id="fig-22-2"><div class="diagram" role="img" aria-label="Top-to-bottom loop: an SSE chunk is appended to a buffer while braces, strings and escapes are tracked. If the object is not yet complete, the next chunk is taken; when it is complete, the object is parsed, validated and emitted as a typed event."><svg data-turned="" xmlns="http://www.w3.org/2000/svg" id="d805c157026ed" class="mermaid mermaid-flowchart" viewBox="0 0 286 714" width="100%" aria-hidden="true" data-mermaid-version="13.0.0" style="min-width:214px;max-width:286px;--_ff:var(--mermaid-fontFamily,Arial, 'Liberation Sans', Helvetica, sans-serif);--_fs:var(--mermaid-fontSize,15px);--_mb:var(--mermaid-mainBkg,var(--d-node));--_nb:var(--mermaid-nodeBorder,var(--d-edge));--_nt:var(--mermaid-nodeTextColor,var(--d-text));--_sw:var(--mermaid-strokeWidth,1px);--_l:var(--mermaid-lineColor,var(--d-line));--_ah:var(--mermaid-arrowheadColor,var(--d-line));--_feb:var(--mermaid-flowchartEdgeLabelBackground,var(--_el));--_el:var(--mermaid-edgeLabelBackground,var(--d-page));--_fel:var(--mermaid-flowchartEdgeLabelColor,color(from color(from var(--_feb) srgb-linear clamp(0,((0.2126*r + 0.7152*g + 0.0722*b) - 0.175)*1e9,1) clamp(0,((0.2126*r + 0.7152*g + 0.0722*b) - 0.24067)*1e9,1) 0 / 1) srgb calc(1 + -1*r + 0.090196*g) calc(1 + -1*r + 0.129412*g) calc(1 + -1*r + 0.176471*g)))" font-family="var(--_ff)" font-size="var(--_fs)"><g class="edgePaths" fill="none" stroke="var(--_l)" stroke-width="var(--_sw)" stroke-linecap="round"><g class="edge flowchart-link edge-thickness-normal edge-pattern-solid" data-id="L_A_B_0" data-ast="e:A&gt;B"><path d="M153.7,50C153.7,62.5 111.68,62.5 111.68,75L111.68,81" fill="none"/><path class="marker" d="M111.68,88L107.68,80L115.68,80Z" fill="var(--_ah)" stroke="none"/></g><g class="edge flowchart-link edge-thickness-normal edge-pattern-solid" data-id="L_B_C_0" data-ast="e:B&gt;C"><path d="M111.68,130L111.68,161" fill="none"/><path class="marker" d="M111.68,168L107.68,160L115.68,160Z" fill="var(--_ah)" stroke="none"/></g><g class="edge flowchart-link edge-thickness-normal edge-pattern-solid" data-id="L_C_D_0" data-ast="e:C&gt;D"><path d="M111.68,228C111.68,246.49 173.72,246.49 173.72,264.97L173.72,270.97" fill="none"/><path class="marker" d="M173.72,277.97L169.72,269.97L177.72,269.97Z" fill="var(--_ah)" stroke="none"/></g><g class="edge flowchart-link edge-thickness-normal edge-pattern-solid" data-id="L_D_A_0" data-ast="e:D&gt;A"><path d="M197.67,277.97C197.67,252.99 259.71,252.99 259.71,228L259.71,88C259.71,75.5 217.7,75.5 217.7,63L217.7,57" fill="none"/><path class="marker" d="M217.7,50L221.7,58L213.7,58Z" fill="var(--_ah)" stroke="none"/></g><g class="edge flowchart-link edge-thickness-normal edge-pattern-solid" data-id="L_D_E_0" data-ast="e:D&gt;E"><path d="M185.7,439.24L185.7,496.24" fill="none"/><path class="marker" d="M185.7,503.24L181.7,495.24L189.7,495.24Z" fill="var(--_ah)" stroke="none"/></g><g class="edge flowchart-link edge-thickness-normal edge-pattern-solid" data-id="L_E_F_0" data-ast="e:E&gt;F"><path d="M185.7,545.24L185.7,576.24" fill="none"/><path class="marker" d="M185.7,583.24L181.7,575.24L189.7,575.24Z" fill="var(--_ah)" stroke="none"/></g><g class="edge flowchart-link edge-thickness-normal edge-pattern-solid" data-id="L_F_G_0" data-ast="e:F&gt;G"><path d="M185.7,625.24L185.7,656.24" fill="none"/><path class="marker" d="M185.7,663.24L181.7,655.24L189.7,655.24Z" fill="var(--_ah)" stroke="none"/></g></g><g class="edgeLabels"><g class="edgeLabel" data-id="L_D_A_0"><rect x="242.37" y="185" width="34.68" height="26" rx="6" fill="var(--_feb)" stroke="var(--_l)" stroke-width="1"/><text fill="var(--_fel)" x="259.71" y="203" text-anchor="middle">no</text></g><g class="edgeLabel" data-id="L_D_E_0"><rect x="164.74" y="454.74" width="41.92" height="26" rx="6" fill="var(--_feb)" stroke="var(--_l)" stroke-width="1"/><text fill="var(--_fel)" x="185.7" y="472.74" text-anchor="middle">yes</text></g></g><g class="nodes" fill="var(--_nt)"><g class="node default" data-id="A" data-ast="n:A" transform="translate(185.7,29)"><rect x="-84" y="-21" width="168" height="42" fill="var(--_mb)" stroke="var(--_nb)" stroke-width="var(--_sw)"/><text x="0" y="5" text-anchor="middle">SSE chunk</text></g><g class="node default" data-id="B" data-ast="n:B" transform="translate(111.68,109)"><rect x="-87.46" y="-21" width="174.91" height="42" fill="var(--_mb)" stroke="var(--_nb)" stroke-width="var(--_sw)"/><text x="0" y="5" text-anchor="middle">Append to buffer</text></g><g class="node default" data-id="C" data-ast="n:C" transform="translate(111.68,198)"><rect x="-103.68" y="-30" width="207.37" height="60" fill="var(--_mb)" stroke="var(--_nb)" stroke-width="var(--_sw)"/><text text-anchor="middle" xml:space="preserve"><tspan x="0" y="-4">Track braces, strings,</tspan><tspan x="0" y="14">escapes</tspan></text></g><g class="node default" data-id="D" data-ast="n:D" transform="translate(185.7,352.62)"><polygon points="0,-86.62 86.62,0 0,86.62 -86.62,0" fill="var(--_mb)" stroke="var(--_nb)" stroke-width="var(--_sw)"/><text x="0" y="5" text-anchor="middle">Complete object?</text></g><g class="node default" data-id="E" data-ast="n:E" transform="translate(185.7,524.24)"><rect x="-84" y="-21" width="168" height="42" fill="var(--_mb)" stroke="var(--_nb)" stroke-width="var(--_sw)"/><text x="0" y="5" text-anchor="middle">Parse</text></g><g class="node default" data-id="F" data-ast="n:F" transform="translate(185.7,604.24)"><rect x="-84" y="-21" width="168" height="42" fill="var(--_mb)" stroke="var(--_nb)" stroke-width="var(--_sw)"/><text x="0" y="5" text-anchor="middle">Validate</text></g><g class="node default" data-id="G" data-ast="n:G" transform="translate(185.7,684.24)"><rect x="-88.71" y="-21" width="177.43" height="42" fill="var(--_mb)" stroke="var(--_nb)" stroke-width="var(--_sw)"/><text x="0" y="5" text-anchor="middle">Emit typed event</text></g></g></svg></div><figcaption><b>Figure 22.2</b> Streaming JSON needs an accumulator with a completeness test, not a parser.</figcaption><details class="alt"><summary>Description</summary><p>Top-to-bottom loop: an SSE chunk is appended to a buffer while braces, strings and escapes are tracked. If the object is not yet complete, the next chunk is taken; when it is complete, the object is parsed, validated and emitted as a typed event.</p></details></figure>
 <p>
-Useful design rules:</p>
+Some useful rules for the design are:</p>
 <ul>
 <li>
 never execute an action from a partial object</li>
@@ -685,7 +659,7 @@ For long workflows, prefer newline-delimited records or explicit event envelopes
 {"event_type":"field_missing","field":"transaction_id","reason":"absent"}
 {"event_type":"final_status","status":"partial"}</code></pre></div>
 <p>
-This shifts the contract from "one large object eventually appears" to "each emitted record is independently parseable and typed". That design is easier to recover from when the connection drops.</p>
+Each emitted record can then be parsed and checked independently, whereas a single large object has to arrive completely. That makes it easier to recover when the connection drops.</p>
 <h2 id="s22-13"><span class="num">22.13</span> Multi-Object Outputs<a class="anchor" href="#s22-13" aria-label="Link to this section">#</a></h2>
 <p>
 Complex workflows often return multiple objects:</p>
@@ -707,12 +681,10 @@ Complex workflows often return multiple objects:</p>
 <span class="w">  </span><span class="p">}</span>
 <span class="p">}</span></code></pre></div>
 <p>
-This can be useful, but it increases validation complexity. Ask whether each object should be generated in one call or separate stages. If classification, extraction, and routing have different failure modes, separate stages may be easier to validate and debug.</p>
+This can be useful, but it makes validation more complex, so consider whether the objects should be generated in one call or in separate stages. If classification, extraction, and routing fail in different ways, separate stages may be easier to validate and debug.</p>
 <h2 id="s22-14"><span class="num">22.14</span> Schema Migration<a class="anchor" href="#s22-14" aria-label="Link to this section">#</a></h2>
 <p>
-Schemas evolve. Version them.</p>
-<p>
-Example migration:</p>
+Schemas evolve, so version them and record what changed:</p>
 <div class="code" data-lang="YAML"><pre tabindex="0"><code><span class="nt">from</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">ticket_triage.v1</span>
 <span class="nt">to</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">ticket_triage.v2</span>
 <span class="nt">changes</span><span class="p">:</span>
@@ -720,7 +692,7 @@ Example migration:</p>
 <span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">renamed priority to urgency</span>
 <span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">added missing_information</span></code></pre></div>
 <p>
-Migration checklist:</p>
+A change to a schema is a change to an interface. When you migrate:</p>
 <ul>
 <li>
 update provider schema</li>
@@ -741,8 +713,6 @@ update dashboards and analytics</li>
 <li>
 test old outputs against migration code</li>
 </ul>
-<p>
-<a class="term" href="glossary.html#schema-migration" data-term="schema-migration">Schema migration</a> is an interface change.</p>
 <h2 id="s22-15"><span class="num">22.15</span> Testing Structured Outputs<a class="anchor" href="#s22-15" aria-label="Link to this section">#</a></h2>
 <p>
 Structured-output tests should include:</p>
@@ -768,10 +738,10 @@ adversarial text</li>
 <li>
 provider fallback outputs</li>
 <li>
-schema migration cases</li>
+<a class="term" href="glossary.html#schema-migration" data-term="schema-migration">schema migration</a> cases</li>
 </ul>
 <p>
-Assertions:</p>
+The assertions might be:</p>
 <div class="code" data-lang="YAML"><pre tabindex="0"><code><span class="nt">assertions</span><span class="p">:</span>
 <span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">parses_as_json</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
 <span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">schema_valid</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
@@ -780,10 +750,10 @@ Assertions:</p>
 <span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">missing_information_non_empty_when_status_insufficient</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
 <span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">no_markdown_fences</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span></code></pre></div>
 <p>
-Do not judge structured output by visual inspection. Parsers are wonderfully indifferent to how plausible the answer looked.</p>
+Do not judge structured output by looking at it, because a plausible object can still be invalid.</p>
 <h2 id="s22-16"><span class="num">22.16</span> Observability<a class="anchor" href="#s22-16" aria-label="Link to this section">#</a></h2>
 <p>
-Log structured-output events:</p>
+Log an event for every structured output:</p>
 <div class="code" data-lang="JSON"><pre tabindex="0"><code><span class="p">{</span>
 <span class="w">  </span><span class="nt">&quot;prompt_id&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;ticket_triage&quot;</span><span class="p">,</span>
 <span class="w">  </span><span class="nt">&quot;prompt_version&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;2.3.0&quot;</span><span class="p">,</span>
@@ -796,7 +766,7 @@ Log structured-output events:</p>
 <span class="w">  </span><span class="nt">&quot;latency_ms&quot;</span><span class="p">:</span><span class="w"> </span><span class="mi">840</span>
 <span class="p">}</span></code></pre></div>
 <p>
-Track:</p>
+From these events, track:</p>
 <ul>
 <li>
 parse failure rate</li>
@@ -818,12 +788,10 @@ provider-specific failure rates</li>
 latency impact from repairs</li>
 </ul>
 <p>
-Track these figures in production, because they can change whenever the model or the schema does.</p>
+Keep watching these figures in production, because they can change whenever the model or the schema does.</p>
 <h2 id="s22-17"><span class="num">22.17</span> Provider Differences<a class="anchor" href="#s22-17" aria-label="Link to this section">#</a></h2>
 <p>
-Different providers expose different structured-output mechanisms and vary in behaviour under schema pressure.</p>
-<p>
-Evaluate:</p>
+Providers expose different structured-output mechanisms and vary in how well they hold to a difficult schema. Evaluate:</p>
 <ul>
 <li>
 valid JSON rate</li>
@@ -845,7 +813,7 @@ behaviour when information is missing</li>
 compatibility with tool calls</li>
 </ul>
 <p>
-Do not assume a schema that works well on one provider will behave identically on another. Run the <a class="term" href="glossary.html#vendor-compliance-matrix" data-term="vendor-compliance-matrix">Vendor Compliance Matrix</a> from <a class="ref" href="chapter-21.html">Chapter 21</a> for structured-output workloads.</p>
+Do not assume that a schema that works well on one provider will behave identically on another. Run the <a class="term" href="glossary.html#vendor-compliance-matrix" data-term="vendor-compliance-matrix">Vendor Compliance Matrix</a> from <a class="ref" href="chapter-21.html">Chapter 21</a> for structured-output workloads.</p>
 <h2 id="s22-18"><span class="num">22.18</span> Chapter Checklist<a class="anchor" href="#s22-18" aria-label="Link to this section">#</a></h2>
 <p>
 Structured outputs are ready only after these checks:</p>
