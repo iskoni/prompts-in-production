@@ -273,8 +273,8 @@ For a window of 128,000 tokens, the allocation might be:</p>
 <span class="w">  </span><span class="nt">case_specific_state</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">8000</span>
 <span class="w">  </span><span class="nt">conflicts_and_background</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">15000</span>
 <span class="w">  </span><span class="nt">conversation_state</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">12000</span>
-<span class="w">  </span><span class="nt">output_allowance</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">6000</span>
-<span class="w">  </span><span class="nt">reserve</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">30000</span></code></pre></div>
+<span class="w">  </span><span class="nt">output_allowance</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">16000</span><span class="w">        </span><span class="c1"># reasoning included</span>
+<span class="w">  </span><span class="nt">reserve</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">20000</span></code></pre></div>
 <p>
 The reserve is there because retrieval systems encounter unexpectedly large tables, verbose logs, long policy excerpts, and user attachments. If every budget is filled to the edge, the system has no room for safe fallbacks, repair prompts, or final answer generation.</p>
 <div class="widget" data-widget="budget"></div>
@@ -704,18 +704,21 @@ Can a duplicate charge above $100 be refunded automatically?
 
 OUTPUT:
 Return JSON with claims, missing_evidence, unresolved_conflicts,
-answer_status, answer, in that order.</code></pre></div>
+answer_status, answer, in that order. Each claim has text, source_id, and
+supporting_quote.</code></pre></div>
 <p>
 The expected answer is:</p>
 <div class="code" data-lang="JSON"><pre tabindex="0"><code><span class="p">{</span>
 <span class="w">  </span><span class="nt">&quot;claims&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
 <span class="w">    </span><span class="p">{</span>
 <span class="w">      </span><span class="nt">&quot;text&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;Duplicate charges may be refunded after processor confirmation.&quot;</span><span class="p">,</span>
-<span class="w">      </span><span class="nt">&quot;source_id&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;refund_policy_v4_sec_3&quot;</span>
+<span class="w">      </span><span class="nt">&quot;source_id&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;refund_policy_v4_sec_3&quot;</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">&quot;supporting_quote&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;Duplicate charges may be refunded after processor confirmation.&quot;</span>
 <span class="w">    </span><span class="p">},</span>
 <span class="w">    </span><span class="p">{</span>
 <span class="w">      </span><span class="nt">&quot;text&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;Refunds above $100 require manager approval.&quot;</span><span class="p">,</span>
-<span class="w">      </span><span class="nt">&quot;source_id&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;refund_policy_v4_sec_3&quot;</span>
+<span class="w">      </span><span class="nt">&quot;source_id&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;refund_policy_v4_sec_3&quot;</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">&quot;supporting_quote&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;Refunds above $100 require manager approval.&quot;</span>
 <span class="w">    </span><span class="p">}</span>
 <span class="w">  </span><span class="p">],</span>
 <span class="w">  </span><span class="nt">&quot;missing_evidence&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[],</span>

@@ -281,6 +281,7 @@ SOURCE BOUNDARY:
 Use only the text inside &lt;invoice_text&gt;. Do not use outside knowledge.
 
 FIELDS:
+Return each field as {"evidence": [string], "value": ...}, where value is:
 - invoice_number: string or null
 - vendor_name: string or null
 - invoice_date: ISO-8601 date or null
@@ -295,11 +296,11 @@ NORMALIZATION:
 - Amounts must be numeric and exclude currency symbols.
 
 NULL POLICY:
-If a field is not present or cannot be inferred from explicit source evidence,
-return null. Do not guess.
+If the source text does not state a field, set its value to null. Do not guess.
 
 EVIDENCE POLICY:
-For every non-null field, include the exact source span or a short citation.
+For every non-null value, copy the exact source span into evidence.
+For a null value, leave evidence empty.
 
 OUTPUT:
 Return only valid JSON matching the schema.

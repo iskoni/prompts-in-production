@@ -261,6 +261,7 @@ A useful tool definition is more explicit:</p>
 <span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">The user asks for an opinion that can be answered without evidence lookup.</span>
 <span class="nt">input_schema</span><span class="p">:</span>
 <span class="w">  </span><span class="nt">type</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">object</span>
+<span class="w">  </span><span class="nt">additionalProperties</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">false</span>
 <span class="w">  </span><span class="nt">required</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="nv">query</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">max_results</span><span class="p p-Indicator">]</span>
 <span class="w">  </span><span class="nt">properties</span><span class="p">:</span>
 <span class="w">    </span><span class="nt">query</span><span class="p">:</span>
@@ -273,12 +274,14 @@ A useful tool definition is more explicit:</p>
 <span class="w">      </span><span class="nt">maximum</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">8</span>
 <span class="nt">output_schema</span><span class="p">:</span>
 <span class="w">  </span><span class="nt">type</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">object</span>
+<span class="w">  </span><span class="nt">additionalProperties</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">false</span>
 <span class="w">  </span><span class="nt">required</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="nv">results</span><span class="p p-Indicator">]</span>
 <span class="w">  </span><span class="nt">properties</span><span class="p">:</span>
 <span class="w">    </span><span class="nt">results</span><span class="p">:</span>
 <span class="w">      </span><span class="nt">type</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">array</span>
 <span class="w">      </span><span class="nt">items</span><span class="p">:</span>
 <span class="w">        </span><span class="nt">type</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">object</span>
+<span class="w">        </span><span class="nt">additionalProperties</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">false</span>
 <span class="w">        </span><span class="nt">required</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="nv">document_id</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">title</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">excerpt</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">updated_at</span><span class="p p-Indicator">]</span>
 <span class="nt">authority</span><span class="p">:</span>
 <span class="w">  </span><span class="nt">can_read</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">internal_docs</span>
@@ -349,7 +352,7 @@ For more sensitive systems, return the selection decision as a structured object
 <span class="w">  </span><span class="nt">&quot;reason_code&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;customer_invoice_status_requested&quot;</span>
 <span class="p">}</span></code></pre></div>
 <p>
-This object can be validated before any capability runs, and it can also be evaluated offline. If the expected answer is "ask for account ID" and the model proposes a billing call anyway, the selection eval has failed, whatever the quality of the conversation.</p>
+This object can be validated before any capability runs, and it can also be evaluated offline. If the expected answer is "ask for account ID" and the model proposes a billing call anyway, the selection eval has failed, whatever the quality of the conversation. If the provider enforces the schema of this object, give <code>arguments</code> one branch for each tool, as in Section 29.12.</p>
 <p>
 Do not assume that you can force the model to call a particular tool. Some interfaces let you require one, but several current <a class="term" href="glossary.html#reasoning-model" data-term="reasoning-model">reasoning models</a> reject that setting. An approach that works everywhere combines an instruction, strict argument schemas, and a check that the expected call was made.</p>
 <h2 id="s34-6"><span class="num">34.6</span> Parameter Construction<a class="anchor" href="#s34-6" aria-label="Link to this section">#</a></h2>
@@ -358,7 +361,7 @@ Parameter construction is a form of structured extraction in which a wrong value
 <div class="code" data-lang="JSON"><pre tabindex="0"><code><span class="p">{</span>
 <span class="w">  </span><span class="nt">&quot;$schema&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;https://json-schema.org/draft/2020-12/schema&quot;</span><span class="p">,</span>
 <span class="w">  </span><span class="nt">&quot;type&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;object&quot;</span><span class="p">,</span>
-<span class="w">  </span><span class="nt">&quot;required&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="s2">&quot;invoice_id&quot;</span><span class="p">],</span>
+<span class="w">  </span><span class="nt">&quot;required&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="s2">&quot;invoice_id&quot;</span><span class="p">,</span><span class="w"> </span><span class="s2">&quot;include_payment_events&quot;</span><span class="p">],</span>
 <span class="w">  </span><span class="nt">&quot;additionalProperties&quot;</span><span class="p">:</span><span class="w"> </span><span class="kc">false</span><span class="p">,</span>
 <span class="w">  </span><span class="nt">&quot;properties&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
 <span class="w">    </span><span class="nt">&quot;invoice_id&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
@@ -366,13 +369,12 @@ Parameter construction is a form of structured extraction in which a wrong value
 <span class="w">      </span><span class="nt">&quot;pattern&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;^INV-[0-9]{4,}$&quot;</span>
 <span class="w">    </span><span class="p">},</span>
 <span class="w">    </span><span class="nt">&quot;include_payment_events&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
-<span class="w">      </span><span class="nt">&quot;type&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;boolean&quot;</span><span class="p">,</span>
-<span class="w">      </span><span class="nt">&quot;default&quot;</span><span class="p">:</span><span class="w"> </span><span class="kc">false</span>
+<span class="w">      </span><span class="nt">&quot;type&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;boolean&quot;</span>
 <span class="w">    </span><span class="p">}</span>
 <span class="w">  </span><span class="p">}</span>
 <span class="p">}</span></code></pre></div>
 <p>
-The customer's identity is not in the schema: it comes from the authenticated session, and the application applies it (<a class="ref" href="chapter-26.html#s26-10">Section 26.10</a>).</p>
+Both properties are required, because some strict modes demand it and because an explicit <code>false</code> is easier to audit than an omission. The customer's identity is not in the schema: it comes from the authenticated session, and the application applies it (<a class="ref" href="chapter-26.html#s26-10">Section 26.10</a>).</p>
 <p>
 Two further rules apply to the arguments.</p>
 <p>
@@ -591,7 +593,7 @@ An older remote transport that held a separate event stream open has been deprec
 <p>
 This section describes the protocol revision named in the dated reference list at the back of the book. The protocol has changed several times in ways that matter. The revision described here removed the opening handshake and the session: every request now carries its own protocol version and capabilities, so any server instance can answer it. A client that relied on session state had to be redesigned, because a patch was not enough. Pin the revision you support, read the changelog before you move, and run your tool evaluations against the new version as you would for a model change.</p>
 <p>
-The frames below are shortened. A real request also carries its protocol version and capabilities in a <code>_meta</code> field, and a real result carries a <code>resultType</code>. A tool-list request has this shape:</p>
+The frames below are shortened. A real request also carries its protocol version and capabilities in a <code>_meta</code> field, and a real result carries a <code>resultType</code>. The result of a list request also says how long the client may cache it and who may share that copy, in <code>ttlMs</code> and <code>cacheScope</code>. A tool-list request has this shape:</p>
 <div class="code" data-lang="JSON"><pre tabindex="0"><code><span class="p">{</span>
 <span class="w">  </span><span class="nt">&quot;jsonrpc&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;2.0&quot;</span><span class="p">,</span>
 <span class="w">  </span><span class="nt">&quot;id&quot;</span><span class="p">:</span><span class="w"> </span><span class="mi">17</span><span class="p">,</span>

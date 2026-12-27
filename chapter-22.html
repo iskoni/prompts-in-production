@@ -194,7 +194,7 @@ JSON Schema is useful because it gives software a shared contract:</p>
 <span class="w">    </span><span class="p">},</span>
 <span class="w">    </span><span class="nt">&quot;urgency&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
 <span class="w">      </span><span class="nt">&quot;type&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;string&quot;</span><span class="p">,</span>
-<span class="w">      </span><span class="nt">&quot;enum&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="s2">&quot;low&quot;</span><span class="p">,</span><span class="w"> </span><span class="s2">&quot;medium&quot;</span><span class="p">,</span><span class="w"> </span><span class="s2">&quot;high&quot;</span><span class="p">]</span>
+<span class="w">      </span><span class="nt">&quot;enum&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="s2">&quot;low&quot;</span><span class="p">,</span><span class="w"> </span><span class="s2">&quot;medium&quot;</span><span class="p">,</span><span class="w"> </span><span class="s2">&quot;high&quot;</span><span class="p">,</span><span class="w"> </span><span class="s2">&quot;unrated&quot;</span><span class="p">]</span>
 <span class="w">    </span><span class="p">},</span>
 <span class="w">    </span><span class="nt">&quot;human_review_required&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
 <span class="w">      </span><span class="nt">&quot;type&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;boolean&quot;</span>
@@ -214,7 +214,11 @@ Several choices in this schema are important:</p>
 <code>schema_version</code> supports migration</li>
 <li>
 explicit missing-information fields prevent guessing</li>
+<li>
+the urgency <code>unrated</code> lets the model say that it could not assess the ticket</li>
 </ul>
+<p>
+Providers accept different subsets of JSON Schema, so the schema that you send may have to differ from the one that you validate against. Some strict modes require every property to be listed in <code>required</code>, and express an optional value as a type that also allows <code>null</code>. Others reject a numeric bound such as <code>minimum</code>, or accept a rule such as <code>minLength</code> and do not enforce it. Keep one complete schema as the source of truth, let the adapter derive the provider's version from it, and validate the reply against the complete one.</p>
 <h2 id="s22-4"><span class="num">22.4</span> Syntax Parsing<a class="anchor" href="#s22-4" aria-label="Link to this section">#</a></h2>
 <p>
 Syntax parsing establishes whether a machine can read the output at all. These three outputs fail:</p>
@@ -249,7 +253,7 @@ Validation should return precise errors, which also make a <a class="term" href=
 <span class="w">    </span><span class="p">},</span>
 <span class="w">    </span><span class="p">{</span>
 <span class="w">      </span><span class="nt">&quot;path&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;$.urgency&quot;</span><span class="p">,</span>
-<span class="w">      </span><span class="nt">&quot;message&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;must be one of low, medium, high&quot;</span>
+<span class="w">      </span><span class="nt">&quot;message&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;must be one of low, medium, high, unrated&quot;</span>
 <span class="w">    </span><span class="p">},</span>
 <span class="w">    </span><span class="p">{</span>
 <span class="w">      </span><span class="nt">&quot;path&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;$.human_review_required&quot;</span><span class="p">,</span>
@@ -690,7 +694,8 @@ Schemas evolve, so version them and record what changed:</p>
 <span class="nt">changes</span><span class="p">:</span>
 <span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">added human_review_required</span>
 <span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">renamed priority to urgency</span>
-<span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">added missing_information</span></code></pre></div>
+<span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">added missing_information</span>
+<span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">added unrated to urgency</span></code></pre></div>
 <p>
 A change to a schema is a change to an interface. When you migrate:</p>
 <ul>

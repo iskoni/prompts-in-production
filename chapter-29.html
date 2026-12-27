@@ -489,19 +489,19 @@ Such a design invites people to trust the output too much. If the system needs h
 Prompts for workflow automation should produce action proposals that a machine can read:</p>
 <div class="code" data-lang=""><pre tabindex="0"><code>Analyse the case and propose the next workflow action.
 
-Allowed actions:
-- route_to_queue
-- request_missing_information
-- create_review_packet
-- draft_customer_reply
-- escalate_to_human
+Allowed actions, each with its arguments:
+- route_to_queue: {"queue": string}
+- request_missing_information: {"fields": [string]}
+- create_review_packet: {"reviewer_role": string}
+- draft_customer_reply: {"draft": string}
+- escalate_to_human: {"reason_code": string}
 
 Return JSON:
 {
   "missing_information": [string],
   "reason": string,
   "action": string,
-  "arguments": object,
+  "arguments": the object listed for the chosen action,
   "confidence": "low" | "medium" | "high",
   "risk_level": "low" | "medium" | "high",
   "requires_human_approval": boolean
@@ -512,7 +512,7 @@ Rules:
 - Choose escalate_to_human for high-risk or ambiguous cases.
 - If required information is missing, request it instead of guessing.</code></pre></div>
 <p>
-The list of actions should map to real capabilities of the system, because open-ended names invite the model to propose actions that do not exist.</p>
+The list of actions should map to real capabilities of the system, because open-ended names invite the model to propose actions that do not exist. The arguments need the same care. If the provider enforces a schema, describe them as an <code>anyOf</code> with one branch for each action, since an object without declared properties is rejected by some providers and always comes back empty from others.</p>
 <h2 id="s29-13"><span class="num">29.13</span> Permission Boundaries<a class="anchor" href="#s29-13" aria-label="Link to this section">#</a></h2>
 <p>
 A workflow automation system needs a permission layer outside the prompt:</p>

@@ -154,12 +154,12 @@ A stronger contract says:</p>
   "summary": "string, maximum 160 characters",
   "missing_information": "array of strings",
   "category": "billing | technical | account | security | other",
-  "urgency": "low | medium | high",
+  "urgency": "low | medium | high | unrated",
   "human_review_required": "boolean"
 }
 
-If the ticket does not contain enough information, set missing_information
-instead of guessing.</code></pre></div>
+If the ticket does not contain enough information, list what is missing in
+missing_information and set urgency to "unrated" instead of guessing.</code></pre></div>
 <p>
 The second version gives the model an output grammar, semantic boundaries, and an uncertainty policy, and it gives the application something concrete to validate.</p>
 <h2 id="s8-2"><span class="num">8.2</span> Why &quot;Return JSON&quot; Is Not Enough<a class="anchor" href="#s8-2" aria-label="Link to this section">#</a></h2>

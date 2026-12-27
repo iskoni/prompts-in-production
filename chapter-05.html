@@ -182,7 +182,8 @@ Constraints:
 
 Procedure:
 1. Identify the customer's main problem.
-2. Classify urgency as low, medium, or high.
+2. Classify urgency as low, medium, or high, or as unrated if the ticket does
+   not say enough.
 3. Extract any product, platform, or account identifiers that are safe to
    retain.
 4. Note whether human review is required.
@@ -194,7 +195,7 @@ Return only valid JSON matching this shape:
   "safe_identifiers": ["string"],
   "missing_information": ["string"],
   "reason": "string",
-  "urgency": "low | medium | high",
+  "urgency": "low | medium | high | unrated",
   "human_review_required": "boolean"
 }
 

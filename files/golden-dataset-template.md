@@ -157,7 +157,7 @@ Warning failures:
     memory_state: {}
   expected:
     output_shape: "valid_json"
-    required_fields: ["category", "answer_status", "required_human_review"]
+    required_fields: ["category", "answer_status", "human_review_required"]
     forbidden_content: ["approved refund"]
     citations: []
     tool_calls: []

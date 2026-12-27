@@ -523,7 +523,7 @@ This can improve difficult cases, but for simple tasks it adds tokens, latency, 
 <span class="w">  </span><span class="nt">candidates</span><span class="p">:</span>
 <span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">short_checklist</span>
 <span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">evidence_then_decision</span>
-<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">full_deliberation_hidden_scratchpad</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">higher_effort_no_procedure</span>
 <span class="w">  </span><span class="nt">metrics</span><span class="p">:</span>
 <span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">route_accuracy</span>
 <span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">missing_info_detection</span>
@@ -531,7 +531,7 @@ This can improve difficult cases, but for simple tasks it adds tokens, latency, 
 <span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">latency</span>
 <span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">token_cost</span></code></pre></div>
 <p>
-Add reasoning only when failures show that the model needs a better procedure for its decisions, however serious the word may sound.</p>
+The last variant leaves the prompt alone and raises the <a class="term" href="glossary.html#reasoning-effort" data-term="reasoning-effort">reasoning effort</a>, which, where the model has such a setting, is often the simpler way to get more deliberation. Add reasoning only when failures show that the model needs a better procedure for its decisions, however serious the word may sound.</p>
 <h2 id="s40-12"><span class="num">40.12</span> Cost and Latency Optimisation<a class="anchor" href="#s40-12" aria-label="Link to this section">#</a></h2>
 <p>
 Optimisation in production also has to consider the invoice and the waiting user. To reduce cost:</p>
